@@ -717,7 +717,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 .zombie{position:fixed;inset:0;z-index:230;opacity:0;pointer-events:none;transition:opacity .4s}.zombie.on{opacity:1;pointer-events:auto}
 .zombie-bg{position:absolute;inset:0;background:rgba(0,0,0,.92)}
 .zombie-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-.zombie-g{font-size:72px;animation:gAlert 1.5s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,56,96,.5))}
+.zombie-g{animation:gAlert 1.5s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,56,96,.5)) drop-shadow(0 0 15px rgba(139,154,43,.8))}
 .zombie-t{font-size:22px;font-weight:900;color:var(--r);margin:10px 0 4px}
 .zombie-s{font-size:11px;color:var(--tx2);line-height:1.7;max-width:260px}
 .zombie-btn{margin-top:16px;padding:12px 32px;border-radius:14px;border:none;background:var(--g);color:#000;font-size:12px;font-weight:800;cursor:pointer}
@@ -1465,8 +1465,8 @@ function closeWrap(){document.getElementById('wrap').classList.remove('on')}
 function closeZombie(){document.getElementById('zombie').classList.remove('on');addXP(30);toast(t('zombieXP'));if(typeof confetti==='function')confetti({particleCount:40,spread:60,origin:{y:.5},colors:['#00e8b4','#a855f7']})}
 function zombieGhostSVG(size){
   return `<svg viewBox="0 0 60 72" style="width:${size}px;height:${Math.round(size*1.2)}px">
-<defs><linearGradient id="zG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8b9a2b"/><stop offset="100%" stop-color="#5a6b1a"/></linearGradient></defs>
-<path fill="url(#zG)" d="M30 4C15 4 3 16 3 31L3 58C3 62 7 62 9 58C11 54 15 54 17 58C19 62 23 62 25 58C27 54 31 54 31 58C31 54 35 54 37 58C39 62 43 62 43 58C45 54 49 54 51 58C53 62 57 62 57 58L57 31C57 16 45 4 30 4Z"/>
+<defs><linearGradient id="zG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a8c432"/><stop offset="100%" stop-color="#7a9a20"/></linearGradient></defs>
+<path fill="url(#zG)" stroke="#c8e84a" stroke-width="1.5" d="M30 4C15 4 3 16 3 31L3 58C3 62 7 62 9 58C11 54 15 54 17 58C19 62 23 62 25 58C27 54 31 54 31 58C31 54 35 54 37 58C39 62 43 62 43 58C45 54 49 54 51 58C53 62 57 62 57 58L57 31C57 16 45 4 30 4Z"/>
 <ellipse fill="var(--gEye)" cx="20" cy="26" rx="6.5" ry="7" style="animation:gBlink 5s ease-in-out infinite"/>
 <ellipse fill="var(--gEye)" cx="40" cy="26" rx="6.5" ry="7" style="animation:gBlink 5s ease-in-out infinite;animation-delay:1s"/>
 <circle fill="#ff3860" cx="21" cy="24" r="3" opacity=".8"/>
@@ -1478,12 +1478,14 @@ function zombieGhostSVG(size){
 <line x1="27" y1="40" x2="27" y2="47" stroke="var(--gEye)" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="33" y1="40" x2="33" y2="47" stroke="var(--gEye)" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="38" y1="40" x2="38" y2="46" stroke="var(--gEye)" stroke-width="1.5" stroke-linecap="round"/>
-<circle fill="rgba(100,120,30,.3)" cx="12" cy="34" r="5"/>
-<circle fill="rgba(100,120,30,.3)" cx="48" cy="34" r="5"/>
+<circle fill="rgba(160,200,50,.4)" cx="12" cy="34" r="5"/>
+<circle fill="rgba(160,200,50,.4)" cx="48" cy="34" r="5"/>
+<path fill="none" stroke="#c8e84a" stroke-width="1" d="M15 20Q17 15 25 18" opacity=".5"/>
+<path fill="none" stroke="#c8e84a" stroke-width="1" d="M45 20Q43 15 35 18" opacity=".5"/>
 </svg>`;
 }
 function showZombie(){
-  document.getElementById('zombieGhost').innerHTML=zombieGhostSVG(72);
+  document.getElementById('zombieGhost').innerHTML=zombieGhostSVG(100);
   document.getElementById('zT').textContent=t('zombieT');
   document.getElementById('zS').innerHTML=t('zombieS');
   document.getElementById('zBtn').textContent=t('zombieBtn');
