@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>GHOST — Anti dopamina barata</title>
+<meta name="claude:search" content="GHOST premium anti-dopamina barata con Ghost Feed (scroll anti-dopamina finito), sistema de quests, evolución ghost, gauges circulares. Uses social media scroll mechanics against themselves. Gamified digital detox.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+/* reduced motion disabled — animations are core to the app experience */
+:root{--bg:#060610;--bg2:#0c0c18;--sf:rgba(255,255,255,.035);--sf2:rgba(255,255,255,.06);--tx:#f0f0f4;--tx2:#6a6a80;--tx3:#3e3e55;--bd:rgba(255,255,255,.05);--g:#00e8b4;--gb:rgba(0,232,180,.06);--gb2:rgba(0,232,180,.14);--a:#ffb830;--r:#ff3860;--rb:rgba(255,56,96,.05);--v:#a855f7;--vb:rgba(168,85,247,.08);--glass:rgba(10,10,20,.85);--gEye:#060610;--gGlow:rgba(0,232,180,.15);--langOff:#555;--langBd:rgba(255,255,255,.08)}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;transition:background .5s,color .5s}
+button{font-family:inherit}::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+<!-- === SPLASH === -->
+<style>
+.sp{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,transform .6s cubic-bezier(.4,0,0,1)}
+.sp.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.sp-glow{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--gGlow),transparent 70%);animation:gP 4s ease-in-out infinite}
+@keyframes gP{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.3);opacity:1}}
+/* Splash: serene float + gentle pulse */
+.sg{position:relative;width:76px;display:block;will-change:transform;animation:gSplash 4s ease-in-out infinite;filter:drop-shadow(0 0 20px var(--gGlow))}
+@keyframes gSplash{0%,100%{transform:translateY(0) scale(1) rotate(-2deg)}25%{transform:translateY(-16px) scale(1.05) rotate(1deg)}50%{transform:translateY(-8px) scale(1.02) rotate(2deg)}75%{transform:translateY(-18px) scale(1.04) rotate(-1deg)}}
+/* Generic float (reused by some sections) */
+@keyframes gF{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* Hero: calm breathing with glow pulse */
+@keyframes gHero{0%,100%{transform:scale(1) translateY(0);filter:drop-shadow(0 0 12px var(--gGlow))}30%{transform:scale(1.08) translateY(-6px);filter:drop-shadow(0 0 24px var(--gGlow))}60%{transform:scale(0.97) translateY(2px);filter:drop-shadow(0 0 8px var(--gGlow))}}
+/* Friction: worried shake */
+@keyframes gFric{0%,100%{transform:translateX(0) rotate(0)}10%{transform:translateX(-6px) rotate(-8deg)}20%{transform:translateX(5px) rotate(6deg)}30%{transform:translateX(-4px) rotate(-5deg)}40%{transform:translateX(3px) rotate(4deg)}50%{transform:translateX(-2px) rotate(-2deg)}60%,100%{transform:translateX(0) rotate(0)}}
+/* Intervention: angry alarm bounce */
+@keyframes gAlert{0%,100%{transform:scale(1) rotate(0)}10%{transform:scale(1.2) rotate(-10deg)}20%{transform:scale(0.9) rotate(8deg)}30%{transform:scale(1.15) rotate(-6deg)}40%{transform:scale(0.95) rotate(4deg)}50%{transform:scale(1.08) rotate(-2deg)}60%{transform:scale(1) rotate(0)}70%,100%{transform:scale(1) translateY(-8px)}}
+/* Feed end: celebration bounce */
+@keyframes gCeleb{0%,100%{transform:translateY(0) scale(1) rotate(0)}15%{transform:translateY(-24px) scale(1.15) rotate(-8deg)}30%{transform:translateY(0) scale(0.95) rotate(3deg)}45%{transform:translateY(-16px) scale(1.1) rotate(-4deg)}60%{transform:translateY(0) scale(0.98) rotate(1deg)}75%{transform:translateY(-8px) scale(1.05) rotate(-2deg)}90%{transform:translateY(0) scale(1) rotate(0)}}
+/* PRO: golden shimmer float */
+@keyframes gPro{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 10px rgba(255,184,48,.3))}50%{transform:translateY(-10px) scale(1.1);filter:drop-shadow(0 0 30px rgba(255,184,48,.6)) drop-shadow(0 0 60px rgba(255,104,48,.3))}}
+
+/* Ghost face animations */
+.gB{fill:var(--g);transition:fill .5s}.gE{fill:var(--gEye);transition:fill .5s}
+/* Blinking */
+@keyframes gBlink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(0.08)}}
+/* Look around */
+@keyframes gLook{0%,30%,100%{transform:translateX(0)}35%,55%{transform:translateX(3px)}60%,80%{transform:translateX(-2px)}}
+/* Happy mouth - scale pulse */
+@keyframes gSmile{0%,40%,100%{transform:scale(1)}50%,90%{transform:scale(1.2) translateY(-1px)}}
+/* Worried mouth - tremble */
+@keyframes gWorry{0%,100%{transform:scaleX(1) translateY(0)}50%{transform:scaleX(0.85) translateY(1px)}}
+/* Blush pulse */
+@keyframes gBlush{0%,100%{opacity:.12;r:4.5px}50%{opacity:.25;r:5.5px}}
+/* Pupil bounce */
+@keyframes gPupil{0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,0.5px)}}
+/* Eyebrow raise */
+@keyframes gBrow{0%,40%,100%{transform:translateY(0)}45%,55%{transform:translateY(-2px)}}
+.sp-nm{margin-top:12px;font-size:30px;font-weight:900;letter-spacing:5px;color:var(--g)}
+.sp-tg{font-size:9px;letter-spacing:5px;color:var(--tx2);font-weight:700;margin-top:8px}
+.sp-tx{margin-top:14px;font-size:12px;color:var(--tx2);text-align:center;line-height:1.7;max-width:240px}
+.sp-tx em{font-style:normal;color:var(--r);font-weight:600}.sp-tx b{color:var(--g)}
+.sp-bt{margin-top:22px;padding:12px 40px;border-radius:26px;border:none;background:var(--g);color:#000;font-size:13px;font-weight:800;cursor:pointer;overflow:hidden;position:relative}
+.sp-bt::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:sh 3s infinite}
+@keyframes sh{0%{left:-100%}40%,100%{left:120%}}
+.sp-bt:active{transform:scale(.94)}
+.sp-top{position:absolute;top:env(safe-area-inset-top,8px);left:0;right:0;display:flex;justify-content:space-between;padding:0 10px}
+.sp-lg{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--langBd)}
+.sp-lg button{padding:5px 11px;border:none;background:transparent;color:var(--langOff);font-size:9px;font-weight:700;cursor:pointer;transition:.2s}
+.sp-lg button.on{background:var(--g);color:#000}
+.sp-mb{width:28px;height:28px;border-radius:7px;border:1px solid var(--langBd);background:transparent;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+</style>
+<div class="sp" id="sp">
+<div class="sp-top"><div class="sp-lg"><button class="on" onclick="SL('es')">ES</button><button onclick="SL('en')">EN</button><button onclick="SL('fr')">FR</button><button onclick="SL('pt')">PT</button><button onclick="SL('ar')">AR</button></div></div>
+<div class="sp-glow"></div>
+<div class="sg" id="spGhost"></div>
+<div class="sp-nm">GHOST</div>
+<div style="display:flex;justify-content:center;gap:14px;margin:10px 0 6px">
+<div style="position:relative;font-size:22px;opacity:.5;filter:grayscale(1)">🎵<svg viewBox="0 0 24 24" style="position:absolute;inset:0;width:100%;height:100%"><line x1="4" y1="4" x2="20" y2="20" stroke="var(--r)" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+<div style="position:relative;font-size:22px;opacity:.5;filter:grayscale(1)">📸<svg viewBox="0 0 24 24" style="position:absolute;inset:0;width:100%;height:100%"><line x1="4" y1="4" x2="20" y2="20" stroke="var(--r)" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+<div style="position:relative;font-size:22px;opacity:.5;filter:grayscale(1)">📺<svg viewBox="0 0 24 24" style="position:absolute;inset:0;width:100%;height:100%"><line x1="4" y1="4" x2="20" y2="20" stroke="var(--r)" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+<div style="position:relative;font-size:22px;opacity:.5;filter:grayscale(1)">🐦<svg viewBox="0 0 24 24" style="position:absolute;inset:0;width:100%;height:100%"><line x1="4" y1="4" x2="20" y2="20" stroke="var(--r)" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+<div style="position:relative;font-size:22px;opacity:.5;filter:grayscale(1)">🎰<svg viewBox="0 0 24 24" style="position:absolute;inset:0;width:100%;height:100%"><line x1="4" y1="4" x2="20" y2="20" stroke="var(--r)" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+</div>
+<div style="font-size:9px;color:var(--r);font-weight:700;letter-spacing:2px;margin-bottom:6px" id="xGhosted">GHOSTEADAS</div>
+<div class="sp-tg" id="xTg">ANTI DOPAMINA BARATA</div>
+<div class="sp-tx" id="xTx">TikTok, Instagram y YouTube hackean tu cerebro con <em>dopamina barata</em>. GHOST te muestra cómo — y <b>te libera</b>.</div>
+<button class="sp-bt" id="xBt" onclick="startOnboard()">Comenzar</button>
+</div>
+
+<!-- ONBOARDING -->
+<style>
+.ob{position:fixed;inset:0;z-index:290;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+.ob.on{opacity:1;pointer-events:auto}
+.ob-step{display:none;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:300px}.ob-step.on{display:flex}
+.ob-num{font-size:8px;letter-spacing:3px;color:var(--tx3);font-weight:800;margin-bottom:8px}
+.ob-title{font-size:20px;font-weight:900;margin-bottom:4px}
+.ob-sub{font-size:10px;color:var(--tx2);line-height:1.6;margin-bottom:16px}
+.ob-apps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}
+.ob-app{padding:8px 14px;border-radius:12px;background:var(--sf);border:2px solid var(--bd);font-size:11px;font-weight:700;cursor:pointer;transition:all .2s}
+.ob-app.sel{border-color:var(--g);background:var(--gb);color:var(--g)}
+.ob-app:active{transform:scale(.94)}
+.ob-input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--sf);color:var(--tx);font-size:14px;font-weight:700;text-align:center;font-family:inherit;outline:none;margin-bottom:16px;transition:border-color .2s}
+.ob-input:focus{border-color:var(--g)}
+.ob-input::placeholder{color:var(--tx3)}
+.ob-goals{display:flex;flex-direction:column;gap:6px;width:100%;margin-bottom:16px}
+.ob-goal{padding:10px;border-radius:12px;background:var(--sf);border:2px solid var(--bd);font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;text-align:left;display:flex;align-items:center;gap:8px}
+.ob-goal.sel{border-color:var(--g);background:var(--gb)}
+.ob-goal:active{transform:scale(.98)}
+.ob-next{padding:12px 40px;border-radius:26px;border:none;background:var(--g);color:#000;font-size:13px;font-weight:800;cursor:pointer;opacity:.4;pointer-events:none;transition:all .2s}
+.ob-next.rdy{opacity:1;pointer-events:auto}
+.ob-next:active{transform:scale(.94)}
+.ob-dots{display:flex;gap:6px;margin-bottom:16px}
+.ob-dot{width:8px;height:8px;border-radius:50%;background:var(--sf2);transition:all .3s}.ob-dot.on{background:var(--g);width:20px;border-radius:4px}
+.ob-ghost{width:60px;animation:gSplash 4s ease-in-out infinite;margin-bottom:8px}
+</style>
+<div class="ob" id="ob">
+<div class="ob-step on" id="obs1">
+<div class="ob-dots"><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+<div class="ob-ghost" id="obGhost1"></div>
+<div class="ob-title" id="ob1t">¿Qué apps te controlan?</div>
+<div class="ob-sub" id="ob1s">Elegí las que sentís que te roban tiempo</div>
+<div class="ob-apps" id="obApps"></div>
+<button class="ob-next" id="ob1b" onclick="obNext(1)">Siguiente</button>
+</div>
+<div class="ob-step" id="obs2">
+<div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot on"></div><div class="ob-dot"></div></div>
+<div class="ob-ghost" id="obGhost2"></div>
+<div class="ob-title" id="ob2t">Ponele nombre a tu Ghost</div>
+<div class="ob-sub" id="ob2s">Tu compañero anti-dopamina necesita un nombre</div>
+<input class="ob-input" id="obName" placeholder="Ej: Fantasmito, Shadow, Kai..." maxlength="12" oninput="document.getElementById('ob2b').classList.toggle('rdy',this.value.length>0)">
+<button class="ob-next" id="ob2b" onclick="obNext(2)">Siguiente</button>
+</div>
+<div class="ob-step" id="obs3">
+<div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot on"></div></div>
+<div class="ob-ghost" id="obGhost3"></div>
+<div class="ob-title" id="ob3t">¿Cuál es tu objetivo?</div>
+<div class="ob-sub" id="ob3s">Elegí lo que más te identifica</div>
+<div class="ob-goals" id="obGoals"></div>
+<button class="ob-next rdy" id="ob3b" onclick="obFinish()">Empezar</button>
+</div>
+</div>
+
+<!-- === APP === -->
+<style>
+.app{position:fixed;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s .15s}
+.app.on{opacity:1;pointer-events:auto}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top,6px) 12px 4px;flex-shrink:0}
+.hd-l{display:flex;align-items:center;gap:5px}.hd-l .hd-g{width:28px;display:inline-flex;filter:drop-shadow(0 0 8px var(--gGlow));animation:gHero 3s ease-in-out infinite}.hd-l .hd-g svg{width:100%}.hd-l span{font-size:13px;font-weight:900;color:var(--g);letter-spacing:2px}
+.hd-r{display:flex;gap:5px}
+.hd-b{width:26px;height:26px;border-radius:7px;border:1px solid var(--langBd);background:transparent;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--tx2)}
+.pro-b{padding:2px 7px;border-radius:5px;background:linear-gradient(135deg,#ffb830,#ff6830);color:#000;font-size:8px;font-weight:900;cursor:pointer}.pro-b:active{transform:scale(.92)}
+.pg{flex:1;overflow-y:auto;padding:6px 12px 80px;display:none}.pg.on{display:block}
+.c{border-radius:14px;padding:12px 14px;margin-bottom:6px;background:var(--sf);border:1px solid var(--bd);transition:background .5s,border .5s}
+.cg{background:var(--gb);border-color:rgba(0,232,180,.08)}.cr{background:var(--rb);border-color:rgba(255,56,96,.06)}
+.c:active{transform:scale(.985);transition:transform .08s}
+.lb{font-size:8px;letter-spacing:1.5px;font-weight:800;margin-bottom:3px}.vl{font-size:22px;font-weight:900;line-height:1.1}.sm{font-size:10px;color:var(--tx2);margin-top:2px;line-height:1.5}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}.sec{font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:2px;margin:12px 0 6px}
+
+/* Ghost hero */
+.gh{display:flex;flex-direction:column;align-items:center;padding:6px 0 2px}
+.ghw{position:relative;width:64px;display:block;will-change:transform;animation:gHero 3.5s ease-in-out infinite;transition:filter .5s}
+.ghw.hp{animation:gCeleb 1.5s ease-in-out 3;filter:drop-shadow(0 0 24px var(--gGlow)) drop-shadow(0 0 40px var(--gGlow))}
+.ghp{position:absolute;inset:-16px;pointer-events:none}
+.ghd{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--g);opacity:0}
+@keyframes pF{0%{opacity:0;transform:translateY(0) scale(0)}30%{opacity:.6;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-40px) scale(0)}}
+.ghlv{display:flex;align-items:center;gap:6px;margin-top:4px}
+.ghlb{padding:2px 8px;border-radius:5px;background:var(--gb2);font-size:8px;font-weight:800;color:var(--g)}
+.ghsc b{color:var(--g);font-size:13px;font-weight:900}.ghsc{font-size:8px;color:var(--tx2)}
+.ghst{font-size:9px;color:var(--tx2);margin-top:2px}
+
+/* Streak */
+.stw{display:flex;gap:3px}.std{width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:800}
+.ston{background:var(--gb2);color:var(--g)}.stoff{background:var(--sf);color:var(--tx3)}.stto{background:var(--g);color:#000;box-shadow:0 0 8px var(--gGlow)}
+
+/* App threat gauges */
+.ac{border-radius:16px;background:var(--sf);border:1px solid var(--bd);margin-bottom:8px;overflow:hidden;transition:all .3s}
+.ac-top{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer}.ac-top:active{opacity:.8}
+.ag{position:relative;width:50px;height:50px;flex-shrink:0}.ag svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ag-bg{fill:none;stroke:var(--sf2);stroke-width:5}.ag-fg{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.25,.46,.45,.94)}
+.ag-v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ac-i{flex:1;min-width:0}.ac-nm{font-size:12px;font-weight:800}.ac-tm{font-size:11px;font-weight:800;margin-top:1px}
+.ac-tg{font-size:8px;color:var(--r);margin-top:1px;font-weight:700}
+.ac-pro{display:inline-block;padding:1px 5px;border-radius:3px;background:linear-gradient(135deg,#ffb830,#ff6830);color:#000;font-size:7px;font-weight:900;margin-left:4px;vertical-align:middle}
+.ac.locked{opacity:.6}.ac.locked .ac-top{position:relative}
+.ac.locked::after{content:'';position:absolute;inset:0;border-radius:16px;background:transparent;pointer-events:none}
+.ac-arr{color:var(--tx3);font-size:16px;transition:transform .3s}.ac.open .ac-arr{transform:rotate(90deg)}
+.ac-det{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}.ac.open .ac-det{max-height:500px}
+.ac-det-in{padding:0 12px 12px}
+.dn-w{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dn{position:relative;width:60px;height:60px;flex-shrink:0}.dn svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dn-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:7px;color:var(--tx2);font-weight:700;text-align:center;line-height:1.2}
+.dl{flex:1;display:flex;flex-direction:column;gap:3px}.dl-r{display:flex;align-items:center;gap:5px;font-size:9px}
+.dl-d{width:6px;height:6px;border-radius:50%;flex-shrink:0}.dl-n{color:var(--tx2);flex:1}.dl-t{font-weight:700}
+.hk{padding:8px 10px;border-radius:9px;background:var(--rb);margin-top:6px}
+.hk b{font-size:8px;color:var(--r);letter-spacing:1px;display:block;margin-bottom:2px;font-weight:800}
+.hk p{font-size:9px;color:var(--tx2);line-height:1.6;margin:0}.hk em{color:var(--a);font-style:normal;font-weight:700}
+.trk{padding:8px 10px;border-radius:9px;background:var(--rb);margin-bottom:4px}
+.trk strong{display:block;font-size:8px;color:var(--r);margin-bottom:2px;font-weight:800;letter-spacing:.5px}
+.trk p{font-size:9px;color:var(--tx2);line-height:1.6;margin:0}
+
+/* === GHOST FEED: Anti-dopamine scroll === */
+.feed{scroll-snap-type:y mandatory;padding:0 12px 80px}
+.feed-card{min-height:260px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:14px 0;opacity:1}
+
+.fc-inner{border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.fc-fact{background:linear-gradient(135deg,rgba(255,56,96,.08),rgba(168,85,247,.08));border:1px solid rgba(255,56,96,.1)}
+.fc-challenge{background:var(--gb);border:1px solid rgba(0,232,180,.1)}
+.fc-quote{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(59,130,246,.08));border:1px solid rgba(168,85,247,.1)}
+.fc-end{background:var(--sf);border:1px solid var(--bd);text-align:center}
+.fc-type{font-size:8px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
+.fc-title{font-size:18px;font-weight:900;line-height:1.3;margin-bottom:8px}
+.fc-text{font-size:12px;color:var(--tx2);line-height:1.8}
+.fc-text b{color:var(--tx);font-weight:700}.fc-text em{color:var(--r);font-style:normal;font-weight:600}
+.fc-text strong{color:var(--g);font-weight:700}
+.fc-num{font-size:48px;font-weight:900;margin-bottom:4px}
+.fc-cta{margin-top:12px;padding:10px 20px;border-radius:12px;border:none;font-size:11px;font-weight:700;cursor:pointer}
+.fc-cta:active{transform:scale(.95)}
+.fc-scroll-hint{text-align:center;padding:8px 0;font-size:8px;color:var(--tx3);animation:hintBounce 2s infinite}
+@keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.fc-counter{font-size:8px;color:var(--tx3);text-align:center;margin-top:8px}
+.fc-end-ghost{width:56px;margin:0 auto 8px;display:block;will-change:transform;animation:gCeleb 2s ease-in-out infinite;filter:drop-shadow(0 0 16px var(--gGlow))}
+.fc-end-title{font-size:18px;font-weight:900;color:var(--g);margin-bottom:4px}
+.fc-end-text{font-size:12px;color:var(--tx2);line-height:1.6}
+
+/* Quest, XP, Evolution, Path — compact */
+.xpw{padding:12px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);margin-bottom:8px}
+.xp-top{display:flex;justify-content:space-between;margin-bottom:4px}.xp-lv{font-size:10px;font-weight:800;color:var(--v)}.xp-vl{font-size:9px;color:var(--tx2)}
+.xpb{height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}.xpf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--v),var(--b));transition:width 1.5s cubic-bezier(.25,.46,.45,.94);position:relative}
+.xpf::after{content:'';position:absolute;right:0;top:-1px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--v)}
+.xpn{font-size:8px;color:var(--tx3);margin-top:3px;text-align:right}
+.evw{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);margin-bottom:8px}
+.evs{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.3;transition:.3s}.evs.act{opacity:1;transform:scale(1.15)}.evs.done{opacity:.6}
+.evg{width:24px;height:29px}.evg svg{width:100%;height:100%}.evn{font-size:6px;font-weight:700;color:var(--tx3)}.evs.act .evn{color:var(--g)}
+.evl{flex:1;height:2px;background:var(--sf2);margin:0 1px}.evl.done{background:var(--g)}
+.quest{border-radius:14px;background:var(--sf);border:1px solid var(--bd);padding:10px;margin-bottom:5px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .25s}
+.quest:active{transform:scale(.98)}.quest.done{border-color:rgba(0,232,180,.12);background:var(--gb)}
+.qch{width:26px;height:26px;border-radius:50%;border:2px solid var(--tx3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s;font-size:11px;color:transparent}
+.quest.done .qch{border-color:var(--g);background:var(--g);color:#000;animation:qP .4s cubic-bezier(.4,0,.2,1)}
+@keyframes qP{0%{transform:scale(0)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+.qi{flex:1}.qt{font-size:10px;font-weight:700}.quest.done .qt{color:var(--g)}.qd{font-size:8px;color:var(--tx2);margin-top:1px}
+.qxp{padding:2px 6px;border-radius:4px;background:var(--vb);color:var(--v);font-size:8px;font-weight:800;flex-shrink:0}.quest.done .qxp{background:var(--gb2);color:var(--g)}
+.pw{position:relative;padding-left:14px}
+.pn{position:relative;padding:6px 0 6px 16px;border-left:2px solid var(--sf2)}
+.pn.act{border-color:var(--g)}.pn.done{border-color:var(--g)}.pn:last-child{border:0}
+.pn::before{content:'';position:absolute;left:-5px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--sf2);border:2px solid var(--sf2);transition:.3s}
+.pn.done::before{background:var(--g);border-color:var(--g);box-shadow:0 0 6px var(--gGlow)}
+.pn.act::before{background:var(--bg);border-color:var(--g);box-shadow:0 0 6px var(--gGlow);animation:nPu 2s infinite}
+@keyframes nPu{0%,100%{box-shadow:0 0 3px var(--gGlow)}50%{box-shadow:0 0 10px var(--gGlow)}}
+.pnt{font-size:9px;font-weight:800}.pnd{font-size:7px;color:var(--tx2);margin-top:1px}
+.pn.act .pnt{color:var(--g)}
+
+/* Friction */
+.fr{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}.fr.on{opacity:1;pointer-events:auto}
+.fr-gw{width:56px;display:block;will-change:transform;animation:gFric 2s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,184,48,.4))}
+.fr-q{font-size:16px;font-weight:800;text-align:center;margin:8px 0 4px}.fr-s{font-size:10px;color:var(--tx2);text-align:center;line-height:1.7;margin-bottom:12px;max-width:260px}.fr-s b{color:var(--a)}.fr-s em{color:var(--r);font-style:normal;font-weight:600}
+.fr-circ{width:68px;height:68px;border-radius:50%;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;animation:frP 4s ease-in-out infinite}
+@keyframes frP{0%,100%{transform:scale(.82);border-color:rgba(0,232,180,.2)}50%{transform:scale(1.12);border-color:var(--g)}}
+.fr-cl{font-size:9px;color:var(--g);font-weight:700;letter-spacing:1px}
+.fr-tm{font-size:32px;font-weight:900;color:var(--g);margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.fr-btns{display:flex;gap:6px;width:100%;max-width:260px}
+.fr-bb{flex:1;padding:11px;border-radius:12px;border:none;font-size:11px;font-weight:700;cursor:pointer}.fr-bb:active{transform:scale(.94)}.fr-bk{background:var(--g);color:#000}.fr-bo{background:var(--sf2);color:var(--tx3);border:1px solid var(--bd)}
+
+/* Pro, toast, XP popup */
+.pro{position:fixed;inset:0;z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}.pro.on{opacity:1;pointer-events:auto}
+.pro-bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}.pro-bx{position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border:1px solid var(--bd);border-bottom:0;border-radius:16px 16px 0 0;padding:14px;max-height:88vh;overflow-y:auto;transform:translateY(60px);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}.pro.on .pro-bx{transform:translateY(0)}
+.pro-hd h2{font-size:18px;font-weight:900;background:linear-gradient(135deg,#ffb830,#ff6830);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center}
+.pro-hd p{font-size:9px;color:var(--tx2);text-align:center;margin-top:2px}
+.pro-tg{display:flex;background:var(--sf);border-radius:8px;padding:2px;margin:8px 0}.pro-tg button{flex:1;padding:6px;border:none;background:transparent;color:var(--tx3);font-size:9px;font-weight:700;border-radius:6px;cursor:pointer;transition:.2s;position:relative}.pro-tg button.on{background:var(--bg);color:var(--tx)}
+.pro-sv{position:absolute;top:-4px;right:1px;font-size:6px;padding:1px 3px;border-radius:3px;background:var(--g);color:#000;font-weight:900}
+.pro-pr{text-align:center;margin:6px 0}.pro-pr .ppn{font-size:28px;font-weight:900}.pro-pr .ppp{font-size:10px;color:var(--tx2)}
+.pro-fi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.pro-fi:last-child{border:0}.pro-fi-i{font-size:18px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.pro-fi b{font-size:11px;font-weight:800;display:block}.pro-fi span{font-size:8px;color:var(--tx2)}
+.pro-cta{width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#ffb830,#ff6830);color:#000;font-size:12px;font-weight:800;cursor:pointer;margin:6px 0 2px}.pro-cta:active{transform:scale(.96)}
+.pro-sk{width:100%;padding:6px;border:none;background:transparent;color:var(--tx3);font-size:9px;cursor:pointer}
+/* Notification simulation */
+.notif{position:fixed;top:env(safe-area-inset-top,6px);left:8px;right:8px;z-index:999;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform:translateY(-120px);transition:transform .5s cubic-bezier(.25,.46,.45,.94);display:flex;align-items:center;gap:10px;cursor:pointer}
+.notif.on{transform:translateY(0)}
+.notif-icon{width:32px;height:32px;border-radius:8px;background:var(--gb);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.notif-body{flex:1;min-width:0}.notif-app{font-size:7px;color:var(--tx3);font-weight:700;letter-spacing:1px}.notif-title{font-size:10px;font-weight:700;margin-top:1px}.notif-text{font-size:9px;color:var(--tx2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notif-time{font-size:7px;color:var(--tx3);flex-shrink:0}
+/* Widget preview */
+/* Ghost Coach Chat */
+.coach-fab{position:fixed;bottom:72px;right:12px;z-index:50;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--g),#00b4ff);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,232,180,.3);animation:gHero 3s ease-in-out infinite}
+.coach-fab:active{transform:scale(.9)}
+.coach{position:fixed;inset:0;z-index:210;opacity:0;pointer-events:none;transition:opacity .3s}.coach.on{opacity:1;pointer-events:auto}
+.coach-bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.coach-box{position:absolute;bottom:0;left:0;right:0;top:60px;background:var(--bg);border-radius:20px 20px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}.coach.on .coach-box{transform:translateY(0)}
+.coach-hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.coach-hd-g{width:32px;flex-shrink:0;animation:gHero 3s ease-in-out infinite;filter:drop-shadow(0 0 8px var(--gGlow))}
+.coach-hd-t{font-size:13px;font-weight:800;color:var(--g);flex:1}
+.coach-hd-s{font-size:8px;color:var(--tx2)}
+.coach-close{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.coach-msgs{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.coach-msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:11px;line-height:1.6;animation:msgIn .3s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.coach-msg.bot{background:var(--sf);border:1px solid var(--bd);align-self:flex-start;border-bottom-left-radius:4px}
+.coach-msg.user{background:var(--gb2);color:var(--g);align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+.coach-msg .typing{display:inline-flex;gap:3px}.typing span{width:5px;height:5px;border-radius:50%;background:var(--tx3);animation:typDot 1.4s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes typDot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.coach-input{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--bd);background:var(--bg2)}
+.coach-input input{flex:1;padding:10px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-size:11px;font-family:inherit;outline:none}
+.coach-input input:focus{border-color:var(--g)}
+.coach-input input::placeholder{color:var(--tx3)}
+.coach-send{width:36px;height:36px;border-radius:50%;border:none;background:var(--g);color:#000;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.coach-send:active{transform:scale(.9)}
+.coach-chips{display:flex;flex-wrap:wrap;gap:4px;padding:0 16px 8px}
+.coach-chip{padding:6px 12px;border-radius:16px;background:var(--sf);border:1px solid var(--bd);font-size:9px;font-weight:600;color:var(--tx2);cursor:pointer}
+.coach-chip:active{background:var(--gb);color:var(--g);border-color:rgba(0,232,180,.12)}
+.widget-preview{border-radius:20px;padding:14px;background:linear-gradient(135deg,rgba(0,232,180,.06),rgba(168,85,247,.04));border:1px solid rgba(0,232,180,.08);position:relative;overflow:hidden}
+.widget-preview::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(0,232,180,.08),transparent 60%);pointer-events:none}
+.toast{position:fixed;top:env(safe-area-inset-top,6px);left:8px;right:8px;z-index:998;padding:10px;border-radius:12px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--g);font-size:11px;font-weight:600;text-align:center;transform:translateY(-110px);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}.toast.on{transform:translateY(0)}
+.xp-pop{position:fixed;z-index:170;font-size:16px;font-weight:900;color:var(--v);pointer-events:none;animation:xpU 1s ease-out forwards}
+@keyframes xpU{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.3)}}
+
+/* Bottom nav — ONLY nav, no top tabs */
+.bn{position:fixed;bottom:0;left:0;right:0;padding:0 10px calc(env(safe-area-inset-bottom,4px)+2px);z-index:40}
+.bn-i{display:flex;position:relative;background:var(--glass);border:1px solid var(--bd);border-radius:16px;padding:3px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bn-p{position:absolute;height:calc(100% - 6px);border-radius:13px;background:var(--gb2);transition:left .35s cubic-bezier(.4,0,.15,1),width .35s cubic-bezier(.4,0,.15,1);top:3px;z-index:0}
+.bn div[data-n]{flex:1;text-align:center;cursor:pointer;padding:6px 0;position:relative;z-index:1}
+.bn .bi{font-size:18px;opacity:.3;transition:all .3s cubic-bezier(.4,0,.15,1);display:flex;justify-content:center}.bn .bi svg{filter:drop-shadow(0 0 4px var(--gGlow))}.bn .bl{font-size:7px;color:var(--tx3);margin-top:1px;font-weight:700;transition:color .3s}
+.bn .on .bi{opacity:1;transform:scale(1.15) translateY(-2px)}.bn .on .bl{color:var(--g)}
+</style>
+
+<div class="app" id="app">
+<div class="hd"><div class="hd-l"><span class="hd-g" id="hdGhost"></span><span>GHOST</span></div><div class="hd-r"><span class="pro-b" onclick="showPro()">PRO</span><button class="hd-b" onclick="TL()" id="lB" style="font-size:9px;font-weight:700">EN</button></div></div>
+
+<!-- Pages -->
+<div class="pg on" id="pg0">
+<!-- Hero: Ghost + meta diaria + racha (lo más importante arriba) -->
+<div class="c" style="background:linear-gradient(135deg,var(--gb),rgba(168,85,247,.06));border-color:rgba(0,232,180,.1);padding:16px;text-align:center">
+<div style="display:flex;align-items:center;justify-content:center;gap:14px">
+<div class="ghw" id="ghW" style="flex-shrink:0"><span id="heroGhost"></span><div class="ghp" id="ghPa"></div></div>
+<div style="text-align:left">
+<div style="font-size:11px;font-weight:800;color:var(--g)" id="ghName">Ghost</div>
+<div class="ghlv"><span class="ghlb" id="ghLv">Nivel 2</span><span class="ghsc"><b id="ghSc">73</b>/100</span></div>
+<div class="ghst" id="ghSt">Tu ghost se hace más fuerte</div>
+</div>
+</div>
+</div>
+
+<!-- Meta diaria - anillo de progreso (card premium) -->
+<div class="c" style="display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(135deg,var(--gb),rgba(0,180,255,.04));border-color:rgba(0,232,180,.12);position:relative;overflow:hidden"><div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(0,232,180,.08),transparent 70%)"></div>
+<div style="position:relative;width:64px;height:64px;flex-shrink:0">
+<svg viewBox="0 0 64 64" style="width:100%;height:100%;transform:rotate(-90deg)">
+<circle cx="32" cy="32" r="28" fill="none" stroke="var(--sf2)" stroke-width="5"/>
+<circle cx="32" cy="32" r="28" fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.9" id="goalRing" style="stroke-dashoffset:175.9;transition:stroke-dashoffset 1.5s cubic-bezier(.25,.46,.45,.94)"/>
+</svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+<span style="font-size:16px;font-weight:900;color:var(--g)" id="goalNum">0</span>
+<span style="font-size:6px;color:var(--tx3)">/5</span>
+</div>
+</div>
+<div style="flex:1">
+<div style="font-size:11px;font-weight:800" id="t_goal">Meta de hoy</div>
+<div style="font-size:9px;color:var(--tx2);margin-top:2px" id="t_goald">Ghosteá 5 apps para completar tu día</div>
+<div style="display:flex;gap:3px;margin-top:6px" id="goalDots"></div>
+</div>
+</div>
+
+<div class="c" style="display:flex;align-items:center;justify-content:space-between"><div><div class="lb" style="color:var(--a)" id="stLb">RACHA</div><div style="font-size:13px;font-weight:900;color:var(--a)">7 <span style="font-size:9px;color:var(--tx2);font-weight:400" id="stD">días</span></div></div><div class="stw" id="stW"></div></div>
+<div class="r2"><div class="c"><div class="lb" style="color:var(--a)" id="t_scr">Pantalla</div><div class="vl" style="color:var(--a)">3h 47m</div><div class="sm" style="color:var(--g)" id="t_scrd">↓ 23m vs ayer</div></div><div class="c"><div class="lb" style="color:var(--g)" id="t_gh">Ghosteadas</div><div class="vl" style="color:var(--g)" id="gV">0</div><div class="sm" id="z2d">veces que resististe</div></div></div>
+<div class="r2"><div class="c"><div class="lb" style="color:var(--g)" id="t_rec">Recuperaste</div><div class="vl" style="color:var(--g)">1h 20m</div><div class="sm" id="t_recd">de vida real</div></div><div class="c"><div class="lb" style="color:var(--a)">Scroll</div><div class="vl" style="color:var(--a)">847m</div><div class="sm" id="t_blk">≈ 8 cuadras</div></div></div>
+<!-- Gráfico semanal -->
+<div class="c" style="padding:12px">
+<div class="lb" style="color:var(--v)" id="t_weekly">PROGRESO SEMANAL</div>
+<div style="display:flex;align-items:flex-end;gap:4px;height:60px;margin-top:8px" id="weekChart"></div>
+<div style="display:flex;justify-content:space-between;margin-top:4px">
+<span style="font-size:7px;color:var(--tx3)" id="t_wktrend">↓ 23% vs semana pasada</span>
+<span style="font-size:7px;color:var(--g)" id="t_wkbest">Mejor: Miércoles</span>
+</div>
+</div>
+
+<div class="c cr"><div class="lb" style="color:var(--r)" id="t_calc">Calculadora de vida</div><div style="font-size:16px;font-weight:900" id="t_calcd">46 días al año</div><div class="sm" id="t_calcs">le regalás a apps que explotan tu dopamina barata.</div></div>
+
+<div class="c" id="dopaMeter" style="position:relative;overflow:hidden">
+<div style="font-size:8px;font-weight:800;letter-spacing:1.5px;color:var(--tx3);margin-bottom:8px" id="t_dopa">NIVEL DE DOPAMINA EN TU CEREBRO</div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--r);min-width:60px" id="t_cheap">💉 Barata</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmBadF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--r),#ff6060);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--r);min-width:28px;text-align:right">72%</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--g);min-width:60px" id="t_real">💚 Real</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmGoodF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g),#00b4ff);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--g);min-width:28px;text-align:right">28%</span></div>
+<div style="font-size:9px;color:var(--tx2);line-height:1.5;padding:8px;border-radius:8px;background:var(--rb);display:flex;align-items:center;gap:6px"><span style="font-size:14px">⚠</span> <span id="t_warn">Tu cerebro recibe más inyecciones de dopamina barata que real. Ghosteá más para invertir la balanza.</span></div>
+</div>
+<!-- Ghost Wrapped card -->
+<div class="c" style="background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(59,130,246,.08));border-color:rgba(168,85,247,.12);cursor:pointer" onclick="showWrapped()">
+<div style="display:flex;align-items:center;justify-content:space-between"><div style="flex:1"><div class="lb" style="color:var(--v)">GHOST WRAPPED</div><div style="font-size:12px;font-weight:800" id="t_wrp">Tu resumen semanal está listo</div></div><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(59,130,246,.2));display:flex;align-items:center;justify-content:center;animation:gPro 3s ease-in-out infinite;flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="var(--v)" d="M12 2C8 2 4 6 4 10L4 18C4 19 5 19 5.5 18C6 17 7 17 7.5 18C8 19 9 19 9.5 18C10 17 11 17 11.5 18L12 18L12.5 18C13 17 14 17 14.5 18C15 19 16 19 16.5 18C17 17 18 17 18.5 18C19 19 20 19 20 18L20 10C20 6 16 2 12 2Z"/><circle fill="#0c0c18" cx="9" cy="9" r="2"/><circle fill="#0c0c18" cx="15" cy="9" r="2"/><circle fill="#fff" cx="9.7" cy="8.5" r=".8" opacity=".8"/><circle fill="#fff" cx="15.7" cy="8.5" r=".8" opacity=".8"/><rect fill="#0c0c18" x="6" y="13" width="2" height="3" rx=".5" opacity=".4"/><rect fill="#0c0c18" x="9" y="12" width="2" height="4" rx=".5" opacity=".6"/><rect fill="#0c0c18" x="12" y="11" width="2" height="5" rx=".5" opacity=".5"/><rect fill="#0c0c18" x="15" y="12.5" width="2" height="3.5" rx=".5" opacity=".4"/></svg></div></div></div>
+
+<!-- Money calculator -->
+<div class="c" style="border-color:rgba(255,184,48,.1)">
+<div class="lb" style="color:var(--a)" id="t_money">CALCULADORA DE DINERO</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="font-size:24px;font-weight:900;color:var(--a)">$847</span><span style="font-size:9px;color:var(--tx2)" id="t_moneyD">en datos y tiempo perdido este mes</span></div>
+<div style="font-size:8px;color:var(--tx2);margin-top:4px;line-height:1.5" id="t_moneyS">3h 47m/día × $5/hora de tu tiempo = plata que regalás a apps que te explotan.</div>
+</div>
+
+<!-- Ghost mood/frase -->
+<div class="c cg" style="display:flex;align-items:center;gap:10px" id="ghostMsg">
+<span style="display:inline-block;width:36px;animation:gHero 3s ease-in-out infinite;filter:drop-shadow(0 0 8px var(--gGlow))" id="msgGhost"></span>
+<div><div style="font-size:10px;font-weight:700;color:var(--g)" id="t_gmsg">Llevás 2h sin abrir Instagram</div><div style="font-size:8px;color:var(--tx2);margin-top:1px" id="t_gmsgs">Tu cerebro te lo agradece 💚</div></div>
+</div>
+
+<!-- Modo Focus -->
+<div class="sec" id="focusT">Modo Focus</div>
+<div class="c" style="text-align:center;padding:14px;border-color:rgba(0,232,180,.12);background:var(--gb)">
+<div style="position:relative;width:80px;height:80px;margin:0 auto">
+<svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
+<circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--sf2)" stroke-width="2.5"/>
+<circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-dasharray="97.4" stroke-dashoffset="97.4" stroke-linecap="round" id="focusRing"/>
+</svg>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--g)" id="focusTime">25:00</div>
+</div>
+<div style="font-size:9px;color:var(--tx2);margin:8px 0 10px" id="focusDesc">Apps bloqueadas mientras te concentrás</div>
+<div style="display:flex;gap:6px;justify-content:center">
+<button style="padding:8px 20px;border-radius:12px;border:none;background:var(--g);color:#000;font-size:11px;font-weight:800;cursor:pointer" onclick="startFocus()" id="focusBtn">Iniciar Focus</button>
+<button style="padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:11px;font-weight:700;cursor:pointer" onclick="stopFocus()" id="focusStop">Parar</button>
+</div>
+<div style="display:flex;gap:4px;justify-content:center;margin-top:8px">
+<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(15)">15m</button>
+<button style="padding:4px 10px;border-radius:8px;border:1px solid rgba(0,232,180,.2);background:var(--gb);color:var(--g);font-size:9px;cursor:pointer;font-weight:700" onclick="setFocusDur(25)">25m</button>
+<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(45)">45m</button>
+<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(60)">60m</button>
+</div>
+</div>
+
+<!-- Ghost Maps -->
+<div class="sec" id="ghostMapT">Ghost Maps</div>
+<div class="c" style="padding:10px">
+<div style="font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:1px;margin-bottom:8px" id="ghostMapSub">MAPA DE CALOR — CUÁNDO USÁS MÁS EL CELU</div>
+<div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:2px;font-size:7px" id="heatmap"></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px">
+<div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:rgba(0,232,180,.15)"></div><span style="font-size:7px;color:var(--tx3)" id="hmLow">Poco</span></div>
+<div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:rgba(255,184,48,.5)"></div><span style="font-size:7px;color:var(--tx3)" id="hmMed">Medio</span></div>
+<div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:rgba(255,56,96,.7)"></div><span style="font-size:7px;color:var(--tx3)" id="hmHigh">Mucho</span></div>
+</div>
+<!-- Tooltip for tapped cell -->
+<div id="hmTooltip" style="display:none;margin-top:8px;padding:8px;border-radius:8px;background:var(--sf);border:1px solid var(--bd)">
+<div style="font-size:9px;font-weight:800" id="hmTipTitle"></div>
+<div style="font-size:8px;color:var(--tx2);margin-top:3px" id="hmTipApps"></div>
+</div>
+<div style="font-size:8px;color:var(--r);font-weight:700;margin-top:6px" id="hmWarn">⚠️ Punto crítico: Lunes a Viernes 22-24h — tu cerebro entra en modo zombie</div>
+</div>
+
+<!-- Resumen diario -->
+<div class="sec" id="dailyPushT">Resumen diario</div>
+<div class="c" style="padding:10px;border-color:rgba(168,85,247,.12);background:var(--vb)">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="width:36px;height:36px;border-radius:10px;background:var(--vb);border:1px solid rgba(168,85,247,.15);display:flex;align-items:center;justify-content:center" id="dailyGhost"></div>
+<div style="flex:1">
+<div style="font-size:10px;font-weight:800" id="dailyTitle">Resumen del día</div>
+<div style="font-size:8px;color:var(--tx2)" id="dailySub">Todos los días a las 22:00</div>
+</div>
+<div style="font-size:7px;color:var(--tx3)">22:00</div>
+</div>
+<div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--sf);font-size:9px;color:var(--tx2);line-height:1.6" id="dailyMsg"></div>
+</div>
+
+<!-- Night mode -->
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(168,85,247,.1)">
+<div><div class="lb" style="color:var(--v)" id="t_night">MODO NOCHE</div><div style="font-size:9px;color:var(--tx2)" id="t_nightd">Bloquear apps después de las 23:00</div></div>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--v);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--v)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="1"><div style="position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+</div>
+</div>
+
+<!-- APPS -->
+<div class="pg" id="pg1"><div class="sec" id="h2">Amenazas de dopamina</div><div id="aL"></div>
+<div class="sec" style="color:var(--a);display:flex;align-items:center;gap:4px" id="proSec">🔒 DESBLOQUEAR CON PRO</div><div id="aLPro"></div>
+<div style="display:flex;gap:5px;margin-top:6px">
+<div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="showFr()"><div style="font-size:16px">🛡</div><div style="font-size:9px;font-weight:800;color:var(--g);margin-top:2px" id="tryB2">Ghostear</div></div>
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:var(--rb)" onclick="showIntv()"><div style="font-size:16px">💉</div><div style="font-size:9px;font-weight:800;color:var(--r);margin-top:2px" id="tryI">Intervención</div></div>
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.04)" onclick="showZombie()"><div style="width:22px;height:22px;margin:0 auto"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 4c-7 0-12 5-12 12 0 5 2 8 2 12 1 2 2 4 4 4h12c2 0 3-2 4-4 0-4 2-7 2-12 0-7-5-12-12-12z" fill="#8b9a2b" opacity=".9"/><circle cx="14" cy="15" r="3" fill="#060610"/><circle cx="26" cy="15" r="3" fill="#060610"/><circle cx="15" cy="14" r="1.2" fill="#ff3860"/><circle cx="27" cy="14" r="1.2" fill="#ff3860"/><path d="M14 23h12" stroke="#060610" stroke-width="1.5" stroke-linecap="round"/><path d="M17 23v2M20 23v3M23 23v2" stroke="#060610" stroke-width="1" stroke-linecap="round"/></svg></div><div style="font-size:9px;font-weight:800;color:var(--a);margin-top:2px" id="tryZ">Zombie</div></div>
+</div>
+<div class="sm" style="text-align:center;margin-top:4px" id="tryDesc">Probá cómo GHOST interviene cuando scrolleás demasiado</div>
+<div style="display:flex;gap:5px;margin-top:6px">
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(59,130,246,.12);background:rgba(59,130,246,.04)" onclick="showFam()"><div style="font-size:16px">👨‍👩‍👧‍👦</div><div style="font-size:9px;font-weight:800;color:#3b82f6;margin-top:2px" id="tryFam">Familia</div></div>
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:rgba(255,56,96,.04)" onclick="showNuke()"><div style="width:22px;height:22px;margin:0 auto"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 4c-7 0-12 5-12 12 0 5 2 8 2 12 1 2 2 4 4 4h12c2 0 3-2 4-4 0-4 2-7 2-12 0-7-5-12-12-12z" fill="#ff3860" opacity=".9"/><circle cx="15" cy="15" r="2.5" fill="#060610"/><circle cx="25" cy="15" r="2.5" fill="#060610"/><ellipse cx="20" cy="22" rx="3" ry="1.5" fill="none" stroke="#060610" stroke-width="1.5"/><circle cx="20" cy="22" r="6" fill="none" stroke="#ffb830" stroke-width="1.5" opacity=".8"/><path d="M20 16v6M17 24l3-2 3 2" stroke="#ffb830" stroke-width="1.2" opacity=".8"/></svg></div><div style="font-size:9px;font-weight:800;color:var(--r);margin-top:2px" id="tryNuke">Nuclear</div></div>
+</div>
+</div>
+
+<!-- GHOST FEED -->
+<div class="pg" id="pg2" style="scroll-snap-type:y mandatory">
+<div style="text-align:center;padding:14px 0 6px;scroll-snap-align:start"><div style="font-size:10px;font-weight:900;color:var(--v);letter-spacing:2px">GHOST FEED</div><div style="font-size:11px;color:var(--tx2);margin-top:3px" id="t_feedsub">Scroll anti-dopamina 💉</div></div>
+<div id="feedList"></div>
+</div>
+
+<!-- CHALLENGE -->
+<div class="pg" id="pg3">
+<div class="sec" id="evT">Evolución Ghost</div><div class="evw" id="evW"></div>
+<div class="xpw"><div class="xp-top"><span class="xp-lv" id="xpLv">Nivel 2 — Aprendiz</span><span class="xp-vl" id="xpVl">340/500 XP</span></div><div class="xpb"><div class="xpf" id="xpF" style="width:0"></div></div><div class="xpn" id="xpN">160 XP para Nivel 3</div></div>
+<div class="sec" id="qT">Misiones de hoy</div><div id="qL"></div>
+
+<div class="sec" id="bdgT">Logros</div><div id="bdgList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+
+<div class="sec" id="ldrT">Ranking</div>
+<div class="c" id="ldrBoard" style="padding:10px">
+<!-- Time tabs -->
+<div style="display:flex;gap:3px;margin-bottom:8px;background:var(--sf);border-radius:8px;padding:2px" id="rkTime">
+<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:transparent;color:var(--tx3)" onclick="setRk(0)" id="rkD">Hoy</button>
+<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:var(--bg);color:var(--tx)" onclick="setRk(1)" id="rkW">Semana</button>
+<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:transparent;color:var(--tx3)" onclick="setRk(2)" id="rkM">Mes</button>
+</div>
+<!-- Scope tabs -->
+<div style="display:flex;gap:3px;margin-bottom:8px" id="rkScope">
+<button style="flex:1;padding:5px;border:none;border-radius:8px;font-size:8px;font-weight:700;cursor:pointer;background:var(--gb2);color:var(--g);border:1px solid rgba(0,232,180,.12)" onclick="setRkScope(0)" id="rkGl">🌍 Global</button>
+<button style="flex:1;padding:5px;border:none;border-radius:8px;font-size:8px;font-weight:700;cursor:pointer;background:var(--sf);color:var(--tx3);border:1px solid var(--bd)" onclick="setRkScope(1)" id="rkFr">👥 Amigos</button>
+</div>
+<!-- Leaderboard -->
+<div id="rkList"></div>
+<!-- You -->
+<div style="display:flex;align-items:center;gap:8px;background:var(--gb);border-radius:8px;margin-top:6px;padding:8px">
+<span style="font-size:10px;font-weight:900;color:var(--tx3)" id="rkPos">#47</span>
+<span style="display:inline-block;width:20px" id="rkYouG"></span>
+<span style="font-size:10px;font-weight:700;flex:1;color:var(--g)" id="ldrYou">Vos</span>
+<span style="font-size:9px;font-weight:800;color:var(--g)">340 XP</span>
+</div>
+<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="rkInfo">89,420 ghosters compitiendo</div>
+</div>
+
+<div class="sec" id="cmT">Comunidad Ghost</div>
+<div class="c" style="text-align:center;padding:16px">
+<div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">12,847</div>
+<div style="font-size:10px;color:var(--tx2);margin-top:2px" id="cmFreeL">personas alcanzaron LIBRE</div>
+<div style="display:flex;gap:6px;margin-top:10px">
+<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--tx)" id="cmW">234</div><div style="font-size:7px;color:var(--tx2)" id="cmWL">esta semana</div></div>
+<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--tx)" id="cmA">89,420</div><div style="font-size:7px;color:var(--tx2)" id="cmAL">ghosters activos</div></div>
+<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--a)" id="cmH">2.3M</div><div style="font-size:7px;color:var(--tx2)" id="cmHL">horas recuperadas</div></div>
+</div>
+</div>
+<div class="c" id="cmLevels">
+<div style="font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:1px;margin-bottom:8px" id="cmLvT">GHOSTERS POR NIVEL</div>
+<div id="cmBars"></div>
+</div>
+
+<div class="sec" id="wdgT">Widget de inicio</div>
+<div class="widget-preview" id="widgetPrev">
+<div style="font-size:7px;color:var(--tx3);font-weight:700;letter-spacing:1px;margin-bottom:8px;text-align:center" id="wdgSub">ASÍ SE VE EN TU PANTALLA DE INICIO</div>
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:48px;flex-shrink:0" id="wdgGhost"></div>
+<div style="flex:1">
+<div style="font-size:11px;font-weight:900;color:var(--g)" id="wdgName">Ghost</div>
+<div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+<div style="font-size:9px;font-weight:800;color:var(--a)">🔥 7</div>
+<div style="font-size:7px;color:var(--tx3)">|</div>
+<div style="font-size:9px;font-weight:700;color:var(--tx2)" id="wdgGoal">Meta: 0/5</div>
+</div>
+<div style="height:4px;border-radius:2px;background:var(--sf2);margin-top:4px;overflow:hidden"><div style="height:100%;border-radius:2px;background:var(--g);width:40%;transition:width 1s"></div></div>
+<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="wdgMsg">Llevás 2h sin abrir Instagram 💚</div>
+</div>
+</div>
+</div>
+
+<div class="sec" id="ntfT">Notificaciones</div>
+<div class="c" style="cursor:pointer" onclick="demoNotif()">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="font-size:18px">🔔</div>
+<div style="flex:1"><div style="font-size:10px;font-weight:700" id="ntfBtn">Probar notificación</div><div style="font-size:8px;color:var(--tx2)" id="ntfDesc">Así te avisa GHOST durante el día</div></div>
+<div style="font-size:14px;color:var(--tx3)">›</div>
+</div>
+</div>
+
+<!-- Retos entre amigos (stays in Desafío tab) -->
+<div class="sec" id="retosT">Retos entre amigos</div>
+<div class="c" style="padding:10px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--gb);display:flex;align-items:center;justify-content:center;font-size:14px" id="retoG1"></div>
+<div style="font-size:14px;font-weight:900;color:var(--a)">⚡ VS ⚡</div>
+<div style="width:32px;height:32px;border-radius:50%;background:rgba(168,85,247,.1);display:flex;align-items:center;justify-content:center;font-size:14px" id="retoG2"></div>
+</div>
+<div style="font-size:10px;font-weight:800;margin-bottom:4px" id="retoTitle">¿Quién ghostea más en 24h?</div>
+<div style="font-size:8px;color:var(--tx2);margin-bottom:8px" id="retoDesc">Desafiá a un amigo. El ganador se lleva 100 XP del perdedor.</div>
+<div style="display:flex;gap:4px;margin-bottom:6px">
+<div style="flex:1;padding:6px;border-radius:8px;background:var(--gb);text-align:center"><div style="font-size:14px;font-weight:900;color:var(--g)" id="retoYou">12</div><div style="font-size:7px;color:var(--tx2)" id="retoYouL">Vos</div></div>
+<div style="flex:1;padding:6px;border-radius:8px;background:rgba(168,85,247,.06);text-align:center"><div style="font-size:14px;font-weight:900;color:var(--v)" id="retoRival">9</div><div style="font-size:7px;color:var(--tx2)">@ShadowKing</div></div>
+</div>
+<div style="height:4px;border-radius:2px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:57%;border-radius:2px;background:linear-gradient(90deg,var(--g),var(--v))"></div></div>
+<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:4px" id="retoTime">⏱ 14:32:00 restantes</div>
+<button style="width:100%;padding:8px;border-radius:10px;border:none;background:var(--v);color:#fff;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="toast(t('retoSent'))" id="retoBtn">Retar a un amigo</button>
+</div>
+
+<div class="sec" id="h4">Tu camino</div><div class="pw" id="phW"></div>
+</div>
+
+<!-- Family Mode overlay -->
+<style>
+.fam{position:fixed;inset:0;z-index:215;opacity:0;pointer-events:none;transition:opacity .3s}.fam.on{opacity:1;pointer-events:auto}
+.fam-bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}.fam-bx{position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border:1px solid var(--bd);border-bottom:0;border-radius:16px 16px 0 0;padding:16px;max-height:85vh;overflow-y:auto;transform:translateY(60px);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}.fam.on .fam-bx{transform:translateY(0)}
+.fam-member{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);margin-bottom:6px}
+.fam-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.fam-info{flex:1}.fam-name{font-size:11px;font-weight:800}.fam-stat{font-size:8px;color:var(--tx2);margin-top:2px}
+.fam-bar{height:4px;border-radius:2px;background:var(--sf2);margin-top:4px;overflow:hidden}
+.fam-bar-f{height:100%;border-radius:2px;transition:width 1s}
+</style>
+<div class="fam" id="fam">
+<div class="fam-bg" onclick="closeFam()"></div>
+<div class="fam-bx">
+<div style="width:24px;height:3px;border-radius:2px;background:var(--sf2);margin:0 auto 10px"></div>
+<div style="text-align:center;margin-bottom:12px">
+<div style="font-size:18px;margin-bottom:4px">👨‍👩‍👧‍👦</div>
+<div style="font-size:16px;font-weight:900" id="famTitle">Modo Familia</div>
+<div style="font-size:9px;color:var(--tx2);margin-top:2px" id="famSub">Monitorea hasta 6 personas</div>
+</div>
+<div id="famList"></div>
+<button style="width:100%;padding:10px;border-radius:12px;border:2px dashed var(--bd);background:transparent;color:var(--tx3);font-size:10px;font-weight:700;cursor:pointer;margin-top:4px" id="famAdd" onclick="toast(t('famLink'))">+ Invitar familiar</button>
+<button style="width:100%;padding:8px;border:none;background:transparent;color:var(--tx3);font-size:9px;cursor:pointer;margin-top:6px" onclick="closeFam()">Cerrar</button>
+</div>
+</div>
+
+<!-- Nuclear Mode overlay -->
+<style>
+.nuke{position:fixed;inset:0;z-index:215;opacity:0;pointer-events:none;transition:opacity .3s}.nuke.on{opacity:1;pointer-events:auto}
+.nuke-bg{position:absolute;inset:0;background:rgba(40,0,0,.9)}
+.nuke-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.nuke-icon{width:72px;margin:0 auto;animation:gAlert 1.5s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,56,96,.5))}
+.nuke-title{font-size:22px;font-weight:900;color:var(--r);margin:10px 0 4px}
+.nuke-app{font-size:14px;font-weight:900;margin:4px 0 8px}
+.nuke-steps{text-align:left;width:100%;max-width:280px;margin:8px 0}
+.nuke-step{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.nuke-step-n{width:24px;height:24px;border-radius:50%;background:var(--rb);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--r);flex-shrink:0}
+.nuke-step-t{font-size:10px;color:var(--tx2)}
+.nuke-confirm{padding:14px 32px;border-radius:14px;border:none;background:var(--r);color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin-top:12px;position:relative;overflow:hidden}
+.nuke-confirm::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);animation:sh 2s infinite}
+.nuke-confirm:active{transform:scale(.94)}
+.nuke-cancel{padding:8px;border:none;background:transparent;color:var(--tx3);font-size:9px;cursor:pointer;margin-top:6px}
+.nuke-counter{font-size:48px;font-weight:900;color:var(--r);margin:8px 0;font-variant-numeric:tabular-nums}
+</style>
+<div class="nuke" id="nuke">
+<div class="nuke-bg"></div>
+<div class="nuke-c" id="nukeContent">
+<div class="nuke-icon" id="nukeGhost"></div>
+<div class="nuke-title" id="nukeTitle">MODO NUCLEAR</div>
+<div class="nuke-app" id="nukeApp">🎵 TikTok</div>
+<div style="font-size:10px;color:var(--tx2);max-width:260px;line-height:1.6" id="nukeSub">Ghost va a eliminar TikTok de tu vida automáticamente. Solo tocá activar.</div>
+<div class="nuke-steps" id="nukeSteps"></div>
+<div class="nuke-counter" id="nukeCount" style="display:none">30</div>
+<button class="nuke-confirm" id="nukeBtn" onclick="confirmNuke()">Activar Modo Nuclear</button>
+<button class="nuke-cancel" id="nukeCancel" onclick="closeNuke()">No estoy listo</button>
+</div>
+</div>
+
+<!-- Ghost Coach FAB -->
+<button class="coach-fab" onclick="openCoach()" id="coachFab"><svg viewBox="0 0 28 32" width="26" height="30">
+<path fill="#000" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z" opacity=".2"/>
+<path fill="#fff" d="M14 2C8 2 3 7 3 13L3 25C3 26 4 26 5 25C6 24 7 24 8 25C9 26 10 26 11 25C12 24 13 24 14 25C15 24 16 24 17 25C18 26 19 26 20 25C21 24 22 24 23 25C24 26 25 26 25 25L25 13C25 7 20 2 14 2Z"/>
+<!-- AI circuit eyes -->
+<rect fill="#000" x="7" y="10" width="5" height="4" rx="1"/>
+<rect fill="#000" x="16" y="10" width="5" height="4" rx="1"/>
+<rect fill="#0f0" x="8" y="11" width="1.5" height="1.5" rx=".3" opacity=".9"/>
+<rect fill="#0f0" x="10" y="11" width="1.5" height="1.5" rx=".3" opacity=".6"/>
+<rect fill="#0f0" x="17" y="11" width="1.5" height="1.5" rx=".3" opacity=".6"/>
+<rect fill="#0f0" x="19" y="11" width="1.5" height="1.5" rx=".3" opacity=".9"/>
+<!-- Circuit lines on body -->
+<line x1="10" y1="17" x2="10" y2="20" stroke="#000" stroke-width=".6" opacity=".3"/>
+<line x1="10" y1="20" x2="14" y2="20" stroke="#000" stroke-width=".6" opacity=".3"/>
+<line x1="18" y1="17" x2="18" y2="19" stroke="#000" stroke-width=".6" opacity=".3"/>
+<line x1="18" y1="19" x2="15" y2="19" stroke="#000" stroke-width=".6" opacity=".3"/>
+<circle fill="#0f0" cx="10" cy="17" r="1" opacity=".5"/>
+<circle fill="#0f0" cx="18" cy="17" r="1" opacity=".5"/>
+<circle fill="#0f0" cx="14" cy="20" r=".8" opacity=".4"/>
+<!-- Antenna -->
+<line x1="14" y1="2" x2="14" y2="-1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+<circle fill="#0f0" cx="14" cy="-1.5" r="1.5" opacity=".8"><animate attributeName="opacity" values=".4;1;.4" dur="1.5s" repeatCount="indefinite"/></circle>
+</svg></button>
+
+<!-- Ghost Coach Chat overlay -->
+<div class="coach" id="coach">
+<div class="coach-bg" onclick="closeCoach()"></div>
+<div class="coach-box">
+<div class="coach-hd">
+<div class="coach-hd-g" id="coachGhostHd"></div>
+<div><div class="coach-hd-t" id="coachTitle">Ghost Coach IA</div><div class="coach-hd-s" id="coachSub">Powered by Claude Haiku</div></div>
+<button class="coach-close" onclick="closeCoach()">✕</button>
+</div>
+<div class="coach-msgs" id="coachMsgs"></div>
+<div class="coach-chips" id="coachChips"></div>
+<div class="coach-input">
+<input type="text" id="coachIn" placeholder="Preguntale a tu Ghost Coach..." onkeydown="if(event.key==='Enter')sendCoach()">
+<button class="coach-send" onclick="sendCoach()">→</button>
+</div>
+</div>
+</div>
+
+<!-- Bottom nav ONLY -->
+<div class="bn"><div class="bn-i" id="bnI"><div class="bn-p" id="bnP" style="left:3px;width:25%"></div></div></div>
+</div>
+
+<!-- Friction -->
+<div class="fr" id="fr"><div class="fr-gw" id="frGhost"></div><div class="fr-q" id="fQ">¿Realmente querés abrir TikTok?</div><div class="fr-s" id="fS"></div><div class="fr-circ"><span class="fr-cl" id="fCl">Respirá</span></div><div class="fr-tm" id="fTm">5</div><div class="fr-btns"><button class="fr-bb fr-bk" id="fBk" onclick="CF(1)">Ghostear</button><button class="fr-bb fr-bo" id="fBo" onclick="CF(0)" disabled style="opacity:.3">5s...</button></div></div>
+<!-- Pro -->
+<div class="pro" id="pro"><div class="pro-bg" onclick="CPro()"></div><div class="pro-bx"><div class="sh-pill" style="width:24px;height:3px;border-radius:2px;background:var(--sf2);margin:0 auto 8px"></div><div class="pro-hd"><div style="text-align:center;margin-bottom:2px;animation:gPro 3s ease-in-out infinite;width:48px;margin-left:auto;margin-right:auto" id="proGhost"></div><h2>Ghost Pro</h2><p id="prD">Todo el poder anti-dopamina</p></div><div class="pro-tg"><button class="on" onclick="sP(0)" id="pM">Mensual</button><button onclick="sP(1)" id="pY">Anual<span class="pro-sv">-37%</span></button></div><div class="pro-pr"><span class="ppn" id="pN">$1.99</span><span class="ppp" id="pP">/mes</span></div><div id="pF"></div><button class="pro-cta" id="pCta" onclick="CPro()">Prueba gratis 7 días</button><button class="pro-sk" onclick="CPro()">Seguir gratis</button></div></div>
+<div class="toast" id="tst"></div>
+<!-- Notification simulation -->
+<div class="notif" id="notif" onclick="closeNotif()">
+<div class="notif-icon" id="notifIcon"></div>
+<div class="notif-body"><div class="notif-app">GHOST</div><div class="notif-title" id="notifTitle"></div><div class="notif-text" id="notifText"></div></div>
+<div class="notif-time" id="notifTime">ahora</div>
+</div>
+
+<!-- Ghost Wrapped overlay -->
+<style>
+.wrap{position:fixed;inset:0;z-index:220;opacity:0;pointer-events:none;transition:opacity .3s}.wrap.on{opacity:1;pointer-events:auto}
+.wrap-bg{position:absolute;inset:0;background:rgba(0,0,0,.8)}.wrap-bx{position:absolute;inset:16px;background:linear-gradient(135deg,#0c0c18,#1a0a2e);border-radius:20px;padding:20px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.wrap-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wrap-t{font-size:8px;letter-spacing:3px;color:var(--v);font-weight:800;margin-top:8px}.wrap-week{font-size:20px;font-weight:900;margin:4px 0}
+.wrap-stat{width:100%;padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--bd);margin:5px 0;text-align:left}
+.wrap-sn{font-size:20px;font-weight:900}.wrap-sl{font-size:9px;color:var(--tx2);margin-top:1px}
+.wrap-share{margin-top:10px;padding:10px 24px;border-radius:12px;border:none;background:var(--v);color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+</style>
+<div class="wrap" id="wrap"><div class="wrap-bg" onclick="closeWrap()"></div><div class="wrap-bx">
+<button class="wrap-close" onclick="closeWrap()">✕</button>
+<div style="width:72px;animation:gCeleb 2s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(168,85,247,.4))" id="wrapGhost"></div>
+<div class="wrap-t">GHOST WRAPPED</div>
+<div class="wrap-week" id="wkTitle">Semana 51</div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--g)">14</div><div class="wrap-sl" id="wk1">veces que ghosteaste</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--a)">5.9 km</div><div class="wrap-sl" id="wk2">scrolleaste con tu dedo</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--g)">4h 20m</div><div class="wrap-sl" id="wk3">de vida real recuperada</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--r)">$5,880</div><div class="wrap-sl" id="wk4">en tiempo regalado a apps</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--v)">+180 XP</div><div class="wrap-sl" id="wk5">ganados esta semana</div></div>
+<div class="wrap-stat" style="background:var(--gb);border-color:rgba(0,232,180,.12)"><div style="font-size:11px;font-weight:800;color:var(--g)" id="wk6">🏆 Mejor día: Miércoles — 0 minutos en TikTok</div></div>
+<button class="wrap-share" id="wkShare" onclick="closeWrap();toast(t('wrapShare'))">Compartir</button>
+</div></div>
+
+<!-- Zombie detector overlay -->
+<style>
+.zombie{position:fixed;inset:0;z-index:230;opacity:0;pointer-events:none;transition:opacity .4s}.zombie.on{opacity:1;pointer-events:auto}
+.zombie-bg{position:absolute;inset:0;background:rgba(0,0,0,.92)}
+.zombie-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.zombie-g{font-size:72px;animation:gAlert 1.5s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,56,96,.5))}
+.zombie-t{font-size:22px;font-weight:900;color:var(--r);margin:10px 0 4px}
+.zombie-s{font-size:11px;color:var(--tx2);line-height:1.7;max-width:260px}
+.zombie-btn{margin-top:16px;padding:12px 32px;border-radius:14px;border:none;background:var(--g);color:#000;font-size:12px;font-weight:800;cursor:pointer}
+</style>
+<div class="zombie" id="zombie"><div class="zombie-bg"></div><div class="zombie-c">
+<div class="zombie-g" id="zombieGhost"></div>
+<div class="zombie-t" id="zT">MODO ZOMBIE DETECTADO</div>
+<div class="zombie-s" id="zS">Llevás <b style="color:var(--a)">12 minutos</b> scrolleando sin parar. Tu cerebro está en <em style="color:var(--r)">piloto automático</em>. Ni siquiera estás eligiendo qué mirás — el algoritmo decide por vos.</div>
+<button class="zombie-btn" id="zBtn" onclick="closeZombie()">Despertar</button>
+</div></div>
+
+<!-- INTERVENTION OVERLAY (simulates appearing over TikTok) -->
+<style>
+.intv{position:fixed;inset:0;z-index:250;opacity:0;pointer-events:none;transition:opacity .4s}
+.intv.on{opacity:1;pointer-events:auto}
+.intv-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,0,0,.9) 0%,rgba(0,0,0,.95) 100%);animation:intvPulse 2s ease-in-out infinite}
+@keyframes intvPulse{0%,100%{background:linear-gradient(180deg,rgba(40,0,0,.9),rgba(0,0,0,.95))}50%{background:linear-gradient(180deg,rgba(80,0,0,.9),rgba(20,0,0,.95))}}
+.intv-fake{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:16px}
+.intv-app{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:4px;align-self:flex-start}
+.intv-app span:first-child{font-size:14px}.intv-app span:last-child{font-size:10px;color:#888;font-weight:600}
+.intv-time{font-size:10px;color:var(--r);font-weight:700;align-self:flex-start;margin-bottom:12px;padding:4px 10px;border-radius:6px;background:rgba(255,56,96,.12)}
+.intv-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.intv-ghost{width:90px;display:block;will-change:transform;animation:gAlert 1.2s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(255,56,96,.6)) drop-shadow(0 0 80px rgba(255,56,96,.3))}
+.intv-msg{font-size:18px;font-weight:900;margin:10px 0 4px;line-height:1.3}
+.intv-sub{font-size:11px;color:#aaa;line-height:1.6;max-width:260px}
+.intv-sub b{color:var(--a)}.intv-sub em{color:var(--r);font-style:normal;font-weight:600}
+.intv-scroll{margin:12px 0;padding:10px 16px;border-radius:12px;background:rgba(255,184,48,.08);border:1px solid rgba(255,184,48,.12)}
+.intv-scroll-n{font-size:24px;font-weight:900;color:var(--a)}.intv-scroll-l{font-size:9px;color:#888;margin-top:1px}
+.intv-btns{display:flex;gap:8px;width:100%;max-width:280px;margin-top:12px}
+.intv-b{flex:1;padding:12px;border-radius:14px;border:none;font-size:12px;font-weight:800;cursor:pointer}
+.intv-b:active{transform:scale(.94)}
+.intv-bk{background:var(--g);color:#000}
+.intv-bo{background:rgba(255,255,255,.06);color:#666;border:1px solid rgba(255,255,255,.08)}
+.intv-label{position:absolute;top:env(safe-area-inset-top,8px);right:8px;padding:3px 8px;border-radius:6px;background:rgba(0,232,180,.12);font-size:7px;font-weight:800;color:var(--g);letter-spacing:1px}
+</style>
+<div class="intv" id="intv">
+<div class="intv-bg"></div>
+<div class="intv-fake">
+<div class="intv-label">GHOST INTERVENCIÓN</div>
+<div class="intv-app"><span>🎵</span><span>TikTok</span></div>
+<div class="intv-time" id="ivTime">⏱ Llevás 47 minutos scrolleando</div>
+<div class="intv-center">
+<div class="intv-ghost" id="intvGhost"></div>
+<div class="intv-msg" id="ivMsg">Hey, ¿seguís acá?</div>
+<div class="intv-sub" id="ivSub">Llevas <b>47 minutos</b> en TikTok. Tu cerebro recibió aprox. <em>94 inyecciones de dopamina barata</em>. ¿Es esto lo que querías hacer con tu tiempo?</div>
+<div class="intv-scroll"><div class="intv-scroll-n" id="ivScroll">312m</div><div class="intv-scroll-l" id="ivScrollL">scrolleaste — eso son 3 cuadras</div></div>
+</div>
+<div class="intv-btns">
+<button class="intv-b intv-bk" id="ivBack" onclick="closeIntv(1)">Salir de TikTok</button>
+<button class="intv-b intv-bo" id="ivCont" onclick="closeIntv(0)">5 min más</button>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+let L='es',gc=0,xp=340,plan=0,qD={},ghostName='Ghost',dailyGoal=5;
+// === TRANSLATIONS ===
+const T={
+// Splash
+xTg:{es:'ANTI DOPAMINA BARATA',en:'AGAINST CHEAP DOPAMINE',fr:'CONTRE LA DOPAMINE BON MARCHÉ',pt:'CONTRA A DOPAMINA BARATA',ar:'ضد الدوبامين الرخيص'},
+xTx:{es:'TikTok, Instagram y YouTube hackean tu cerebro con <em>dopamina barata</em>. GHOST te muestra cómo — y <b>te libera</b>.',en:'TikTok, Instagram and YouTube hack your brain with <em>cheap dopamine</em>. GHOST shows you how — and <b>sets you free</b>.',fr:'TikTok, Instagram et YouTube piratent ton cerveau avec de la <em>dopamine bon marché</em>. GHOST te montre comment — et <b>te libère</b>.',pt:'TikTok, Instagram e YouTube hackeiam seu cérebro com <em>dopamina barata</em>. GHOST mostra como — e <b>te liberta</b>.',ar:'تيك توك وإنستغرام ويوتيوب يخترقون دماغك بـ<em>الدوبامين الرخيص</em>. GHOST يوريك كيف — و<b>يحررك</b>.'},
+xBt:{es:'Comenzar',en:'Get started',fr:'Commencer',pt:'Começar',ar:'ابدأ'},
+xGhosted:{es:'GHOSTEADAS',en:'GHOSTED',fr:'GHOSTÉES',pt:'GHOSTEADOS',ar:'محظورة'},
+// Header & nav
+ghLv:{es:'Nivel 2',en:'Level 2',fr:'Niveau 2',pt:'Nível 2',ar:'المستوى 2'},
+ghSt:{es:'Tu ghost se hace más fuerte',en:'Your ghost is getting stronger',fr:'Ton ghost devient plus fort',pt:'Seu ghost está ficando mais forte',ar:'شبحك يصبح أقوى'},
+stLb:{es:'RACHA',en:'STREAK',fr:'SÉRIE',pt:'SEQUÊNCIA',ar:'سلسلة'},
+stD:{es:'días',en:'days',fr:'jours',pt:'dias',ar:'أيام'},
+// Today page
+h2:{es:'Amenazas de dopamina',en:'Dopamine threats',fr:'Menaces de dopamine',pt:'Ameaças de dopamina',ar:'تهديدات الدوبامين'},
+evT:{es:'Evolución Ghost',en:'Ghost evolution',fr:'Évolution Ghost',pt:'Evolução Ghost',ar:'تطور الشبح'},
+qT:{es:'Misiones de hoy',en:'Today\'s missions',fr:'Missions du jour',pt:'Missões de hoje',ar:'مهام اليوم'},
+h4:{es:'Tu camino',en:'Your path',fr:'Ton chemin',pt:'Seu caminho',ar:'مسارك'},
+xpLv:{es:'Nivel 2 — Aprendiz',en:'Level 2 — Apprentice',fr:'Niveau 2 — Apprenti',pt:'Nível 2 — Aprendiz',ar:'المستوى 2 — مبتدئ'},
+fBk:{es:'Ghostear',en:'Ghost it',fr:'Ghoster',pt:'Ghostear',ar:'حظر'},
+t_scr:{es:'Pantalla',en:'Screen',fr:'Écran',pt:'Tela',ar:'الشاشة'},
+t_scrd:{es:'↓ 23m vs ayer',en:'↓ 23m vs yesterday',fr:'↓ 23m vs hier',pt:'↓ 23m vs ontem',ar:'↓ 23د مقارنة بالأمس'},
+t_gh:{es:'Ghosteadas',en:'Ghosted',fr:'Ghostées',pt:'Ghosteados',ar:'محظورة'},
+z2d:{es:'veces que resististe',en:'times you resisted',fr:'fois que tu as résisté',pt:'vezes que resistiu',ar:'مرات قاومت'},
+t_rec:{es:'Recuperaste',en:'Recovered',fr:'Récupéré',pt:'Recuperou',ar:'استعدت'},
+t_recd:{es:'de vida real',en:'of real life',fr:'de vraie vie',pt:'de vida real',ar:'من الحياة الحقيقية'},
+t_blk:{es:'≈ 8 cuadras',en:'≈ 8 blocks',fr:'≈ 8 pâtés',pt:'≈ 8 quarteirões',ar:'≈ 8 مربعات'},
+t_goal:{es:'Meta de hoy',en:'Today\'s goal',fr:'Objectif du jour',pt:'Meta de hoje',ar:'هدف اليوم'},
+t_calc:{es:'Calculadora de vida',en:'Life calculator',fr:'Calculateur de vie',pt:'Calculadora de vida',ar:'حاسبة الحياة'},
+t_calcd:{es:'46 días al año',en:'46 days per year',fr:'46 jours par an',pt:'46 dias por ano',ar:'46 يوم في السنة'},
+t_calcs:{es:'le regalás a apps que explotan tu dopamina barata.',en:'you give to apps exploiting your cheap dopamine.',fr:'que tu donnes aux apps qui exploitent ta dopamine.',pt:'que você dá para apps que exploram sua dopamina.',ar:'تقدمها لتطبيقات تستغل الدوبامين الرخيص.'},
+t_dopa:{es:'NIVEL DE DOPAMINA EN TU CEREBRO',en:'DOPAMINE LEVEL IN YOUR BRAIN',fr:'NIVEAU DE DOPAMINE DANS TON CERVEAU',pt:'NÍVEL DE DOPAMINA NO SEU CÉREBRO',ar:'مستوى الدوبامين في دماغك'},
+t_cheap:{es:'💉 Barata',en:'💉 Cheap',fr:'💉 Bon marché',pt:'💉 Barata',ar:'💉 رخيص'},
+t_real:{es:'💚 Real',en:'💚 Real',fr:'💚 Réelle',pt:'💚 Real',ar:'💚 حقيقي'},
+t_warn:{es:'Tu cerebro recibe más inyecciones de dopamina barata que real. Ghosteá más para invertir la balanza.',en:'Your brain gets more cheap dopamine injections than real ones. Ghost more to flip the balance.',fr:'Ton cerveau reçoit plus de dopamine bon marché que réelle. Ghost plus pour inverser la balance.',pt:'Seu cérebro recebe mais dopamina barata que real. Ghost mais para inverter o equilíbrio.',ar:'دماغك يتلقى دوبامين رخيص أكثر من الحقيقي. استخدم Ghost أكثر لقلب الميزان.'},
+// Weekly chart
+t_weekly:{es:'PROGRESO SEMANAL',en:'WEEKLY PROGRESS',fr:'PROGRÈS HEBDO',pt:'PROGRESSO SEMANAL',ar:'التقدم الأسبوعي'},
+t_wktrend:{es:'↓ 23% vs semana pasada',en:'↓ 23% vs last week',fr:'↓ 23% vs semaine dernière',pt:'↓ 23% vs semana passada',ar:'↓ 23% مقارنة بالأسبوع الماضي'},
+t_wkbest:{es:'Mejor: Miércoles',en:'Best: Wednesday',fr:'Meilleur: Mercredi',pt:'Melhor: Quarta',ar:'الأفضل: الأربعاء'},
+// Apps page
+tryB2:{es:'Ghostear',en:'Ghost it',fr:'Ghoster',pt:'Ghostear',ar:'حظر'},
+tryI:{es:'Intervención',en:'Intervention',fr:'Intervention',pt:'Intervenção',ar:'تدخل'},
+tryZ:{es:'Zombie',en:'Zombie',fr:'Zombie',pt:'Zumbi',ar:'زومبي'},
+tryDesc:{es:'Probá cómo GHOST interviene cuando scrolleás demasiado',en:'Try how GHOST intervenes when you scroll too much',fr:'Essaie comment GHOST intervient quand tu scrolles trop',pt:'Teste como GHOST intervém quando você scrolla demais',ar:'جرب كيف يتدخل GHOST عندما تتصفح كثيراً'},
+tryFam:{es:'Familia',en:'Family',fr:'Famille',pt:'Família',ar:'عائلة'},
+tryNuke:{es:'Nuclear',en:'Nuclear',fr:'Nucléaire',pt:'Nuclear',ar:'نووي'},
+// Feed
+t_feedsub:{es:'Scroll anti-dopamina 💉',en:'Anti-dopamine scroll 💉',fr:'Scroll anti-dopamine 💉',pt:'Scroll anti-dopamina 💉',ar:'تصفح مضاد للدوبامين 💉'},
+// PRO
+prD:{es:'Todo el poder anti-dopamina',en:'Full anti-dopamine power',fr:'Tout le pouvoir anti-dopamine',pt:'Todo o poder anti-dopamina',ar:'كل قوة مضاد الدوبامين'},
+pM:{es:'Mensual',en:'Monthly',fr:'Mensuel',pt:'Mensal',ar:'شهري'},
+pCta:{es:'Prueba gratis 7 días',en:'7-day free trial',fr:'Essai gratuit 7 jours',pt:'Teste grátis 7 dias',ar:'تجربة مجانية 7 أيام'},
+proSec:{es:'DESBLOQUEAR CON PRO',en:'UNLOCK WITH PRO',fr:'DÉBLOQUER AVEC PRO',pt:'DESBLOQUEAR COM PRO',ar:'فتح مع PRO'},
+// Features
+t_wrp:{es:'Tu resumen semanal está listo',en:'Your weekly summary is ready',fr:'Ton résumé hebdo est prêt',pt:'Seu resumo semanal está pronto',ar:'ملخصك الأسبوعي جاهز'},
+t_money:{es:'CALCULADORA DE DINERO',en:'MONEY CALCULATOR',fr:'CALCULATEUR D\'ARGENT',pt:'CALCULADORA DE DINHEIRO',ar:'حاسبة المال'},
+t_moneyD:{es:'en datos y tiempo perdido este mes',en:'in data and time lost this month',fr:'en données et temps perdu ce mois',pt:'em dados e tempo perdido este mês',ar:'في البيانات والوقت الضائع هذا الشهر'},
+t_moneyS:{es:'3h 47m/día × $5/hora de tu tiempo = plata que regalás a apps que te explotan.',en:'3h 47m/day × $5/hour of your time = money you give to apps exploiting you.',fr:'3h 47m/jour × 5$/heure de ton temps = argent que tu donnes aux apps.',pt:'3h 47m/dia × R$25/hora do seu tempo = dinheiro que você dá para apps.',ar:'3 ساعات 47 د/يوم × 5$/ساعة = أموال تقدمها للتطبيقات.'},
+t_gmsg:{es:'Llevás 2h sin abrir Instagram',en:'2h without opening Instagram',fr:'2h sans ouvrir Instagram',pt:'2h sem abrir Instagram',ar:'ساعتان بدون فتح إنستغرام'},
+t_gmsgs:{es:'Tu cerebro te lo agradece 💚',en:'Your brain thanks you 💚',fr:'Ton cerveau te remercie 💚',pt:'Seu cérebro agradece 💚',ar:'دماغك يشكرك 💚'},
+t_night:{es:'MODO NOCHE',en:'NIGHT MODE',fr:'MODE NUIT',pt:'MODO NOTURNO',ar:'الوضع الليلي'},
+t_nightd:{es:'Bloquear apps después de las 23:00',en:'Block apps after 11:00 PM',fr:'Bloquer les apps après 23h',pt:'Bloquear apps depois das 23h',ar:'حظر التطبيقات بعد 11 مساءً'},
+// Challenge page
+ldrT:{es:'Ranking',en:'Ranking',fr:'Classement',pt:'Ranking',ar:'التصنيف'},
+bdgT:{es:'Logros',en:'Achievements',fr:'Succès',pt:'Conquistas',ar:'الإنجازات'},
+wdgT:{es:'Widget de inicio',en:'Home widget',fr:'Widget d\'accueil',pt:'Widget inicial',ar:'ودجت الشاشة'},
+wdgSub:{es:'ASÍ SE VE EN TU PANTALLA DE INICIO',en:'HOW IT LOOKS ON YOUR HOME SCREEN',fr:'VOICI À QUOI ÇA RESSEMBLE',pt:'ASSIM FICA NA SUA TELA INICIAL',ar:'هكذا يبدو على شاشتك'},
+ntfT:{es:'Notificaciones',en:'Notifications',fr:'Notifications',pt:'Notificações',ar:'الإشعارات'},
+ntfBtn:{es:'Probar notificación',en:'Try notification',fr:'Tester notification',pt:'Testar notificação',ar:'جرب الإشعار'},
+ntfDesc:{es:'Así te avisa GHOST durante el día',en:'How GHOST alerts you during the day',fr:'Comment GHOST t\'alerte pendant la journée',pt:'Como GHOST te avisa durante o dia',ar:'كيف ينبهك GHOST خلال اليوم'},
+cmT:{es:'Comunidad Ghost',en:'Ghost community',fr:'Communauté Ghost',pt:'Comunidade Ghost',ar:'مجتمع Ghost'},
+cmWL:{es:'esta semana',en:'this week',fr:'cette semaine',pt:'esta semana',ar:'هذا الأسبوع'},
+// Ranking
+rkD:{es:'Hoy',en:'Today',fr:'Aujourd\'hui',pt:'Hoje',ar:'اليوم'},
+rkW:{es:'Semana',en:'Week',fr:'Semaine',pt:'Semana',ar:'أسبوع'},
+rkM:{es:'Mes',en:'Month',fr:'Mois',pt:'Mês',ar:'شهر'},
+ldrYou:{es:'Vos',en:'You',fr:'Toi',pt:'Você',ar:'أنت'},
+// Family
+famSub:{es:'Monitorea hasta 6 personas',en:'Monitor up to 6 people',fr:'Surveille jusqu\'à 6 personnes',pt:'Monitore até 6 pessoas',ar:'راقب حتى 6 أشخاص'},
+// Overlays
+nukeTitle:{es:'MODO NUCLEAR',en:'NUCLEAR MODE',fr:'MODE NUCLÉAIRE',pt:'MODO NUCLEAR',ar:'الوضع النووي'},
+nukeSub:{es:'Ghost va a eliminar TikTok de tu vida automáticamente. Solo tocá activar.',en:'Ghost will eliminate TikTok from your life automatically. Just tap activate.',fr:'Ghost va éliminer TikTok de ta vie automatiquement. Appuie sur activer.',pt:'Ghost vai eliminar TikTok da sua vida automaticamente. Basta tocar ativar.',ar:'Ghost سيزيل تيك توك من حياتك تلقائياً. فقط اضغط تفعيل.'},
+nukeBtn:{es:'Activar Modo Nuclear',en:'Activate Nuclear Mode',fr:'Activer Mode Nucléaire',pt:'Ativar Modo Nuclear',ar:'تفعيل الوضع النووي'},
+nukeCancel:{es:'No estoy listo',en:'I\'m not ready',fr:'Je ne suis pas prêt',pt:'Não estou pronto',ar:'لست مستعداً'},
+nukeExec:{es:'EJECUTANDO...',en:'EXECUTING...',fr:'EXÉCUTION...',pt:'EXECUTANDO...',ar:'جاري التنفيذ...'},
+nukePact:{es:'PACTO ACTIVADO',en:'PACT ACTIVATED',fr:'PACTE ACTIVÉ',pt:'PACTO ATIVADO',ar:'تم تفعيل الميثاق'},
+nukeDone:{es:'MODO NUCLEAR ACTIVADO. Tu pacto con Ghost comienza ahora.',en:'NUCLEAR MODE ACTIVATED. Your pact with Ghost starts now.',fr:'MODE NUCLÉAIRE ACTIVÉ. Ton pacte avec Ghost commence maintenant.',pt:'MODO NUCLEAR ATIVADO. Seu pacto com Ghost começa agora.',ar:'تم تفعيل الوضع النووي. ميثاقك مع Ghost يبدأ الآن.'},
+nukeFree:{es:'¡LIBRE!',en:'FREE!',fr:'LIBRE!',pt:'LIVRE!',ar:'حر!'},
+zombieT:{es:'MODO ZOMBIE DETECTADO',en:'ZOMBIE MODE DETECTED',fr:'MODE ZOMBIE DÉTECTÉ',pt:'MODO ZUMBI DETECTADO',ar:'تم كشف وضع الزومبي'},
+zombieS:{es:'Llevás <b style="color:var(--a)">12 minutos</b> scrolleando sin parar. Tu cerebro está en <em style="color:var(--r)">piloto automático</em>. El algoritmo decide por vos.',en:'You\'ve been scrolling for <b style="color:var(--a)">12 minutes</b> non-stop. Your brain is on <em style="color:var(--r)">autopilot</em>. The algorithm decides for you.',fr:'Tu scrolles depuis <b style="color:var(--a)">12 minutes</b> sans arrêt. Ton cerveau est en <em style="color:var(--r)">pilote automatique</em>. L\'algorithme décide pour toi.',pt:'Você está scrollando há <b style="color:var(--a)">12 minutos</b> sem parar. Seu cérebro está no <em style="color:var(--r)">piloto automático</em>. O algoritmo decide por você.',ar:'أنت تتصفح منذ <b style="color:var(--a)">12 دقيقة</b> بدون توقف. دماغك في <em style="color:var(--r)">وضع آلي</em>. الخوارزمية تقرر عنك.'},
+zombieBtn:{es:'Despertar',en:'Wake up',fr:'Se réveiller',pt:'Acordar',ar:'استيقظ'},
+// Week days (chart)
+wkDays:{es:['L','M','X','J','V','S','D'],en:['M','T','W','T','F','S','S'],fr:['L','M','M','J','V','S','D'],pt:['S','T','Q','Q','S','S','D'],ar:['ن','ث','ر','خ','ج','س','ح']},
+retoSent:{es:'🎯 Reto enviado a @NightOwl',en:'🎯 Challenge sent to @NightOwl',fr:'🎯 Défi envoyé à @NightOwl',pt:'🎯 Desafio enviado a @NightOwl',ar:'🎯 تم إرسال التحدي إلى @NightOwl'},
+famLink:{es:'Link copiado — compartilo',en:'Link copied — share it',fr:'Lien copié — partage-le',pt:'Link copiado — compartilhe',ar:'تم نسخ الرابط — شاركه'},
+wrapShare:{es:'Compartido',en:'Shared',fr:'Partagé',pt:'Compartilhado',ar:'تمت المشاركة'},
+toLevel3:{es:'para Nivel 3',en:'to Level 3',fr:'pour Niveau 3',pt:'para Nível 3',ar:'للمستوى 3'},
+goalLabel:{es:'Meta: ',en:'Goal: ',fr:'Objectif: ',pt:'Meta: ',ar:'الهدف: '},
+todayGoal:{es:'Meta de hoy',en:"Today's goal",fr:"Objectif du jour",pt:'Meta de hoje',ar:'هدف اليوم'},
+goalDone:{es:'¡Meta cumplida! 🎉',en:'Goal completed! 🎉',fr:'Objectif atteint ! 🎉',pt:'Meta cumprida! 🎉',ar:'تم تحقيق الهدف! 🎉'},
+goalPending:{es:'Ghosteá %d apps para completar tu día',en:'Ghost %d apps to complete your day',fr:'Ghoste %d apps pour compléter ta journée',pt:'Ghosteie %d apps para completar seu dia',ar:'احظر %d تطبيقات لإكمال يومك'},
+unlockPro:{es:'🔒 DESBLOQUEAR CON PRO',en:'🔒 UNLOCK WITH PRO',fr:'🔒 DÉBLOQUER AVEC PRO',pt:'🔒 DESBLOQUEAR COM PRO',ar:'🔒 افتح مع PRO'},
+yourTime:{es:'Tu<br>tiempo',en:'Your<br>time',fr:'Ton<br>temps',pt:'Seu<br>tempo',ar:'وقتك'},
+yourHook:{es:'TU GANCHO',en:'YOUR HOOK',fr:'TON PIÈGE',pt:'SEU GANCHO',ar:'خطافك'},
+tryGhost:{es:'Probar ghosteo',en:'Try ghosting',fr:'Essayer le ghosting',pt:'Tentar ghosting',ar:'جرب الحظر'},
+feedEnd:{es:'Llegaste al final',en:'You reached the end',fr:'Tu as atteint la fin',pt:'Você chegou ao final',ar:'وصلت إلى النهاية'},
+feedEndText:{es:'Este feed tiene un final. TikTok no.<br><b style="color:var(--g)">Ahora andá a vivir.</b>',en:'This feed has an end. TikTok doesn\'t.<br><b style="color:var(--g)">Now go live.</b>',fr:'Ce feed a une fin. TikTok non.<br><b style="color:var(--g)">Maintenant va vivre.</b>',pt:'Este feed tem um final. TikTok não.<br><b style="color:var(--g)">Agora vá viver.</b>',ar:'هذه الخلاصة لها نهاية. تيك توك لا.<br><b style="color:var(--g)">الآن اذهب وعش.</b>'},
+dataInj:{es:'💉 INYECCIÓN DE DATOS',en:'💉 DATA INJECTION',fr:'💉 INJECTION DE DONNÉES',pt:'💉 INJEÇÃO DE DADOS',ar:'💉 حقنة بيانات'},
+challengeLabel:{es:'💪 DESAFÍO',en:'💪 CHALLENGE',fr:'💪 DÉFI',pt:'💪 DESAFIO',ar:'💪 تحدي'},
+quoteLabel:{es:'🧠 CITA',en:'🧠 QUOTE',fr:'🧠 CITATION',pt:'🧠 CITAÇÃO',ar:'🧠 اقتباس'},
+scrollHint:{es:'scrolleá',en:'scroll',fr:'scrolle',pt:'scroll',ar:'مرر'},
+achievLabel:{es:'Logros',en:'Achievements',fr:'Succès',pt:'Conquistas',ar:'الإنجازات'},
+rankLabel:{es:'Ranking semanal',en:'Weekly ranking',fr:'Classement hebdo',pt:'Ranking semanal',ar:'الترتيب الأسبوعي'},
+youLabel:{es:'Vos',en:'You',fr:'Toi',pt:'Você',ar:'أنت'},
+zombieXP:{es:'+30 XP — Despertaste del modo zombie',en:'+30 XP — You woke up from zombie mode',fr:'+30 XP — Tu t\'es réveillé du mode zombie',pt:'+30 XP — Você acordou do modo zumbi',ar:'+30 XP — استيقظت من وضع الزومبي'},
+focusing:{es:'En focus...',en:'Focusing...',fr:'En focus...',pt:'Focando...',ar:'في التركيز...'},
+focusDone:{es:'🧠 +40 XP — Focus completado',en:'🧠 +40 XP — Focus complete',fr:'🧠 +40 XP — Focus terminé',pt:'🧠 +40 XP — Focus completo',ar:'🧠 +40 XP — اكتمل التركيز'},
+ghostXP:{es:'+25 XP — Saliste de TikTok',en:'+25 XP — You left TikTok',fr:'+25 XP — Tu as quitté TikTok',pt:'+25 XP — Você saiu do TikTok',ar:'+25 XP — غادرت تيك توك'},
+inhale:{es:'Inhalá',en:'Inhale',fr:'Inspire',pt:'Inspire',ar:'شهيق'},
+exhale:{es:'Exhalá',en:'Exhale',fr:'Expire',pt:'Expire',ar:'زفير'},
+friendInvite:{es:'Retar a un amigo',en:'Challenge a friend',fr:'Défier un ami',pt:'Desafiar um amigo',ar:'تحدي صديق'},
+famInvite:{es:'+ Invitar familiar',en:'+ Invite family',fr:'+ Inviter famille',pt:'+ Convidar familiar',ar:'+ دعوة أفراد العائلة'},
+wrapShareBtn:{es:'Compartir',en:'Share',fr:'Partager',pt:'Compartilhar',ar:'مشاركة'}
+};
+function t(key){return T[key]?T[key][L]||T[key].en||'':''}
+// Sound effects (Web Audio API)
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function playSound(type){
+  try{const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);g.gain.value=0.08;
+  if(type==='ghost'){o.frequency.value=800;o.type='sine';g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.3);o.start();o.stop(AC.currentTime+.3)}
+  else if(type==='xp'){o.frequency.value=600;o.type='triangle';setTimeout(()=>o.frequency.value=900,100);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.4);o.start();o.stop(AC.currentTime+.4)}
+  else if(type==='quest'){o.frequency.value=500;o.type='sine';setTimeout(()=>o.frequency.value=700,80);setTimeout(()=>o.frequency.value=900,160);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.5);o.start();o.stop(AC.currentTime+.5)}
+  else if(type==='click'){o.frequency.value=1200;o.type='sine';g.gain.value=0.04;g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.08);o.start();o.stop(AC.currentTime+.08)}
+  }catch(e){}
+}
+// Ghost SVG generator with animated face
+// modes: happy, calm, worried, angry, celebrate, pro
+let _gid=0;
+function ghostSVG(size, mode, color){
+  const uid=_gid++;
+  const c = color || 'var(--g)';
+  const grad = mode==='pro' ? `url(#gGold${uid})` : (color ? c : `url(#gG${uid})`);
+  const eyeC = 'var(--gEye)';
+  // Blink speed varies by mood
+  const blinkDur = mode==='angry'?'2s':mode==='worried'?'2.5s':'4s';
+  // Pupil position
+  const lookDur = mode==='worried'?'3s':'6s';
+  // Mouth shape varies
+  const mouthAnim = (mode==='worried'||mode==='angry') ? 'gWorry 3s ease-in-out infinite' : 'gSmile 5s ease-in-out infinite';
+  const browAnim = mode==='angry' ? 'transform:rotate(12deg);transform-origin:center' : (mode==='worried' ? 'animation:gBrow 3s ease-in-out infinite' : '');
+  const browAnimR = mode==='angry' ? 'transform:rotate(-12deg);transform-origin:center' : (mode==='worried' ? 'animation:gBrow 3s ease-in-out infinite' : '');
+  const blushOp = mode==='happy'||mode==='celebrate'||mode==='calm' ? '.18' : '.08';
+
+  return `<svg viewBox="0 0 60 72" style="width:${size}px;height:${Math.round(size*1.2)}px">
+<defs>
+<linearGradient id="gG${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--g)"/><stop offset="100%" stop-color="#00b4ff"/></linearGradient>
+<linearGradient id="gGold${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffb830"/><stop offset="100%" stop-color="#ff6830"/></linearGradient>
+</defs>
+<path fill="${grad}" d="M30 4C15 4 3 16 3 31L3 58C3 62 7 62 9 58C11 54 15 54 17 58C19 62 23 62 25 58C27 54 31 54 31 58C31 54 35 54 37 58C39 62 43 62 43 58C45 54 49 54 51 58C53 62 57 62 57 58L57 31C57 16 45 4 30 4Z"/>
+<!-- Eyes with blink -->
+<ellipse fill="${eyeC}" cx="20" cy="26" rx="6" style="animation:gBlink ${blinkDur} ease-in-out infinite"/>
+<ellipse fill="${eyeC}" cx="40" cy="26" rx="6" style="animation:gBlink ${blinkDur} ease-in-out infinite;animation-delay:.1s"/>
+<!-- Pupils that look around -->
+<g style="animation:gLook ${lookDur} ease-in-out infinite">
+<circle fill="#fff" cx="22" cy="24" r="2.8" opacity=".9"/>
+<circle fill="#fff" cx="42" cy="24" r="2.8" opacity=".9"/>
+<g style="animation:gPupil 4s ease-in-out infinite">
+<circle fill="var(--g)" cx="22" cy="24.5" r="1.3" opacity=".6"/>
+<circle fill="var(--g)" cx="42" cy="24.5" r="1.3" opacity=".6"/>
+</g></g>
+<!-- Eyebrows -->
+<path fill="none" stroke="${eyeC}" stroke-width=".8" d="M14 19Q19 16 25 19" opacity=".35" style="${browAnim}"/>
+<path fill="none" stroke="${eyeC}" stroke-width=".8" d="M35 19Q41 16 46 19" opacity=".35" style="${browAnimR}"/>
+<!-- Blush -->
+<circle fill="rgba(255,180,200,${blushOp})" cx="11" cy="34" r="4.5" style="animation:gBlush 4s ease-in-out infinite"/>
+<circle fill="rgba(255,180,200,${blushOp})" cx="49" cy="34" r="4.5" style="animation:gBlush 4s ease-in-out infinite;animation-delay:.5s"/>
+<!-- Mouth -->
+<path fill="${eyeC}" d="M24 38Q30 44 36 38Q30 41 24 38Z" style="animation:${mouthAnim}"/>
+</svg>`;
+}
+const APPS=[
+{i:'🎵',n:'TikTok',pct:85,c:'#ff004f',es:{t:'1h 23m',tg:'Recompensa variable',cats:[{n:'Comedia',m:38,c:'#ff004f'},{n:'Cocina',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Otros',m:8,c:'#666'}],hook:'TikTok detectó que <em>comedia</em> es tu debilidad. Un video bueno cada 3 scrolls — el truco de la tragamonedas.',tricks:[{n:'Recompensa variable',d:'Como tragamonedas: nunca sabés qué viene.'},{n:'Autoplay infinito',d:'Los videos se reproducen solos. Modo zombie.'},{n:'Perfil emocional',d:'Sabe cuándo estás triste.'}]},en:{t:'1h 23m',tg:'Variable reward',cats:[{n:'Comedy',m:38,c:'#ff004f'},{n:'Cooking',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Other',m:8,c:'#666'}],hook:'TikTok detected <em>comedy</em> is your weakness. A good video every 3 scrolls — the slot machine trick.',tricks:[{n:'Variable reward',d:'Like a slot machine.'},{n:'Infinite autoplay',d:'Videos play by themselves. Zombie mode.'},{n:'Emotional profiling',d:'Knows when you\'re sad.'}]}},
+{i:'📸',n:'Instagram',pct:55,c:'#e1306c',es:{t:'58m',tg:'Validación social',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explorar',m:6,c:'#666'}],hook:'<em>Stories</em> son tu gancho. Formato efímero = FOMO puro.',tricks:[{n:'Validación social',d:'Likes = dopamina barata vacía.'},{n:'Comparación',d:'Vida editada de otros.'},{n:'Urgencia artificial',d:'Stories que desaparecen.'}]},en:{t:'58m',tg:'Social validation',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explore',m:6,c:'#666'}],hook:'<em>Stories</em> are your hook. Ephemeral format = pure FOMO.',tricks:[{n:'Social validation',d:'Likes = empty cheap dopamine.'},{n:'Comparison',d:'Others\' edited lives.'},{n:'Artificial urgency',d:'Disappearing stories.'}]}},
+{i:'📺',n:'YouTube',pct:42,c:'#ff0000',es:{t:'47m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Música',m:14,c:'#ff4444'},{n:'Tutoriales',m:9,c:'#cc0000'},{n:'Otros',m:4,c:'#666'}],hook:'<em>Gaming</em> es tu punto débil. El autoplay decide por vos.',tricks:[{n:'Autoplay',d:'YouTube decide qué mirás.'},{n:'Clickbait',d:'Caras exageradas.'},{n:'Rabbit hole',d:'Cada vez más profundo.'}]},en:{t:'47m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Music',m:14,c:'#ff4444'},{n:'Tutorials',m:9,c:'#cc0000'},{n:'Other',m:4,c:'#666'}],hook:'<em>Gaming</em> is your weak spot. Autoplay decides for you.',tricks:[{n:'Autoplay',d:'YouTube decides.'},{n:'Clickbait',d:'Exaggerated faces.'},{n:'Rabbit hole',d:'Deeper and deeper.'}]}},
+{i:'🐦',n:'X',pct:30,c:'#1da1f2',es:{t:'32m',tg:'Indignación',cats:[{n:'Política',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Otros',m:3,c:'#666'}],hook:'<em>Política</em> te activa. Indignación = dopamina barata disfrazada.',tricks:[{n:'Indignación',d:'Te enoja a propósito.'},{n:'FOMO',d:'Sentís que te perdés algo.'},{n:'Métricas',d:'Validación numérica.'}]},en:{t:'32m',tg:'Outrage',cats:[{n:'Politics',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Other',m:3,c:'#666'}],hook:'<em>Politics</em> activates you. Outrage = disguised cheap dopamine.',tricks:[{n:'Outrage',d:'Makes you angry on purpose.'},{n:'FOMO',d:'You feel you\'re missing out.'},{n:'Metrics',d:'Numerical validation.'}]}},
+// === PRO APPS ===
+{i:'💛',n:'Snapchat',pct:48,c:'#FFFC00',pro:true,es:{t:'41m',tg:'Streaks + desaparición',cats:[{n:'Snaps',m:20,c:'#FFFC00'},{n:'Stories',m:12,c:'#ddd000'},{n:'Chat',m:9,c:'#bbaa00'}],hook:'Los <em>streaks</em> son pura manipulación. Si no mandás un snap hoy, perdés tu racha. Miedo a perder = dopamina barata.',tricks:[{n:'Streaks',d:'Obligación diaria disfrazada de juego.'},{n:'Contenido efímero',d:'Desaparece para crear urgencia.'},{n:'Mapa social',d:'Snap Map te vigila y genera FOMO.'}]},en:{t:'41m',tg:'Streaks + disappearing',cats:[{n:'Snaps',m:20,c:'#FFFC00'},{n:'Stories',m:12,c:'#ddd000'},{n:'Chat',m:9,c:'#bbaa00'}],hook:'<em>Streaks</em> are pure manipulation. If you don\'t snap today, you lose your streak. Fear of loss = cheap dopamine.',tricks:[{n:'Streaks',d:'Daily obligation disguised as a game.'},{n:'Ephemeral content',d:'Disappears to create urgency.'},{n:'Social map',d:'Snap Map watches you and creates FOMO.'}]}},
+{i:'🎮',n:'Juegos móviles',ne:'Mobile games',pct:62,c:'#9333ea',pro:true,es:{t:'1h 05m',tg:'Loot boxes + energía',cats:[{n:'Gacha/RPG',m:30,c:'#9333ea'},{n:'Battle Royale',m:20,c:'#7c3aed'},{n:'Casual',m:15,c:'#6d28d9'}],hook:'Los <em>loot boxes</em> son tragamonedas literales. Gastás dinero real por una chance aleatoria. Los timers de energía te obligan a volver cada 4 horas.',tricks:[{n:'Loot boxes / Gacha',d:'Tragamonedas disfrazadas de cofres. La misma adicción que un casino.'},{n:'Timers de energía',d:'Te obligan a volver cada X horas o perder progreso.'},{n:'Pay to win',d:'Crean frustración artificial para que pagues.'}]},en:{t:'1h 05m',tg:'Loot boxes + energy',cats:[{n:'Gacha/RPG',m:30,c:'#9333ea'},{n:'Battle Royale',m:20,c:'#7c3aed'},{n:'Casual',m:15,c:'#6d28d9'}],hook:'<em>Loot boxes</em> are literal slot machines. You spend real money for a random chance. Energy timers force you back every 4 hours.',tricks:[{n:'Loot boxes / Gacha',d:'Slot machines disguised as chests. Same addiction as a casino.'},{n:'Energy timers',d:'Force you to return every X hours or lose progress.'},{n:'Pay to win',d:'Create artificial frustration so you pay.'}]}},
+{i:'🎰',n:'Casinos online',ne:'Online casinos',pct:35,c:'#dc2626',pro:true,es:{t:'28m',tg:'Apuestas + dopamina pura',cats:[{n:'Slots',m:12,c:'#dc2626'},{n:'Deportes',m:10,c:'#ef4444'},{n:'Poker',m:6,c:'#b91c1c'}],hook:'Los casinos online son la forma más directa de <em>dopamina barata</em>. Diseñados por psicólogos para maximizar adicción. Las "casi-ganancias" liberan más dopamina que ganar.',tricks:[{n:'Casi-ganancias',d:'Perder por poco libera MÁS dopamina que ganar. Diseñado para engancharte.'},{n:'Bonos y giros gratis',d:'Te dan algo gratis para que sigas apostando. El primer hit es gratis — como las drogas.'},{n:'Sonidos de victoria',d:'Luces, sonidos, animaciones. Tu cerebro cree que ganaste incluso cuando perdiste.'}]},en:{t:'28m',tg:'Gambling + pure dopamine',cats:[{n:'Slots',m:12,c:'#dc2626'},{n:'Sports',m:10,c:'#ef4444'},{n:'Poker',m:6,c:'#b91c1c'}],hook:'Online casinos are the most direct form of <em>cheap dopamine</em>. Designed by psychologists to maximize addiction. "Near misses" release more dopamine than winning.',tricks:[{n:'Near misses',d:'Losing by a little releases MORE dopamine than winning. Designed to hook you.'},{n:'Bonuses & free spins',d:'Give you something free so you keep betting. The first hit is free — like drugs.'},{n:'Victory sounds',d:'Lights, sounds, animations. Your brain thinks you won even when you lost.'}]}},
+{i:'💬',n:'Reddit',pct:25,c:'#ff4500',pro:true,es:{t:'22m',tg:'Scroll infinito + karma',cats:[{n:'Memes',m:10,c:'#ff4500'},{n:'Noticias',m:7,c:'#cc3700'},{n:'Debate',m:5,c:'#993300'}],hook:'El <em>karma</em> es validación numérica pura. Los subreddits crean burbujas de opinión que te radicalizan. El scroll infinito no tiene fondo.',tricks:[{n:'Karma',d:'Puntos imaginarios que tu cerebro valora como reales.'},{n:'Rabbit holes',d:'Cada subreddit es un agujero sin fondo.'},{n:'Controversia',d:'Los posts polémicos suben al top.'}]},en:{t:'22m',tg:'Infinite scroll + karma',cats:[{n:'Memes',m:10,c:'#ff4500'},{n:'News',m:7,c:'#cc3700'},{n:'Debate',m:5,c:'#993300'}],hook:'<em>Karma</em> is pure numerical validation. Subreddits create opinion bubbles that radicalize you. Infinite scroll has no bottom.',tricks:[{n:'Karma',d:'Imaginary points your brain values as real.'},{n:'Rabbit holes',d:'Each subreddit is a bottomless pit.'},{n:'Controversy',d:'Controversial posts rise to the top.'}]}},
+{i:'🛍',n:'Temu/Shein',pct:20,c:'#f97316',pro:true,es:{t:'18m',tg:'Ofertas falsas + urgencia',cats:[{n:'Ofertas',m:10,c:'#f97316'},{n:'Ruleta',m:5,c:'#ea580c'},{n:'Carrito',m:3,c:'#c2410c'}],hook:'La <em>ruleta de descuentos</em> es literalmente una tragamonedas. Los timers de "oferta que termina en 2:00" son falsos. Crean urgencia artificial para que compres impulsivamente.',tricks:[{n:'Falsa urgencia',d:'Timers falsos: la oferta nunca termina realmente.'},{n:'Ruleta de premios',d:'Tragamonedas disfrazada de descuento.'},{n:'Gamificación de compras',d:'Puntos, monedas, juegos — todo para que sigas comprando.'}]},en:{t:'18m',tg:'Fake deals + urgency',cats:[{n:'Deals',m:10,c:'#f97316'},{n:'Spin wheel',m:5,c:'#ea580c'},{n:'Cart',m:3,c:'#c2410c'}],hook:'The <em>discount wheel</em> is literally a slot machine. "Offer ends in 2:00" timers are fake. They create artificial urgency for impulse buying.',tricks:[{n:'Fake urgency',d:'Fake timers: the offer never really ends.'},{n:'Prize wheel',d:'Slot machine disguised as a discount.'},{n:'Shopping gamification',d:'Points, coins, games — all to keep you buying.'}]}},
+{i:'🔥',n:'Tinder/Bumble',ne:'Tinder/Bumble',pct:38,c:'#fe3c72',pro:true,es:{t:'35m',tg:'Swipe infinito + validación',cats:[{n:'Swipe',m:18,c:'#fe3c72'},{n:'Chat',m:10,c:'#ff6b6b'},{n:'Perfil',m:7,c:'#ff9999'}],hook:'El <em>swipe</em> es el scroll de las citas. Cada match es un golpe de dopamina. Pero el 90% nunca se convierte en nada real — te venden la ilusión de conexión.',tricks:[{n:'Swipe infinito',d:'Como tragamonedas: seguís deslizando buscando el match perfecto.'},{n:'Validación por matches',d:'Cada match = dopamina. Pero confundís atención digital con conexión real.'},{n:'ELO oculto',d:'Un algoritmo decide quién te ve. Pagás para ser más visible — pay to win.'}]},en:{t:'35m',tg:'Infinite swipe + validation',cats:[{n:'Swipe',m:18,c:'#fe3c72'},{n:'Chat',m:10,c:'#ff6b6b'},{n:'Profile',m:7,c:'#ff9999'}],hook:'<em>Swiping</em> is the scroll of dating. Every match is a dopamine hit. But 90% never become anything real — they sell you the illusion of connection.',tricks:[{n:'Infinite swipe',d:'Like a slot machine: keep swiping looking for the perfect match.'},{n:'Match validation',d:'Each match = dopamine. But you confuse digital attention with real connection.'},{n:'Hidden ELO',d:'An algorithm decides who sees you. Pay to be more visible — pay to win.'}]}}
+];
+
+const FEED={es:[
+{type:'fact',color:'var(--r)',title:'Tu cerebro no distingue',text:'Para tu sistema de recompensa, un like de Instagram y un abrazo real activan el <b>mismo circuito</b>. La diferencia: el abrazo dura. El like te deja vacío en <em>3 segundos</em>.',num:'3s',numLabel:'dura un like en tu cerebro'},
+{type:'challenge',color:'var(--g)',title:'Desafío relámpago',text:'Cerrá los ojos. Contá hasta 10. Preguntate: <strong>¿qué estaba haciendo antes de agarrar el celular?</strong> Si no te acordás, tu cerebro estaba en <em>piloto automático</em>.',cta:'Lo hice'},
+{type:'fact',color:'var(--a)',title:'1,460 horas al año',text:'El usuario promedio pasa <b>4 horas diarias</b> en el celular. Son <em>1,460 horas al año</em>. Con eso podrías aprender un idioma, un instrumento, o leer 73 libros.',num:'1,460',numLabel:'horas al año en tu celular'},
+{type:'quote',color:'var(--v)',title:'"Los únicos que llaman clientes a sus usuarios son los dealers y las redes sociales"',text:'— Edward Tufte, profesor de Yale. No es un accidente. Es <em>ingeniería de adicción</em>.'},
+{type:'fact',color:'var(--r)',title:'847 metros',text:'Hoy scrolleaste <b>847 metros</b> con tu dedo. Eso es 8 cuadras. Pero no fuiste a ningún lado. Tu dedo caminó. <em>Vos no.</em>'},
+{type:'fact',color:'var(--r)',title:'Infinite scroll = trampa infinita',text:'En 2006 Aza Raskin inventó el <b>scroll infinito</b>. Hoy dice: <em>"Es como la cocaína en la pantalla."</em> Lo diseñó para ser útil. Las redes lo convirtieron en <b>una trampa sin salida</b>.'},
+{type:'challenge',color:'var(--g)',title:'Respirá 4-7-8',text:'Inhalá <strong>4 segundos</strong>. Mantené <strong>7 segundos</strong>. Exhalá <strong>8 segundos</strong>. Esta técnica activa tu nervio vago y <b>resetea tu sistema nervioso</b> — lo opuesto a lo que hace el scroll.',cta:'Lo hice'},
+{type:'fact',color:'var(--a)',title:'Tu cara es el producto',text:'Instagram analiza <b>cuánto tiempo mirás cada foto</b> usando la cámara frontal. Sabe qué te genera envidia, qué te excita, qué te deprime. <em>Vos no sos el cliente. Sos el producto.</em>'},
+{type:'quote',color:'var(--v)',title:'"Es más fácil engañar a alguien que convencerlo de que fue engañado"',text:'— Mark Twain. Las apps saben esto. Por eso no sentís que sos adicto. <em>Esa es la mejor adicción</em>: la que no sabés que tenés.'},
+{type:'fact',color:'var(--r)',title:'El truco de los 3 segundos',text:'TikTok decide si te muestra un video basándose en si <b>parás de scrollear en los primeros 3 segundos</b>. Todo está optimizado para <em>atraparte</em>, no para informarte.'},
+{type:'fact',color:'var(--a)',title:'Notificaciones = drogas',text:'Cada notificación dispara <b>cortisol</b> (estrés) + <b>dopamina</b> (recompensa). Tu cerebro recibe en promedio <em>80 notificaciones al día</em>. Eso son 80 mini-dosis de droga digital.', num:'80',numLabel:'dosis diarias de dopamina'},
+{type:'challenge',color:'var(--g)',title:'Mirá a tu alrededor',text:'Levantá la vista ahora. <strong>Nombrá 3 cosas que ves.</strong> Eso es la realidad. No tiene filtros, no tiene likes, no tiene algoritmo. Pero es tuya.',cta:'Lo hice'},
+{type:'fact',color:'var(--r)',title:'Tragamonedas de bolsillo',text:'Las tragamonedas usan <b>recompensa variable</b>: nunca sabés cuándo ganás. Instagram, TikTok y Twitter usan <em>exactamente el mismo mecanismo</em>. Pull-to-refresh = tirar la palanca.'},
+{type:'quote',color:'var(--v)',title:'"Nunca envié una notificación push en mi vida que no me hiciera sentir culpable"',text:'— Ex ingeniero de Google. Los que diseñan estas apps <em>no dejan que sus hijos las usen</em>. Eso debería decirte todo.'},
+{type:'fact',color:'var(--a)',title:'Efecto comparación',text:'Después de <b>30 minutos</b> en Instagram, tu autoestima baja un <em>25%</em> en promedio. Las fotos editadas crean un estándar imposible. <b>Estás comparando tu vida real con la ficción de otros.</b>'},
+{type:'challenge',color:'var(--g)',title:'El test del baño',text:'La próxima vez que vayas al baño, <strong>no lleves el celular</strong>. Si sentís ansiedad, acabás de confirmar que tenés dependencia. <b>Sentarte 3 minutos solo con tus pensamientos no debería dar miedo.</b>',cta:'Lo haré'},
+{type:'fact',color:'var(--r)',title:'Dopamina vs Serotonina',text:'<b>Dopamina</b> = querer más. <b>Serotonina</b> = estar satisfecho. Las apps maximizan dopamina y destruyen serotonina. Por eso <em>nunca te sentís satisfecho</em> después de scrollear.'},
+{type:'end'}],
+en:[
+{type:'fact',color:'var(--r)',title:'Your brain can\'t tell',text:'To your reward system, an Instagram like and a real hug activate the <b>same circuit</b>. The difference: the hug lasts. The like leaves you empty in <em>3 seconds</em>.',num:'3s',numLabel:'a like lasts in your brain'},
+{type:'challenge',color:'var(--g)',title:'Lightning challenge',text:'Close your eyes. Count to 10. Ask yourself: <strong>what was I doing before I picked up my phone?</strong> If you can\'t remember, your brain was on <em>autopilot</em>.',cta:'I did it'},
+{type:'fact',color:'var(--a)',title:'1,460 hours per year',text:'The average user spends <b>4 hours daily</b> on their phone. That\'s <em>1,460 hours per year</em>. Enough to learn a language, an instrument, or read 73 books.',num:'1,460',numLabel:'hours per year on your phone'},
+{type:'quote',color:'var(--v)',title:'"The only businesses that call their customers users are drug dealers and social media"',text:'— Edward Tufte, Yale professor. It\'s not an accident. It\'s <em>addiction engineering</em>.'},
+{type:'fact',color:'var(--r)',title:'847 meters',text:'Today you scrolled <b>847 meters</b> with your finger. That\'s 8 blocks. But you went nowhere. Your finger walked. <em>You didn\'t.</em>'},
+{type:'fact',color:'var(--r)',title:'Infinite scroll = infinite trap',text:'In 2006, Aza Raskin invented <b>infinite scroll</b>. Today he says: <em>"It\'s like cocaine on a screen."</em> He designed it to be useful. Social media turned it into <b>a trap with no exit</b>.'},
+{type:'challenge',color:'var(--g)',title:'Breathe 4-7-8',text:'Inhale <strong>4 seconds</strong>. Hold <strong>7 seconds</strong>. Exhale <strong>8 seconds</strong>. This technique activates your vagus nerve and <b>resets your nervous system</b> — the opposite of scrolling.',cta:'I did it'},
+{type:'fact',color:'var(--a)',title:'Your face is the product',text:'Instagram analyzes <b>how long you look at each photo</b> using the front camera. It knows what makes you envious, excited, or depressed. <em>You\'re not the client. You\'re the product.</em>'},
+{type:'quote',color:'var(--v)',title:'"It\'s easier to fool people than to convince them they\'ve been fooled"',text:'— Mark Twain. Apps know this. That\'s why you don\'t feel addicted. <em>The best addiction is the one you don\'t know you have.</em>'},
+{type:'fact',color:'var(--r)',title:'The 3-second trick',text:'TikTok decides whether to show you a video based on whether you <b>stop scrolling in the first 3 seconds</b>. Everything is optimized to <em>trap you</em>, not inform you.'},
+{type:'fact',color:'var(--a)',title:'Notifications = drugs',text:'Each notification fires <b>cortisol</b> (stress) + <b>dopamine</b> (reward). Your brain gets an average of <em>80 notifications per day</em>. That\'s 80 mini doses of digital drugs.',num:'80',numLabel:'daily dopamine doses'},
+{type:'challenge',color:'var(--g)',title:'Look around you',text:'Look up now. <strong>Name 3 things you see.</strong> That\'s reality. No filters, no likes, no algorithm. But it\'s yours.',cta:'I did it'},
+{type:'fact',color:'var(--r)',title:'Pocket slot machine',text:'Slot machines use <b>variable reward</b>: you never know when you\'ll win. Instagram, TikTok and Twitter use <em>exactly the same mechanism</em>. Pull-to-refresh = pulling the lever.'},
+{type:'quote',color:'var(--v)',title:'"I\'ve never sent a push notification without feeling guilty"',text:'— Former Google engineer. The people who design these apps <em>don\'t let their own kids use them</em>. That should tell you everything.'},
+{type:'fact',color:'var(--a)',title:'Comparison effect',text:'After <b>30 minutes</b> on Instagram, your self-esteem drops <em>25%</em> on average. Edited photos create an impossible standard. <b>You\'re comparing your real life to others\' fiction.</b>'},
+{type:'challenge',color:'var(--g)',title:'The bathroom test',text:'Next time you go to the bathroom, <strong>don\'t bring your phone</strong>. If you feel anxiety, you just confirmed dependency. <b>Sitting 3 minutes alone with your thoughts shouldn\'t be scary.</b>',cta:'I\'ll do it'},
+{type:'fact',color:'var(--r)',title:'Dopamine vs Serotonin',text:'<b>Dopamine</b> = wanting more. <b>Serotonin</b> = feeling satisfied. Apps maximize dopamine and destroy serotonin. That\'s why you <em>never feel satisfied</em> after scrolling.'},
+{type:'end'}]};
+
+const QUESTS={es:[{id:'q1',t:'Ghosteá 3 apps',d:'Resistí 3 veces',xp:50},{id:'q2',t:'Leé el Ghost Feed',d:'Scrolleá hasta el final',xp:25},{id:'q3',t:'10 min sin celular',d:'Dejalo 10 minutos',xp:40},{id:'q4',t:'Silencio consciente',d:'Cerrá los ojos cuando sientas urgencia',xp:35}],en:[{id:'q1',t:'Ghost 3 apps',d:'Resist 3 times',xp:50},{id:'q2',t:'Read Ghost Feed',d:'Scroll to the end',xp:25},{id:'q3',t:'10 min phone-free',d:'Put it down for 10 min',xp:40},{id:'q4',t:'Conscious silence',d:'Close your eyes when you feel the urge',xp:35}]};
+const EVOS={es:['Semilla','Aprendiz','Guerrero','Maestro','Libre'],en:['Seed','Apprentice','Warrior','Master','Free']};
+const PH={es:[{n:'Conciencia',d:'Entendé cómo te manipulan',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Reducción',d:'Límites progresivos',s:''},{n:'Libertad',d:'Dopamina real',s:''}],en:[{n:'Awareness',d:'Understand manipulation',s:'done'},{n:'Ghost it',d:'Pauses before opening',s:'act'},{n:'Reduction',d:'Progressive limits',s:''},{n:'Freedom',d:'Real dopamine',s:''}]};
+const PRO={es:[
+{i:'📱',t:'Apps ilimitadas',d:'Monitorea todas las apps adictivas',c:'rgba(0,232,180,.12)'},
+{i:'🧟',t:'Detector zombie',d:'Te alerta cuando scrolleás sin pensar',c:'rgba(255,184,48,.12)'},
+{i:'📊',t:'Análisis profundo',d:'Descubrí qué contenido te engancha más',c:'rgba(168,85,247,.12)'},
+{i:'👨‍👩‍👧‍👦',t:'Modo familia',d:'Protegé hasta 6 personas',c:'rgba(59,130,246,.12)'},
+{i:'gc',t:'Ghosteos custom',d:'Mensajes rotativos personalizados',c:'rgba(0,232,180,.12)'},
+{i:'📈',t:'Ghost Wrapped',d:'Resumen semanal compartible',c:'rgba(168,85,247,.12)'},
+{i:'☢️',t:'Modo nuclear',d:'Desinstalación guiada de apps',c:'rgba(255,56,96,.12)'},
+{i:'🤖',t:'Ghost Coach IA',d:'Tu coach personal anti-dopamina con IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
+],en:[
+{i:'📱',t:'Unlimited apps',d:'Monitor all addictive apps',c:'rgba(0,232,180,.12)'},
+{i:'🧟',t:'Zombie detector',d:'Alerts you when scrolling mindlessly',c:'rgba(255,184,48,.12)'},
+{i:'📊',t:'Deep analysis',d:'Discover what content hooks you most',c:'rgba(168,85,247,.12)'},
+{i:'👨‍👩‍👧‍👦',t:'Family mode',d:'Protect up to 6 people',c:'rgba(59,130,246,.12)'},
+{i:'gc',t:'Custom ghosts',d:'Rotating personalized messages',c:'rgba(0,232,180,.12)'},
+{i:'📈',t:'Ghost Wrapped',d:'Shareable weekly summary',c:'rgba(168,85,247,.12)'},
+{i:'☢️',t:'Nuclear mode',d:'Guided app uninstall',c:'rgba(255,56,96,.12)'},
+{i:'🤖',t:'Ghost Coach AI',d:'Your personal AI anti-dopamine coach',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
+]};
+// Mini ghost SVGs for nav - each with unique personality
+const NAV_GHOSTS={
+  // HOY: ghost feliz con mini gráfico de barras ascendente
+  today:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="14" rx="3.5" ry="4"/><ellipse fill="var(--gEye)" cx="21" cy="14" rx="3.5" ry="4"/><circle fill="#fff" cx="12.5" cy="13" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="13" r="1.5" opacity=".9"/><path fill="var(--gEye)" d="M12 20Q16 24 20 20Q16 22 12 20Z"/><rect fill="var(--a)" x="8" y="26" width="3" height="4" rx=".8"/><rect fill="var(--g)" x="12.5" y="24" width="3" height="6" rx=".8"/><rect fill="#00b4ff" x="17" y="25" width="3" height="5" rx=".8"/><rect fill="var(--v)" x="21.5" y="22" width="3" height="8" rx=".8"/></svg>`,
+  // APPS: ghost con escudo protector
+  apps:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="14" rx="3.5" ry="4"/><ellipse fill="var(--gEye)" cx="21" cy="14" rx="3.5" ry="4"/><circle fill="#fff" cx="12.5" cy="13" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="13" r="1.5" opacity=".9"/><path fill="none" stroke="var(--gEye)" stroke-width="1" d="M10 11Q13 9 16 11" opacity=".4"/><path fill="none" stroke="var(--gEye)" stroke-width="1" d="M16 11Q19 9 22 11" opacity=".4"/><path fill="var(--r)" d="M16 20L10 23L10 28Q10 32 16 34Q22 32 22 28L22 23Z" opacity=".8"/><path fill="none" stroke="#fff" stroke-width="1.5" d="M13 27L15 29L19 25" stroke-linecap="round"/></svg>`,
+  // FEED: ghost con ojo tipo scroll/lectura y burbuja de texto
+  feed:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="14" rx="3.5" ry="4" style="animation:gBlink 3s ease-in-out infinite"/><ellipse fill="var(--gEye)" cx="21" cy="14" rx="3.5" ry="4" style="animation:gBlink 3s ease-in-out infinite;animation-delay:.15s"/><circle fill="#fff" cx="12.5" cy="13" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="13" r="1.5" opacity=".9"/><path fill="var(--gEye)" d="M13 20Q16 23 19 20Q16 21.5 13 20Z"/><path fill="var(--v)" d="M6 24Q6 21 10 21L22 21Q26 21 26 24L26 28Q26 31 22 31L18 31L16 34L14 31L10 31Q6 31 6 28Z" opacity=".7"/><rect fill="#fff" x="10" y="23" width="12" height="1.5" rx=".5" opacity=".6"/><rect fill="#fff" x="10" y="26" width="8" height="1.5" rx=".5" opacity=".4"/></svg>`,
+  // DESAFÍO: ghost guerrero con espada/rayo
+  challenge:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="15" rx="3.5" ry="3"/><ellipse fill="var(--gEye)" cx="21" cy="15" rx="3.5" ry="3"/><circle fill="#fff" cx="12.5" cy="14" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="14" r="1.5" opacity=".9"/><path fill="none" stroke="var(--gEye)" stroke-width="1.5" d="M8 11L14 13" opacity=".5"/><path fill="none" stroke="var(--gEye)" stroke-width="1.5" d="M24 11L18 13" opacity=".5"/><path fill="var(--gEye)" d="M13 20Q16 22 19 20Q16 21 13 20Z"/><path fill="var(--a)" d="M15 2L13 7L15.5 7L13 12L19 6L16 6L18 2Z"/><path fill="var(--a)" d="M24 20L28 22L26 24L28 28L24 26L22 28L24 24L22 22Z" opacity=".7"/></svg>`
+};
+const TABS=[{i:NAV_GHOSTS.today,es:'Hoy',en:'Today',fr:"Aujourd'hui",pt:'Hoje',ar:'اليوم'},{i:NAV_GHOSTS.apps,es:'Apps',en:'Apps',fr:'Apps',pt:'Apps',ar:'التطبيقات'},{i:NAV_GHOSTS.feed,es:'Feed',en:'Feed',fr:'Feed',pt:'Feed',ar:'خلاصة'},{i:NAV_GHOSTS.challenge,es:'Desafío',en:'Challenge',fr:'Défi',pt:'Desafio',ar:'تحدي'}];
+
+// Onboarding
+const OB_APPS=['🎵 TikTok','📸 Instagram','📺 YouTube','🐦 X/Twitter','💛 Snapchat','🎮 Juegos','🎰 Casinos','💬 Reddit','🛍 Temu/Shein'];
+const OB_GOALS={es:[{i:'⏱',t:'Reducir tiempo de pantalla',d:'Bajar de 4h a 2h por día'},{i:'🧠',t:'Recuperar mi concentración',d:'Poder leer y estudiar sin distracciones'},{i:'😴',t:'Dormir mejor',d:'No usar el celular antes de dormir'},{i:'💪',t:'Dejar una app específica',d:'Eliminar mi mayor adicción digital'}],en:[{i:'⏱',t:'Reduce screen time',d:'Go from 4h to 2h per day'},{i:'🧠',t:'Recover my focus',d:'Read and study without distractions'},{i:'😴',t:'Sleep better',d:'Stop using phone before bed'},{i:'💪',t:'Quit a specific app',d:'Eliminate my biggest digital addiction'}],fr:[{i:'⏱',t:'Réduire le temps d\'écran',d:'Passer de 4h à 2h par jour'},{i:'🧠',t:'Récupérer ma concentration',d:'Lire et étudier sans distractions'},{i:'😴',t:'Mieux dormir',d:'Ne pas utiliser le téléphone avant de dormir'},{i:'💪',t:'Quitter une app spécifique',d:'Éliminer ma plus grande addiction numérique'}],pt:[{i:'⏱',t:'Reduzir tempo de tela',d:'Baixar de 4h para 2h por dia'},{i:'🧠',t:'Recuperar minha concentração',d:'Ler e estudar sem distrações'},{i:'😴',t:'Dormir melhor',d:'Não usar o celular antes de dormir'},{i:'💪',t:'Largar um app específico',d:'Eliminar meu maior vício digital'}],ar:[{i:'⏱',t:'تقليل وقت الشاشة',d:'من 4 ساعات إلى ساعتين يومياً'},{i:'🧠',t:'استعادة تركيزي',d:'القراءة والدراسة بدون تشتت'},{i:'😴',t:'النوم بشكل أفضل',d:'عدم استخدام الهاتف قبل النوم'},{i:'💪',t:'ترك تطبيق معين',d:'التخلص من أكبر إدمان رقمي'}]};
+let obSel=new Set(),obGoal=0;
+function startOnboard(){
+  document.getElementById('sp').classList.add('out');
+  setTimeout(()=>{
+    document.getElementById('ob').classList.add('on');
+    document.getElementById('obGhost1').innerHTML=ghostSVG(50,'calm');
+    document.getElementById('obGhost2').innerHTML=ghostSVG(50,'happy');
+    document.getElementById('obGhost3').innerHTML=ghostSVG(50,'celebrate');
+    bObApps();bObGoals();
+  },500);
+}
+function bObApps(){
+  const el=document.getElementById('obApps');el.innerHTML='';
+  OB_APPS.forEach((a,i)=>{el.insertAdjacentHTML('beforeend',`<div class="ob-app" onclick="togOB(this,${i})">${a}</div>`)});
+  const OBT={
+    ob1t:{es:'¿Qué apps te controlan?',en:'Which apps control you?',fr:'Quelles apps te contrôlent?',pt:'Quais apps te controlam?',ar:'أي تطبيقات تتحكم بك؟'},
+    ob1s:{es:'Elegí las que sentís que te roban tiempo',en:'Pick the ones that steal your time',fr:'Choisis celles qui te volent du temps',pt:'Escolha as que roubam seu tempo',ar:'اختر التي تسرق وقتك'},
+    ob1b:{es:'Siguiente',en:'Next',fr:'Suivant',pt:'Próximo',ar:'التالي'},
+    ob2t:{es:'Ponele nombre a tu Ghost',en:'Name your Ghost',fr:'Donne un nom à ton Ghost',pt:'Dê um nome ao seu Ghost',ar:'سمّ شبحك'},
+    ob2s:{es:'Tu compañero anti-dopamina necesita un nombre',en:'Your anti-dopamine companion needs a name',fr:'Ton compagnon anti-dopamine a besoin d\'un nom',pt:'Seu companheiro anti-dopamina precisa de um nome',ar:'رفيقك ضد الدوبامين يحتاج اسم'},
+    ob2b:{es:'Siguiente',en:'Next',fr:'Suivant',pt:'Próximo',ar:'التالي'},
+    ob3t:{es:'¿Cuál es tu objetivo?',en:'What\'s your goal?',fr:'Quel est ton objectif?',pt:'Qual é seu objetivo?',ar:'ما هدفك؟'},
+    ob3s:{es:'Elegí lo que más te identifica',en:'Pick what fits you best',fr:'Choisis ce qui te correspond le mieux',pt:'Escolha o que mais combina com você',ar:'اختر ما يناسبك'},
+    ob3b:{es:'Empezar',en:'Start',fr:'Commencer',pt:'Começar',ar:'ابدأ'}
+  };
+  Object.keys(OBT).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=OBT[k][L]||OBT[k].en});
+}
+function bObGoals(){
+  const el=document.getElementById('obGoals');el.innerHTML='';
+  (OB_GOALS[L]||OB_GOALS.en).forEach((g,i)=>{el.insertAdjacentHTML('beforeend',`<div class="ob-goal${i===obGoal?' sel':''}" onclick="selGoal(${i})"><span style="font-size:18px">${g.i}</span><div><div style="font-weight:800;font-size:11px">${g.t}</div><div style="font-size:8px;color:var(--tx2);margin-top:1px">${g.d}</div></div></div>`)});
+}
+function togOB(el,i){el.classList.toggle('sel');if(el.classList.contains('sel'))obSel.add(i);else obSel.delete(i);document.getElementById('ob1b').classList.toggle('rdy',obSel.size>0);playSound('click')}
+function selGoal(i){obGoal=i;document.querySelectorAll('.ob-goal').forEach((g,j)=>g.classList.toggle('sel',j===i));playSound('click')}
+function obNext(step){
+  playSound('click');
+  document.getElementById('obs'+step).classList.remove('on');
+  document.getElementById('obs'+(step+1)).classList.add('on');
+  if(step===1){const n=document.getElementById('obName');if(!n.value)n.value='Ghost';ghostName=n.value}
+}
+function obFinish(){
+  ghostName=document.getElementById('obName').value||'Ghost';
+  playSound('quest');
+  document.getElementById('ob').classList.remove('on');
+  document.getElementById('app').classList.add('on');
+  document.getElementById('ghName').textContent=ghostName;
+  setTimeout(()=>{go(0);spParts()},300);
+  if(typeof confetti==='function')confetti({particleCount:60,spread:70,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
+}
+
+function SL(l){L=l;document.querySelectorAll('.sp-lg button').forEach(b=>b.classList.toggle('on',b.textContent.trim().toLowerCase()===l));U()}
+function TL(){const langs=['es','en','fr','pt','ar'];const i=langs.indexOf(L);L=langs[(i+1)%langs.length];U()}
+function TM(){const h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;document.querySelectorAll('#mB,#spM').forEach(b=>b.textContent=n==='dark'?'☀️':'🌙')}
+
+function U(){
+  document.getElementById('lB').textContent=L.toUpperCase();
+  // Apply all translations from T object
+  Object.keys(T).forEach(k=>{const el=document.getElementById(k);if(el){const v=t(k);if(v){if(v.includes('<'))el.innerHTML=v;else el.textContent=v;}}});
+  // Dynamic values
+  document.getElementById('xpVl').textContent=xp+'/500 XP';
+  document.getElementById('xpN').textContent=(500-xp)+' XP '+t('toLevel3');
+  document.getElementById('pY').innerHTML=({es:'Anual',en:'Yearly',fr:'Annuel',pt:'Anual',ar:'سنوي'}[L]||'Yearly')+'<span class="pro-sv">-37%</span>';
+  const proSec=document.getElementById('proSec');if(proSec)proSec.innerHTML='🔒 '+t('proSec');
+  document.getElementById('wdgGoal').textContent=t('goalLabel')+gc+'/5';
+  document.getElementById('wdgMsg').textContent=t('t_gmsg')+' 💚';
+  document.getElementById('wdgName').textContent=ghostName;
+  // RTL for Arabic
+  document.body.style.direction=L==='ar'?'rtl':'ltr';
+  sP(plan);bNav();bApps();bFeed();bQuests();bEvo();bPath();bStreak();bPro();bComm();bBadges();bRanking();if(typeof bNewFeatures==='function')bNewFeatures();
+}
+
+function bNav(){
+  const bn=document.getElementById('bnI');bn.querySelectorAll('[data-n]').forEach(b=>b.remove());
+  TABS.forEach((t,i)=>{const d=document.createElement('div');d.dataset.n=i;if(!i)d.classList.add('on');d.innerHTML=`<div class="bi">${t.i}</div><div class="bl">${t[L]||t.en}</div>`;d.onclick=()=>go(i);bn.appendChild(d)});
+}
+function go(i){
+  document.querySelectorAll('.pg').forEach((p,j)=>p.classList.toggle('on',j===i));
+  const bs=document.querySelectorAll('#bnI [data-n]');bs.forEach((b,j)=>b.classList.toggle('on',j===i));
+  const p=document.getElementById('bnP');if(bs[i])p.style.left=bs[i].offsetLeft+'px',p.style.width=bs[i].offsetWidth+'px';
+  if(!i){spParts();bGoal();bWeekChart();setTimeout(()=>{const bf=document.getElementById('dmBadF');const gf=document.getElementById('dmGoodF');if(bf)bf.style.width='72%';if(gf)gf.style.width='28%';document.getElementById('goalRing').style.strokeDashoffset=175.9*(1-Math.min(gc/dailyGoal,1))},300)}
+  if(i===1)setTimeout(animG,200);if(i===2)bFeed();if(i===3)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
+}
+
+function spParts(){const c=document.getElementById('ghPa');c.innerHTML='';for(let i=0;i<8;i++){const p=document.createElement('div');p.className='ghd';p.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*60}%;width:${3+Math.random()*3}px;height:${3+Math.random()*3}px;animation:pF ${1+Math.random()}s ease-out ${i*.15}s forwards`;c.appendChild(p)}}
+// Daily goal ring
+function bGoal(){
+  const ring=document.getElementById('goalRing');if(!ring)return;
+  const pct=Math.min(gc/dailyGoal,1);
+  ring.style.strokeDashoffset=175.9*(1-pct);
+  document.getElementById('goalNum').textContent=Math.min(gc,dailyGoal);
+  document.getElementById('t_goal').textContent=t('todayGoal');
+  document.getElementById('t_goald').textContent=gc>=dailyGoal?t('goalDone'):t('goalPending').replace('%d',dailyGoal);
+  // Goal dots
+  const dots=document.getElementById('goalDots');if(dots){dots.innerHTML='';for(let i=0;i<dailyGoal;i++){dots.insertAdjacentHTML('beforeend',`<div style="width:10px;height:10px;border-radius:50%;${i<gc?'background:var(--g);box-shadow:0 0 4px var(--gGlow)':'background:var(--sf2)'};transition:all .3s"></div>`)}}
+}
+// Weekly chart
+function bWeekChart(){
+  const el=document.getElementById('weekChart');if(!el)return;el.innerHTML='';
+  const data=[4.2,3.8,3.1,2.8,3.5,2.9,3.8]; // hours per day
+  const days=T.wkDays[L]||T.wkDays.en;
+  const max=Math.max(...data);
+  data.forEach((d,i)=>{
+    const h=Math.round(d/max*48);
+    const isToday=i===6;
+    const color=d<=3?'var(--g)':d<=3.5?'var(--a)':'var(--r)';
+    el.insertAdjacentHTML('beforeend',`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><div style="font-size:7px;font-weight:800;color:${color}">${d}h</div><div style="width:100%;height:${h}px;border-radius:4px;background:${isToday?'linear-gradient(180deg,'+color+',rgba(0,0,0,.2))':color};opacity:${isToday?1:.5};transition:height 1s cubic-bezier(.25,.46,.45,.94)"></div><div style="font-size:7px;color:${isToday?'var(--g)':'var(--tx3)'};font-weight:${isToday?800:400}">${days[i]}</div></div>`);
+  });
+  document.getElementById('t_weekly').textContent=t('t_weekly');
+  document.getElementById('t_wktrend').textContent=t('t_wktrend');
+  document.getElementById('t_wkbest').textContent=t('t_wkbest');
+}
+function bStreak(){const e=document.getElementById('stW');e.innerHTML='';const d=t('wkDays').join('');[...d].forEach((c,i)=>{e.insertAdjacentHTML('beforeend',`<div class="std ${i<6?'ston':i===6?'stto':'stoff'}">${c}</div>`)})}
+
+// Apps
+function bApps(){
+  const el=document.getElementById('aL');el.innerHTML='';
+  const elPro=document.getElementById('aLPro');if(elPro)elPro.innerHTML='';
+  const proSec=document.getElementById('proSec');
+  if(proSec)proSec.innerHTML=t('unlockPro');
+  APPS.forEach((a,i)=>{
+    const d=a[L]||a.en,circ=2*Math.PI*20,totalM=d.cats.reduce((s,c)=>s+c.m,0);
+    const isPro=a.pro||false;
+    let h=`<div class="ac${isPro?' locked':''}" id="ac${i}"><div class="ac-top" onclick="${isPro?'showPro()':'togA('+i+')'}"><div class="ag"><svg viewBox="0 0 52 52"><circle class="ag-bg" cx="26" cy="26" r="20"/><circle class="ag-fg" cx="26" cy="26" r="20" stroke="${a.c}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" data-off="${Math.round(circ*(1-a.pct/100))}" id="ag${i}"/></svg><div class="ag-v">${a.i}</div></div><div class="ac-i"><div class="ac-nm">${(L==='en'&&a.ne)?a.ne:a.n}${isPro?'<span class="ac-pro">🔒 PRO</span>':''}</div><div class="ac-tm" style="color:${a.c}">${d.t}</div><div class="ac-tg">${d.tg}</div></div><div class="ac-arr">${isPro?'🔒':'›'}</div></div>`;
+    h+=`<div class="ac-det"><div class="ac-det-in">`;
+    let dn='',off=0;d.cats.forEach(c=>{const p=c.m/totalM;const dash=p*circ;dn+=`<circle cx="26" cy="26" r="20" fill="none" stroke="${c.c}" stroke-width="6" stroke-dasharray="${Math.round(dash*100)/100} ${Math.round((circ-dash)*100)/100}" stroke-dashoffset="${Math.round(-off*100)/100}"/>`;off+=dash});
+    h+=`<div class="dn-w"><div class="dn"><svg viewBox="0 0 52 52">${dn}</svg><div class="dn-c">${t('yourTime')}</div></div><div class="dl">`;
+    d.cats.forEach(c=>{h+=`<div class="dl-r"><div class="dl-d" style="background:${c.c}"></div><span class="dl-n">${c.n}</span><span class="dl-t">${c.m}m</span></div>`});
+    h+=`</div></div>`;
+    d.tricks.forEach(x=>{h+=`<div class="trk"><strong>⚠ ${x.n}</strong><p>${x.d}</p></div>`});
+    h+=`<div class="hk"><b>${t('yourHook')}</b><p>${d.hook}</p></div>`;
+    h+=`<button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--g);color:#000;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="event.stopPropagation();showFr()">${t('tryGhost')}</button>`;
+    h+=`</div></div></div>`;
+    (isPro&&elPro?elPro:el).insertAdjacentHTML('beforeend',h);
+  });
+}
+function togA(i){document.getElementById('ac'+i).classList.toggle('open')}
+function animG(){APPS.forEach((a,i)=>{const g=document.getElementById('ag'+i);if(g)g.style.strokeDashoffset=g.dataset.off})}
+
+// === GHOST FEED ===
+function bFeed(){
+  const el=document.getElementById('feedList');if(!el)return;el.innerHTML='';
+  const items=FEED[L]||FEED.en;
+  items.forEach((f,i)=>{
+    let h=`<div class="feed-card" >`;
+    if(f.type==='end'){
+      h+=`<div class="fc-inner fc-end"><div class="fc-end-ghost">${ghostSVG(56,'celebrate')}</div><div class="fc-end-title">${t('feedEnd')}</div><div class="fc-end-text">${t('feedEndText')}</div></div>`;
+    } else {
+      const cls=f.type==='fact'?'fc-fact':f.type==='challenge'?'fc-challenge':'fc-quote';
+      h+=`<div class="fc-inner ${cls}"><div class="fc-type" style="color:${f.color}">${f.type==='fact'?t('dataInj'):f.type==='challenge'?t('challengeLabel'):t('quoteLabel')}</div>`;
+      if(f.num)h+=`<div class="fc-num" style="color:${f.color}">${f.num}</div><div class="sm" style="margin-bottom:8px">${f.numLabel}</div>`;
+      h+=`<div class="fc-title">${f.title}</div><div class="fc-text">${f.text}</div>`;
+      if(f.cta)h+=`<button class="fc-cta" style="background:var(--g);color:#000" onclick="doCta(this)">${f.cta}</button>`;
+      h+=`</div>`;
+    }
+    if(i<items.length-1)h+=`<div class="fc-scroll-hint">↓ ${t('scrollHint')}</div>`;
+    h+=`<div class="fc-counter">${i+1}/${items.length}</div></div>`;
+    el.insertAdjacentHTML('beforeend',h);
+  });
+}
+function doCta(btn){
+  btn.textContent='✓';btn.style.background='var(--gb2)';btn.style.color='var(--g)';btn.disabled=true;
+  if(typeof confetti==='function')confetti({particleCount:30,spread:50,origin:{y:.6},colors:['#00e8b4','#a855f7','#3b82f6']});
+  addXP(15);
+}
+
+// Quests
+function bQuests(){
+  const el=document.getElementById('qL');el.innerHTML='';
+  (QUESTS[L]||QUESTS.en).forEach(q=>{const done=qD[q.id];el.insertAdjacentHTML('beforeend',`<div class="quest${done?' done':''}" id="${q.id}" onclick="doQ('${q.id}',${q.xp})"><div class="qch">${done?'✓':''}</div><div class="qi"><div class="qt">${q.t}</div><div class="qd">${q.d}</div></div><div class="qxp">${done?'✓':'+'+q.xp}</div></div>`)});
+}
+function doQ(id,xpG){
+  if(qD[id])return;qD[id]=true;playSound('quest');
+  const e=document.getElementById(id);e.classList.add('done');e.querySelector('.qch').textContent='✓';e.querySelector('.qxp').textContent='✓';
+  addXP(xpG);
+  if(typeof confetti==='function')confetti({particleCount:40,spread:60,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
+}
+function addXP(n){
+  xp=Math.min(xp+n,500);playSound('xp');document.getElementById('xpF').style.width=(xp/500*100)+'%';
+  document.getElementById('xpVl').textContent=xp+'/500 XP';
+  document.getElementById('xpN').textContent=(500-xp)+' XP '+t('toLevel3');
+  const pop=document.createElement('div');pop.className='xp-pop';pop.textContent='+'+n+' XP';pop.style.cssText='left:50%;top:40%;transform:translateX(-50%)';document.body.appendChild(pop);setTimeout(()=>pop.remove(),1100);
+  toast('+'+n+' XP');
+}
+
+function bEvo(){
+  const el=document.getElementById('evW');el.innerHTML='';const names=EVOS[L]||EVOS.en;const cur=1;
+  const evoModes=['calm','calm','worried','angry','celebrate'];
+  const gSVG=(c,i)=>`<span style="display:inline-block;width:24px;filter:drop-shadow(0 0 6px ${c})">${ghostSVG(24,evoModes[i]||'calm',c)}</span>`;
+  const cols=['var(--tx3)','var(--g)','#3b82f6','#a855f7','#ffb830'];
+  names.forEach((n,i)=>{if(i>0)el.insertAdjacentHTML('beforeend',`<div class="evl${i<=cur?' done':''}"></div>`);el.insertAdjacentHTML('beforeend',`<div class="evs ${i<cur?'done':i===cur?'act':''}"><div class="evg">${gSVG(cols[i],i)}</div><div class="evn">${n}</div></div>`)});
+}
+function bPath(){
+  const el=document.getElementById('phW');el.innerHTML='';
+  (PH[L]||PH.en).forEach(p=>{el.insertAdjacentHTML('beforeend',`<div class="pn ${p.s}"><div class="pnt">${p.n}</div><div class="pnd">${p.d}</div></div>`)});
+}
+
+// Friction
+let fI;
+function showFr(){
+  document.getElementById('fr').classList.add('on');const bo=document.getElementById('fBo');bo.disabled=true;bo.style.opacity='.3';
+  let s=5;document.getElementById('fTm').textContent=s;bo.textContent=s+(L==='es'?'s...':'s...');
+  const d=APPS[0][L]||APPS[0].en;
+  document.getElementById('fS').innerHTML=L==='es'?`Hoy le diste <b>${d.t}</b>. Sabe que <em>${d.cats[0].n.toLowerCase()}</em> te engancha. Cada scroll = <b>dopamina barata</b>.`:`You gave it <b>${d.t}</b> today. Knows <em>${d.cats[0].n.toLowerCase()}</em> hooks you. Every scroll = <b>cheap dopamine</b>.`;
+  clearInterval(fI);fI=setInterval(()=>{s--;document.getElementById('fTm').textContent=s;bo.textContent=s?s+(L==='es'?'s...':'s...'):(L==='es'?'Abrir igual':'Open anyway');if(!s){clearInterval(fI);bo.disabled=false;bo.style.opacity='1'}},1000);
+  const w=[t('inhale'),t('exhale')];let wi=0;
+  const bi=setInterval(()=>{if(!document.getElementById('fr').classList.contains('on')){clearInterval(bi);return}wi=1-wi;document.getElementById('fCl').textContent=w[wi]},2000);
+}
+function CF(g){
+  document.getElementById('fr').classList.remove('on');clearInterval(fI);
+  if(g){gc++;document.getElementById('gV').textContent=gc;playSound('ghost');bGoal();
+    const sc=Math.min(73+gc*3,100);document.getElementById('ghSc').textContent=sc;
+    document.getElementById('ghW').classList.add('hp');setTimeout(()=>document.getElementById('ghW').classList.remove('hp'),2000);
+    if(typeof confetti==='function')confetti({particleCount:60,spread:70,origin:{y:.5},colors:['#00e8b4','#00b4ff','#a855f7','#ffb830','#ff3860']});
+    spParts();addXP(20);if(gc>=3&&!qD.q1)doQ('q1',50);
+  }
+}
+
+// Intervention
+function showIntv(){
+  document.getElementById('intv').classList.add('on');
+  const es=L==='es';
+  document.getElementById('ivTime').textContent=es?'⏱ Llevás 47 minutos scrolleando':'⏱ You\'ve been scrolling for 47 minutes';
+  document.getElementById('ivMsg').textContent=es?'Hey, ¿seguís acá?':'Hey, still here?';
+  document.getElementById('ivSub').innerHTML=es?'Llevás <b>47 minutos</b> en TikTok. Tu cerebro recibió aprox. <em>94 inyecciones de dopamina barata</em>. ¿Es esto lo que querías hacer con tu tiempo?':'You\'ve been on TikTok for <b>47 minutes</b>. Your brain received approx. <em>94 cheap dopamine injections</em>. Is this what you wanted to do with your time?';
+  document.getElementById('ivScrollL').textContent=es?'scrolleaste — eso son 3 cuadras':'scrolled — that\'s 3 blocks';
+  document.getElementById('ivBack').textContent=es?'Salir de TikTok':'Leave TikTok';
+  document.getElementById('ivCont').textContent=es?'5 min más':'5 more min';
+}
+function closeIntv(left){
+  document.getElementById('intv').classList.remove('on');
+  if(left){gc++;document.getElementById('gV').textContent=gc;
+    if(typeof confetti==='function')confetti({particleCount:50,spread:60,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6']});
+    addXP(25);toast(t('ghostXP'));}
+}
+
+// Community bars
+// Badges
+const BADGES={es:[
+{i:'🛡',n:'Primera ghosteada',d:'Resististe por primera vez',done:true},
+{i:'🔥',n:'Racha 7',d:'7 días seguidos',done:true},
+{i:'🌙',n:'Guerrero nocturno',d:'Sin apps después de las 23',done:false},
+{i:'🧘',n:'Zen master',d:'10 min sin celular',done:true},
+{i:'💀',n:'TikTok killer',d:'7 días sin TikTok',done:false},
+{i:'🏆',n:'Feed completo',d:'Leíste todo el Ghost Feed',done:false},
+{i:'👻×3',n:'Ghost triple',d:'Ghosteá 3 apps en 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
+{i:'🎯',n:'Misión perfecta',d:'Completá todas las misiones',done:false},
+{i:'📵',n:'Modo avión',d:'2h sin abrir ninguna app',done:false},
+{i:'🧟',n:'Anti-zombie',d:'Resistí 5 alertas zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'💰',n:'Ahorrista',d:'Ahorrá $1000 en tiempo',done:false},
+{i:'⭐',n:'Ghost Libre',d:'Alcanzá nivel 5',done:false}
+],en:[
+{i:'🛡',n:'First ghost',d:'Resisted for the first time',done:true},
+{i:'🔥',n:'Streak 7',d:'7 days in a row',done:true},
+{i:'🌙',n:'Night warrior',d:'No apps after 11pm',done:false},
+{i:'🧘',n:'Zen master',d:'10 min phone-free',done:true},
+{i:'💀',n:'TikTok killer',d:'7 days without TikTok',done:false},
+{i:'🏆',n:'Feed complete',d:'Read the entire Ghost Feed',done:false},
+{i:'👻×3',n:'Triple ghost',d:'Ghost 3 apps in 1 hour',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
+{i:'🎯',n:'Perfect mission',d:'Complete all missions',done:false},
+{i:'📵',n:'Airplane mode',d:'2h without opening any app',done:false},
+{i:'🧟',n:'Anti-zombie',d:'Resist 5 zombie alerts',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'💰',n:'Saver',d:'Save $1000 in time',done:false},
+{i:'⭐',n:'Ghost Free',d:'Reach level 5',done:false}
+]};
+function bBadges(){
+  const el=document.getElementById('bdgList');if(!el)return;el.innerHTML='';
+  document.getElementById('bdgT').textContent=t('achievLabel');
+  document.getElementById('ldrT').textContent=t('rankLabel');
+  document.getElementById('ldrYou').textContent=t('youLabel');
+  (BADGES[L]||BADGES.en).forEach(b=>{const icon=b.svg&&b.gen?`<div style="width:18px;height:22px;margin:0 auto">${b.gen()}</div>`:`<div style="font-size:18px">${b.i}</div>`;el.insertAdjacentHTML('beforeend',`<div style="width:calc(33.3% - 4px);padding:8px 4px;border-radius:10px;background:${b.done?'var(--gb)':'var(--sf)'};border:1px solid ${b.done?'rgba(0,232,180,.12)':'var(--bd)'};text-align:center;opacity:${b.done?1:.4}">${icon}<div style="font-size:7px;font-weight:700;margin-top:2px;${b.done?'color:var(--g)':''}">${b.n}</div><div style="font-size:6px;color:var(--tx3);margin-top:1px">${b.d}</div></div>`)});
+}
+function showWrapped(){document.getElementById('wrap').classList.add('on');
+  const es=L==='es';
+  // Ghost reacts to results: good week (ghosteadas > 10) = celebrate, bad = worried
+  const ghosteadas=14; // simulated
+  const wasGoodWeek=ghosteadas>=10;
+  const wg=document.getElementById('wrapGhost');
+  if(wasGoodWeek){
+    wg.innerHTML=ghostSVG(72,'celebrate');
+    wg.style.filter='drop-shadow(0 0 20px rgba(0,232,180,.5))';
+  }else{
+    wg.innerHTML=ghostSVG(72,'worried');
+    wg.style.filter='drop-shadow(0 0 20px rgba(255,56,96,.4))';
+  }
+  document.getElementById('wkTitle').textContent=es?'Semana 51':'Week 51';
+  document.getElementById('wk1').textContent=es?'veces que ghosteaste':'times you ghosted';
+  document.getElementById('wk2').textContent=es?'scrolleaste con tu dedo':'scrolled with your finger';
+  document.getElementById('wk3').textContent=es?'de vida real recuperada':'of real life recovered';
+  document.getElementById('wk4').textContent=es?'en tiempo regalado a apps':'in time given to apps';
+  document.getElementById('wk5').textContent=es?'ganados esta semana':'earned this week';
+  document.getElementById('wk6').textContent=wasGoodWeek?(es?'🏆 Mejor día: Miércoles — 0 min en TikTok':'🏆 Best day: Wednesday — 0 min on TikTok'):(es?'😔 Tu ghost necesita más atención':'😔 Your ghost needs more attention');
+  document.getElementById('wkShare').textContent=es?'Compartir':'Share';
+  playSound('quest');
+}
+function closeWrap(){document.getElementById('wrap').classList.remove('on')}
+function closeZombie(){document.getElementById('zombie').classList.remove('on');addXP(30);toast(t('zombieXP'));if(typeof confetti==='function')confetti({particleCount:40,spread:60,origin:{y:.5},colors:['#00e8b4','#a855f7']})}
+function zombieGhostSVG(size){
+  return `<svg viewBox="0 0 60 72" style="width:${size}px;height:${Math.round(size*1.2)}px">
+<defs><linearGradient id="zG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8b9a2b"/><stop offset="100%" stop-color="#5a6b1a"/></linearGradient></defs>
+<path fill="url(#zG)" d="M30 4C15 4 3 16 3 31L3 58C3 62 7 62 9 58C11 54 15 54 17 58C19 62 23 62 25 58C27 54 31 54 31 58C31 54 35 54 37 58C39 62 43 62 43 58C45 54 49 54 51 58C53 62 57 62 57 58L57 31C57 16 45 4 30 4Z"/>
+<ellipse fill="var(--gEye)" cx="20" cy="26" rx="6.5" ry="7" style="animation:gBlink 5s ease-in-out infinite"/>
+<ellipse fill="var(--gEye)" cx="40" cy="26" rx="6.5" ry="7" style="animation:gBlink 5s ease-in-out infinite;animation-delay:1s"/>
+<circle fill="#ff3860" cx="21" cy="24" r="3" opacity=".8"/>
+<circle fill="#ff3860" cx="41" cy="24" r="3" opacity=".8"/>
+<circle fill="#ff3860" cx="21" cy="24" r="1.5" opacity=".3" style="animation:gBlush 2s ease-in-out infinite"/>
+<circle fill="#ff3860" cx="41" cy="24" r="1.5" opacity=".3" style="animation:gBlush 2s ease-in-out infinite"/>
+<path fill="none" stroke="var(--gEye)" stroke-width="2" d="M18 40H42" stroke-linecap="round"/>
+<line x1="22" y1="40" x2="22" y2="46" stroke="var(--gEye)" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="27" y1="40" x2="27" y2="47" stroke="var(--gEye)" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="33" y1="40" x2="33" y2="47" stroke="var(--gEye)" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="38" y1="40" x2="38" y2="46" stroke="var(--gEye)" stroke-width="1.5" stroke-linecap="round"/>
+<circle fill="rgba(100,120,30,.3)" cx="12" cy="34" r="5"/>
+<circle fill="rgba(100,120,30,.3)" cx="48" cy="34" r="5"/>
+</svg>`;
+}
+function showZombie(){
+  document.getElementById('zombieGhost').innerHTML=zombieGhostSVG(72);
+  document.getElementById('zT').textContent=t('zombieT');
+  document.getElementById('zS').innerHTML=t('zombieS');
+  document.getElementById('zBtn').textContent=t('zombieBtn');
+  document.getElementById('zombie').classList.add('on');
+}
+
+// Ranking system
+let rkTime=1,rkScope=0;
+const RK_DATA={
+  global:{
+    day:[{n:'@phantom_mx',xp:420,f:'🇲🇽'},{n:'@noscreen.sarah',xp:385,f:'🇺🇸'},{n:'@detox_samurai',xp:360,f:'🇯🇵'},{n:'@ghosthunter_ar',xp:340,f:'🇦🇷'},{n:'@zen.mode.on',xp:310,f:'🇧🇷'}],
+    week:[{n:'@ghosthunter_ar',xp:2340,f:'🇦🇷'},{n:'@no.scroll.mia',xp:1890,f:'🇨🇴'},{n:'@detox.master',xp:1650,f:'🇪🇸'},{n:'@phantom_mx',xp:1420,f:'🇲🇽'},{n:'@free.spirit.uk',xp:1380,f:'🇬🇧'}],
+    month:[{n:'@zen.mode.on',xp:8920,f:'🇧🇷'},{n:'@ghosthunter_ar',xp:7650,f:'🇦🇷'},{n:'@detox_samurai',xp:7200,f:'🇯🇵'},{n:'@noscreen.sarah',xp:6800,f:'🇺🇸'},{n:'@phantom_mx',xp:6540,f:'🇲🇽'}]
+  },
+  friends:{
+    day:[{n:'Mati',xp:180,f:'👤'},{n:'Sofi',xp:150,f:'👤'},{n:'Lucas',xp:120,f:'👤'}],
+    week:[{n:'Sofi',xp:890,f:'👤'},{n:'Mati',xp:720,f:'👤'},{n:'Lucas',xp:650,f:'👤'},{n:'Cami',xp:420,f:'👤'}],
+    month:[{n:'Mati',xp:3200,f:'👤'},{n:'Sofi',xp:2900,f:'👤'},{n:'Lucas',xp:2100,f:'👤'},{n:'Cami',xp:1800,f:'👤'}]
+  }
+};
+const RK_POS={global:{day:'#12',week:'#47',month:'#83'},friends:{day:'#2',week:'#3',month:'#2'}};
+const RK_TOTAL={global:'89,420',friends:'4'};
+function setRk(t){rkTime=t;bRanking()}
+function setRkScope(s){rkScope=s;bRanking()}
+function bRanking(){
+  const es=L==='es';
+  // Time tabs
+  const tBtns=document.querySelectorAll('#rkTime button');
+  tBtns.forEach((b,i)=>{b.style.background=i===rkTime?'var(--bg)':'transparent';b.style.color=i===rkTime?'var(--tx)':'var(--tx3)'});
+  document.getElementById('rkD').textContent=t('rkD');
+  document.getElementById('rkW').textContent=t('rkW');
+  document.getElementById('rkM').textContent=t('rkM');
+  // Scope tabs
+  const sBtns=document.querySelectorAll('#rkScope button');
+  sBtns[0].style.background=!rkScope?'var(--gb2)':'var(--sf)';sBtns[0].style.color=!rkScope?'var(--g)':'var(--tx3)';sBtns[0].style.borderColor=!rkScope?'rgba(0,232,180,.12)':'var(--bd)';
+  sBtns[1].style.background=rkScope?'var(--gb2)':'var(--sf)';sBtns[1].style.color=rkScope?'var(--g)':'var(--tx3)';sBtns[1].style.borderColor=rkScope?'rgba(0,232,180,.12)':'var(--bd)';
+  document.getElementById('rkGl').innerHTML=(!rkScope?'🌍 ':'🌍 ')+(es?'Global':'Global');
+  document.getElementById('rkFr').innerHTML=(rkScope?'👥 ':'👥 ')+(es?'Amigos':'Friends');
+  // Data
+  const scope=rkScope?'friends':'global';
+  const period=['day','week','month'][rkTime];
+  const data=RK_DATA[scope][period];
+  const medals=['🥇','🥈','🥉','4','5'];
+  const el=document.getElementById('rkList');el.innerHTML='';
+  data.forEach((r,i)=>{
+    el.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;${i<data.length-1?'border-bottom:1px solid var(--bd)':''}"><span style="font-size:${i<3?'12':'9'}px;font-weight:900;color:${i<3?'var(--a)':'var(--tx3)'};min-width:20px;text-align:center">${medals[i]||i+1}</span><span style="font-size:11px;min-width:16px">${r.f}</span><span style="font-size:10px;font-weight:700;flex:1">${r.n}</span><span style="font-size:9px;font-weight:800;color:var(--g)">${r.xp>=1000?(r.xp/1000).toFixed(1)+'K':r.xp} XP</span></div>`);
+  });
+  document.getElementById('rkPos').textContent=RK_POS[scope][period];
+  document.getElementById('rkInfo').textContent=(rkScope?RK_TOTAL.friends:RK_TOTAL.global)+' '+(es?'ghosters compitiendo':'ghosters competing');
+  document.getElementById('ldrYou').textContent=t('ldrYou');
+  document.getElementById('rkYouG').innerHTML=ghostSVG(20,'happy');
+}
+
+// Notifications
+const NOTIFS={es:[
+{t:'¡1 hora sin TikTok!',s:'Tu cerebro se está recuperando. Seguí así.',mood:'celebrate'},
+{t:'Tu ghost te extraña',s:'Hace rato que no abrís GHOST. ¿Cómo va tu día?',mood:'calm'},
+{t:'Alerta de scroll',s:'Llevás 23 minutos en Instagram. ¿Querés parar?',mood:'worried'},
+{t:'¡Racha de 7 días!',s:'Estás on fire. No la rompas ahora.',mood:'celebrate'},
+{t:'Misión disponible',s:'Tenés una nueva misión: 15 min sin celular',mood:'happy'},
+{t:'Modo zombie detectado',s:'Tu dedo está scrolleando solo. ¿Estás ahí?',mood:'zombie'},
+{t:'Subiste al #42 global',s:'5 posiciones arriba. ¡Seguí ghosteando!',mood:'celebrate'},
+{t:'Modo noche activado',s:'Apps bloqueadas hasta las 7:00. Dormí bien.',mood:'calm'}
+],en:[
+{t:'1 hour without TikTok!',s:'Your brain is recovering. Keep going.',mood:'celebrate'},
+{t:'Your ghost misses you',s:'You haven\'t opened GHOST in a while. How\'s your day?',mood:'calm'},
+{t:'Scroll alert',s:'You\'ve been on Instagram for 23 minutes. Want to stop?',mood:'worried'},
+{t:'7-day streak!',s:'You\'re on fire. Don\'t break it now.',mood:'celebrate'},
+{t:'Mission available',s:'New mission: 15 min phone-free',mood:'happy'},
+{t:'Zombie mode detected',s:'Your finger is scrolling on its own. Are you there?',mood:'zombie'},
+{t:'You\'re now #42 globally',s:'5 positions up. Keep ghosting!',mood:'celebrate'},
+{t:'Night mode activated',s:'Apps blocked until 7:00 AM. Sleep well.',mood:'calm'}
+],fr:[
+{t:'1 heure sans TikTok!',s:'Ton cerveau récupère. Continue!',mood:'celebrate'},
+{t:'Ton ghost te manque',s:'Ça fait un moment. Comment va ta journée?',mood:'calm'},
+{t:'Alerte scroll',s:'23 minutes sur Instagram. Tu veux arrêter?',mood:'worried'},
+{t:'Série de 7 jours!',s:'T\'es en feu. Lâche pas!',mood:'celebrate'},
+{t:'Mission disponible',s:'Nouvelle mission: 15 min sans téléphone',mood:'happy'},
+{t:'Mode zombie détecté',s:'Ton doigt scrolle tout seul. T\'es là?',mood:'zombie'},
+{t:'Tu montes au #42 mondial',s:'5 places en plus. Continue à ghoster!',mood:'celebrate'},
+{t:'Mode nuit activé',s:'Apps bloquées jusqu\'à 7h. Bonne nuit.',mood:'calm'}
+],pt:[
+{t:'1 hora sem TikTok!',s:'Seu cérebro está se recuperando. Continue!',mood:'celebrate'},
+{t:'Seu ghost sente falta',s:'Faz tempo que não abre o GHOST. Como está seu dia?',mood:'calm'},
+{t:'Alerta de scroll',s:'23 minutos no Instagram. Quer parar?',mood:'worried'},
+{t:'Sequência de 7 dias!',s:'Você está on fire. Não quebre agora!',mood:'celebrate'},
+{t:'Missão disponível',s:'Nova missão: 15 min sem celular',mood:'happy'},
+{t:'Modo zumbi detectado',s:'Seu dedo está scrollando sozinho. Você está aí?',mood:'zombie'},
+{t:'Subiu para #42 global',s:'5 posições acima. Continue ghosteando!',mood:'celebrate'},
+{t:'Modo noturno ativado',s:'Apps bloqueados até 7h. Durma bem.',mood:'calm'}
+],ar:[
+{t:'ساعة بدون تيك توك!',s:'دماغك يتعافى. استمر!',mood:'celebrate'},
+{t:'شبحك يفتقدك',s:'لم تفتح GHOST منذ فترة. كيف يومك؟',mood:'calm'},
+{t:'تنبيه تصفح',s:'23 دقيقة على إنستغرام. تريد التوقف؟',mood:'worried'},
+{t:'سلسلة 7 أيام!',s:'أنت مشتعل. لا تقطعها!',mood:'celebrate'},
+{t:'مهمة متاحة',s:'مهمة جديدة: 15 دقيقة بدون هاتف',mood:'happy'},
+{t:'وضع الزومبي!',s:'إصبعك يتصفح وحده. هل أنت هنا؟',mood:'zombie'},
+{t:'صعدت للمركز #42',s:'5 مراكز للأعلى. استمر!',mood:'celebrate'},
+{t:'الوضع الليلي مفعّل',s:'التطبيقات محظورة حتى 7 صباحاً. نم جيداً.',mood:'calm'}
+]};
+let notifIdx=0;
+function demoNotif(){
+  const nl=NOTIFS[L]||NOTIFS.en;const n=nl[notifIdx%nl.length];
+  notifIdx++;
+  const el=document.getElementById('notif');
+  const mood=n.mood||'happy';
+  if(mood==='zombie'){
+    document.getElementById('notifIcon').innerHTML=zombieGhostSVG(24);
+  }else{
+    const moodColor=mood==='angry'?'#ff3860':mood==='worried'?'#ffb830':mood==='celebrate'?'var(--g)':null;
+    document.getElementById('notifIcon').innerHTML=ghostSVG(24,mood,moodColor);
+  }
+  document.getElementById('notifTitle').textContent=n.t;
+  document.getElementById('notifText').textContent=n.s;
+  document.getElementById('notifTime').textContent={es:'ahora',en:'now',fr:'maintenant',pt:'agora',ar:'الآن'}[L]||'now';
+  el.classList.add('on');
+  playSound('click');
+  setTimeout(()=>el.classList.remove('on'),4000);
+}
+function closeNotif(){document.getElementById('notif').classList.remove('on')}
+// Auto-show notification 8s after entering app
+setTimeout(()=>demoNotif(),8000);
+
+// === Focus Mode (Pomodoro) ===
+let focusDur=25,focusOn=false,focusInt=null,focusLeft=0;
+function setFocusDur(m){focusDur=m;document.getElementById('focusTime').textContent=m+':00';document.querySelectorAll('#focusBtn').forEach(b=>b.closest('.c').querySelectorAll('button[onclick*="setFocusDur"]').forEach((b2,i)=>{b2.style.background=parseInt(b2.textContent)===m?'var(--gb)':'transparent';b2.style.color=parseInt(b2.textContent)===m?'var(--g)':'var(--tx2)';b2.style.borderColor=parseInt(b2.textContent)===m?'rgba(0,232,180,.2)':'var(--bd)';b2.style.fontWeight=parseInt(b2.textContent)===m?700:400}))}
+function startFocus(){
+  if(focusOn)return;focusOn=true;focusLeft=focusDur*60;playSound('quest');
+  const ring=document.getElementById('focusRing');const total=focusDur*60;
+  document.getElementById('focusBtn').textContent=t('focusing');
+  document.getElementById('focusBtn').style.opacity='.5';
+  focusInt=setInterval(()=>{
+    focusLeft--;if(focusLeft<=0){clearInterval(focusInt);focusOn=false;
+      document.getElementById('focusTime').textContent={es:'¡LISTO!',en:'DONE!',fr:'FINI!',pt:'PRONTO!',ar:'انتهى!'}[L]||'DONE!';
+      ring.style.strokeDashoffset='0';addXP(40);playSound('quest');
+      toast(t('focusDone'));
+      if(typeof confetti==='function')confetti({particleCount:60,spread:60,origin:{y:.5},colors:['#00e8b4','#a855f7']});
+      setTimeout(()=>{document.getElementById('focusTime').textContent=focusDur+':00';ring.style.strokeDashoffset='97.4';document.getElementById('focusBtn').textContent={es:'Iniciar Focus',en:'Start Focus',fr:'Démarrer Focus',pt:'Iniciar Focus',ar:'ابدأ التركيز'}[L]||'Start Focus';document.getElementById('focusBtn').style.opacity='1'},3000);
+      return;}
+    const m=Math.floor(focusLeft/60),s=focusLeft%60;
+    document.getElementById('focusTime').textContent=m+':'+(s<10?'0':'')+s;
+    ring.style.strokeDashoffset=(focusLeft/total*97.4).toFixed(1);
+  },1000);
+}
+function stopFocus(){if(!focusOn)return;clearInterval(focusInt);focusOn=false;document.getElementById('focusTime').textContent=focusDur+':00';document.getElementById('focusRing').style.strokeDashoffset='97.4';document.getElementById('focusBtn').textContent={es:'Iniciar Focus',en:'Start Focus',fr:'Démarrer Focus',pt:'Iniciar Focus',ar:'ابدأ التركيز'}[L]||'Start Focus';document.getElementById('focusBtn').style.opacity='1'}
+
+// === Ghost Maps (Heatmap) ===
+const HM_DATA=[[1,2,1,0,1,0,0],[2,3,2,1,2,1,1],[1,1,1,1,1,1,0],[0,1,0,1,1,2,1],[2,3,3,2,3,2,2],[1,2,2,2,2,3,3],[3,3,3,3,3,2,2],[4,4,3,3,4,3,2],[5,5,4,4,5,3,3],[3,3,2,2,3,2,1]];
+const HM_HOURS=['6','8','10','12','14','16','18','20','22','0'];
+const HM_APPS_DATA={es:[
+{apps:'Instagram 8m, WhatsApp 5m',total:'13m'},{apps:'TikTok 18m, IG 12m, YT 5m',total:'35m'},
+{apps:'WhatsApp 6m, Mail 4m',total:'10m'},{apps:'YT 3m, WhatsApp 2m',total:'5m'},
+{apps:'TikTok 22m, IG 15m, Snap 8m',total:'45m'},{apps:'IG 10m, TikTok 8m, Reddit 6m',total:'24m'},
+{apps:'TikTok 25m, IG 18m, YT 10m',total:'53m'},{apps:'TikTok 30m, IG 20m, Snap 12m',total:'1h 02m'},
+{apps:'TikTok 42m, IG 25m, YT 15m, Reddit 10m',total:'1h 32m'},{apps:'TikTok 20m, IG 10m',total:'30m'}
+],en:[
+{apps:'Instagram 8m, WhatsApp 5m',total:'13m'},{apps:'TikTok 18m, IG 12m, YT 5m',total:'35m'},
+{apps:'WhatsApp 6m, Mail 4m',total:'10m'},{apps:'YT 3m, WhatsApp 2m',total:'5m'},
+{apps:'TikTok 22m, IG 15m, Snap 8m',total:'45m'},{apps:'IG 10m, TikTok 8m, Reddit 6m',total:'24m'},
+{apps:'TikTok 25m, IG 18m, YT 10m',total:'53m'},{apps:'TikTok 30m, IG 20m, Snap 12m',total:'1h 02m'},
+{apps:'TikTok 42m, IG 25m, YT 15m, Reddit 10m',total:'1h 32m'},{apps:'TikTok 20m, IG 10m',total:'30m'}
+]};
+function hmTap(hi,di){
+  const tip=document.getElementById('hmTooltip');
+  const daysL=T.wkDays[L]||T.wkDays.en;
+  const appsData=(HM_APPS_DATA[L]||HM_APPS_DATA.en)[hi];
+  const v=HM_DATA[hi][di];
+  const level=v<=1?(L==='es'?'Bajo':L==='fr'?'Faible':L==='pt'?'Baixo':L==='ar'?'منخفض':'Low'):v<=3?(L==='es'?'Medio':L==='fr'?'Moyen':L==='pt'?'Médio':L==='ar'?'متوسط':'Medium'):(L==='es'?'Alto':L==='fr'?'Élevé':L==='pt'?'Alto':L==='ar'?'مرتفع':'High');
+  const levelC=v<=1?'var(--g)':v<=3?'var(--a)':'var(--r)';
+  document.getElementById('hmTipTitle').innerHTML=`<span style="color:${levelC}">${daysL[di]} ${HM_HOURS[hi]}h</span> — ${appsData.total} <span style="color:${levelC}">(${level})</span>`;
+  document.getElementById('hmTipApps').textContent=appsData.apps;
+  tip.style.display='block';
+  playSound('click');
+  // Highlight tapped cell
+  document.querySelectorAll('.hm-cell').forEach(c=>c.style.outline='none');
+  const cells=document.querySelectorAll('.hm-cell');
+  const idx=hi*7+di;
+  if(cells[idx])cells[idx].style.outline='2px solid var(--tx)';
+}
+function bHeatmap(){
+  const el=document.getElementById('heatmap');if(!el)return;el.innerHTML='';
+  const daysL=T.wkDays[L]||T.wkDays.en;
+  document.getElementById('hmTooltip').style.display='none';
+  el.insertAdjacentHTML('beforeend','<div></div>');
+  daysL.forEach(d=>{el.insertAdjacentHTML('beforeend',`<div style="text-align:center;color:var(--tx3);font-weight:700">${d}</div>`)});
+  HM_HOURS.forEach((h,hi)=>{
+    el.insertAdjacentHTML('beforeend',`<div style="color:var(--tx3);text-align:right;padding-right:3px">${h}h</div>`);
+    HM_DATA[hi].forEach((v,di)=>{
+      const c=v<=1?'rgba(0,232,180,.12)':v<=2?'rgba(0,232,180,.35)':v<=3?'rgba(255,184,48,.4)':v<=4?'rgba(255,56,96,.5)':'rgba(255,56,96,.8)';
+      el.insertAdjacentHTML('beforeend',`<div class="hm-cell" style="aspect-ratio:1;border-radius:3px;background:${c};cursor:pointer;transition:outline .15s" onclick="hmTap(${hi},${di})"></div>`);
+    });
+  });
+}
+
+// === Build new features ===
+function bNewFeatures(){
+  // Reto ghosts
+  document.getElementById('retoG1').innerHTML=ghostSVG(20,'happy');
+  document.getElementById('retoG2').innerHTML=ghostSVG(20,'angry','#a855f7');
+  // Daily ghost
+  document.getElementById('dailyGhost').innerHTML=ghostSVG(24,'calm');
+  // Heatmap
+  bHeatmap();
+  // Translations
+  const ft={
+    focusT:{es:'Modo Focus',en:'Focus mode',fr:'Mode focus',pt:'Modo foco',ar:'وضع التركيز'},
+    focusDesc:{es:'Apps bloqueadas mientras te concentrás',en:'Apps blocked while you focus',fr:'Apps bloquées pendant ta concentration',pt:'Apps bloqueados enquanto você foca',ar:'التطبيقات محظورة أثناء تركيزك'},
+    focusBtn:{es:'Iniciar Focus',en:'Start Focus',fr:'Démarrer Focus',pt:'Iniciar Focus',ar:'ابدأ التركيز'},
+    focusStop:{es:'Parar',en:'Stop',fr:'Arrêter',pt:'Parar',ar:'توقف'},
+    retosT:{es:'Retos entre amigos',en:'Friend challenges',fr:'Défis entre amis',pt:'Desafios entre amigos',ar:'تحديات بين الأصدقاء'},
+    retoTitle:{es:'¿Quién ghostea más en 24h?',en:'Who ghosts more in 24h?',fr:'Qui ghost le plus en 24h?',pt:'Quem ghosteia mais em 24h?',ar:'من يحظر أكثر في 24 ساعة؟'},
+    retoDesc:{es:'Desafiá a un amigo. El ganador se lleva 100 XP del perdedor.',en:'Challenge a friend. Winner takes 100 XP from the loser.',fr:'Défie un ami. Le gagnant prend 100 XP au perdant.',pt:'Desafie um amigo. O vencedor leva 100 XP do perdedor.',ar:'تحدَّ صديقاً. الفائز يأخذ 100 XP من الخاسر.'},
+    retoYouL:{es:'Vos',en:'You',fr:'Toi',pt:'Você',ar:'أنت'},
+    retoBtn:{es:'Retar a un amigo',en:'Challenge a friend',fr:'Défier un ami',pt:'Desafiar um amigo',ar:'تحدَّ صديقاً'},
+    retoTime:{es:'⏱ 14:32:00 restantes',en:'⏱ 14:32:00 remaining',fr:'⏱ 14:32:00 restantes',pt:'⏱ 14:32:00 restantes',ar:'⏱ 14:32:00 متبقية'},
+    ghostMapT:{es:'Ghost Maps',en:'Ghost Maps',fr:'Ghost Maps',pt:'Ghost Maps',ar:'خرائط Ghost'},
+    ghostMapSub:{es:'MAPA DE CALOR — CUÁNDO USÁS MÁS EL CELU',en:'HEAT MAP — WHEN YOU USE YOUR PHONE MOST',fr:'CARTE DE CHALEUR — QUAND TU UTILISES LE PLUS',pt:'MAPA DE CALOR — QUANDO VOCÊ USA MAIS O CELULAR',ar:'خريطة حرارية — متى تستخدم هاتفك أكثر'},
+    hmLow:{es:'Poco',en:'Low',fr:'Peu',pt:'Pouco',ar:'قليل'},hmMed:{es:'Medio',en:'Medium',fr:'Moyen',pt:'Médio',ar:'متوسط'},hmHigh:{es:'Mucho',en:'High',fr:'Beaucoup',pt:'Muito',ar:'كثير'},
+    hmWarn:{es:'⚠️ Punto crítico: Lunes a Viernes 22-24h — tu cerebro entra en modo zombie',en:'⚠️ Critical point: Mon-Fri 10-12PM — your brain enters zombie mode',fr:'⚠️ Point critique: Lun-Ven 22-24h — ton cerveau entre en mode zombie',pt:'⚠️ Ponto crítico: Seg-Sex 22-24h — seu cérebro entra em modo zumbi',ar:'⚠️ نقطة حرجة: الاثنين-الجمعة 22-24 — دماغك يدخل وضع الزومبي'},
+    wearT:{es:'Wearable',en:'Wearable',fr:'Montre connectée',pt:'Wearable',ar:'الساعة الذكية'},
+    wearDesc:{es:'Tu Ghost en tu muñeca. Vibra cuando entrás en modo zombie.',en:'Your Ghost on your wrist. Vibrates when you enter zombie mode.',fr:'Ton Ghost à ton poignet. Vibre quand tu entres en mode zombie.',pt:'Seu Ghost no pulso. Vibra quando você entra em modo zumbi.',ar:'Ghost على معصمك. يهتز عند دخولك وضع الزومبي.'},
+    wearCompat:{es:'Compatible con Wear OS y Apple Watch',en:'Compatible with Wear OS and Apple Watch',fr:'Compatible Wear OS et Apple Watch',pt:'Compatível com Wear OS e Apple Watch',ar:'متوافق مع Wear OS و Apple Watch'},
+    dailyPushT:{es:'Resumen diario',en:'Daily summary',fr:'Résumé quotidien',pt:'Resumo diário',ar:'ملخص يومي'},
+    dailyTitle:{es:'Resumen del día',en:'Daily summary',fr:'Résumé du jour',pt:'Resumo do dia',ar:'ملخص اليوم'},
+    dailySub:{es:'Todos los días a las 22:00',en:'Every day at 10:00 PM',fr:'Tous les jours à 22h',pt:'Todos os dias às 22h',ar:'كل يوم الساعة 22:00'}
+  };
+  Object.keys(ft).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=ft[k][L]||ft[k].en});
+  // Daily message
+  const msgs={es:'"Hoy usaste el celu 3h 12m (27 min menos que ayer 📉). Ghosteaste 8 veces y tu racha sigue en 7 días. Tu punto débil fue IG entre las 14-16h. ¡Buenas noches! 🌙"',en:'"Today you used your phone 3h 12m (27 min less than yesterday 📉). You ghosted 8 times and your streak is at 7 days. Weak spot: IG between 2-4 PM. Good night! 🌙"',fr:'"Aujourd\'hui tu as utilisé ton tel 3h 12m (27 min de moins qu\'hier 📉). Tu as ghosté 8 fois et ta série est à 7 jours. Point faible: IG entre 14-16h. Bonne nuit! 🌙"',pt:'"Hoje você usou o celular 3h 12m (27 min a menos que ontem 📉). Ghosteou 8 vezes e sua sequência está em 7 dias. Ponto fraco: IG entre 14-16h. Boa noite! 🌙"',ar:'"اليوم استخدمت هاتفك 3 ساعات 12 دقيقة (27 دقيقة أقل من أمس 📉). عملت ghosting 8 مرات وسلسلتك في 7 أيام. نقطة ضعف: IG بين 14-16. تصبح على خير! 🌙"'};
+  document.getElementById('dailyMsg').textContent=msgs[L]||msgs.en;
+}
+
+// Family Mode
+const FAM_MEMBERS={es:[
+{name:'Vos',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
+{name:'Mamá',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
+{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
+{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
+],en:[
+{name:'You',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
+{name:'Mom',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
+{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
+{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
+]};
+function showFam(){
+  document.getElementById('fam').classList.add('on');
+  const es=L==='es';
+  document.getElementById('famTitle').textContent=es?'Modo Familia':'Family Mode';
+  document.getElementById('famSub').textContent=t('famSub');
+  document.getElementById('famAdd').textContent=es?'+ Invitar familiar':'+ Invite family member';
+  const el=document.getElementById('famList');el.innerHTML='';
+  (FAM_MEMBERS[L]||FAM_MEMBERS.en).forEach(m=>{
+    const statusTxt=es?`${m.screen} pantalla · ${m.ghosted} ghosteos`:`${m.screen} screen · ${m.ghosted} ghosts`;
+    const alertTxt=m.pct>60?(es?'⚠ Uso excesivo':'⚠ Excessive use'):m.pct>40?(es?'⚡ Moderado':'⚡ Moderate'):(es?'✅ Bajo control':'✅ Under control');
+    el.insertAdjacentHTML('beforeend',`<div class="fam-member">
+      <div class="fam-avatar" style="background:${m.pct>60?'var(--rb)':m.pct>40?'rgba(255,184,48,.1)':'var(--gb)'}">${m.admin?ghostSVG(32,'happy'):m.emoji}</div>
+      <div class="fam-info">
+        <div class="fam-name">${m.name}${m.admin?'<span style="font-size:7px;color:var(--v);margin-left:4px">ADMIN</span>':''}</div>
+        <div class="fam-stat">${statusTxt}</div>
+        <div style="font-size:7px;font-weight:700;color:${m.color};margin-top:2px">${alertTxt}</div>
+        <div class="fam-bar"><div class="fam-bar-f" style="width:${m.pct}%;background:${m.color}"></div></div>
+      </div>
+    </div>`);
+  });
+  playSound('click');
+}
+function closeFam(){document.getElementById('fam').classList.remove('on')}
+
+// Nuclear Mode
+const NUKE_STEPS={es:[
+{n:'1',t:'Desactivando notificaciones...'},
+{n:'2',t:'Removiendo de pantalla de inicio...'},
+{n:'3',t:'Cerrando sesión...'},
+{n:'4',t:'Desinstalando app...'},
+{n:'5',t:'Bloqueando sitio web...'},
+{n:'🔒',t:'Activando vigilancia anti-reinstalación 30 días'}
+],en:[
+{n:'1',t:'Disabling notifications...'},
+{n:'2',t:'Removing from home screen...'},
+{n:'3',t:'Logging out...'},
+{n:'4',t:'Uninstalling app...'},
+{n:'5',t:'Blocking website...'},
+{n:'🔒',t:'Activating anti-reinstall watch for 30 days'}
+]};
+function showNuke(){
+  document.getElementById('nuke').classList.add('on');
+  document.getElementById('nukeGhost').innerHTML=`<svg viewBox="0 0 60 72" style="width:72px;height:86px">
+<defs><linearGradient id="nkG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff3860"/><stop offset="100%" stop-color="#ff1040"/></linearGradient></defs>
+<path fill="url(#nkG)" d="M30 4C15 4 3 16 3 31L3 58C3 62 7 62 9 58C11 54 15 54 17 58C19 62 23 62 25 58C27 54 31 54 31 58C31 54 35 54 37 58C39 62 43 62 43 58C45 54 49 54 51 58C53 62 57 62 57 58L57 31C57 16 45 4 30 4Z"/>
+<ellipse fill="var(--gEye)" cx="20" cy="24" rx="6" style="animation:gBlink 2s ease-in-out infinite"/>
+<ellipse fill="var(--gEye)" cx="40" cy="24" rx="6" style="animation:gBlink 2s ease-in-out infinite;animation-delay:.1s"/>
+<g style="animation:gLook 3s ease-in-out infinite"><circle fill="#fff" cx="22" cy="22" r="2.8" opacity=".9"/><circle fill="#fff" cx="42" cy="22" r="2.8" opacity=".9"/></g>
+<path fill="none" stroke="var(--gEye)" stroke-width=".8" d="M14 17Q19 14 25 17" opacity=".5" style="transform:rotate(12deg);transform-origin:center"/>
+<path fill="none" stroke="var(--gEye)" stroke-width=".8" d="M35 17Q41 14 46 17" opacity=".5" style="transform:rotate(-12deg);transform-origin:center"/>
+<path fill="var(--gEye)" d="M24 36Q30 42 36 36Q30 39 24 36Z" style="animation:gWorry 3s ease-in-out infinite"/>
+<g transform="translate(30,47)">
+<circle r="3" fill="#ffb830"/>
+<circle r="6.5" cx="0" cy="-7" fill="#ffb830" opacity=".9"/>
+<circle r="6.5" cx="6" cy="3.5" fill="#ffb830" opacity=".9"/>
+<circle r="6.5" cx="-6" cy="3.5" fill="#ffb830" opacity=".9"/>
+<circle r="5" fill="url(#nkG)"/>
+<circle r="5" cx="0" cy="-10" fill="url(#nkG)"/>
+<circle r="5" cx="8.7" cy="5" fill="url(#nkG)"/>
+<circle r="5" cx="-8.7" cy="5" fill="url(#nkG)"/>
+<circle r="2.5" fill="#ffb830"/>
+</g>
+</svg>`;
+  document.getElementById('nukeGhost').style.filter='drop-shadow(0 0 30px rgba(255,56,96,.5))';
+  document.getElementById('nukeGhost').style.animation='gAlert 1.5s ease-in-out infinite';
+  document.getElementById('nukeSteps').style.display='';
+  document.getElementById('nukeTitle').style.color='';
+  document.getElementById('nukeTitle').textContent=t('nukeTitle');
+  document.getElementById('nukeSub').textContent=t('nukeSub');
+  document.getElementById('nukeBtn').textContent=t('nukeBtn');
+  document.getElementById('nukeBtn').style.display='';
+  document.getElementById('nukeCancel').style.display='';
+  document.getElementById('nukeCancel').textContent=t('nukeCancel');
+  document.getElementById('nukeCount').style.display='none';
+  const el=document.getElementById('nukeSteps');el.innerHTML='';
+  (NUKE_STEPS[L]||NUKE_STEPS.en).forEach(s=>{el.insertAdjacentHTML('beforeend',`<div class="nuke-step"><div class="nuke-step-n">${s.n}</div><div class="nuke-step-t">${s.t}</div></div>`)});
+  playSound('click');
+}
+function confirmNuke(){
+  playSound('quest');
+  document.getElementById('nukeBtn').style.display='none';
+  document.getElementById('nukeCancel').style.display='none';
+  document.getElementById('nukeSub').textContent={es:'Ghost está ejecutando el protocolo...',en:'Ghost is executing the protocol...',fr:'Ghost exécute le protocole...',pt:'Ghost está executando o protocolo...',ar:'Ghost ينفذ البروتوكول...'}[L]||'Ghost is executing the protocol...';
+  document.getElementById('nukeTitle').textContent=t('nukeExec');
+  document.getElementById('nukeTitle').style.color='var(--a)';
+  // Animate steps completing one by one
+  const steps=document.querySelectorAll('.nuke-step');
+  let si=0;
+  const stepInterval=setInterval(()=>{
+    if(si>=steps.length){
+      clearInterval(stepInterval);
+      // All done — celebrate
+      setTimeout(()=>{
+        document.getElementById('nukeSteps').style.display='none';
+        document.getElementById('nukeCount').style.display='';
+        document.getElementById('nukeTitle').textContent=t('nukePact');
+        document.getElementById('nukeTitle').style.color='var(--g)';
+        document.getElementById('nukeSub').textContent=t('nukeDone');
+        document.getElementById('nukeGhost').innerHTML=`<div style="position:relative;display:inline-block"><div style="position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(0,232,180,.25),transparent 70%);animation:gP 3s ease-in-out infinite"></div>${ghostSVG(72,'celebrate')}<div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;color:var(--g);letter-spacing:2px;white-space:nowrap">✊ ${t('nukePact')}</div></div>`;
+        document.getElementById('nukeGhost').style.filter='drop-shadow(0 0 40px rgba(0,232,180,.6))';
+        document.getElementById('nukeGhost').style.animation='gCeleb 2s ease-in-out infinite';
+        if(typeof confetti==='function')confetti({particleCount:80,spread:70,origin:{y:.4},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
+        addXP(50);
+        let d=30;const el=document.getElementById('nukeCount');el.style.color='var(--g)';
+        const ci=setInterval(()=>{d--;el.textContent=d;if(d<=0){clearInterval(ci);el.textContent={es:'¡LIBRE!',en:'FREE!',fr:'LIBRE !',pt:'LIVRE!',ar:'حر!'}[L]||'FREE!';if(typeof confetti==='function')confetti({particleCount:100,spread:80,origin:{y:.4},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});setTimeout(()=>{closeNuke();toast({es:'🚀 Pacto Nuclear activado — 30 días',en:'🚀 Nuclear Pact activated — 30 days',fr:'🚀 Pacte Nucléaire activé — 30 jours',pt:'🚀 Pacto Nuclear ativado — 30 dias',ar:'🚀 تم تفعيل الميثاق النووي — 30 يوماً'}[L]||'🚀 Nuclear Pact activated')},2000)}},80);
+      },600);
+      return;
+    }
+    const step=steps[si];
+    step.querySelector('.nuke-step-n').style.background='var(--gb)';
+    step.querySelector('.nuke-step-n').style.color='var(--g)';
+    step.querySelector('.nuke-step-n').textContent='✓';
+    step.querySelector('.nuke-step-t').style.color='var(--g)';
+    step.querySelector('.nuke-step-t').style.textDecoration='line-through';
+    playSound('click');
+    si++;
+  },700);
+}
+function closeNuke(){document.getElementById('nuke').classList.remove('on');document.getElementById('nukeTitle').style.color=''}
+
+// Ghost Coach IA (simulated - real version uses Claude Haiku API)
+const COACH_CHIPS={es:['Hola 👋','¿Cómo voy hoy?','Dame un consejo','¿Por qué me engancha TikTok?'],en:['Hello 👋','How am I doing today?','Give me advice','Why does TikTok hook me?'],fr:['Salut 👋','Comment je vais aujourd\'hui?','Donne-moi un conseil','Pourquoi TikTok m\'accroche?'],pt:['Olá 👋','Como estou hoje?','Me dá um conselho','Por que TikTok me vicia?'],ar:['مرحبا 👋','كيف حالي اليوم؟','أعطني نصيحة','لماذا تيك توك يسيطر عليّ؟']};
+const COACH_RESPONSES={es:{
+'hola':'Eyyy qué onda! 👻 Qué bueno verte por acá. ¿Cómo venís hoy con las apps? Contame!',
+'buenas':'Buenaaas! 👻 Acá tu ghost de siempre, cuidándote. ¿Cómo va el día?',
+'¿cómo estás?':'Acá andamos, siempre atento! 💪 Más importante: ¿cómo estás VOS? Hoy llevas 3h 47m de pantalla, 23 min menos que ayer. ¡Vas mejorando!',
+'¿cómo voy hoy?':'Mirá, hoy llevas 3h 47m — 23 minutos menos que ayer! 📉 Vas bien amigo. Eso sí, entre las 14-16h Instagram te comió 45 min seguidos. ¿Ponemos un ghosteo automático a esa hora?',
+'¿cuál es mi app más débil?':'Uf, TikTok sin dudas 🎵 Le diste 1h 23m hoy, comedia al 38%. El algoritmo te tiene fichado — cada 3 videos malos te da uno bueno. Literal tragamonedas. Pero bueno, ¡para eso estoy yo! 💪',
+'dame un consejo':'Dale! Tu mejor día fue el miércoles: 0 min en TikTok. ¿Qué hiciste distinto? 🧠 La clave no es "dejar TikTok" sino llenarte de algo que te cope más. ¿Qué te gusta hacer cuando no estás en el celu?',
+'¿por qué me engancha tiktok?':'Te lo explico como amigo: TikTok usa 3 trucos de casino. 1) Nunca sabés qué viene (tragamonedas). 2) Videos cortos = dopamina antes de aburrirte. 3) Sabe cuándo estás bajón y te da justo lo que necesitás para quedarte. Es ingeniería de adicción pura 🧪 Pero ahora que lo sabés, tenés ventaja!',
+'gracias':'Para eso estamos! Somos equipo 👻🤝 Cualquier cosa acá me tenés.',
+'default':'Buena pregunta! 🤔 Mirá, hoy llevas 7 días de racha y ghosteaste '+gc+' veces. Vas como piña! 💚 Tip de amigo: reemplazá 15 min de scroll por algo que te cope. Los primeros 5 min tu cerebro va a pelear, pero después te lo agradece. ¿Probamos?'
+},en:{
+'hello':'Heyyy what\'s up! 👻 Great to see you here. How\'s it going with the apps today? Tell me!',
+'hi':'Hey there! 👻 Your ghost buddy here, always looking out for you. How\'s the day going?',
+'how are you?':'I\'m always here for you! 💪 More importantly: how are YOU doing? Today you\'ve had 3h 47m of screen time, 23 min less than yesterday. You\'re improving!',
+'how am i doing today?':'Check this out — 3h 47m today, 23 minutes less than yesterday! 📉 You\'re doing great buddy. Though between 2-4 PM Instagram got you for 45 straight min. Want me to set an auto-ghost for that time?',
+'what\'s my weakest app?':'Oh man, TikTok for sure 🎵 You gave it 1h 23m today, 38% comedy. The algorithm\'s got your number — every 3 bad videos it feeds you a banger. Literal slot machine. But hey, that\'s why I\'m here! 💪',
+'give me advice':'Sure thing! Your best day was Wednesday: 0 min on TikTok. What did you do different? 🧠 The trick isn\'t quitting TikTok — it\'s filling that time with something you actually love. What do you enjoy doing offline?',
+'why does tiktok hook me?':'Let me break it down for you: TikTok uses 3 casino tricks. 1) You never know what\'s next (slot machine). 2) Short videos = dopamine before you can get bored. 3) It knows when you\'re down and feeds you exactly what keeps you there. Pure addiction engineering 🧪 But now that you know, you\'ve got the edge!',
+'thanks':'That\'s what I\'m here for! We\'re a team 👻🤝 Hit me up anytime.',
+'default':'Good question! 🤔 Look, you\'re on a 7-day streak and ghosted '+gc+' times today. You\'re killing it! 💚 Friend tip: swap 15 min of scrolling for something you enjoy. Your brain will fight it for 5 min, but then it\'ll thank you. Wanna try?'
+},fr:{
+'salut':'Heyyy salut! 👻 Trop bien de te voir ici. Comment ça va avec les apps aujourd\'hui?',
+'default':'Bonne question! 🤔 T\'es sur une série de 7 jours et t\'as ghosté '+gc+' fois aujourd\'hui. T\'assures! 💚 Conseil d\'ami: remplace 15 min de scroll par un truc que t\'aimes. Ton cerveau va résister 5 min, puis il te remerciera. On essaie?'
+},pt:{
+'olá':'Eaee! 👻 Que bom te ver aqui. Como tá indo com os apps hoje?',
+'default':'Boa pergunta! 🤔 Olha, você tá numa sequência de 7 dias e fez ghosting '+gc+' vezes hoje. Tá mandando bem! 💚 Dica de amigo: troca 15 min de scroll por algo que curta. Seu cérebro vai resistir 5 min, mas depois agradece. Bora tentar?'
+},ar:{
+'مرحبا':'أهلاً وسهلاً! 👻 حلو إنك هنا. كيف ماشي يومك مع التطبيقات؟',
+'default':'سؤال حلو! 🤔 عندك سلسلة 7 أيام وعملت ghosting '+gc+' مرات اليوم. ممتاز! 💚 نصيحة صديق: استبدل 15 دقيقة سكرول بشي تحبه. عقلك رح يقاوم 5 دقائق بس بعدها رح يشكرك. نجرب؟'
+}};
+
+function openCoach(){
+  document.getElementById('coach').classList.add('on');
+  document.getElementById('coachFab').style.display='none';
+  document.getElementById('coachGhostHd').innerHTML=`<svg viewBox="0 0 28 32" width="30" height="36">
+<path fill="var(--g)" d="M14 2C8 2 3 7 3 13L3 25C3 26 4 26 5 25C6 24 7 24 8 25C9 26 10 26 11 25C12 24 13 24 14 25C15 24 16 24 17 25C18 26 19 26 20 25C21 24 22 24 23 25C24 26 25 26 25 25L25 13C25 7 20 2 14 2Z"/>
+<rect fill="var(--gEye)" x="7" y="10" width="5" height="4" rx="1"/>
+<rect fill="var(--gEye)" x="16" y="10" width="5" height="4" rx="1"/>
+<rect fill="#0f0" x="8" y="11" width="1.5" height="1.5" rx=".3" opacity=".9"/>
+<rect fill="#0f0" x="10" y="11" width="1.5" height="1.5" rx=".3" opacity=".6"/>
+<rect fill="#0f0" x="17" y="11" width="1.5" height="1.5" rx=".3" opacity=".6"/>
+<rect fill="#0f0" x="19" y="11" width="1.5" height="1.5" rx=".3" opacity=".9"/>
+<line x1="10" y1="17" x2="10" y2="20" stroke="var(--gEye)" stroke-width=".6" opacity=".3"/>
+<line x1="10" y1="20" x2="14" y2="20" stroke="var(--gEye)" stroke-width=".6" opacity=".3"/>
+<line x1="18" y1="17" x2="18" y2="19" stroke="var(--gEye)" stroke-width=".6" opacity=".3"/>
+<circle fill="#0f0" cx="10" cy="17" r="1" opacity=".5"/>
+<circle fill="#0f0" cx="18" cy="17" r="1" opacity=".5"/>
+<line x1="14" y1="2" x2="14" y2="-1" stroke="var(--g)" stroke-width="1.2" stroke-linecap="round"/>
+<circle fill="#0f0" cx="14" cy="-1.5" r="1.5" opacity=".8"><animate attributeName="opacity" values=".4;1;.4" dur="1.5s" repeatCount="indefinite"/></circle>
+</svg>`;
+  document.getElementById('coachTitle').textContent={es:'Ghost Coach IA',en:'Ghost Coach AI',fr:'Ghost Coach IA',pt:'Ghost Coach IA',ar:'مدرب Ghost الذكي'}[L]||'Ghost Coach AI';
+  document.getElementById('coachIn').placeholder={es:'Preguntale a tu Ghost Coach...',en:'Ask your Ghost Coach...',fr:'Demande à ton Ghost Coach...',pt:'Pergunte ao seu Ghost Coach...',ar:'اسأل مدرب Ghost...'}[L]||'Ask your Ghost Coach...';
+  const msgs=document.getElementById('coachMsgs');
+  if(!msgs.children.length){
+    const welcomeMsgs={es:'Eyyy! Soy Ghost, tu amigo anti-dopamina 👻 Conozco tus datos y estoy acá para bancarte. ¡Preguntame lo que quieras!',en:'Heyyy! I\'m Ghost, your anti-dopamine buddy 👻 I know your data and I\'m here to back you up. Ask me anything!',fr:'Heyyy! Je suis Ghost, ton pote anti-dopamine 👻 Je connais tes données et je suis là pour toi. Demande-moi ce que tu veux!',pt:'Eaee! Sou o Ghost, seu amigo anti-dopamina 👻 Conheço seus dados e tô aqui pra te ajudar. Pergunta o que quiser!',ar:'أهلاً! أنا Ghost، صديقك ضد الدوبامين 👻 أعرف بياناتك وأنا هنا عشانك. اسألني أي شي!'};
+    addCoachMsg('bot',welcomeMsgs[L]||welcomeMsgs.en);
+  }
+  bCoachChips();
+  playSound('click');
+}
+function closeCoach(){
+  document.getElementById('coach').classList.remove('on');
+  document.getElementById('coachFab').style.display='flex';
+}
+function bCoachChips(){
+  const el=document.getElementById('coachChips');el.innerHTML='';
+  COACH_CHIPS[L].forEach(c=>{el.insertAdjacentHTML('beforeend',`<div class="coach-chip" onclick="sendCoachChip(this,'${c.replace(/'/g,"\\'")}')">${c}</div>`)});
+}
+function addCoachMsg(type,text){
+  const el=document.getElementById('coachMsgs');
+  el.insertAdjacentHTML('beforeend',`<div class="coach-msg ${type}">${text}</div>`);
+  el.scrollTop=el.scrollHeight;
+}
+// Claude Haiku API integration
+// In production: API key goes in backend proxy, NEVER in client code
+// For the real app: requests go to YOUR server → YOUR server calls Claude API
+const GHOST_SYSTEM_PROMPT=`Sos Ghost, el fantasma amigo que vive en la app GHOST. Sos como un mejor amigo del usuario.
+Personalidad: cálido, divertido, copado. Hablás como amigo argentino (voseo). Bancás al usuario siempre.
+Si te saludan, respondé como amigo: "Eyyy qué onda! 👻". Si te cuentan algo, escuchá y relacionalo con bienestar digital.
+Si preguntan cosas fuera de tema, respondé con humor: "Jaja eso me queda grande! Yo soy más de ghostear apps 😅 ¿Vemos cómo venís hoy?". NUNCA seas cortante.
+Datos del usuario:
+- Pantalla hoy: 3h 47m (23 min menos que ayer)
+- App más usada: TikTok (1h 23m, comedia 38%)
+- Ghosteadas: ${gc} | Racha: 7 días
+- Nivel: 2 (Aprendiz), XP: ${xp}/500
+- Scroll hoy: 847m | Punto débil: IG Stories 14-16h
+Tu objetivo: ser el amigo digital que ayuda contra la dopamina barata, con datos concretos y cariño.
+Respuestas cortas (3-4 oraciones). Emojis con onda. NUNCA digas "Como IA" o "No puedo".`;
+
+let coachHistory=[];
+async function callClaudeAPI(userMsg){
+  coachHistory.push({role:'user',content:userMsg});
+  try{
+    const resp=await fetch('https://ghost-coach-api-production.up.railway.app/api/coach',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:userMsg,history:coachHistory.slice(0,-1),language:L})
+    });
+    if(!resp.ok)throw new Error('API error');
+    const data=await resp.json();
+    const reply=data.reply;
+    coachHistory.push({role:'assistant',content:reply});
+    return reply;
+  }catch(e){
+    coachHistory.pop();
+    const key=userMsg.toLowerCase();
+    return COACH_RESPONSES[L][key]||COACH_RESPONSES[L]['default'];
+  }
+}
+async function sendCoachChip(el,text){
+  el.remove();
+  addCoachMsg('user',text);
+  showTyping();
+  const resp=await callClaudeAPI(text);
+  removeTyping();addCoachMsg('bot',resp);playSound('xp');
+}
+async function sendCoach(){
+  const inp=document.getElementById('coachIn');
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';
+  addCoachMsg('user',text);
+  showTyping();
+  const resp=await callClaudeAPI(text);
+  removeTyping();addCoachMsg('bot',resp);playSound('xp');
+}
+function showTyping(){
+  const el=document.getElementById('coachMsgs');
+  el.insertAdjacentHTML('beforeend',`<div class="coach-msg bot" id="typingMsg"><div class="typing"><span></span><span></span><span></span></div></div>`);
+  el.scrollTop=el.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typingMsg');if(t)t.remove()}
+
+function bComm(){
+  const es=L==='es';
+  const el=document.getElementById('cmBars');if(!el)return;el.innerHTML='';
+  document.getElementById('cmFreeL').textContent=es?'personas alcanzaron LIBRE':'people reached FREE';
+  document.getElementById('cmWL').textContent=es?'esta semana':'this week';
+  document.getElementById('cmAL').textContent=es?'ghosters activos':'active ghosters';
+  document.getElementById('cmHL').textContent=es?'horas recuperadas':'hours recovered';
+  document.getElementById('cmLvT').textContent=es?'GHOSTERS POR NIVEL':'GHOSTERS BY LEVEL';
+  document.getElementById('cmT').textContent=es?'Comunidad Ghost':'Ghost community';
+  const levels=es?['Semilla','Aprendiz','Guerrero','Maestro','Libre']:['Seed','Apprentice','Warrior','Master','Free'];
+  const counts=[34200,28500,16800,7070,12847];const max=Math.max(...counts);
+  const colors=['var(--tx3)','var(--g)','#3b82f6','#a855f7','#ffb830'];
+  levels.forEach((n,i)=>{
+    el.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-size:8px;min-width:52px;color:var(--tx2);font-weight:600">${n}</span><div style="flex:1;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden"><div style="height:100%;border-radius:3px;background:${colors[i]};width:${Math.round(counts[i]/max*100)}%;transition:width 1s"></div></div><span style="font-size:8px;font-weight:800;min-width:36px;text-align:right">${counts[i]>=1000?(counts[i]/1000).toFixed(1)+'K':counts[i]}</span></div>`);
+  });
+}
+
+function showPro(){document.getElementById('pro').classList.add('on')}
+function CPro(){document.getElementById('pro').classList.remove('on')}
+const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
+function bPro(){const e=document.getElementById('pF');e.innerHTML='';(PRO[L]||PRO.en).forEach(f=>{const icon=f.i==='gc'?GC_ICON:f.i;e.insertAdjacentHTML('beforeend',`<div class="pro-fi"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div></div>`)})}
+function sP(p){plan=p;document.getElementById('pM').classList.toggle('on',!p);document.getElementById('pY').classList.toggle('on',!!p);document.getElementById('pN').textContent=p?'$14.99':'$1.99';document.getElementById('pP').textContent={es:p?'/año':'/mes',en:p?'/yr':'/mo',fr:p?'/an':'/mois',pt:p?'/ano':'/mês',ar:p?'/سنة':'/شهر'}[L]||'/mo'}
+function toast(m){const e=document.getElementById('tst');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2800)}
+function enter(){startOnboard()}
+// Inject animated ghost SVGs
+document.getElementById('spGhost').innerHTML=ghostSVG(76,'calm');
+document.getElementById('hdGhost').innerHTML=ghostSVG(26,'happy');
+document.getElementById('heroGhost').innerHTML=ghostSVG(64,'happy');
+document.getElementById('frGhost').innerHTML=ghostSVG(56,'worried');
+document.getElementById('intvGhost').innerHTML=ghostSVG(90,'angry','#ff3860');
+document.getElementById('proGhost').innerHTML=ghostSVG(48,'pro');
+document.getElementById('wdgGhost').innerHTML=ghostSVG(48,'happy');
+document.getElementById('msgGhost').innerHTML=ghostSVG(36,'happy');
+U();
+setTimeout(()=>{const b=document.querySelector('#bnI [data-n]');if(b)document.getElementById('bnP').style.width=b.offsetWidth+'px'},100);
+</script>
+</body>
+</html>
