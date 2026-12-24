@@ -361,7 +361,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- Gráfico semanal -->
 <div class="c" style="padding:12px">
 <div class="lb" style="color:var(--v)" id="t_weekly">PROGRESO SEMANAL</div>
-<div style="display:flex;align-items:flex-end;gap:4px;height:60px;margin-top:8px" id="weekChart"></div>
+<div style="display:flex;align-items:flex-end;gap:4px;height:60px;margin-top:16px" id="weekChart"></div>
 <div style="display:flex;justify-content:space-between;margin-top:4px">
 <span style="font-size:7px;color:var(--tx3)" id="t_wktrend">↓ 23% vs semana pasada</span>
 <span style="font-size:7px;color:var(--g)" id="t_wkbest">Mejor: Miércoles</span>
@@ -680,6 +680,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="fr" id="fr"><div class="fr-gw" id="frGhost"></div><div class="fr-q" id="fQ">¿Realmente querés abrir TikTok?</div><div class="fr-s" id="fS"></div><div class="fr-circ"><span class="fr-cl" id="fCl">Respirá</span></div><div class="fr-tm" id="fTm">5</div><div class="fr-btns"><button class="fr-bb fr-bk" id="fBk" onclick="CF(1)">Ghostear</button><button class="fr-bb fr-bo" id="fBo" onclick="CF(0)" disabled style="opacity:.3">5s...</button></div></div>
 <!-- Pro -->
 <div class="pro" id="pro"><div class="pro-bg" onclick="CPro()"></div><div class="pro-bx"><div class="sh-pill" style="width:24px;height:3px;border-radius:2px;background:var(--sf2);margin:0 auto 8px"></div><div class="pro-hd"><div style="text-align:center;margin-bottom:2px;animation:gPro 3s ease-in-out infinite;width:48px;margin-left:auto;margin-right:auto" id="proGhost"></div><h2>Ghost Pro</h2><p id="prD">Todo el poder anti-dopamina</p></div>
+<div class="pro-tg"><button class="on" onclick="sPeriod(0)" id="pM">Mensual</button><button onclick="sPeriod(1)" id="pY">Anual<span class="pro-sv">-37%</span></button></div>
 <div style="display:flex;gap:6px;margin:10px 0" id="proTiers">
 <div class="pro-tier" onclick="sPlan(0)" id="pt0" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--bd);background:var(--sf);text-align:center;cursor:pointer;transition:.2s">
 <div style="font-size:9px;color:var(--tx2);font-weight:800;letter-spacing:1px" id="pt0L">GRATIS</div>
@@ -1213,7 +1214,6 @@ function U(){
   // Dynamic values
   document.getElementById('xpVl').textContent=xp+'/500 XP';
   document.getElementById('xpN').textContent=(500-xp)+' XP '+t('toLevel3');
-  document.getElementById('pY').innerHTML=({es:'Anual',en:'Yearly',fr:'Annuel',pt:'Anual',ar:'سنوي'}[L]||'Yearly')+'<span class="pro-sv">-37%</span>';
   const proSec=document.getElementById('proSec');if(proSec)proSec.innerHTML='🔒 '+t('proSec');
   document.getElementById('wdgGoal').textContent=t('goalLabel')+gc+'/5';
   document.getElementById('wdgMsg').textContent=t('t_gmsg')+' 💚';
@@ -1475,7 +1475,7 @@ function showWrapped(){document.getElementById('wrap').classList.add('on');
     wg.innerHTML=ghostSVG(72,'worried');
     wg.style.filter='drop-shadow(0 0 20px rgba(255,56,96,.4))';
   }
-  document.getElementById('wkTitle').textContent=es?'Semana 51':'Week 51';
+  document.getElementById('wkTitle').textContent={es:'Semana 51',en:'Week 51',fr:'Semaine 51',pt:'Semana 51',ar:'الأسبوع 51'}[L]||'Week 51';
   document.getElementById('wk1').textContent=es?'veces que ghosteaste':'times you ghosted';
   document.getElementById('wk2').textContent=es?'scrolleaste con tu dedo':'scrolled with your finger';
   document.getElementById('wk3').textContent=es?'de vida real recuperada':'of real life recovered';
@@ -2082,6 +2082,7 @@ function showPro(){
   const proDesc={es:'Todo el poder anti-dopamina',en:'All the anti-dopamine power',fr:'Tout le pouvoir anti-dopamine',pt:'Todo o poder anti-dopamina',ar:'كل قوة مكافحة الدوبامين'};
   document.getElementById('prD').textContent=proDesc[L]||proDesc.en;
   sPlan(selPlan);
+  sPeriod(selPeriod);
 }
 function CPro(){document.getElementById('pro').classList.remove('on')}
 const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
@@ -2091,7 +2092,19 @@ const PRO_TIERS_FEATURES={
   2:[0,1,2,3,4,5,6,7,8] // PRO+: all including Coach + Wearable
 };
 function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];feats.forEach((f,i)=>{const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="${locked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`)})}
-let selPlan=1;
+let selPlan=1,selPeriod=0;
+function sPeriod(p){
+  selPeriod=p;
+  document.getElementById('pM').classList.toggle('on',!p);
+  document.getElementById('pY').classList.toggle('on',!!p);
+  const perL={es:p?'/año':'/mes',en:p?'/yr':'/mo',fr:p?'/an':'/mois',pt:p?'/ano':'/mês',ar:p?'/سنة':'/شهر'};
+  document.getElementById('pt1P').textContent=perL[L]||perL.en;
+  document.getElementById('pt2P').textContent=perL[L]||perL.en;
+  document.querySelector('#pt1 div:nth-child(2)').textContent=p?'$14.99':'$1.99';
+  document.querySelector('#pt2 div:nth-child(2)').textContent=p?'$34.99':'$4.99';
+  document.getElementById('pY').innerHTML=({es:'Anual',en:'Yearly',fr:'Annuel',pt:'Anual',ar:'سنوي'}[L]||'Yearly')+'<span class="pro-sv">-37%</span>';
+  document.getElementById('pM').textContent={es:'Mensual',en:'Monthly',fr:'Mensuel',pt:'Mensal',ar:'شهري'}[L]||'Monthly';
+}
 function sPlan(p){
   selPlan=p;
   document.querySelectorAll('.pro-tier').forEach((el,i)=>{
