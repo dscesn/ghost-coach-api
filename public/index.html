@@ -152,7 +152,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 .cg{background:var(--gb);border-color:rgba(0,232,180,.08)}.cr{background:var(--rb);border-color:rgba(255,56,96,.06)}
 .c:active{transform:scale(.985);transition:transform .08s}
 .lb{font-size:8px;letter-spacing:1.5px;font-weight:800;margin-bottom:3px}.vl{font-size:22px;font-weight:900;line-height:1.1}.sm{font-size:10px;color:var(--tx2);margin-top:2px;line-height:1.5}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}.sec{font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:2px;margin:12px 0 6px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}.sec{font-size:9px;font-weight:800;color:var(--tx2);letter-spacing:2px;margin:12px 0 6px}
 
 /* Ghost hero */
 .gh{display:flex;flex-direction:column;align-items:center;padding:6px 0 2px}
@@ -371,7 +371,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="c cr"><div class="lb" style="color:var(--r)" id="t_calc">Calculadora de vida</div><div style="font-size:16px;font-weight:900" id="t_calcd">46 días al año</div><div class="sm" id="t_calcs">le regalás a apps que explotan tu dopamina barata.</div></div>
 
 <div class="c" id="dopaMeter" style="position:relative;overflow:hidden">
-<div style="font-size:8px;font-weight:800;letter-spacing:1.5px;color:var(--tx3);margin-bottom:8px" id="t_dopa">NIVEL DE DOPAMINA EN TU CEREBRO</div>
+<div style="font-size:8px;font-weight:800;letter-spacing:1.5px;color:var(--tx2);margin-bottom:8px" id="t_dopa">NIVEL DE DOPAMINA EN TU CEREBRO</div>
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--r);min-width:60px" id="t_cheap">💉 Barata</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmBadF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--r),#ff6060);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--r);min-width:28px;text-align:right">72%</span></div>
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--g);min-width:60px" id="t_real">💚 Real</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmGoodF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g),#00b4ff);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--g);min-width:28px;text-align:right">28%</span></div>
 <div style="font-size:9px;color:var(--tx2);line-height:1.5;padding:8px;border-radius:8px;background:var(--rb);display:flex;align-items:center;gap:6px"><span style="font-size:14px">⚠</span> <span id="t_warn">Tu cerebro recibe más inyecciones de dopamina barata que real. Ghosteá más para invertir la balanza.</span></div>
@@ -394,7 +394,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Modo Focus -->
-<div class="sec" id="focusT">Modo Focus</div>
+<div class="sec" id="focusT" style="color:var(--g)">Modo Focus</div>
 <div class="c" style="text-align:center;padding:14px;border-color:rgba(0,232,180,.12);background:var(--gb)">
 <div style="position:relative;width:80px;height:80px;margin:0 auto">
 <svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
@@ -417,9 +417,9 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Ghost Maps -->
-<div class="sec" id="ghostMapT">Ghost Maps</div>
+<div class="sec" id="ghostMapT" style="color:var(--v)">Ghost Maps</div>
 <div class="c" style="padding:10px">
-<div style="font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:1px;margin-bottom:8px" id="ghostMapSub">MAPA DE CALOR — CUÁNDO USÁS MÁS EL CELU</div>
+<div style="font-size:9px;font-weight:800;color:var(--tx2);letter-spacing:1px;margin-bottom:8px" id="ghostMapSub">MAPA DE CALOR — CUÁNDO USÁS MÁS EL CELU</div>
 <div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:2px;font-size:7px" id="heatmap"></div>
 <div style="display:flex;justify-content:space-between;margin-top:8px">
 <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:rgba(0,232,180,.15)"></div><span style="font-size:7px;color:var(--tx3)" id="hmLow">Poco</span></div>
@@ -435,7 +435,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Resumen diario -->
-<div class="sec" id="dailyPushT">Resumen diario</div>
+<div class="sec" id="dailyPushT" style="color:#06b6d4">Resumen diario</div>
 <div class="c" style="padding:10px;border-color:rgba(168,85,247,.12);background:var(--vb)">
 <div style="display:flex;align-items:center;gap:8px">
 <div style="width:36px;height:36px;border-radius:10px;background:var(--vb);border:1px solid rgba(168,85,247,.15);display:flex;align-items:center;justify-content:center" id="dailyGhost"></div>
@@ -542,7 +542,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- APPS -->
-<div class="pg" id="pg1"><div class="sec" id="h2">Amenazas de dopamina</div><div id="aL"></div>
+<div class="pg" id="pg1"><div class="sec" id="h2" style="color:var(--r)">Amenazas de dopamina</div><div id="aL"></div>
 <div class="sec" style="color:var(--a);display:flex;align-items:center;gap:4px" id="proSec">🔒 DESBLOQUEAR CON PRO</div><div id="aLPro"></div>
 <div style="display:flex;gap:5px;margin-top:6px">
 <div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="showFr()"><div style="font-size:16px">🛡</div><div style="font-size:9px;font-weight:800;color:var(--g);margin-top:2px" id="tryB2">Ghostear</div></div>
@@ -564,13 +564,13 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- CHALLENGE -->
 <div class="pg" id="pg3">
-<div class="sec" id="evT">Evolución Ghost</div><div class="evw" id="evW"></div>
+<div class="sec" id="evT" style="color:var(--g)">Evolución Ghost</div><div class="evw" id="evW"></div>
 <div class="xpw"><div class="xp-top"><span class="xp-lv" id="xpLv">Nivel 2 — Aprendiz</span><span class="xp-vl" id="xpVl">340/500 XP</span></div><div class="xpb"><div class="xpf" id="xpF" style="width:0"></div></div><div class="xpn" id="xpN">160 XP para Nivel 3</div></div>
-<div class="sec" id="qT">Misiones de hoy</div><div id="qL"></div>
+<div class="sec" id="qT" style="color:var(--a)">Misiones de hoy</div><div id="qL"></div>
 
-<div class="sec" id="bdgT">Logros</div><div id="bdgList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+<div class="sec" id="bdgT" style="color:var(--a)">Logros</div><div id="bdgList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
 
-<div class="sec" id="ldrT">Ranking</div>
+<div class="sec" id="ldrT" style="color:var(--v)">Ranking</div>
 <div class="c" id="ldrBoard" style="padding:10px">
 <!-- Time tabs -->
 <div style="display:flex;gap:3px;margin-bottom:8px;background:var(--sf);border-radius:8px;padding:2px" id="rkTime">
@@ -595,7 +595,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="rkInfo">89,420 ghosters compitiendo</div>
 </div>
 
-<div class="sec" id="cmT">Comunidad Ghost</div>
+<div class="sec" id="cmT" style="color:var(--g)">Comunidad Ghost</div>
 <div class="c" style="text-align:center;padding:16px">
 <div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">12,847</div>
 <div style="font-size:10px;color:var(--tx2);margin-top:2px" id="cmFreeL">personas alcanzaron LIBRE</div>
@@ -606,7 +606,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 <div class="c" id="cmLevels">
-<div style="font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:1px;margin-bottom:8px" id="cmLvT">GHOSTERS POR NIVEL</div>
+<div style="font-size:9px;font-weight:800;color:var(--tx2);letter-spacing:1px;margin-bottom:8px" id="cmLvT">GHOSTERS POR NIVEL</div>
 <div id="cmBars"></div>
 </div>
 
@@ -647,30 +647,6 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button style="padding:8px 20px;border-radius:8px;border:none;background:var(--v);color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="toast({es:'📸 Selfie guardada! +10 XP',en:'📸 Selfie saved! +10 XP',fr:'📸 Selfie sauvegardée! +10 XP',pt:'📸 Selfie salva! +10 XP',ar:'📸 تم حفظ السيلفي! +10 XP'}[L])">TOMAR SELFIE</button>
 </div>
 
-<!-- Recompensas Reales -->
-<div class="sec" id="rewardsT" style="color:var(--a)">Recompensas Reales</div>
-<div class="c" style="border-color:rgba(255,184,48,.1)">
-<div style="font-size:8px;font-weight:800;color:var(--a);margin-bottom:8px" id="rwTitle">🎁 CANJEÁ TUS XP POR PREMIOS</div>
-<div style="display:flex;flex-direction:column;gap:4px">
-<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
-<div style="font-size:18px">☕</div>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Café gratis</div><div style="font-size:7px;color:var(--tx2)">Starbucks, McDonald's</div></div>
-<div style="font-size:8px;font-weight:800;color:var(--a)">500 XP</div>
-</div>
-<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
-<div style="font-size:18px">🎧</div>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">1 mes Spotify</div><div style="font-size:7px;color:var(--tx2)">Premium individual</div></div>
-<div style="font-size:8px;font-weight:800;color:var(--a)">2000 XP</div>
-</div>
-<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
-<div style="font-size:18px">🎮</div>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Gift card $10</div><div style="font-size:7px;color:var(--tx2)">Google Play, Steam</div></div>
-<div style="font-size:8px;font-weight:800;color:var(--a)">5000 XP</div>
-</div>
-</div>
-<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="rwInfo">Próximamente — partnerships con marcas</div>
-</div>
-
 <!-- Reportes para padres -->
 <div class="sec" id="parentReportT" style="color:#3b82f6">Reportes para Padres</div>
 <div class="c" style="border-color:rgba(59,130,246,.1)">
@@ -689,9 +665,9 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button style="width:100%;padding:8px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="toast({es:'📋 Reporte generado y enviado por email',en:'📋 Report generated and sent by email',fr:'📋 Rapport généré et envoyé par email',pt:'📋 Relatório gerado e enviado por email',ar:'📋 تم إنشاء التقرير وإرساله بالبريد'}[L])">GENERAR REPORTE</button>
 </div>
 
-<div class="sec" id="wdgT">Widget de inicio</div>
+<div class="sec" id="wdgT" style="color:#3b82f6">Widget de inicio</div>
 <div class="widget-preview" id="widgetPrev">
-<div style="font-size:7px;color:var(--tx3);font-weight:700;letter-spacing:1px;margin-bottom:8px;text-align:center" id="wdgSub">ASÍ SE VE EN TU PANTALLA DE INICIO</div>
+<div style="font-size:7px;color:var(--tx2);font-weight:700;letter-spacing:1px;margin-bottom:8px;text-align:center" id="wdgSub">ASÍ SE VE EN TU PANTALLA DE INICIO</div>
 <div style="display:flex;align-items:center;gap:12px">
 <div style="width:48px;flex-shrink:0" id="wdgGhost"></div>
 <div style="flex:1">
@@ -707,7 +683,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<div class="sec" id="ntfT">Notificaciones</div>
+<div class="sec" id="ntfT" style="color:var(--r)">Notificaciones</div>
 <div class="c" style="cursor:pointer" onclick="demoNotif()">
 <div style="display:flex;align-items:center;gap:8px">
 <div style="font-size:18px">🔔</div>
@@ -717,7 +693,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Retos entre amigos (stays in Desafío tab) -->
-<div class="sec" id="retosT">Retos entre amigos</div>
+<div class="sec" id="retosT" style="color:var(--v)">Retos entre amigos</div>
 <div class="c" style="padding:10px">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <div style="width:32px;height:32px;border-radius:50%;background:var(--gb);display:flex;align-items:center;justify-content:center;font-size:14px" id="retoG1"></div>
@@ -735,7 +711,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button style="width:100%;padding:8px;border-radius:10px;border:none;background:var(--v);color:#fff;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="toast(t('retoSent'))" id="retoBtn">Retar a un amigo</button>
 </div>
 
-<div class="sec" id="h4">Tu camino</div><div class="pw" id="phW"></div>
+<div class="sec" id="h4" style="color:var(--g)">Tu camino</div><div class="pw" id="phW"></div>
 </div>
 
 <!-- Family Mode overlay -->
@@ -1261,6 +1237,14 @@ const PRO={es:[
 {i:'📈',t:'Ghost Wrapped',d:'Resumen semanal compartible',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Modo nuclear',d:'Desinstalación guiada de apps',c:'rgba(255,56,96,.12)'},
 {i:'🤖',t:'Ghost Coach IA',d:'Tu coach personal anti-dopamina con IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
+{i:'📊',t:'Scroll Tracking',d:'Medí cuánto scrolleás: distancia, velocidad y cantidad',c:'rgba(255,56,96,.12)'},
+{i:'🔍',t:'Dark Patterns Detector',d:'Detecta manipulaciones de apps adictivas',c:'rgba(255,184,48,.12)'},
+{i:'🏆',t:'Ghost Score',d:'Tu puntaje público de bienestar digital',c:'rgba(0,232,180,.12)'},
+{i:'😴',t:'Salud + Pantalla',d:'Correlación sueño/pasos con uso de pantalla',c:'rgba(6,182,212,.12)'},
+{i:'🚗',t:'Modo Auto',d:'Bloqueo automático al conducir',c:'rgba(59,130,246,.12)'},
+{i:'🌍',t:'Desafíos Globales',d:'Competí con miles de ghosters cada semana',c:'rgba(255,184,48,.12)'},
+{i:'📸',t:'Selfie de Streak',d:'Foto diaria para registrar tu racha',c:'rgba(168,85,247,.12)'},
+{i:'📋',t:'Reportes para Padres',d:'PDF semanal con uso detallado por familia',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertas en tu smartwatch, vibración anti-scroll',c:'rgba(59,130,246,.12)'}
 ],en:[
 {i:'📱',t:'Unlimited apps',d:'Monitor all addictive apps',c:'rgba(0,232,180,.12)'},
@@ -1271,6 +1255,14 @@ const PRO={es:[
 {i:'📈',t:'Ghost Wrapped',d:'Shareable weekly summary',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Nuclear mode',d:'Guided app uninstall',c:'rgba(255,56,96,.12)'},
 {i:'🤖',t:'Ghost Coach AI',d:'Your personal AI anti-dopamine coach',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
+{i:'📊',t:'Scroll Tracking',d:'Measure how much you scroll: distance, speed & count',c:'rgba(255,56,96,.12)'},
+{i:'🔍',t:'Dark Patterns Detector',d:'Detects addictive app manipulations',c:'rgba(255,184,48,.12)'},
+{i:'🏆',t:'Ghost Score',d:'Your public digital wellness score',c:'rgba(0,232,180,.12)'},
+{i:'😴',t:'Health + Screen',d:'Sleep/steps correlation with screen time',c:'rgba(6,182,212,.12)'},
+{i:'🚗',t:'Drive Mode',d:'Auto-block while driving',c:'rgba(59,130,246,.12)'},
+{i:'🌍',t:'Global Challenges',d:'Compete with thousands of ghosters weekly',c:'rgba(255,184,48,.12)'},
+{i:'📸',t:'Streak Selfie',d:'Daily photo to log your streak',c:'rgba(168,85,247,.12)'},
+{i:'📋',t:'Parent Reports',d:'Weekly PDF with detailed family usage',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Smartwatch alerts, anti-scroll vibration',c:'rgba(59,130,246,.12)'}
 ],fr:[
 {i:'📱',t:'Apps illimitées',d:'Surveille toutes les apps addictives',c:'rgba(0,232,180,.12)'},
@@ -1281,6 +1273,14 @@ const PRO={es:[
 {i:'📈',t:'Ghost Wrapped',d:'Résumé hebdo partageable',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Mode nucléaire',d:'Désinstallation guidée des apps',c:'rgba(255,56,96,.12)'},
 {i:'🤖',t:'Ghost Coach IA',d:'Ton coach anti-dopamine personnel avec IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
+{i:'📊',t:'Suivi du Scroll',d:'Mesure combien tu scrolles: distance, vitesse',c:'rgba(255,56,96,.12)'},
+{i:'🔍',t:'Détecteur Dark Patterns',d:'Détecte les manipulations des apps',c:'rgba(255,184,48,.12)'},
+{i:'🏆',t:'Ghost Score',d:'Ton score public de bien-être numérique',c:'rgba(0,232,180,.12)'},
+{i:'😴',t:'Santé + Écran',d:'Corrélation sommeil/pas avec le temps d\'écran',c:'rgba(6,182,212,.12)'},
+{i:'🚗',t:'Mode Auto',d:'Blocage automatique en conduisant',c:'rgba(59,130,246,.12)'},
+{i:'🌍',t:'Défis Mondiaux',d:'Affronte des milliers de ghosters chaque semaine',c:'rgba(255,184,48,.12)'},
+{i:'📸',t:'Selfie de Série',d:'Photo quotidienne pour enregistrer ta série',c:'rgba(168,85,247,.12)'},
+{i:'📋',t:'Rapports Parents',d:'PDF hebdo avec utilisation détaillée par famille',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertes sur ta montre, vibration anti-scroll',c:'rgba(59,130,246,.12)'}
 ],pt:[
 {i:'📱',t:'Apps ilimitados',d:'Monitore todos os apps viciantes',c:'rgba(0,232,180,.12)'},
@@ -1291,6 +1291,14 @@ const PRO={es:[
 {i:'📈',t:'Ghost Wrapped',d:'Resumo semanal compartilhável',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Modo nuclear',d:'Desinstalação guiada de apps',c:'rgba(255,56,96,.12)'},
 {i:'🤖',t:'Ghost Coach IA',d:'Seu coach anti-dopamina pessoal com IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
+{i:'📊',t:'Rastreamento de Scroll',d:'Meça quanto você scrolla: distância, velocidade',c:'rgba(255,56,96,.12)'},
+{i:'🔍',t:'Detector de Dark Patterns',d:'Detecta manipulações de apps viciantes',c:'rgba(255,184,48,.12)'},
+{i:'🏆',t:'Ghost Score',d:'Sua pontuação pública de bem-estar digital',c:'rgba(0,232,180,.12)'},
+{i:'😴',t:'Saúde + Tela',d:'Correlação sono/passos com uso de tela',c:'rgba(6,182,212,.12)'},
+{i:'🚗',t:'Modo Auto',d:'Bloqueio automático ao dirigir',c:'rgba(59,130,246,.12)'},
+{i:'🌍',t:'Desafios Globais',d:'Compita com milhares de ghosters semanalmente',c:'rgba(255,184,48,.12)'},
+{i:'📸',t:'Selfie de Sequência',d:'Foto diária para registrar sua sequência',c:'rgba(168,85,247,.12)'},
+{i:'📋',t:'Relatórios para Pais',d:'PDF semanal com uso detalhado por família',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertas no smartwatch, vibração anti-scroll',c:'rgba(59,130,246,.12)'}
 ],ar:[
 {i:'📱',t:'تطبيقات غير محدودة',d:'راقب جميع التطبيقات المسببة للإدمان',c:'rgba(0,232,180,.12)'},
@@ -1301,6 +1309,14 @@ const PRO={es:[
 {i:'📈',t:'Ghost Wrapped',d:'ملخص أسبوعي قابل للمشاركة',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'الوضع النووي',d:'إزالة موجهة للتطبيقات',c:'rgba(255,56,96,.12)'},
 {i:'🤖',t:'مدرب Ghost الذكي',d:'مدربك الشخصي ضد الدوبامين بالذكاء الاصطناعي',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
+{i:'📊',t:'تتبع التصفح',d:'قس كمية التمرير: المسافة والسرعة والكمية',c:'rgba(255,56,96,.12)'},
+{i:'🔍',t:'كاشف الأنماط المظلمة',d:'يكتشف تلاعبات التطبيقات المسببة للإدمان',c:'rgba(255,184,48,.12)'},
+{i:'🏆',t:'نقاط Ghost',d:'نقاطك العامة للرفاهية الرقمية',c:'rgba(0,232,180,.12)'},
+{i:'😴',t:'الصحة + الشاشة',d:'ربط النوم/الخطوات مع وقت الشاشة',c:'rgba(6,182,212,.12)'},
+{i:'🚗',t:'وضع القيادة',d:'حظر تلقائي أثناء القيادة',c:'rgba(59,130,246,.12)'},
+{i:'🌍',t:'تحديات عالمية',d:'تنافس مع آلاف المستخدمين أسبوعياً',c:'rgba(255,184,48,.12)'},
+{i:'📸',t:'سيلفي السلسلة',d:'صورة يومية لتسجيل سلسلتك',c:'rgba(168,85,247,.12)'},
+{i:'📋',t:'تقارير للوالدين',d:'PDF أسبوعي مع تفاصيل استخدام العائلة',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'تنبيهات على ساعتك الذكية، اهتزاز ضد التصفح',c:'rgba(59,130,246,.12)'}
 ]};
 // Mini ghost SVGs for nav - each with unique personality
@@ -1932,8 +1948,6 @@ function bNewFeatures(){
     selfieT:{es:'Selfie de Streak',en:'Streak Selfie',fr:'Selfie de Série',pt:'Selfie de Sequência',ar:'سيلفي السلسلة'},
     selfTitle:{es:'Foto del día',en:'Photo of the day',fr:'Photo du jour',pt:'Foto do dia',ar:'صورة اليوم'},
     selfDesc:{es:'Sacate una selfie para registrar tu día sin scroll',en:'Take a selfie to log your scroll-free day',fr:'Prends un selfie pour enregistrer ta journée sans scroll',pt:'Tire uma selfie para registrar seu dia sem scroll',ar:'التقط سيلفي لتسجيل يومك بدون تصفح'},
-    rewardsT:{es:'Recompensas Reales',en:'Real Rewards',fr:'Récompenses Réelles',pt:'Recompensas Reais',ar:'مكافآت حقيقية'},
-    rwTitle:{es:'🎁 CANJEÁ TUS XP POR PREMIOS',en:'🎁 REDEEM YOUR XP FOR PRIZES',fr:'🎁 ÉCHANGE TES XP CONTRE DES PRIX',pt:'🎁 TROQUE SEUS XP POR PRÊMIOS',ar:'🎁 استبدل XP بجوائز'},
     parentReportT:{es:'Reportes para Padres',en:'Parent Reports',fr:'Rapports Parents',pt:'Relatórios para Pais',ar:'تقارير للوالدين'},
     prTitle:{es:'Reporte semanal PDF',en:'Weekly PDF report',fr:'Rapport hebdo PDF',pt:'Relatório semanal PDF',ar:'تقرير أسبوعي PDF'},
     prDesc:{es:'Informe detallado del uso de cada miembro de la familia',en:'Detailed report of each family member\'s usage',fr:'Rapport détaillé de l\'utilisation de chaque membre',pt:'Relatório detalhado do uso de cada membro da família',ar:'تقرير مفصل لاستخدام كل فرد من العائلة'}
@@ -2289,9 +2303,9 @@ function showPro(){
 function CPro(){document.getElementById('pro').classList.remove('on')}
 const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
 const PRO_TIERS_FEATURES={
-  0:[0,1,2], // Free: first 3 features
-  1:[0,1,2,3,4,5,6], // PRO: first 7
-  2:[0,1,2,3,4,5,6,7,8] // PRO+: all including Coach + Wearable
+  0:[0,1,2], // Free: apps, zombie, análisis
+  1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13], // PRO: +familia,custom,wrapped,nuclear,scroll,dark,score,health,auto,challenges,selfie
+  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] // PRO+: all including reports,wearable,coach
 };
 function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];feats.forEach((f,i)=>{const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="${locked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`)})}
 let selPlan=1,selPeriod=0;
