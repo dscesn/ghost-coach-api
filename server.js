@@ -148,15 +148,71 @@ SEU OBJETIVO: Ser um amigo digital SÓ sobre bem-estar digital e dopamina. Para 
 هدفك: كن صديقاً رقمياً فقط عن الرفاهية الرقمية والدوبامين. لأي موضوع آخر، أعد التوجيه بمرح.`
 };
 
+// Rate limiting per IP
+const rateLimits = new Map();
+const RATE_LIMIT_HOUR = 60;  // max requests per hour per IP
+const RATE_LIMIT_DAY = 50;   // max requests per day per IP
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  if (!rateLimits.has(ip)) {
+    rateLimits.set(ip, { requests: [], dailyCount: 0, dayStart: now });
+  }
+  const data = rateLimits.get(ip);
+  // Reset daily counter
+  if (now - data.dayStart > 86400000) {
+    data.dailyCount = 0;
+    data.dayStart = now;
+  }
+  // Clean old hourly requests
+  data.requests = data.requests.filter(t => now - t < 3600000);
+  // Check limits
+  if (data.dailyCount >= RATE_LIMIT_DAY) return { ok: false, reason: 'daily' };
+  if (data.requests.length >= RATE_LIMIT_HOUR) return { ok: false, reason: 'hourly' };
+  // Record request
+  data.requests.push(now);
+  data.dailyCount++;
+  return { ok: true, remaining: RATE_LIMIT_DAY - data.dailyCount };
+}
+
+// Clean old IPs every hour
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, data] of rateLimits) {
+    if (now - data.dayStart > 86400000) rateLimits.delete(ip);
+  }
+}, 3600000);
+
 app.post('/api/coach', async (req, res) => {
   try {
+    const ip = req.headers['x-forwarded-for']?.split(',')[0] || req.ip;
+    const limit = checkRateLimit(ip);
+    if (!limit.ok) {
+      const msg = limit.reason === 'daily'
+        ? { es: 'Ghost se fue a dormir 😴 Volvé mañana! Límite: 50 mensajes/día.',
+            en: 'Ghost went to sleep 😴 Come back tomorrow! Limit: 50 messages/day.',
+            fr: 'Ghost est parti dormir 😴 Reviens demain! Limite: 50 messages/jour.',
+            pt: 'Ghost foi dormir 😴 Volte amanhã! Limite: 50 mensagens/dia.',
+            ar: 'Ghost ذهب للنوم 😴 عد غداً! الحد: 50 رسالة/يوم.' }
+        : { es: 'Ghost necesita un descanso ⏳ Esperá un ratito.',
+            en: 'Ghost needs a break ⏳ Wait a moment.',
+            fr: 'Ghost a besoin d\'une pause ⏳ Attends un peu.',
+            pt: 'Ghost precisa de uma pausa ⏳ Espere um pouco.',
+            ar: 'Ghost يحتاج استراحة ⏳ انتظر قليلاً.' };
+      const lang = req.body.language || 'es';
+      return res.status(429).json({ reply: msg[lang] || msg.en, rateLimited: true, remaining: 0 });
+    }
+
     const { message, history, language, messages, userData } = req.body;
 
+    // Limit message length to 300 chars
+    const userMsg = message ? message.substring(0, 300) : null;
+
     let chatMessages;
-    if (message) {
-      chatMessages = [...(history || []), { role: 'user', content: message }];
+    if (userMsg) {
+      chatMessages = [...(history || []).slice(-10), { role: 'user', content: userMsg }];
     } else if (messages && Array.isArray(messages)) {
-      chatMessages = messages;
+      chatMessages = messages.map(m => ({ ...m, content: (m.content || '').substring(0, 300) }));
     } else {
       return res.status(400).json({ error: 'message or messages array required' });
     }
@@ -200,6 +256,7 @@ app.post('/api/coach', async (req, res) => {
     res.json({
       reply: data.content[0].text,
       response: data.content[0].text, // backward compat
+      remaining: limit.remaining,
       usage: {
         input_tokens: data.usage.input_tokens,
         output_tokens: data.usage.output_tokens

@@ -2274,14 +2274,32 @@ async function sendCoachChip(el,text){
   const resp=await callClaudeAPI(text);
   removeTyping();addCoachMsg('bot',resp);playSound('xp');
 }
+let coachCooldown=false;
+let coachDailyCount=0;
+const COACH_DAILY_LIMIT=50;
+const COACH_COOLDOWN_MS=8000;
+(function loadCoachCount(){
+  const saved=localStorage.getItem('ghostCoachDay');
+  const today=new Date().toDateString();
+  if(saved){const d=JSON.parse(saved);if(d.day===today){coachDailyCount=d.count}else{localStorage.setItem('ghostCoachDay',JSON.stringify({day:today,count:0}))}}
+})();
+function saveCoachCount(){localStorage.setItem('ghostCoachDay',JSON.stringify({day:new Date().toDateString(),count:coachDailyCount}))}
 async function sendCoach(){
   const inp=document.getElementById('coachIn');
   const text=inp.value.trim();if(!text)return;
+  if(text.length>300){toast({es:'Máximo 300 caracteres',en:'Max 300 characters',fr:'Max 300 caractères',pt:'Máximo 300 caracteres',ar:'الحد الأقصى 300 حرف'}[L]);return}
+  if(coachCooldown){toast({es:'Esperá unos segundos... ⏳',en:'Wait a few seconds... ⏳',fr:'Attends quelques secondes... ⏳',pt:'Espere alguns segundos... ⏳',ar:'انتظر بضع ثوانٍ... ⏳'}[L]);return}
+  if(coachDailyCount>=COACH_DAILY_LIMIT){toast({es:'Ghost se fue a dormir 😴 Volvé mañana! (50/50)',en:'Ghost went to sleep 😴 Come back tomorrow! (50/50)',fr:'Ghost dort 😴 Reviens demain! (50/50)',pt:'Ghost dormiu 😴 Volte amanhã! (50/50)',ar:'Ghost نام 😴 عد غداً! (50/50)'}[L]);return}
   inp.value='';
+  coachDailyCount++;saveCoachCount();
+  coachCooldown=true;setTimeout(()=>{coachCooldown=false},COACH_COOLDOWN_MS);
   addCoachMsg('user',text);
   showTyping();
   const resp=await callClaudeAPI(text);
   removeTyping();addCoachMsg('bot',resp);playSound('xp');
+  // Show remaining
+  const rem=COACH_DAILY_LIMIT-coachDailyCount;
+  if(rem<=10&&rem>0){toast(`${rem} ${({es:'mensajes restantes hoy',en:'messages left today',fr:'messages restants',pt:'mensagens restantes',ar:'رسائل متبقية'}[L])||'left'}`)}
 }
 function showTyping(){
   const el=document.getElementById('coachMsgs');
