@@ -453,6 +453,92 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div><div class="lb" style="color:var(--v)" id="t_night">MODO NOCHE</div><div style="font-size:9px;color:var(--tx2)" id="t_nightd">Bloquear apps después de las 23:00</div></div>
 <div style="width:36px;height:20px;border-radius:10px;background:var(--v);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--v)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="1"><div style="position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
 </div>
+
+<!-- Scroll Tracking -->
+<div class="sec" id="scrollTrackT" style="color:var(--r)">Scroll Tracking</div>
+<div class="c" style="border-color:rgba(255,56,96,.1)">
+<div style="display:flex;justify-content:space-between;margin-bottom:8px">
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stScrolls">SCROLLS HOY</div><div style="font-size:22px;font-weight:900;color:var(--r)">1,247</div></div>
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stDist">DISTANCIA</div><div style="font-size:22px;font-weight:900;color:var(--a)">847m</div></div>
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stSpeed">VELOCIDAD</div><div style="font-size:22px;font-weight:900;color:var(--g)">Normal</div></div>
+</div>
+<div style="font-size:8px;color:var(--tx2);text-align:center;padding:6px;border-radius:6px;background:var(--sf)" id="stMsg">📊 847 metros = 8 cuadras caminadas con tu dedo. Vos no fuiste a ningún lado.</div>
+</div>
+
+<!-- Ghost Score -->
+<div class="sec" id="ghostScoreT" style="color:var(--g)">Ghost Score</div>
+<div class="c cg" style="text-align:center">
+<div style="position:relative;width:80px;height:80px;margin:0 auto">
+<svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
+<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--sf)" stroke-width="3"/>
+<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--g)" stroke-width="3" stroke-dasharray="72 100" stroke-linecap="round"/>
+</svg>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--g)">72</div>
+</div>
+<div style="font-size:9px;color:var(--tx2);margin-top:6px" id="gsLevel">Nivel: Bueno</div>
+<div style="font-size:7px;color:var(--tx3);margin-top:2px" id="gsDesc">Tu puntaje de bienestar digital. Ghosteá más para subirlo.</div>
+<div style="display:flex;gap:4px;margin-top:8px;justify-content:center">
+<div style="font-size:7px;padding:3px 8px;border-radius:6px;background:var(--gb);color:var(--g);font-weight:700">📤 Compartir</div>
+</div>
+</div>
+
+<!-- Google Fit / Health -->
+<div class="sec" id="healthT" style="color:#06b6d4">Salud + Pantalla</div>
+<div class="c" style="border-color:rgba(6,182,212,.1)">
+<div style="display:flex;gap:8px">
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:14px">😴</div>
+<div style="font-size:14px;font-weight:900;color:#06b6d4" id="hSleep">6h 20m</div>
+<div style="font-size:7px;color:var(--tx3)" id="hSleepL">Sueño</div>
+</div>
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:14px">📱</div>
+<div style="font-size:14px;font-weight:900;color:var(--r)" id="hNight">1h 42m</div>
+<div style="font-size:7px;color:var(--tx3)" id="hNightL">Scroll nocturno</div>
+</div>
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:14px">🏃</div>
+<div style="font-size:14px;font-weight:900;color:var(--g)" id="hSteps">4,230</div>
+<div style="font-size:7px;color:var(--tx3)" id="hStepsL">Pasos</div>
+</div>
+</div>
+<div style="font-size:8px;color:var(--a);margin-top:8px;padding:6px;border-radius:6px;background:rgba(255,184,48,.06)" id="hMsg">⚠️ Dormiste 1h 42m menos por scroll nocturno. Tu cerebro necesita 7-8h.</div>
+</div>
+
+<!-- Dark Patterns Detector -->
+<div class="sec" id="darkPT" style="color:var(--a)">Dark Patterns Detector</div>
+<div class="c" style="border-color:rgba(255,184,48,.1)">
+<div style="font-size:8px;font-weight:800;color:var(--a);margin-bottom:6px" id="dpTitle">🔍 MANIPULACIONES DETECTADAS HOY</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;background:var(--sf)">
+<span style="font-size:14px">🎵</span>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</div><div style="font-size:7px;color:var(--tx2)" id="dp1">Autoplay infinito + contenido personalizado</div></div>
+<div style="font-size:8px;font-weight:800;color:var(--r)">3x</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;background:var(--sf)">
+<span style="font-size:14px">📸</span>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</div><div style="font-size:7px;color:var(--tx2)" id="dp2">Stories efímeras + notificaciones FOMO</div></div>
+<div style="font-size:8px;font-weight:800;color:var(--a)">2x</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;background:var(--sf)">
+<span style="font-size:14px">📺</span>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</div><div style="font-size:7px;color:var(--tx2)" id="dp3">Autoplay + thumbnails clickbait</div></div>
+<div style="font-size:8px;font-weight:800;color:var(--a)">1x</div>
+</div>
+</div>
+</div>
+
+<!-- Modo Auto -->
+<div class="sec" id="autoModeT" style="color:#3b82f6">Modo Auto</div>
+<div class="c" style="border-color:rgba(59,130,246,.1);display:flex;align-items:center;gap:10px">
+<div style="font-size:28px">🚗</div>
+<div style="flex:1">
+<div style="font-size:10px;font-weight:800;color:var(--tx)" id="autoTitle">Bloqueo al conducir</div>
+<div style="font-size:8px;color:var(--tx2)" id="autoDesc">Detecta movimiento vehicular y bloquea todas las apps automáticamente</div>
+</div>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#3b82f6':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+</div>
+
 </div>
 
 <!-- APPS -->
@@ -522,6 +608,85 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="c" id="cmLevels">
 <div style="font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:1px;margin-bottom:8px" id="cmLvT">GHOSTERS POR NIVEL</div>
 <div id="cmBars"></div>
+</div>
+
+<!-- Desafíos Globales -->
+<div class="sec" id="globalChalT" style="color:var(--a)">Desafíos Globales</div>
+<div class="c" style="border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.03)">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+<div style="font-size:22px">🌍</div>
+<div style="flex:1">
+<div style="font-size:11px;font-weight:800;color:var(--a)" id="gcTitle">SEMANA SIN TIKTOK</div>
+<div style="font-size:8px;color:var(--tx2)" id="gcDesc">12,340 ghosters participando</div>
+</div>
+<div style="font-size:8px;font-weight:800;color:var(--a);padding:4px 8px;border-radius:6px;border:1px solid rgba(255,184,48,.2);background:rgba(255,184,48,.08)">4d 12h</div>
+</div>
+<div style="height:4px;border-radius:2px;background:var(--sf);overflow:hidden"><div style="width:65%;height:100%;border-radius:2px;background:var(--a)"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:7px;color:var(--tx3)" id="gcProg">Tu progreso: 65%</span><span style="font-size:7px;color:var(--a)" id="gcPrize">🏆 500 XP</span></div>
+<button style="width:100%;padding:8px;border-radius:8px;border:none;background:var(--a);color:#000;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" id="gcJoin" onclick="toast({es:'🌍 Te uniste al desafío global!',en:'🌍 You joined the global challenge!',fr:'🌍 Tu as rejoint le défi!',pt:'🌍 Você entrou no desafio!',ar:'🌍 انضممت للتحدي!'}[L])">UNIRME AL DESAFÍO</button>
+</div>
+
+<!-- Streaks Compartibles -->
+<div class="sec" id="streakShareT" style="color:var(--g)">Streaks Compartibles</div>
+<div class="c cg" style="text-align:center">
+<div style="font-size:48px;font-weight:900;color:var(--g)">🔥 7</div>
+<div style="font-size:10px;font-weight:800;color:var(--g)" id="ssTitle">días de racha</div>
+<div style="font-size:8px;color:var(--tx2);margin-top:4px" id="ssDesc">Tu mejor racha: 12 días</div>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:10px">
+<button style="padding:6px 14px;border-radius:8px;border:none;background:var(--gb);color:var(--g);font-size:8px;font-weight:800;cursor:pointer;border:1px solid rgba(0,232,180,.15)" onclick="toast({es:'📤 Streak compartido en historias!',en:'📤 Streak shared to stories!',fr:'📤 Série partagée!',pt:'📤 Sequência compartilhada!',ar:'📤 تمت المشاركة!'}[L])">📤 WhatsApp</button>
+<button style="padding:6px 14px;border-radius:8px;border:none;background:rgba(225,48,108,.08);color:#e1306c;font-size:8px;font-weight:800;cursor:pointer;border:1px solid rgba(225,48,108,.15)" onclick="toast({es:'📤 Streak compartido!',en:'📤 Streak shared!',fr:'📤 Série partagée!',pt:'📤 Compartilhado!',ar:'📤 تمت المشاركة!'}[L])">📸 Instagram</button>
+</div>
+</div>
+
+<!-- Selfie de Streak -->
+<div class="sec" id="selfieT" style="color:var(--v)">Selfie de Streak</div>
+<div class="c" style="border-color:rgba(168,85,247,.1);text-align:center">
+<div style="width:60px;height:60px;border-radius:50%;background:var(--vb);border:2px solid var(--v);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px">📸</div>
+<div style="font-size:10px;font-weight:800;color:var(--v);margin-top:8px" id="selfTitle">Foto del día</div>
+<div style="font-size:8px;color:var(--tx2);margin-top:2px" id="selfDesc">Sacate una selfie para registrar tu día sin scroll</div>
+<button style="padding:8px 20px;border-radius:8px;border:none;background:var(--v);color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="toast({es:'📸 Selfie guardada! +10 XP',en:'📸 Selfie saved! +10 XP',fr:'📸 Selfie sauvegardée! +10 XP',pt:'📸 Selfie salva! +10 XP',ar:'📸 تم حفظ السيلفي! +10 XP'}[L])">TOMAR SELFIE</button>
+</div>
+
+<!-- Recompensas Reales -->
+<div class="sec" id="rewardsT" style="color:var(--a)">Recompensas Reales</div>
+<div class="c" style="border-color:rgba(255,184,48,.1)">
+<div style="font-size:8px;font-weight:800;color:var(--a);margin-bottom:8px" id="rwTitle">🎁 CANJEÁ TUS XP POR PREMIOS</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:18px">☕</div>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Café gratis</div><div style="font-size:7px;color:var(--tx2)">Starbucks, McDonald's</div></div>
+<div style="font-size:8px;font-weight:800;color:var(--a)">500 XP</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:18px">🎧</div>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">1 mes Spotify</div><div style="font-size:7px;color:var(--tx2)">Premium individual</div></div>
+<div style="font-size:8px;font-weight:800;color:var(--a)">2000 XP</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:18px">🎮</div>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Gift card $10</div><div style="font-size:7px;color:var(--tx2)">Google Play, Steam</div></div>
+<div style="font-size:8px;font-weight:800;color:var(--a)">5000 XP</div>
+</div>
+</div>
+<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="rwInfo">Próximamente — partnerships con marcas</div>
+</div>
+
+<!-- Reportes para padres -->
+<div class="sec" id="parentReportT" style="color:#3b82f6">Reportes para Padres</div>
+<div class="c" style="border-color:rgba(59,130,246,.1)">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="font-size:28px">📋</div>
+<div style="flex:1">
+<div style="font-size:10px;font-weight:800;color:var(--tx)" id="prTitle">Reporte semanal PDF</div>
+<div style="font-size:8px;color:var(--tx2)" id="prDesc">Informe detallado del uso de cada miembro de la familia</div>
+</div>
+</div>
+<div style="display:flex;gap:4px;margin-top:8px">
+<div style="flex:1;text-align:center;padding:6px;border-radius:6px;background:var(--sf)"><div style="font-size:7px;color:var(--tx3)">Incluye</div><div style="font-size:8px;font-weight:700;color:var(--tx)">Tiempo × app</div></div>
+<div style="flex:1;text-align:center;padding:6px;border-radius:6px;background:var(--sf)"><div style="font-size:7px;color:var(--tx3)">Incluye</div><div style="font-size:8px;font-weight:700;color:var(--tx)">Horarios pico</div></div>
+<div style="flex:1;text-align:center;padding:6px;border-radius:6px;background:var(--sf)"><div style="font-size:7px;color:var(--tx3)">Incluye</div><div style="font-size:8px;font-weight:700;color:var(--tx)">Alertas zombie</div></div>
+</div>
+<button style="width:100%;padding:8px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="toast({es:'📋 Reporte generado y enviado por email',en:'📋 Report generated and sent by email',fr:'📋 Rapport généré et envoyé par email',pt:'📋 Relatório gerado e enviado por email',ar:'📋 تم إنشاء التقرير وإرساله بالبريد'}[L])">GENERAR REPORTE</button>
 </div>
 
 <div class="sec" id="wdgT">Widget de inicio</div>
@@ -1734,7 +1899,44 @@ function bNewFeatures(){
     wearCompat:{es:'Compatible con Wear OS y Apple Watch',en:'Compatible with Wear OS and Apple Watch',fr:'Compatible Wear OS et Apple Watch',pt:'Compatível com Wear OS e Apple Watch',ar:'متوافق مع Wear OS و Apple Watch'},
     dailyPushT:{es:'Resumen diario',en:'Daily summary',fr:'Résumé quotidien',pt:'Resumo diário',ar:'ملخص يومي'},
     dailyTitle:{es:'Resumen del día',en:'Daily summary',fr:'Résumé du jour',pt:'Resumo do dia',ar:'ملخص اليوم'},
-    dailySub:{es:'Todos los días a las 22:00',en:'Every day at 10:00 PM',fr:'Tous les jours à 22h',pt:'Todos os dias às 22h',ar:'كل يوم الساعة 22:00'}
+    dailySub:{es:'Todos los días a las 22:00',en:'Every day at 10:00 PM',fr:'Tous les jours à 22h',pt:'Todos os dias às 22h',ar:'كل يوم الساعة 22:00'},
+    scrollTrackT:{es:'Scroll Tracking',en:'Scroll Tracking',fr:'Suivi du Scroll',pt:'Rastreamento de Scroll',ar:'تتبع التصفح'},
+    stScrolls:{es:'SCROLLS HOY',en:'SCROLLS TODAY',fr:'SCROLLS AUJOURD\'HUI',pt:'SCROLLS HOJE',ar:'التمرير اليوم'},
+    stDist:{es:'DISTANCIA',en:'DISTANCE',fr:'DISTANCE',pt:'DISTÂNCIA',ar:'المسافة'},
+    stSpeed:{es:'VELOCIDAD',en:'SPEED',fr:'VITESSE',pt:'VELOCIDADE',ar:'السرعة'},
+    stMsg:{es:'📊 847 metros = 8 cuadras caminadas con tu dedo. Vos no fuiste a ningún lado.',en:'📊 847 meters = 8 blocks walked with your finger. You went nowhere.',fr:'📊 847 mètres = 8 pâtés de maisons avec ton doigt. Tu n\'es allé nulle part.',pt:'📊 847 metros = 8 quarteirões com seu dedo. Você não foi a lugar nenhum.',ar:'📊 847 متراً = 8 مربعات سكنية بإصبعك. أنت لم تذهب لأي مكان.'},
+    ghostScoreT:{es:'Ghost Score',en:'Ghost Score',fr:'Ghost Score',pt:'Ghost Score',ar:'نقاط Ghost'},
+    gsLevel:{es:'Nivel: Bueno',en:'Level: Good',fr:'Niveau: Bon',pt:'Nível: Bom',ar:'المستوى: جيد'},
+    gsDesc:{es:'Tu puntaje de bienestar digital. Ghosteá más para subirlo.',en:'Your digital wellness score. Ghost more to raise it.',fr:'Ton score de bien-être numérique. Ghoste plus pour le monter.',pt:'Sua pontuação de bem-estar digital. Ghosteie mais para subir.',ar:'نقاط رفاهيتك الرقمية. احظر أكثر لرفعها.'},
+    healthT:{es:'Salud + Pantalla',en:'Health + Screen',fr:'Santé + Écran',pt:'Saúde + Tela',ar:'الصحة + الشاشة'},
+    hSleepL:{es:'Sueño',en:'Sleep',fr:'Sommeil',pt:'Sono',ar:'النوم'},
+    hNightL:{es:'Scroll nocturno',en:'Night scroll',fr:'Scroll nocturne',pt:'Scroll noturno',ar:'تصفح ليلي'},
+    hStepsL:{es:'Pasos',en:'Steps',fr:'Pas',pt:'Passos',ar:'خطوات'},
+    hMsg:{es:'⚠️ Dormiste 1h 42m menos por scroll nocturno. Tu cerebro necesita 7-8h.',en:'⚠️ You slept 1h 42m less due to night scrolling. Your brain needs 7-8h.',fr:'⚠️ Tu as dormi 1h 42m de moins à cause du scroll nocturne. Ton cerveau a besoin de 7-8h.',pt:'⚠️ Você dormiu 1h 42m a menos por scroll noturno. Seu cérebro precisa de 7-8h.',ar:'⚠️ نمت 1 ساعة 42 دقيقة أقل بسبب التصفح الليلي. دماغك يحتاج 7-8 ساعات.'},
+    darkPT:{es:'Dark Patterns Detector',en:'Dark Patterns Detector',fr:'Détecteur Dark Patterns',pt:'Detector de Dark Patterns',ar:'كاشف الأنماط المظلمة'},
+    dpTitle:{es:'🔍 MANIPULACIONES DETECTADAS HOY',en:'🔍 MANIPULATIONS DETECTED TODAY',fr:'🔍 MANIPULATIONS DÉTECTÉES AUJOURD\'HUI',pt:'🔍 MANIPULAÇÕES DETECTADAS HOJE',ar:'🔍 التلاعبات المكتشفة اليوم'},
+    dp1:{es:'Autoplay infinito + contenido personalizado',en:'Infinite autoplay + personalized content',fr:'Autoplay infini + contenu personnalisé',pt:'Autoplay infinito + conteúdo personalizado',ar:'تشغيل تلقائي لانهائي + محتوى مخصص'},
+    dp2:{es:'Stories efímeras + notificaciones FOMO',en:'Ephemeral stories + FOMO notifications',fr:'Stories éphémères + notifications FOMO',pt:'Stories efêmeros + notificações FOMO',ar:'قصص مؤقتة + إشعارات FOMO'},
+    dp3:{es:'Autoplay + thumbnails clickbait',en:'Autoplay + clickbait thumbnails',fr:'Autoplay + miniatures clickbait',pt:'Autoplay + thumbnails clickbait',ar:'تشغيل تلقائي + صور مصغرة مضللة'},
+    autoModeT:{es:'Modo Auto',en:'Drive Mode',fr:'Mode Auto',pt:'Modo Auto',ar:'وضع القيادة'},
+    autoTitle:{es:'Bloqueo al conducir',en:'Block while driving',fr:'Blocage en conduisant',pt:'Bloqueio ao dirigir',ar:'حظر أثناء القيادة'},
+    autoDesc:{es:'Detecta movimiento vehicular y bloquea todas las apps',en:'Detects vehicle movement and blocks all apps',fr:'Détecte le mouvement et bloque toutes les apps',pt:'Detecta movimento veicular e bloqueia todos os apps',ar:'يكتشف حركة المركبة ويحظر جميع التطبيقات'},
+    globalChalT:{es:'Desafíos Globales',en:'Global Challenges',fr:'Défis Mondiaux',pt:'Desafios Globais',ar:'تحديات عالمية'},
+    gcTitle:{es:'SEMANA SIN TIKTOK',en:'WEEK WITHOUT TIKTOK',fr:'SEMAINE SANS TIKTOK',pt:'SEMANA SEM TIKTOK',ar:'أسبوع بدون تيك توك'},
+    gcDesc:{es:'12,340 ghosters participando',en:'12,340 ghosters participating',fr:'12 340 ghosters participant',pt:'12.340 ghosters participando',ar:'12,340 شخص يشاركون'},
+    gcProg:{es:'Tu progreso: 65%',en:'Your progress: 65%',fr:'Ton progrès: 65%',pt:'Seu progresso: 65%',ar:'تقدمك: 65%'},
+    gcJoin:{es:'UNIRME AL DESAFÍO',en:'JOIN CHALLENGE',fr:'REJOINDRE LE DÉFI',pt:'ENTRAR NO DESAFIO',ar:'انضم للتحدي'},
+    streakShareT:{es:'Streaks Compartibles',en:'Shareable Streaks',fr:'Séries Partageables',pt:'Sequências Compartilháveis',ar:'سلاسل قابلة للمشاركة'},
+    ssTitle:{es:'días de racha',en:'day streak',fr:'jours de série',pt:'dias de sequência',ar:'أيام متتالية'},
+    ssDesc:{es:'Tu mejor racha: 12 días',en:'Your best streak: 12 days',fr:'Ta meilleure série: 12 jours',pt:'Sua melhor sequência: 12 dias',ar:'أفضل سلسلة: 12 يوماً'},
+    selfieT:{es:'Selfie de Streak',en:'Streak Selfie',fr:'Selfie de Série',pt:'Selfie de Sequência',ar:'سيلفي السلسلة'},
+    selfTitle:{es:'Foto del día',en:'Photo of the day',fr:'Photo du jour',pt:'Foto do dia',ar:'صورة اليوم'},
+    selfDesc:{es:'Sacate una selfie para registrar tu día sin scroll',en:'Take a selfie to log your scroll-free day',fr:'Prends un selfie pour enregistrer ta journée sans scroll',pt:'Tire uma selfie para registrar seu dia sem scroll',ar:'التقط سيلفي لتسجيل يومك بدون تصفح'},
+    rewardsT:{es:'Recompensas Reales',en:'Real Rewards',fr:'Récompenses Réelles',pt:'Recompensas Reais',ar:'مكافآت حقيقية'},
+    rwTitle:{es:'🎁 CANJEÁ TUS XP POR PREMIOS',en:'🎁 REDEEM YOUR XP FOR PRIZES',fr:'🎁 ÉCHANGE TES XP CONTRE DES PRIX',pt:'🎁 TROQUE SEUS XP POR PRÊMIOS',ar:'🎁 استبدل XP بجوائز'},
+    parentReportT:{es:'Reportes para Padres',en:'Parent Reports',fr:'Rapports Parents',pt:'Relatórios para Pais',ar:'تقارير للوالدين'},
+    prTitle:{es:'Reporte semanal PDF',en:'Weekly PDF report',fr:'Rapport hebdo PDF',pt:'Relatório semanal PDF',ar:'تقرير أسبوعي PDF'},
+    prDesc:{es:'Informe detallado del uso de cada miembro de la familia',en:'Detailed report of each family member\'s usage',fr:'Rapport détaillé de l\'utilisation de chaque membre',pt:'Relatório detalhado do uso de cada membro da família',ar:'تقرير مفصل لاستخدام كل فرد من العائلة'}
   };
   Object.keys(ft).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=ft[k][L]||ft[k].en});
   // Daily message
