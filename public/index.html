@@ -1007,9 +1007,9 @@ en:[
 {type:'fact',color:'var(--r)',title:'Dopamine vs Serotonin',text:'<b>Dopamine</b> = wanting more. <b>Serotonin</b> = feeling satisfied. Apps maximize dopamine and destroy serotonin. That\'s why you <em>never feel satisfied</em> after scrolling.'},
 {type:'end'}]};
 
-const QUESTS={es:[{id:'q1',t:'Ghosteá 3 apps',d:'Resistí 3 veces',xp:50},{id:'q2',t:'Leé el Ghost Feed',d:'Scrolleá hasta el final',xp:25},{id:'q3',t:'10 min sin celular',d:'Dejalo 10 minutos',xp:40},{id:'q4',t:'Silencio consciente',d:'Cerrá los ojos cuando sientas urgencia',xp:35}],en:[{id:'q1',t:'Ghost 3 apps',d:'Resist 3 times',xp:50},{id:'q2',t:'Read Ghost Feed',d:'Scroll to the end',xp:25},{id:'q3',t:'10 min phone-free',d:'Put it down for 10 min',xp:40},{id:'q4',t:'Conscious silence',d:'Close your eyes when you feel the urge',xp:35}]};
-const EVOS={es:['Semilla','Aprendiz','Guerrero','Maestro','Libre'],en:['Seed','Apprentice','Warrior','Master','Free']};
-const PH={es:[{n:'Conciencia',d:'Entendé cómo te manipulan',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Reducción',d:'Límites progresivos',s:''},{n:'Libertad',d:'Dopamina real',s:''}],en:[{n:'Awareness',d:'Understand manipulation',s:'done'},{n:'Ghost it',d:'Pauses before opening',s:'act'},{n:'Reduction',d:'Progressive limits',s:''},{n:'Freedom',d:'Real dopamine',s:''}]};
+const QUESTS={es:[{id:'q1',t:'Ghosteá 3 apps',d:'Resistí 3 veces',xp:50},{id:'q2',t:'Leé el Ghost Feed',d:'Scrolleá hasta el final',xp:25},{id:'q3',t:'10 min sin celular',d:'Dejalo 10 minutos',xp:40},{id:'q4',t:'Silencio consciente',d:'Cerrá los ojos cuando sientas urgencia',xp:35}],en:[{id:'q1',t:'Ghost 3 apps',d:'Resist 3 times',xp:50},{id:'q2',t:'Read Ghost Feed',d:'Scroll to the end',xp:25},{id:'q3',t:'10 min phone-free',d:'Put it down for 10 min',xp:40},{id:'q4',t:'Conscious silence',d:'Close your eyes when you feel the urge',xp:35}],fr:[{id:'q1',t:'Ghoste 3 apps',d:'Résiste 3 fois',xp:50},{id:'q2',t:'Lis le Ghost Feed',d:'Scrolle jusqu\'à la fin',xp:25},{id:'q3',t:'10 min sans téléphone',d:'Pose-le 10 minutes',xp:40},{id:'q4',t:'Silence conscient',d:'Ferme les yeux quand tu sens l\'envie',xp:35}],pt:[{id:'q1',t:'Ghosteie 3 apps',d:'Resista 3 vezes',xp:50},{id:'q2',t:'Leia o Ghost Feed',d:'Scroll até o final',xp:25},{id:'q3',t:'10 min sem celular',d:'Deixe ele 10 minutos',xp:40},{id:'q4',t:'Silêncio consciente',d:'Feche os olhos quando sentir vontade',xp:35}],ar:[{id:'q1',t:'احظر 3 تطبيقات',d:'قاوم 3 مرات',xp:50},{id:'q2',t:'اقرأ Ghost Feed',d:'مرر حتى النهاية',xp:25},{id:'q3',t:'10 دقائق بدون هاتف',d:'اتركه 10 دقائق',xp:40},{id:'q4',t:'صمت واعي',d:'أغمض عينيك عندما تشعر بالرغبة',xp:35}]};
+const EVOS={es:['Semilla','Aprendiz','Guerrero','Maestro','Libre'],en:['Seed','Apprentice','Warrior','Master','Free'],fr:['Graine','Apprenti','Guerrier','Maître','Libre'],pt:['Semente','Aprendiz','Guerreiro','Mestre','Livre'],ar:['بذرة','متدرب','محارب','خبير','حر']};
+const PH={es:[{n:'Conciencia',d:'Entendé cómo te manipulan',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Reducción',d:'Límites progresivos',s:''},{n:'Libertad',d:'Dopamina real',s:''}],en:[{n:'Awareness',d:'Understand manipulation',s:'done'},{n:'Ghost it',d:'Pauses before opening',s:'act'},{n:'Reduction',d:'Progressive limits',s:''},{n:'Freedom',d:'Real dopamine',s:''}],fr:[{n:'Conscience',d:'Comprends comment on te manipule',s:'done'},{n:'Ghoste',d:'Pause avant d\'ouvrir',s:'act'},{n:'Réduction',d:'Limites progressives',s:''},{n:'Liberté',d:'Dopamine réelle',s:''}],pt:[{n:'Consciência',d:'Entenda como te manipulam',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Redução',d:'Limites progressivos',s:''},{n:'Liberdade',d:'Dopamina real',s:''}],ar:[{n:'وعي',d:'افهم كيف يتلاعبون بك',s:'done'},{n:'حظر',d:'توقف قبل الفتح',s:'act'},{n:'تقليل',d:'حدود تدريجية',s:''},{n:'حرية',d:'دوبامين حقيقي',s:''}]};
 const PRO={es:[
 {i:'📱',t:'Apps ilimitadas',d:'Monitorea todas las apps adictivas',c:'rgba(0,232,180,.12)'},
 {i:'🧟',t:'Detector zombie',d:'Te alerta cuando scrolleás sin pensar',c:'rgba(255,184,48,.12)'},
@@ -1028,6 +1028,33 @@ const PRO={es:[
 {i:'📈',t:'Ghost Wrapped',d:'Shareable weekly summary',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Nuclear mode',d:'Guided app uninstall',c:'rgba(255,56,96,.12)'},
 {i:'🤖',t:'Ghost Coach AI',d:'Your personal AI anti-dopamine coach',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
+],fr:[
+{i:'📱',t:'Apps illimitées',d:'Surveille toutes les apps addictives',c:'rgba(0,232,180,.12)'},
+{i:'🧟',t:'Détecteur zombie',d:'T\'alerte quand tu scrolles sans réfléchir',c:'rgba(255,184,48,.12)'},
+{i:'📊',t:'Analyse profonde',d:'Découvre quel contenu t\'accroche le plus',c:'rgba(168,85,247,.12)'},
+{i:'👨‍👩‍👧‍👦',t:'Mode famille',d:'Protège jusqu\'à 6 personnes',c:'rgba(59,130,246,.12)'},
+{i:'gc',t:'Ghosts personnalisés',d:'Messages rotatifs personnalisés',c:'rgba(0,232,180,.12)'},
+{i:'📈',t:'Ghost Wrapped',d:'Résumé hebdo partageable',c:'rgba(168,85,247,.12)'},
+{i:'☢️',t:'Mode nucléaire',d:'Désinstallation guidée des apps',c:'rgba(255,56,96,.12)'},
+{i:'🤖',t:'Ghost Coach IA',d:'Ton coach anti-dopamine personnel avec IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
+],pt:[
+{i:'📱',t:'Apps ilimitados',d:'Monitore todos os apps viciantes',c:'rgba(0,232,180,.12)'},
+{i:'🧟',t:'Detector zumbi',d:'Alerta quando você scrolla sem pensar',c:'rgba(255,184,48,.12)'},
+{i:'📊',t:'Análise profunda',d:'Descubra qual conteúdo te prende mais',c:'rgba(168,85,247,.12)'},
+{i:'👨‍👩‍👧‍👦',t:'Modo família',d:'Proteja até 6 pessoas',c:'rgba(59,130,246,.12)'},
+{i:'gc',t:'Ghosts personalizados',d:'Mensagens rotativas personalizadas',c:'rgba(0,232,180,.12)'},
+{i:'📈',t:'Ghost Wrapped',d:'Resumo semanal compartilhável',c:'rgba(168,85,247,.12)'},
+{i:'☢️',t:'Modo nuclear',d:'Desinstalação guiada de apps',c:'rgba(255,56,96,.12)'},
+{i:'🤖',t:'Ghost Coach IA',d:'Seu coach anti-dopamina pessoal com IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
+],ar:[
+{i:'📱',t:'تطبيقات غير محدودة',d:'راقب جميع التطبيقات المسببة للإدمان',c:'rgba(0,232,180,.12)'},
+{i:'🧟',t:'كاشف الزومبي',d:'ينبهك عندما تتصفح بدون تفكير',c:'rgba(255,184,48,.12)'},
+{i:'📊',t:'تحليل عميق',d:'اكتشف أي محتوى يجذبك أكثر',c:'rgba(168,85,247,.12)'},
+{i:'👨‍👩‍👧‍👦',t:'وضع العائلة',d:'احمِ حتى 6 أشخاص',c:'rgba(59,130,246,.12)'},
+{i:'gc',t:'أشباح مخصصة',d:'رسائل متناوبة مخصصة',c:'rgba(0,232,180,.12)'},
+{i:'📈',t:'Ghost Wrapped',d:'ملخص أسبوعي قابل للمشاركة',c:'rgba(168,85,247,.12)'},
+{i:'☢️',t:'الوضع النووي',d:'إزالة موجهة للتطبيقات',c:'rgba(255,56,96,.12)'},
+{i:'🤖',t:'مدرب Ghost الذكي',d:'مدربك الشخصي ضد الدوبامين بالذكاء الاصطناعي',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
 ]};
 // Mini ghost SVGs for nav - each with unique personality
 const NAV_GHOSTS={
@@ -1307,6 +1334,45 @@ const BADGES={es:[
 {i:'🧟',n:'Anti-zombie',d:'Resist 5 zombie alerts',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
 {i:'💰',n:'Saver',d:'Save $1000 in time',done:false},
 {i:'⭐',n:'Ghost Free',d:'Reach level 5',done:false}
+],fr:[
+{i:'🛡',n:'Premier ghost',d:'Résisté pour la première fois',done:true},
+{i:'🔥',n:'Série 7',d:'7 jours de suite',done:true},
+{i:'🌙',n:'Guerrier nocturne',d:'Pas d\'apps après 23h',done:false},
+{i:'🧘',n:'Maître zen',d:'10 min sans téléphone',done:true},
+{i:'💀',n:'TikTok killer',d:'7 jours sans TikTok',done:false},
+{i:'🏆',n:'Feed complet',d:'Lu tout le Ghost Feed',done:false},
+{i:'👻×3',n:'Triple ghost',d:'Ghoste 3 apps en 1 heure',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
+{i:'🎯',n:'Mission parfaite',d:'Complète toutes les missions',done:false},
+{i:'📵',n:'Mode avion',d:'2h sans ouvrir aucune app',done:false},
+{i:'🧟',n:'Anti-zombie',d:'Résiste à 5 alertes zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'💰',n:'Économe',d:'Économise 1000$ en temps',done:false},
+{i:'⭐',n:'Ghost Libre',d:'Atteins le niveau 5',done:false}
+],pt:[
+{i:'🛡',n:'Primeiro ghost',d:'Resistiu pela primeira vez',done:true},
+{i:'🔥',n:'Sequência 7',d:'7 dias seguidos',done:true},
+{i:'🌙',n:'Guerreiro noturno',d:'Sem apps depois das 23h',done:false},
+{i:'🧘',n:'Mestre zen',d:'10 min sem celular',done:true},
+{i:'💀',n:'TikTok killer',d:'7 dias sem TikTok',done:false},
+{i:'🏆',n:'Feed completo',d:'Leu todo o Ghost Feed',done:false},
+{i:'👻×3',n:'Ghost triplo',d:'Ghosteie 3 apps em 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
+{i:'🎯',n:'Missão perfeita',d:'Complete todas as missões',done:false},
+{i:'📵',n:'Modo avião',d:'2h sem abrir nenhum app',done:false},
+{i:'🧟',n:'Anti-zumbi',d:'Resista a 5 alertas zumbi',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'💰',n:'Econômico',d:'Economize R$1000 em tempo',done:false},
+{i:'⭐',n:'Ghost Livre',d:'Alcance o nível 5',done:false}
+],ar:[
+{i:'🛡',n:'أول حظر',d:'قاومت للمرة الأولى',done:true},
+{i:'🔥',n:'سلسلة 7',d:'7 أيام متتالية',done:true},
+{i:'🌙',n:'محارب ليلي',d:'بدون تطبيقات بعد 11 مساءً',done:false},
+{i:'🧘',n:'سيد الهدوء',d:'10 دقائق بدون هاتف',done:true},
+{i:'💀',n:'قاتل تيك توك',d:'7 أيام بدون تيك توك',done:false},
+{i:'🏆',n:'Feed كامل',d:'قرأت كل Ghost Feed',done:false},
+{i:'👻×3',n:'حظر ثلاثي',d:'احظر 3 تطبيقات في ساعة',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
+{i:'🎯',n:'مهمة مثالية',d:'أكمل جميع المهام',done:false},
+{i:'📵',n:'وضع الطيران',d:'ساعتان بدون فتح أي تطبيق',done:false},
+{i:'🧟',n:'مضاد الزومبي',d:'قاوم 5 تنبيهات زومبي',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'💰',n:'موفر',d:'وفر $1000 من الوقت',done:false},
+{i:'⭐',n:'Ghost حر',d:'وصل للمستوى 5',done:false}
 ]};
 function bBadges(){
   const el=document.getElementById('bdgList');if(!el)return;el.innerHTML='';
@@ -1604,17 +1670,38 @@ const FAM_MEMBERS={es:[
 {name:'Mom',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
 {name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
 {name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
+],fr:[
+{name:'Toi',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
+{name:'Maman',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
+{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
+{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
+],pt:[
+{name:'Você',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
+{name:'Mãe',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
+{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
+{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
+],ar:[
+{name:'أنت',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
+{name:'ماما',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
+{name:'توماس (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
+{name:'لوسيا (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
 ]};
 function showFam(){
   document.getElementById('fam').classList.add('on');
-  const es=L==='es';
-  document.getElementById('famTitle').textContent=es?'Modo Familia':'Family Mode';
+  const famTitles={es:'Modo Familia',en:'Family Mode',fr:'Mode Famille',pt:'Modo Família',ar:'وضع العائلة'};
+  const famAdds={es:'+ Invitar familiar',en:'+ Invite family member',fr:'+ Inviter famille',pt:'+ Convidar familiar',ar:'+ دعوة أفراد العائلة'};
+  document.getElementById('famTitle').textContent=famTitles[L]||famTitles.en;
   document.getElementById('famSub').textContent=t('famSub');
-  document.getElementById('famAdd').textContent=es?'+ Invitar familiar':'+ Invite family member';
+  document.getElementById('famAdd').textContent=famAdds[L]||famAdds.en;
   const el=document.getElementById('famList');el.innerHTML='';
   (FAM_MEMBERS[L]||FAM_MEMBERS.en).forEach(m=>{
-    const statusTxt=es?`${m.screen} pantalla · ${m.ghosted} ghosteos`:`${m.screen} screen · ${m.ghosted} ghosts`;
-    const alertTxt=m.pct>60?(es?'⚠ Uso excesivo':'⚠ Excessive use'):m.pct>40?(es?'⚡ Moderado':'⚡ Moderate'):(es?'✅ Bajo control':'✅ Under control');
+    const screenW={es:'pantalla',en:'screen',fr:'écran',pt:'tela',ar:'شاشة'};
+    const ghostW={es:'ghosteos',en:'ghosts',fr:'ghosts',pt:'ghosts',ar:'حظر'};
+    const statusTxt=`${m.screen} ${screenW[L]||screenW.en} · ${m.ghosted} ${ghostW[L]||ghostW.en}`;
+    const excessW={es:'⚠ Uso excesivo',en:'⚠ Excessive use',fr:'⚠ Usage excessif',pt:'⚠ Uso excessivo',ar:'⚠ استخدام مفرط'};
+    const modW={es:'⚡ Moderado',en:'⚡ Moderate',fr:'⚡ Modéré',pt:'⚡ Moderado',ar:'⚡ معتدل'};
+    const lowW={es:'✅ Bajo control',en:'✅ Under control',fr:'✅ Sous contrôle',pt:'✅ Sob controle',ar:'✅ تحت السيطرة'};
+    const alertTxt=m.pct>60?(excessW[L]||excessW.en):m.pct>40?(modW[L]||modW.en):(lowW[L]||lowW.en);
     el.insertAdjacentHTML('beforeend',`<div class="fam-member">
       <div class="fam-avatar" style="background:${m.pct>60?'var(--rb)':m.pct>40?'rgba(255,184,48,.1)':'var(--gb)'}">${m.admin?ghostSVG(32,'happy'):m.emoji}</div>
       <div class="fam-info">
@@ -1644,6 +1731,27 @@ const NUKE_STEPS={es:[
 {n:'4',t:'Uninstalling app...'},
 {n:'5',t:'Blocking website...'},
 {n:'🔒',t:'Activating anti-reinstall watch for 30 days'}
+],fr:[
+{n:'1',t:'Désactivation des notifications...'},
+{n:'2',t:'Suppression de l\'écran d\'accueil...'},
+{n:'3',t:'Déconnexion...'},
+{n:'4',t:'Désinstallation de l\'app...'},
+{n:'5',t:'Blocage du site web...'},
+{n:'🔒',t:'Activation surveillance anti-réinstallation 30 jours'}
+],pt:[
+{n:'1',t:'Desativando notificações...'},
+{n:'2',t:'Removendo da tela inicial...'},
+{n:'3',t:'Fazendo logout...'},
+{n:'4',t:'Desinstalando app...'},
+{n:'5',t:'Bloqueando site...'},
+{n:'🔒',t:'Ativando vigilância anti-reinstalação 30 dias'}
+],ar:[
+{n:'1',t:'تعطيل الإشعارات...'},
+{n:'2',t:'إزالة من الشاشة الرئيسية...'},
+{n:'3',t:'تسجيل الخروج...'},
+{n:'4',t:'إزالة التطبيق...'},
+{n:'5',t:'حظر الموقع...'},
+{n:'🔒',t:'تفعيل مراقبة ضد إعادة التثبيت 30 يوماً'}
 ]};
 function showNuke(){
   document.getElementById('nuke').classList.add('on');
@@ -1825,15 +1933,18 @@ async function callClaudeAPI(userMsg){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message:userMsg,history:coachHistory.slice(0,-1),language:L})
     });
-    if(!resp.ok)throw new Error('API error');
+    if(!resp.ok)throw new Error('API error '+resp.status);
     const data=await resp.json();
-    const reply=data.reply;
+    const reply=data.reply||data.response;
+    if(!reply)throw new Error('No reply in response');
     coachHistory.push({role:'assistant',content:reply});
     return reply;
   }catch(e){
+    console.warn('Coach API error:',e);
     coachHistory.pop();
-    const key=userMsg.toLowerCase();
-    return COACH_RESPONSES[L][key]||COACH_RESPONSES[L]['default'];
+    const key=userMsg.toLowerCase().trim();
+    const responses=COACH_RESPONSES[L]||COACH_RESPONSES.en;
+    return responses[key]||responses['default'];
   }
 }
 async function sendCoachChip(el,text){
