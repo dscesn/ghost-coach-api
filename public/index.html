@@ -679,7 +679,26 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- Friction -->
 <div class="fr" id="fr"><div class="fr-gw" id="frGhost"></div><div class="fr-q" id="fQ">¿Realmente querés abrir TikTok?</div><div class="fr-s" id="fS"></div><div class="fr-circ"><span class="fr-cl" id="fCl">Respirá</span></div><div class="fr-tm" id="fTm">5</div><div class="fr-btns"><button class="fr-bb fr-bk" id="fBk" onclick="CF(1)">Ghostear</button><button class="fr-bb fr-bo" id="fBo" onclick="CF(0)" disabled style="opacity:.3">5s...</button></div></div>
 <!-- Pro -->
-<div class="pro" id="pro"><div class="pro-bg" onclick="CPro()"></div><div class="pro-bx"><div class="sh-pill" style="width:24px;height:3px;border-radius:2px;background:var(--sf2);margin:0 auto 8px"></div><div class="pro-hd"><div style="text-align:center;margin-bottom:2px;animation:gPro 3s ease-in-out infinite;width:48px;margin-left:auto;margin-right:auto" id="proGhost"></div><h2>Ghost Pro</h2><p id="prD">Todo el poder anti-dopamina</p></div><div class="pro-tg"><button class="on" onclick="sP(0)" id="pM">Mensual</button><button onclick="sP(1)" id="pY">Anual<span class="pro-sv">-37%</span></button></div><div class="pro-pr"><span class="ppn" id="pN">$1.99</span><span class="ppp" id="pP">/mes</span></div><div id="pF"></div><button class="pro-cta" id="pCta" onclick="CPro()">Prueba gratis 7 días</button><button class="pro-sk" onclick="CPro()">Seguir gratis</button></div></div>
+<div class="pro" id="pro"><div class="pro-bg" onclick="CPro()"></div><div class="pro-bx"><div class="sh-pill" style="width:24px;height:3px;border-radius:2px;background:var(--sf2);margin:0 auto 8px"></div><div class="pro-hd"><div style="text-align:center;margin-bottom:2px;animation:gPro 3s ease-in-out infinite;width:48px;margin-left:auto;margin-right:auto" id="proGhost"></div><h2>Ghost Pro</h2><p id="prD">Todo el poder anti-dopamina</p></div>
+<div style="display:flex;gap:6px;margin:10px 0" id="proTiers">
+<div class="pro-tier" onclick="sPlan(0)" id="pt0" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--bd);background:var(--sf);text-align:center;cursor:pointer;transition:.2s">
+<div style="font-size:9px;color:var(--tx2);font-weight:800;letter-spacing:1px" id="pt0L">GRATIS</div>
+<div style="font-size:18px;font-weight:900;color:var(--tx);margin:4px 0">$0</div>
+<div style="font-size:8px;color:var(--tx3)" id="pt0P">Para siempre</div>
+</div>
+<div class="pro-tier" onclick="sPlan(1)" id="pt1" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--g);background:var(--gb);text-align:center;cursor:pointer;transition:.2s;position:relative">
+<div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--a);color:#000;font-size:7px;font-weight:900;padding:2px 8px;border-radius:4px;letter-spacing:1px">POPULAR</div>
+<div style="font-size:9px;color:var(--g);font-weight:800;letter-spacing:1px">PRO</div>
+<div style="font-size:18px;font-weight:900;color:var(--g);margin:4px 0">$1.99</div>
+<div style="font-size:8px;color:var(--tx2)" id="pt1P">/mes</div>
+</div>
+<div class="pro-tier" onclick="sPlan(2)" id="pt2" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--v);background:rgba(168,85,247,.08);text-align:center;cursor:pointer;transition:.2s">
+<div style="font-size:9px;color:var(--v);font-weight:800;letter-spacing:1px">PRO+</div>
+<div style="font-size:18px;font-weight:900;color:var(--v);margin:4px 0">$4.99</div>
+<div style="font-size:8px;color:var(--tx2)" id="pt2P">/mes</div>
+</div>
+</div>
+<div id="pF"></div><button class="pro-cta" id="pCta" onclick="CPro()">Prueba gratis 7 días</button><button class="pro-sk" onclick="CPro()">Seguir gratis</button></div></div>
 <div class="toast" id="tst"></div>
 <!-- Notification simulation -->
 <div class="notif" id="notif" onclick="closeNotif()">
@@ -2051,11 +2070,42 @@ function bComm(){
   });
 }
 
-function showPro(){document.getElementById('pro').classList.add('on')}
+function showPro(){
+  document.getElementById('pro').classList.add('on');
+  const tierLabels={es:['GRATIS','Para siempre'],en:['FREE','Forever'],fr:['GRATUIT','Pour toujours'],pt:['GRÁTIS','Para sempre'],ar:['مجاني','للأبد']};
+  const tl=tierLabels[L]||tierLabels.en;
+  document.getElementById('pt0L').textContent=tl[0];
+  document.getElementById('pt0P').textContent=tl[1];
+  const perMonth={es:'/mes',en:'/mo',fr:'/mois',pt:'/mês',ar:'/شهر'};
+  document.getElementById('pt1P').textContent=perMonth[L]||'/mo';
+  document.getElementById('pt2P').textContent=perMonth[L]||'/mo';
+  const proDesc={es:'Todo el poder anti-dopamina',en:'All the anti-dopamine power',fr:'Tout le pouvoir anti-dopamine',pt:'Todo o poder anti-dopamina',ar:'كل قوة مكافحة الدوبامين'};
+  document.getElementById('prD').textContent=proDesc[L]||proDesc.en;
+  sPlan(selPlan);
+}
 function CPro(){document.getElementById('pro').classList.remove('on')}
 const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
-function bPro(){const e=document.getElementById('pF');e.innerHTML='';(PRO[L]||PRO.en).forEach(f=>{const icon=f.i==='gc'?GC_ICON:f.i;e.insertAdjacentHTML('beforeend',`<div class="pro-fi"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div></div>`)})}
-function sP(p){plan=p;document.getElementById('pM').classList.toggle('on',!p);document.getElementById('pY').classList.toggle('on',!!p);document.getElementById('pN').textContent=p?'$14.99':'$1.99';document.getElementById('pP').textContent={es:p?'/año':'/mes',en:p?'/yr':'/mo',fr:p?'/an':'/mois',pt:p?'/ano':'/mês',ar:p?'/سنة':'/شهر'}[L]||'/mo'}
+const PRO_TIERS_FEATURES={
+  0:[0,1,2], // Free: first 3 features
+  1:[0,1,2,3,4,5,6], // PRO: first 7
+  2:[0,1,2,3,4,5,6,7,8] // PRO+: all including Coach + Wearable
+};
+function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];feats.forEach((f,i)=>{const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="${locked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`)})}
+let selPlan=1;
+function sPlan(p){
+  selPlan=p;
+  document.querySelectorAll('.pro-tier').forEach((el,i)=>{
+    if(i===0){el.style.borderColor=p===0?'var(--g)':'var(--bd)';el.style.background=p===0?'var(--gb)':'var(--sf)'}
+    else if(i===1){el.style.borderColor=p===1?'var(--g)':'var(--bd)';el.style.background=p===1?'var(--gb)':'var(--sf)'}
+    else{el.style.borderColor=p===2?'var(--v)':'var(--bd)';el.style.background=p===2?'rgba(168,85,247,.08)':'var(--sf)'}
+  });
+  bPro();
+  const cta=document.getElementById('pCta');
+  const ctaTexts={es:['Seguir gratis','Prueba gratis 7 días','Prueba gratis 7 días'],en:['Stay free','Free 7-day trial','Free 7-day trial'],fr:['Rester gratuit','Essai gratuit 7 jours','Essai gratuit 7 jours'],pt:['Ficar grátis','Teste grátis 7 dias','Teste grátis 7 dias'],ar:['ابقَ مجاناً','تجربة مجانية 7 أيام','تجربة مجانية 7 أيام']};
+  cta.textContent=(ctaTexts[L]||ctaTexts.en)[p];
+  if(p===2){cta.style.background='var(--v)'}else if(p===1){cta.style.background='var(--g)'}else{cta.style.background='var(--sf)';cta.style.color='var(--tx2)'}
+}
+function sP(p){}
 function toast(m){const e=document.getElementById('tst');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2800)}
 function enter(){startOnboard()}
 // Inject animated ghost SVGs
