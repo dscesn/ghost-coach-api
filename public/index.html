@@ -570,22 +570,20 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <div class="sec" id="bdgT" style="color:var(--a)">Logros</div><div id="bdgList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
 
+<!-- RANKING — Próximamente -->
 <div class="sec" id="ldrT" style="color:var(--v)">Ranking</div>
-<div class="c" id="ldrBoard" style="padding:10px">
-<!-- Time tabs -->
+<div style="position:relative">
+<div class="c" id="ldrBoard" style="padding:10px;filter:blur(2px);opacity:.4;pointer-events:none">
 <div style="display:flex;gap:3px;margin-bottom:8px;background:var(--sf);border-radius:8px;padding:2px" id="rkTime">
-<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:transparent;color:var(--tx3)" onclick="setRk(0)" id="rkD">Hoy</button>
-<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:var(--bg);color:var(--tx)" onclick="setRk(1)" id="rkW">Semana</button>
-<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:transparent;color:var(--tx3)" onclick="setRk(2)" id="rkM">Mes</button>
+<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:transparent;color:var(--tx3)" id="rkD">Hoy</button>
+<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:var(--bg);color:var(--tx)" id="rkW">Semana</button>
+<button style="flex:1;padding:5px;border:none;border-radius:6px;font-size:8px;font-weight:700;cursor:pointer;background:transparent;color:var(--tx3)" id="rkM">Mes</button>
 </div>
-<!-- Scope tabs -->
 <div style="display:flex;gap:3px;margin-bottom:8px" id="rkScope">
-<button style="flex:1;padding:5px;border:none;border-radius:8px;font-size:8px;font-weight:700;cursor:pointer;background:var(--gb2);color:var(--g);border:1px solid rgba(0,232,180,.12)" onclick="setRkScope(0)" id="rkGl">🌍 Global</button>
-<button style="flex:1;padding:5px;border:none;border-radius:8px;font-size:8px;font-weight:700;cursor:pointer;background:var(--sf);color:var(--tx3);border:1px solid var(--bd)" onclick="setRkScope(1)" id="rkFr">👥 Amigos</button>
+<button style="flex:1;padding:5px;border:none;border-radius:8px;font-size:8px;font-weight:700;cursor:pointer;background:var(--gb2);color:var(--g);border:1px solid rgba(0,232,180,.12)" id="rkGl">🌍 Global</button>
+<button style="flex:1;padding:5px;border:none;border-radius:8px;font-size:8px;font-weight:700;cursor:pointer;background:var(--sf);color:var(--tx3);border:1px solid var(--bd)" id="rkFr">👥 Amigos</button>
 </div>
-<!-- Leaderboard -->
 <div id="rkList"></div>
-<!-- You -->
 <div style="display:flex;align-items:center;gap:8px;background:var(--gb);border-radius:8px;margin-top:6px;padding:8px">
 <span style="font-size:10px;font-weight:900;color:var(--tx3)" id="rkPos">#47</span>
 <span style="display:inline-block;width:20px" id="rkYouG"></span>
@@ -594,9 +592,17 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 <div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="rkInfo">89,420 ghosters compitiendo</div>
 </div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2">
+<div style="font-size:28px">🔒</div>
+<div style="font-size:11px;font-weight:800;color:var(--v);margin-top:4px" id="rkSoon">Próximamente</div>
+<div style="font-size:8px;color:var(--tx2);margin-top:2px;text-align:center" id="rkSoonD">Se activa con +1,000 ghosters</div>
+</div>
+</div>
 
+<!-- COMUNIDAD — Próximamente -->
 <div class="sec" id="cmT" style="color:var(--g)">Comunidad Ghost</div>
-<div class="c" style="text-align:center;padding:16px">
+<div style="position:relative">
+<div class="c" style="text-align:center;padding:16px;filter:blur(2px);opacity:.4;pointer-events:none">
 <div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">12,847</div>
 <div style="font-size:10px;color:var(--tx2);margin-top:2px" id="cmFreeL">personas alcanzaron LIBRE</div>
 <div style="display:flex;gap:6px;margin-top:10px">
@@ -605,14 +611,21 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--a)" id="cmH">2.3M</div><div style="font-size:7px;color:var(--tx2)" id="cmHL">horas recuperadas</div></div>
 </div>
 </div>
-<div class="c" id="cmLevels">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2">
+<div style="font-size:28px">🔒</div>
+<div style="font-size:11px;font-weight:800;color:var(--g);margin-top:4px" id="cmSoon">Próximamente</div>
+<div style="font-size:8px;color:var(--tx2);margin-top:2px;text-align:center" id="cmSoonD">Se activa con +1,000 ghosters</div>
+</div>
+</div>
+<div class="c" id="cmLevels" style="filter:blur(2px);opacity:.4;pointer-events:none">
 <div style="font-size:9px;font-weight:800;color:var(--tx2);letter-spacing:1px;margin-bottom:8px" id="cmLvT">GHOSTERS POR NIVEL</div>
 <div id="cmBars"></div>
 </div>
 
-<!-- Desafíos Globales -->
+<!-- DESAFÍOS GLOBALES — Próximamente -->
 <div class="sec" id="globalChalT" style="color:var(--a)">Desafíos Globales</div>
-<div class="c" style="border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.03)">
+<div style="position:relative">
+<div class="c" style="border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.03);filter:blur(2px);opacity:.4;pointer-events:none">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <div style="font-size:22px">🌍</div>
 <div style="flex:1">
@@ -623,7 +636,13 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 <div style="height:4px;border-radius:2px;background:var(--sf);overflow:hidden"><div style="width:65%;height:100%;border-radius:2px;background:var(--a)"></div></div>
 <div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:7px;color:var(--tx3)" id="gcProg">Tu progreso: 65%</span><span style="font-size:7px;color:var(--a)" id="gcPrize">🏆 500 XP</span></div>
-<button style="width:100%;padding:8px;border-radius:8px;border:none;background:var(--a);color:#000;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" id="gcJoin" onclick="toast({es:'🌍 Te uniste al desafío global!',en:'🌍 You joined the global challenge!',fr:'🌍 Tu as rejoint le défi!',pt:'🌍 Você entrou no desafio!',ar:'🌍 انضممت للتحدي!'}[L])">UNIRME AL DESAFÍO</button>
+<button style="width:100%;padding:8px;border-radius:8px;border:none;background:var(--a);color:#000;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" id="gcJoin">UNIRME AL DESAFÍO</button>
+</div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2">
+<div style="font-size:28px">🔒</div>
+<div style="font-size:11px;font-weight:800;color:var(--a);margin-top:4px" id="gcSoon">Próximamente</div>
+<div style="font-size:8px;color:var(--tx2);margin-top:2px;text-align:center" id="gcSoonD">Se activa con +1,000 ghosters</div>
+</div>
 </div>
 
 <!-- Streaks Compartibles -->
@@ -1948,6 +1967,12 @@ function bNewFeatures(){
     selfieT:{es:'Selfie de Streak',en:'Streak Selfie',fr:'Selfie de Série',pt:'Selfie de Sequência',ar:'سيلفي السلسلة'},
     selfTitle:{es:'Foto del día',en:'Photo of the day',fr:'Photo du jour',pt:'Foto do dia',ar:'صورة اليوم'},
     selfDesc:{es:'Sacate una selfie para registrar tu día sin scroll',en:'Take a selfie to log your scroll-free day',fr:'Prends un selfie pour enregistrer ta journée sans scroll',pt:'Tire uma selfie para registrar seu dia sem scroll',ar:'التقط سيلفي لتسجيل يومك بدون تصفح'},
+    rkSoon:{es:'Próximamente',en:'Coming soon',fr:'Bientôt disponible',pt:'Em breve',ar:'قريباً'},
+    rkSoonD:{es:'Se activa con +1,000 ghosters',en:'Unlocks at +1,000 ghosters',fr:'Se débloque à +1 000 ghosters',pt:'Ativa com +1.000 ghosters',ar:'يُفعّل عند +1,000 مستخدم'},
+    cmSoon:{es:'Próximamente',en:'Coming soon',fr:'Bientôt disponible',pt:'Em breve',ar:'قريباً'},
+    cmSoonD:{es:'Se activa con +1,000 ghosters',en:'Unlocks at +1,000 ghosters',fr:'Se débloque à +1 000 ghosters',pt:'Ativa com +1.000 ghosters',ar:'يُفعّل عند +1,000 مستخدم'},
+    gcSoon:{es:'Próximamente',en:'Coming soon',fr:'Bientôt disponible',pt:'Em breve',ar:'قريباً'},
+    gcSoonD:{es:'Se activa con +1,000 ghosters',en:'Unlocks at +1,000 ghosters',fr:'Se débloque à +1 000 ghosters',pt:'Ativa com +1.000 ghosters',ar:'يُفعّل عند +1,000 مستخدم'},
     parentReportT:{es:'Reportes para Padres',en:'Parent Reports',fr:'Rapports Parents',pt:'Relatórios para Pais',ar:'تقارير للوالدين'},
     prTitle:{es:'Reporte semanal PDF',en:'Weekly PDF report',fr:'Rapport hebdo PDF',pt:'Relatório semanal PDF',ar:'تقرير أسبوعي PDF'},
     prDesc:{es:'Informe detallado del uso de cada miembro de la familia',en:'Detailed report of each family member\'s usage',fr:'Rapport détaillé de l\'utilisation de chaque membre',pt:'Relatório detalhado do uso de cada membro da família',ar:'تقرير مفصل لاستخدام كل فرد من العائلة'}
