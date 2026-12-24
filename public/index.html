@@ -1136,7 +1136,7 @@ function ghostSVG(size, mode, color){
 }
 const APPS=[
 {i:'🎵',n:'TikTok',pct:85,c:'#ff004f',es:{t:'1h 23m',tg:'Recompensa variable',cats:[{n:'Comedia',m:38,c:'#ff004f'},{n:'Cocina',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Otros',m:8,c:'#666'}],hook:'TikTok detectó que <em>comedia</em> es tu debilidad. Un video bueno cada 3 scrolls — el truco de la tragamonedas.',tricks:[{n:'Recompensa variable',d:'Como tragamonedas: nunca sabés qué viene.'},{n:'Autoplay infinito',d:'Los videos se reproducen solos. Modo zombie.'},{n:'Perfil emocional',d:'Sabe cuándo estás triste.'}]},en:{t:'1h 23m',tg:'Variable reward',cats:[{n:'Comedy',m:38,c:'#ff004f'},{n:'Cooking',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Other',m:8,c:'#666'}],hook:'TikTok detected <em>comedy</em> is your weakness. A good video every 3 scrolls — the slot machine trick.',tricks:[{n:'Variable reward',d:'Like a slot machine.'},{n:'Infinite autoplay',d:'Videos play by themselves. Zombie mode.'},{n:'Emotional profiling',d:'Knows when you\'re sad.'}]}},
-{i:'📸',n:'Instagram',pct:55,c:'#e1306c',es:{t:'58m',tg:'Validación social',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explorar',m:6,c:'#666'}],hook:'<em>Stories</em> son tu gancho. Formato efímero = FOMO puro.',tricks:[{n:'Validación social',d:'Likes = dopamina barata vacía.'},{n:'Comparación',d:'Vida editada de otros.'},{n:'Urgencia artificial',d:'Stories que desaparecen.'}]},en:{t:'58m',tg:'Social validation',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explore',m:6,c:'#666'}],hook:'<em>Stories</em> are your hook. Ephemeral format = pure FOMO.',tricks:[{n:'Social validation',d:'Likes = empty cheap dopamine.'},{n:'Comparison',d:'Others\' edited lives.'},{n:'Artificial urgency',d:'Disappearing stories.'}]}},
+{i:'🤳',n:'Instagram',pct:55,c:'#e1306c',es:{t:'58m',tg:'Validación social',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explorar',m:6,c:'#666'}],hook:'<em>Stories</em> son tu gancho. Formato efímero = FOMO puro.',tricks:[{n:'Validación social',d:'Likes = dopamina barata vacía.'},{n:'Comparación',d:'Vida editada de otros.'},{n:'Urgencia artificial',d:'Stories que desaparecen.'}]},en:{t:'58m',tg:'Social validation',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explore',m:6,c:'#666'}],hook:'<em>Stories</em> are your hook. Ephemeral format = pure FOMO.',tricks:[{n:'Social validation',d:'Likes = empty cheap dopamine.'},{n:'Comparison',d:'Others\' edited lives.'},{n:'Artificial urgency',d:'Disappearing stories.'}]}},
 {i:'📺',n:'YouTube',pct:42,c:'#ff0000',es:{t:'47m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Música',m:14,c:'#ff4444'},{n:'Tutoriales',m:9,c:'#cc0000'},{n:'Otros',m:4,c:'#666'}],hook:'<em>Gaming</em> es tu punto débil. El autoplay decide por vos.',tricks:[{n:'Autoplay',d:'YouTube decide qué mirás.'},{n:'Clickbait',d:'Caras exageradas.'},{n:'Rabbit hole',d:'Cada vez más profundo.'}]},en:{t:'47m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Music',m:14,c:'#ff4444'},{n:'Tutorials',m:9,c:'#cc0000'},{n:'Other',m:4,c:'#666'}],hook:'<em>Gaming</em> is your weak spot. Autoplay decides for you.',tricks:[{n:'Autoplay',d:'YouTube decides.'},{n:'Clickbait',d:'Exaggerated faces.'},{n:'Rabbit hole',d:'Deeper and deeper.'}]}},
 {i:'🐦',n:'X',pct:30,c:'#1da1f2',es:{t:'32m',tg:'Indignación',cats:[{n:'Política',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Otros',m:3,c:'#666'}],hook:'<em>Política</em> te activa. Indignación = dopamina barata disfrazada.',tricks:[{n:'Indignación',d:'Te enoja a propósito.'},{n:'FOMO',d:'Sentís que te perdés algo.'},{n:'Métricas',d:'Validación numérica.'}]},en:{t:'32m',tg:'Outrage',cats:[{n:'Politics',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Other',m:3,c:'#666'}],hook:'<em>Politics</em> activates you. Outrage = disguised cheap dopamine.',tricks:[{n:'Outrage',d:'Makes you angry on purpose.'},{n:'FOMO',d:'You feel you\'re missing out.'},{n:'Metrics',d:'Numerical validation.'}]}},
 // === PRO APPS ===
@@ -1247,96 +1247,92 @@ ar:[
 const QUESTS={es:[{id:'q1',t:'Ghosteá 3 apps',d:'Resistí 3 veces',xp:50},{id:'q2',t:'Leé el Ghost Feed',d:'Scrolleá hasta el final',xp:25},{id:'q3',t:'10 min sin celular',d:'Dejalo 10 minutos',xp:40},{id:'q4',t:'Silencio consciente',d:'Cerrá los ojos cuando sientas urgencia',xp:35}],en:[{id:'q1',t:'Ghost 3 apps',d:'Resist 3 times',xp:50},{id:'q2',t:'Read Ghost Feed',d:'Scroll to the end',xp:25},{id:'q3',t:'10 min phone-free',d:'Put it down for 10 min',xp:40},{id:'q4',t:'Conscious silence',d:'Close your eyes when you feel the urge',xp:35}],fr:[{id:'q1',t:'Ghoste 3 apps',d:'Résiste 3 fois',xp:50},{id:'q2',t:'Lis le Ghost Feed',d:'Scrolle jusqu\'à la fin',xp:25},{id:'q3',t:'10 min sans téléphone',d:'Pose-le 10 minutes',xp:40},{id:'q4',t:'Silence conscient',d:'Ferme les yeux quand tu sens l\'envie',xp:35}],pt:[{id:'q1',t:'Ghosteie 3 apps',d:'Resista 3 vezes',xp:50},{id:'q2',t:'Leia o Ghost Feed',d:'Scroll até o final',xp:25},{id:'q3',t:'10 min sem celular',d:'Deixe ele 10 minutos',xp:40},{id:'q4',t:'Silêncio consciente',d:'Feche os olhos quando sentir vontade',xp:35}],ar:[{id:'q1',t:'احظر 3 تطبيقات',d:'قاوم 3 مرات',xp:50},{id:'q2',t:'اقرأ Ghost Feed',d:'مرر حتى النهاية',xp:25},{id:'q3',t:'10 دقائق بدون هاتف',d:'اتركه 10 دقائق',xp:40},{id:'q4',t:'صمت واعي',d:'أغمض عينيك عندما تشعر بالرغبة',xp:35}]};
 const EVOS={es:['Semilla','Aprendiz','Guerrero','Maestro','Libre'],en:['Seed','Apprentice','Warrior','Master','Free'],fr:['Graine','Apprenti','Guerrier','Maître','Libre'],pt:['Semente','Aprendiz','Guerreiro','Mestre','Livre'],ar:['بذرة','متدرب','محارب','خبير','حر']};
 const PH={es:[{n:'Conciencia',d:'Entendé cómo te manipulan',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Reducción',d:'Límites progresivos',s:''},{n:'Libertad',d:'Dopamina real',s:''}],en:[{n:'Awareness',d:'Understand manipulation',s:'done'},{n:'Ghost it',d:'Pauses before opening',s:'act'},{n:'Reduction',d:'Progressive limits',s:''},{n:'Freedom',d:'Real dopamine',s:''}],fr:[{n:'Conscience',d:'Comprends comment on te manipule',s:'done'},{n:'Ghoste',d:'Pause avant d\'ouvrir',s:'act'},{n:'Réduction',d:'Limites progressives',s:''},{n:'Liberté',d:'Dopamine réelle',s:''}],pt:[{n:'Consciência',d:'Entenda como te manipulam',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Redução',d:'Limites progressivos',s:''},{n:'Liberdade',d:'Dopamina real',s:''}],ar:[{n:'وعي',d:'افهم كيف يتلاعبون بك',s:'done'},{n:'حظر',d:'توقف قبل الفتح',s:'act'},{n:'تقليل',d:'حدود تدريجية',s:''},{n:'حرية',d:'دوبامين حقيقي',s:''}]};
+// ORDER: 0-3 FREE | 4-8 PRO | 9-15 PRO+
 const PRO={es:[
 {i:'📱',t:'Apps ilimitadas',d:'Monitorea todas las apps adictivas',c:'rgba(0,232,180,.12)'},
-{i:'🧟',t:'Detector zombie',d:'Te alerta cuando scrolleás sin pensar',c:'rgba(255,184,48,.12)'},
-{i:'📊',t:'Análisis profundo',d:'Descubrí qué contenido te engancha más',c:'rgba(168,85,247,.12)'},
+{i:'🧟‍♂️',t:'Detector zombie',d:'Te alerta cuando scrolleás sin pensar',c:'rgba(255,184,48,.12)'},
+{i:'🔬',t:'Análisis profundo',d:'Descubrí qué contenido te engancha más',c:'rgba(168,85,247,.12)'},
+{i:'🚘',t:'Modo Auto',d:'Bloqueo automático al conducir',c:'rgba(59,130,246,.12)'},
 {i:'👨‍👩‍👧‍👦',t:'Modo familia',d:'Protegé hasta 6 personas',c:'rgba(59,130,246,.12)'},
-{i:'gc',t:'Ghosteos custom',d:'Mensajes rotativos personalizados',c:'rgba(0,232,180,.12)'},
-{i:'📈',t:'Ghost Wrapped',d:'Resumen semanal compartible',c:'rgba(168,85,247,.12)'},
+{i:'gc',t:'Ghosteos' custom',d:'Mensajes rotativos personalizados',c:'rgba(0,232,180,.12)'},
+{i:'🎁',t:'Ghost Wrapped',d:'Resumen semanal compartible',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Modo nuclear',d:'Desinstalación guiada de apps',c:'rgba(255,56,96,.12)'},
-{i:'🤖',t:'Ghost Coach IA',d:'Tu coach personal anti-dopamina con IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
-{i:'📊',t:'Scroll Tracking',d:'Medí cuánto scrolleás: distancia, velocidad y cantidad',c:'rgba(255,56,96,.12)'},
-{i:'🔍',t:'Dark Patterns Detector',d:'Detecta manipulaciones de apps adictivas',c:'rgba(255,184,48,.12)'},
-{i:'🏆',t:'Ghost Score',d:'Tu puntaje público de bienestar digital',c:'rgba(0,232,180,.12)'},
-{i:'😴',t:'Salud + Pantalla',d:'Correlación sueño/pasos con uso de pantalla',c:'rgba(6,182,212,.12)'},
-{i:'🚗',t:'Modo Auto',d:'Bloqueo automático al conducir',c:'rgba(59,130,246,.12)'},
-{i:'🌍',t:'Desafíos Globales',d:'Competí con miles de ghosters cada semana',c:'rgba(255,184,48,.12)'},
-{i:'📸',t:'Selfie de Streak',d:'Foto diaria para registrar tu racha',c:'rgba(168,85,247,.12)'},
-{i:'📋',t:'Reportes para Padres',d:'PDF semanal con uso detallado por familia',c:'rgba(59,130,246,.12)'},
-{i:'⌚',t:'Ghost Wearable',d:'Alertas en tu smartwatch, vibración anti-scroll',c:'rgba(59,130,246,.12)'}
+{i:'📏',t:'Scroll Tracking',d:'Medí cuánto scrolleás: distancia, velocidad y cantidad',c:'rgba(255,56,96,.12)'},
+{i:'⚡',t:'Ghost Score',d:'Tu puntaje público de bienestar digital',c:'rgba(0,232,180,.12)'},
+{i:'💤',t:'Salud + Pantalla',d:'Correlación sueño/pasos con uso de pantalla',c:'rgba(6,182,212,.12)'},
+{i:'🕵️',t:'Dark Patterns Detector',d:'Detecta manipulaciones de apps adictivas',c:'rgba(255,184,48,.12)'},
+{i:'🤳',t:'Selfie de Streak',d:'Foto diaria para registrar tu racha',c:'rgba(168,85,247,.12)'},
+{i:'🔐',t:'Reportes' para Padres',d:'PDF semanal con uso detallado por familia',c:'rgba(59,130,246,.12)'},
+{i:'⌚',t:'Ghost Wearable',d:'Alertas en tu smartwatch, vibración anti-scroll',c:'rgba(59,130,246,.12)'},
+{i:'🤖',t:'Ghost Coach IA',d:'Tu coach personal anti-dopamina con IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
 ],en:[
 {i:'📱',t:'Unlimited apps',d:'Monitor all addictive apps',c:'rgba(0,232,180,.12)'},
-{i:'🧟',t:'Zombie detector',d:'Alerts you when scrolling mindlessly',c:'rgba(255,184,48,.12)'},
-{i:'📊',t:'Deep analysis',d:'Discover what content hooks you most',c:'rgba(168,85,247,.12)'},
+{i:'🧟‍♂️',t:'Zombie detector',d:'Alerts you when scrolling mindlessly',c:'rgba(255,184,48,.12)'},
+{i:'🔬',t:'Deep analysis',d:'Discover what content hooks you most',c:'rgba(168,85,247,.12)'},
+{i:'🚘',t:'Drive Mode',d:'Auto-block while driving',c:'rgba(59,130,246,.12)'},
 {i:'👨‍👩‍👧‍👦',t:'Family mode',d:'Protect up to 6 people',c:'rgba(59,130,246,.12)'},
-{i:'gc',t:'Custom ghosts',d:'Rotating personalized messages',c:'rgba(0,232,180,.12)'},
-{i:'📈',t:'Ghost Wrapped',d:'Shareable weekly summary',c:'rgba(168,85,247,.12)'},
+{i:'gc',t:'Custom' ghosts',d:'Rotating personalized messages',c:'rgba(0,232,180,.12)'},
+{i:'🎁',t:'Ghost Wrapped',d:'Shareable weekly summary',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Nuclear mode',d:'Guided app uninstall',c:'rgba(255,56,96,.12)'},
-{i:'🤖',t:'Ghost Coach AI',d:'Your personal AI anti-dopamine coach',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
-{i:'📊',t:'Scroll Tracking',d:'Measure how much you scroll: distance, speed & count',c:'rgba(255,56,96,.12)'},
-{i:'🔍',t:'Dark Patterns Detector',d:'Detects addictive app manipulations',c:'rgba(255,184,48,.12)'},
-{i:'🏆',t:'Ghost Score',d:'Your public digital wellness score',c:'rgba(0,232,180,.12)'},
-{i:'😴',t:'Health + Screen',d:'Sleep/steps correlation with screen time',c:'rgba(6,182,212,.12)'},
-{i:'🚗',t:'Drive Mode',d:'Auto-block while driving',c:'rgba(59,130,246,.12)'},
-{i:'🌍',t:'Global Challenges',d:'Compete with thousands of ghosters weekly',c:'rgba(255,184,48,.12)'},
-{i:'📸',t:'Streak Selfie',d:'Daily photo to log your streak',c:'rgba(168,85,247,.12)'},
-{i:'📋',t:'Parent Reports',d:'Weekly PDF with detailed family usage',c:'rgba(59,130,246,.12)'},
-{i:'⌚',t:'Ghost Wearable',d:'Smartwatch alerts, anti-scroll vibration',c:'rgba(59,130,246,.12)'}
+{i:'📏',t:'Scroll Tracking',d:'Measure how much you scroll: distance, speed & count',c:'rgba(255,56,96,.12)'},
+{i:'⚡',t:'Ghost Score',d:'Your public digital wellness score',c:'rgba(0,232,180,.12)'},
+{i:'💤',t:'Health + Screen',d:'Sleep/steps correlation with screen time',c:'rgba(6,182,212,.12)'},
+{i:'🕵️',t:'Dark Patterns Detector',d:'Detects addictive app manipulations',c:'rgba(255,184,48,.12)'},
+{i:'🤳',t:'Streak Selfie',d:'Daily photo to log your streak',c:'rgba(168,85,247,.12)'},
+{i:'🔐',t:'Parent' Reports',d:'Weekly PDF with detailed family usage',c:'rgba(59,130,246,.12)'},
+{i:'⌚',t:'Ghost Wearable',d:'Smartwatch alerts, anti-scroll vibration',c:'rgba(59,130,246,.12)'},
+{i:'🤖',t:'Ghost Coach AI',d:'Your personal AI anti-dopamine coach',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
 ],fr:[
 {i:'📱',t:'Apps illimitées',d:'Surveille toutes les apps addictives',c:'rgba(0,232,180,.12)'},
-{i:'🧟',t:'Détecteur zombie',d:'T\'alerte quand tu scrolles sans réfléchir',c:'rgba(255,184,48,.12)'},
-{i:'📊',t:'Analyse profonde',d:'Découvre quel contenu t\'accroche le plus',c:'rgba(168,85,247,.12)'},
+{i:'🧟‍♂️',t:'Détecteur zombie',d:'T\'alerte quand tu scrolles sans réfléchir',c:'rgba(255,184,48,.12)'},
+{i:'🔬',t:'Analyse profonde',d:'Découvre quel contenu t\'accroche le plus',c:'rgba(168,85,247,.12)'},
+{i:'🚘',t:'Mode Auto',d:'Blocage automatique en conduisant',c:'rgba(59,130,246,.12)'},
 {i:'👨‍👩‍👧‍👦',t:'Mode famille',d:'Protège jusqu\'à 6 personnes',c:'rgba(59,130,246,.12)'},
-{i:'gc',t:'Ghosts personnalisés',d:'Messages rotatifs personnalisés',c:'rgba(0,232,180,.12)'},
-{i:'📈',t:'Ghost Wrapped',d:'Résumé hebdo partageable',c:'rgba(168,85,247,.12)'},
+{i:'gc',t:'Ghosts personnalisés'',d:'Messages rotatifs personnalisés',c:'rgba(0,232,180,.12)'},
+{i:'🎁',t:'Ghost Wrapped',d:'Résumé hebdo partageable',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Mode nucléaire',d:'Désinstallation guidée des apps',c:'rgba(255,56,96,.12)'},
-{i:'🤖',t:'Ghost Coach IA',d:'Ton coach anti-dopamine personnel avec IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
-{i:'📊',t:'Suivi du Scroll',d:'Mesure combien tu scrolles: distance, vitesse',c:'rgba(255,56,96,.12)'},
-{i:'🔍',t:'Détecteur Dark Patterns',d:'Détecte les manipulations des apps',c:'rgba(255,184,48,.12)'},
-{i:'🏆',t:'Ghost Score',d:'Ton score public de bien-être numérique',c:'rgba(0,232,180,.12)'},
-{i:'😴',t:'Santé + Écran',d:'Corrélation sommeil/pas avec le temps d\'écran',c:'rgba(6,182,212,.12)'},
-{i:'🚗',t:'Mode Auto',d:'Blocage automatique en conduisant',c:'rgba(59,130,246,.12)'},
-{i:'🌍',t:'Défis Mondiaux',d:'Affronte des milliers de ghosters chaque semaine',c:'rgba(255,184,48,.12)'},
-{i:'📸',t:'Selfie de Série',d:'Photo quotidienne pour enregistrer ta série',c:'rgba(168,85,247,.12)'},
-{i:'📋',t:'Rapports Parents',d:'PDF hebdo avec utilisation détaillée par famille',c:'rgba(59,130,246,.12)'},
-{i:'⌚',t:'Ghost Wearable',d:'Alertes sur ta montre, vibration anti-scroll',c:'rgba(59,130,246,.12)'}
+{i:'📏',t:'Suivi du Scroll',d:'Mesure combien tu scrolles: distance, vitesse',c:'rgba(255,56,96,.12)'},
+{i:'⚡',t:'Ghost Score',d:'Ton score public de bien-être numérique',c:'rgba(0,232,180,.12)'},
+{i:'💤',t:'Santé + Écran',d:'Corrélation sommeil/pas avec le temps d\'écran',c:'rgba(6,182,212,.12)'},
+{i:'🕵️',t:'Détecteur Dark Patterns',d:'Détecte les manipulations des apps',c:'rgba(255,184,48,.12)'},
+{i:'🤳',t:'Selfie de Série',d:'Photo quotidienne pour enregistrer ta série',c:'rgba(168,85,247,.12)'},
+{i:'🔐',t:'Rapports' Parents',d:'PDF hebdo avec utilisation détaillée par famille',c:'rgba(59,130,246,.12)'},
+{i:'⌚',t:'Ghost Wearable',d:'Alertes sur ta montre, vibration anti-scroll',c:'rgba(59,130,246,.12)'},
+{i:'🤖',t:'Ghost Coach IA',d:'Ton coach anti-dopamine personnel avec IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
 ],pt:[
 {i:'📱',t:'Apps ilimitados',d:'Monitore todos os apps viciantes',c:'rgba(0,232,180,.12)'},
-{i:'🧟',t:'Detector zumbi',d:'Alerta quando você scrolla sem pensar',c:'rgba(255,184,48,.12)'},
-{i:'📊',t:'Análise profunda',d:'Descubra qual conteúdo te prende mais',c:'rgba(168,85,247,.12)'},
+{i:'🧟‍♂️',t:'Detector zumbi',d:'Alerta quando você scrolla sem pensar',c:'rgba(255,184,48,.12)'},
+{i:'🔬',t:'Análise profunda',d:'Descubra qual conteúdo te prende mais',c:'rgba(168,85,247,.12)'},
+{i:'🚘',t:'Modo Auto',d:'Bloqueio automático ao dirigir',c:'rgba(59,130,246,.12)'},
 {i:'👨‍👩‍👧‍👦',t:'Modo família',d:'Proteja até 6 pessoas',c:'rgba(59,130,246,.12)'},
-{i:'gc',t:'Ghosts personalizados',d:'Mensagens rotativas personalizadas',c:'rgba(0,232,180,.12)'},
-{i:'📈',t:'Ghost Wrapped',d:'Resumo semanal compartilhável',c:'rgba(168,85,247,.12)'},
+{i:'gc',t:'Ghosts personalizados'',d:'Mensagens rotativas personalizadas',c:'rgba(0,232,180,.12)'},
+{i:'🎁',t:'Ghost Wrapped',d:'Resumo semanal compartilhável',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'Modo nuclear',d:'Desinstalação guiada de apps',c:'rgba(255,56,96,.12)'},
-{i:'🤖',t:'Ghost Coach IA',d:'Seu coach anti-dopamina pessoal com IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
-{i:'📊',t:'Rastreamento de Scroll',d:'Meça quanto você scrolla: distância, velocidade',c:'rgba(255,56,96,.12)'},
-{i:'🔍',t:'Detector de Dark Patterns',d:'Detecta manipulações de apps viciantes',c:'rgba(255,184,48,.12)'},
-{i:'🏆',t:'Ghost Score',d:'Sua pontuação pública de bem-estar digital',c:'rgba(0,232,180,.12)'},
-{i:'😴',t:'Saúde + Tela',d:'Correlação sono/passos com uso de tela',c:'rgba(6,182,212,.12)'},
-{i:'🚗',t:'Modo Auto',d:'Bloqueio automático ao dirigir',c:'rgba(59,130,246,.12)'},
-{i:'🌍',t:'Desafios Globais',d:'Compita com milhares de ghosters semanalmente',c:'rgba(255,184,48,.12)'},
-{i:'📸',t:'Selfie de Sequência',d:'Foto diária para registrar sua sequência',c:'rgba(168,85,247,.12)'},
-{i:'📋',t:'Relatórios para Pais',d:'PDF semanal com uso detalhado por família',c:'rgba(59,130,246,.12)'},
-{i:'⌚',t:'Ghost Wearable',d:'Alertas no smartwatch, vibração anti-scroll',c:'rgba(59,130,246,.12)'}
+{i:'📏',t:'Rastreamento de Scroll',d:'Meça quanto você scrolla: distância, velocidade',c:'rgba(255,56,96,.12)'},
+{i:'⚡',t:'Ghost Score',d:'Sua pontuação pública de bem-estar digital',c:'rgba(0,232,180,.12)'},
+{i:'💤',t:'Saúde + Tela',d:'Correlação sono/passos com uso de tela',c:'rgba(6,182,212,.12)'},
+{i:'🕵️',t:'Detector de Dark Patterns',d:'Detecta manipulações de apps viciantes',c:'rgba(255,184,48,.12)'},
+{i:'🤳',t:'Selfie de Sequência',d:'Foto diária para registrar sua sequência',c:'rgba(168,85,247,.12)'},
+{i:'🔐',t:'Relatórios' para Pais',d:'PDF semanal com uso detalhado por família',c:'rgba(59,130,246,.12)'},
+{i:'⌚',t:'Ghost Wearable',d:'Alertas no smartwatch, vibração anti-scroll',c:'rgba(59,130,246,.12)'},
+{i:'🤖',t:'Ghost Coach IA',d:'Seu coach anti-dopamina pessoal com IA',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
 ],ar:[
 {i:'📱',t:'تطبيقات غير محدودة',d:'راقب جميع التطبيقات المسببة للإدمان',c:'rgba(0,232,180,.12)'},
-{i:'🧟',t:'كاشف الزومبي',d:'ينبهك عندما تتصفح بدون تفكير',c:'rgba(255,184,48,.12)'},
+{i:'🧟‍♂️',t:'كاشف الزومبي',d:'ينبهك عندما تتصفح بدون تفكير',c:'rgba(255,184,48,.12)'},
 {i:'📊',t:'تحليل عميق',d:'اكتشف أي محتوى يجذبك أكثر',c:'rgba(168,85,247,.12)'},
+{i:'🚘',t:'وضع القيادة',d:'حظر تلقائي أثناء القيادة',c:'rgba(59,130,246,.12)'},
 {i:'👨‍👩‍👧‍👦',t:'وضع العائلة',d:'احمِ حتى 6 أشخاص',c:'rgba(59,130,246,.12)'},
-{i:'gc',t:'أشباح مخصصة',d:'رسائل متناوبة مخصصة',c:'rgba(0,232,180,.12)'},
-{i:'📈',t:'Ghost Wrapped',d:'ملخص أسبوعي قابل للمشاركة',c:'rgba(168,85,247,.12)'},
+{i:'gc',t:'أشباح' مخصصة',d:'رسائل متناوبة مخصصة',c:'rgba(0,232,180,.12)'},
+{i:'🎁',t:'Ghost Wrapped',d:'ملخص أسبوعي قابل للمشاركة',c:'rgba(168,85,247,.12)'},
 {i:'☢️',t:'الوضع النووي',d:'إزالة موجهة للتطبيقات',c:'rgba(255,56,96,.12)'},
-{i:'🤖',t:'مدرب Ghost الذكي',d:'مدربك الشخصي ضد الدوبامين بالذكاء الاصطناعي',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'},
-{i:'📊',t:'تتبع التصفح',d:'قس كمية التمرير: المسافة والسرعة والكمية',c:'rgba(255,56,96,.12)'},
-{i:'🔍',t:'كاشف الأنماط المظلمة',d:'يكتشف تلاعبات التطبيقات المسببة للإدمان',c:'rgba(255,184,48,.12)'},
-{i:'🏆',t:'نقاط Ghost',d:'نقاطك العامة للرفاهية الرقمية',c:'rgba(0,232,180,.12)'},
-{i:'😴',t:'الصحة + الشاشة',d:'ربط النوم/الخطوات مع وقت الشاشة',c:'rgba(6,182,212,.12)'},
-{i:'🚗',t:'وضع القيادة',d:'حظر تلقائي أثناء القيادة',c:'rgba(59,130,246,.12)'},
-{i:'🌍',t:'تحديات عالمية',d:'تنافس مع آلاف المستخدمين أسبوعياً',c:'rgba(255,184,48,.12)'},
-{i:'📸',t:'سيلفي السلسلة',d:'صورة يومية لتسجيل سلسلتك',c:'rgba(168,85,247,.12)'},
-{i:'📋',t:'تقارير للوالدين',d:'PDF أسبوعي مع تفاصيل استخدام العائلة',c:'rgba(59,130,246,.12)'},
-{i:'⌚',t:'Ghost Wearable',d:'تنبيهات على ساعتك الذكية، اهتزاز ضد التصفح',c:'rgba(59,130,246,.12)'}
+{i:'📏',t:'تتبع التصفح',d:'قس كمية التمرير: المسافة والسرعة والكمية',c:'rgba(255,56,96,.12)'},
+{i:'⚡',t:'نقاط Ghost',d:'نقاطك العامة للرفاهية الرقمية',c:'rgba(0,232,180,.12)'},
+{i:'💤',t:'الصحة + الشاشة',d:'ربط النوم/الخطوات مع وقت الشاشة',c:'rgba(6,182,212,.12)'},
+{i:'🕵️',t:'كاشف الأنماط المظلمة',d:'يكتشف تلاعبات التطبيقات المسببة للإدمان',c:'rgba(255,184,48,.12)'},
+{i:'🤳',t:'سيلفي السلسلة',d:'صورة يومية لتسجيل سلسلتك',c:'rgba(168,85,247,.12)'},
+{i:'🔐',t:'تقارير' للوالدين',d:'PDF أسبوعي مع تفاصيل استخدام العائلة',c:'rgba(59,130,246,.12)'},
+{i:'⌚',t:'Ghost Wearable',d:'تنبيهات على ساعتك الذكية، اهتزاز ضد التصفح',c:'rgba(59,130,246,.12)'},
+{i:'🤖',t:'مدرب Ghost الذكي',d:'مدربك الشخصي ضد الدوبامين بالذكاء الاصطناعي',c:'linear-gradient(135deg,rgba(0,232,180,.15),rgba(168,85,247,.15))'}
 ]};
 // Mini ghost SVGs for nav - each with unique personality
 const NAV_GHOSTS={
@@ -1353,7 +1349,7 @@ const TABS=[{i:NAV_GHOSTS.today,es:'Hoy',en:'Today',fr:"Aujourd'hui",pt:'Hoje',a
 
 // Onboarding
 const OB_APPS=['🎵 TikTok','📸 Instagram','📺 YouTube','🐦 X/Twitter','💛 Snapchat','🎮 Juegos','🎰 Casinos','💬 Reddit','🛍 Temu/Shein'];
-const OB_GOALS={es:[{i:'⏱',t:'Reducir tiempo de pantalla',d:'Bajar de 4h a 2h por día'},{i:'🧠',t:'Recuperar mi concentración',d:'Poder leer y estudiar sin distracciones'},{i:'😴',t:'Dormir mejor',d:'No usar el celular antes de dormir'},{i:'💪',t:'Dejar una app específica',d:'Eliminar mi mayor adicción digital'}],en:[{i:'⏱',t:'Reduce screen time',d:'Go from 4h to 2h per day'},{i:'🧠',t:'Recover my focus',d:'Read and study without distractions'},{i:'😴',t:'Sleep better',d:'Stop using phone before bed'},{i:'💪',t:'Quit a specific app',d:'Eliminate my biggest digital addiction'}],fr:[{i:'⏱',t:'Réduire le temps d\'écran',d:'Passer de 4h à 2h par jour'},{i:'🧠',t:'Récupérer ma concentration',d:'Lire et étudier sans distractions'},{i:'😴',t:'Mieux dormir',d:'Ne pas utiliser le téléphone avant de dormir'},{i:'💪',t:'Quitter une app spécifique',d:'Éliminer ma plus grande addiction numérique'}],pt:[{i:'⏱',t:'Reduzir tempo de tela',d:'Baixar de 4h para 2h por dia'},{i:'🧠',t:'Recuperar minha concentração',d:'Ler e estudar sem distrações'},{i:'😴',t:'Dormir melhor',d:'Não usar o celular antes de dormir'},{i:'💪',t:'Largar um app específico',d:'Eliminar meu maior vício digital'}],ar:[{i:'⏱',t:'تقليل وقت الشاشة',d:'من 4 ساعات إلى ساعتين يومياً'},{i:'🧠',t:'استعادة تركيزي',d:'القراءة والدراسة بدون تشتت'},{i:'😴',t:'النوم بشكل أفضل',d:'عدم استخدام الهاتف قبل النوم'},{i:'💪',t:'ترك تطبيق معين',d:'التخلص من أكبر إدمان رقمي'}]};
+const OB_GOALS={es:[{i:'⏱',t:'Reducir tiempo de pantalla',d:'Bajar de 4h a 2h por día'},{i:'🤖',t:'Recuperar mi concentración',d:'Poder leer y estudiar sin distracciones'},{i:'💤',t:'Dormir mejor',d:'No usar el celular antes de dormir'},{i:'💪',t:'Dejar una app específica',d:'Eliminar mi mayor adicción digital'}],en:[{i:'⏱',t:'Reduce screen time',d:'Go from 4h to 2h per day'},{i:'🤖',t:'Recover my focus',d:'Read and study without distractions'},{i:'💤',t:'Sleep better',d:'Stop using phone before bed'},{i:'💪',t:'Quit a specific app',d:'Eliminate my biggest digital addiction'}],fr:[{i:'⏱',t:'Réduire le temps d\'écran',d:'Passer de 4h à 2h par jour'},{i:'🤖',t:'Récupérer ma concentration',d:'Lire et étudier sans distractions'},{i:'💤',t:'Mieux dormir',d:'Ne pas utiliser le téléphone avant de dormir'},{i:'💪',t:'Quitter une app spécifique',d:'Éliminer ma plus grande addiction numérique'}],pt:[{i:'⏱',t:'Reduzir tempo de tela',d:'Baixar de 4h para 2h por dia'},{i:'🤖',t:'Recuperar minha concentração',d:'Ler e estudar sem distrações'},{i:'💤',t:'Dormir melhor',d:'Não usar o celular antes de dormir'},{i:'💪',t:'Largar um app específico',d:'Eliminar meu maior vício digital'}],ar:[{i:'⏱',t:'تقليل وقت الشاشة',d:'من 4 ساعات إلى ساعتين يومياً'},{i:'🤖',t:'استعادة تركيزي',d:'القراءة والدراسة بدون تشتت'},{i:'💤',t:'النوم بشكل أفضل',d:'عدم استخدام الهاتف قبل النوم'},{i:'💪',t:'ترك تطبيق معين',d:'التخلص من أكبر إدمان رقمي'}]};
 let obSel=new Set(),obGoal=0;
 function startOnboard(){
   document.getElementById('sp').classList.add('out');
@@ -1594,12 +1590,12 @@ const BADGES={es:[
 {i:'🔥',n:'Racha 7',d:'7 días seguidos',done:true},
 {i:'🌙',n:'Guerrero nocturno',d:'Sin apps después de las 23',done:false},
 {i:'🧘',n:'Zen master',d:'10 min sin celular',done:true},
-{i:'💀',n:'TikTok killer',d:'7 días sin TikTok',done:false},
-{i:'🏆',n:'Feed completo',d:'Leíste todo el Ghost Feed',done:false},
+{i:'🧟‍♂️',n:'TikTok killer',d:'7 días sin TikTok',done:false},
+{i:'⚡',n:'Feed completo',d:'Leíste todo el Ghost Feed',done:false},
 {i:'👻×3',n:'Ghost triple',d:'Ghosteá 3 apps en 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Misión perfecta',d:'Completá todas las misiones',done:false},
 {i:'📵',n:'Modo avión',d:'2h sin abrir ninguna app',done:false},
-{i:'🧟',n:'Anti-zombie',d:'Resistí 5 alertas zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'🧟‍♂️',n:'Anti-zombie',d:'Resistí 5 alertas zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
 {i:'💰',n:'Ahorrista',d:'Ahorrá $1000 en tiempo',done:false},
 {i:'⭐',n:'Ghost Libre',d:'Alcanzá nivel 5',done:false}
 ],en:[
@@ -1607,12 +1603,12 @@ const BADGES={es:[
 {i:'🔥',n:'Streak 7',d:'7 days in a row',done:true},
 {i:'🌙',n:'Night warrior',d:'No apps after 11pm',done:false},
 {i:'🧘',n:'Zen master',d:'10 min phone-free',done:true},
-{i:'💀',n:'TikTok killer',d:'7 days without TikTok',done:false},
-{i:'🏆',n:'Feed complete',d:'Read the entire Ghost Feed',done:false},
+{i:'🧟‍♂️',n:'TikTok killer',d:'7 days without TikTok',done:false},
+{i:'⚡',n:'Feed complete',d:'Read the entire Ghost Feed',done:false},
 {i:'👻×3',n:'Triple ghost',d:'Ghost 3 apps in 1 hour',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Perfect mission',d:'Complete all missions',done:false},
 {i:'📵',n:'Airplane mode',d:'2h without opening any app',done:false},
-{i:'🧟',n:'Anti-zombie',d:'Resist 5 zombie alerts',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'🧟‍♂️',n:'Anti-zombie',d:'Resist 5 zombie alerts',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
 {i:'💰',n:'Saver',d:'Save $1000 in time',done:false},
 {i:'⭐',n:'Ghost Free',d:'Reach level 5',done:false}
 ],fr:[
@@ -1620,12 +1616,12 @@ const BADGES={es:[
 {i:'🔥',n:'Série 7',d:'7 jours de suite',done:true},
 {i:'🌙',n:'Guerrier nocturne',d:'Pas d\'apps après 23h',done:false},
 {i:'🧘',n:'Maître zen',d:'10 min sans téléphone',done:true},
-{i:'💀',n:'TikTok killer',d:'7 jours sans TikTok',done:false},
-{i:'🏆',n:'Feed complet',d:'Lu tout le Ghost Feed',done:false},
+{i:'🧟‍♂️',n:'TikTok killer',d:'7 jours sans TikTok',done:false},
+{i:'⚡',n:'Feed complet',d:'Lu tout le Ghost Feed',done:false},
 {i:'👻×3',n:'Triple ghost',d:'Ghoste 3 apps en 1 heure',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Mission parfaite',d:'Complète toutes les missions',done:false},
 {i:'📵',n:'Mode avion',d:'2h sans ouvrir aucune app',done:false},
-{i:'🧟',n:'Anti-zombie',d:'Résiste à 5 alertes zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'🧟‍♂️',n:'Anti-zombie',d:'Résiste à 5 alertes zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
 {i:'💰',n:'Économe',d:'Économise 1000$ en temps',done:false},
 {i:'⭐',n:'Ghost Libre',d:'Atteins le niveau 5',done:false}
 ],pt:[
@@ -1633,12 +1629,12 @@ const BADGES={es:[
 {i:'🔥',n:'Sequência 7',d:'7 dias seguidos',done:true},
 {i:'🌙',n:'Guerreiro noturno',d:'Sem apps depois das 23h',done:false},
 {i:'🧘',n:'Mestre zen',d:'10 min sem celular',done:true},
-{i:'💀',n:'TikTok killer',d:'7 dias sem TikTok',done:false},
-{i:'🏆',n:'Feed completo',d:'Leu todo o Ghost Feed',done:false},
+{i:'🧟‍♂️',n:'TikTok killer',d:'7 dias sem TikTok',done:false},
+{i:'⚡',n:'Feed completo',d:'Leu todo o Ghost Feed',done:false},
 {i:'👻×3',n:'Ghost triplo',d:'Ghosteie 3 apps em 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Missão perfeita',d:'Complete todas as missões',done:false},
 {i:'📵',n:'Modo avião',d:'2h sem abrir nenhum app',done:false},
-{i:'🧟',n:'Anti-zumbi',d:'Resista a 5 alertas zumbi',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'🧟‍♂️',n:'Anti-zumbi',d:'Resista a 5 alertas zumbi',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
 {i:'💰',n:'Econômico',d:'Economize R$1000 em tempo',done:false},
 {i:'⭐',n:'Ghost Livre',d:'Alcance o nível 5',done:false}
 ],ar:[
@@ -1646,12 +1642,12 @@ const BADGES={es:[
 {i:'🔥',n:'سلسلة 7',d:'7 أيام متتالية',done:true},
 {i:'🌙',n:'محارب ليلي',d:'بدون تطبيقات بعد 11 مساءً',done:false},
 {i:'🧘',n:'سيد الهدوء',d:'10 دقائق بدون هاتف',done:true},
-{i:'💀',n:'قاتل تيك توك',d:'7 أيام بدون تيك توك',done:false},
-{i:'🏆',n:'Feed كامل',d:'قرأت كل Ghost Feed',done:false},
+{i:'🧟‍♂️',n:'قاتل تيك توك',d:'7 أيام بدون تيك توك',done:false},
+{i:'⚡',n:'Feed كامل',d:'قرأت كل Ghost Feed',done:false},
 {i:'👻×3',n:'حظر ثلاثي',d:'احظر 3 تطبيقات في ساعة',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'مهمة مثالية',d:'أكمل جميع المهام',done:false},
 {i:'📵',n:'وضع الطيران',d:'ساعتان بدون فتح أي تطبيق',done:false},
-{i:'🧟',n:'مضاد الزومبي',d:'قاوم 5 تنبيهات زومبي',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
+{i:'🧟‍♂️',n:'مضاد الزومبي',d:'قاوم 5 تنبيهات زومبي',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
 {i:'💰',n:'موفر',d:'وفر $1000 من الوقت',done:false},
 {i:'⭐',n:'Ghost حر',d:'وصل للمستوى 5',done:false}
 ]};
@@ -2328,9 +2324,9 @@ function showPro(){
 function CPro(){document.getElementById('pro').classList.remove('on')}
 const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
 const PRO_TIERS_FEATURES={
-  0:[0,1,2], // Free: apps, zombie, análisis
-  1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13], // PRO: +familia,custom,wrapped,nuclear,scroll,dark,score,health,auto,challenges,selfie
-  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] // PRO+: all including reports,wearable,coach
+  0:[0,1,2,3], // Free: apps, zombie, análisis, modo auto
+  1:[0,1,2,3,4,5,6,7,8], // PRO: +familia, custom, wrapped, nuclear, scroll tracking
+  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] // PRO+: +ghost score, salud, dark patterns, selfie, reportes, wearable, coach IA
 };
 function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];feats.forEach((f,i)=>{const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="${locked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`)})}
 let selPlan=1,selPeriod=0;
