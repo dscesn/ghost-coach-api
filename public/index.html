@@ -1297,6 +1297,8 @@ const PRO={es:[
 {i:'🔐',t:'Reportes para Padres',d:'PDF semanal con uso detallado por familia',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertas en tu smartwatch, vibración anti-scroll',c:'rgba(59,130,246,.12)'},
 {i:'🏙️',t:'Ghost City completa',d:'Tu ciudad evoluciona hasta Utopía (11 niveles)',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (5 niveles)',d:'Tu ciudad evoluciona hasta Refugio Ghost',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (8 niveles)',d:'Tu ciudad evoluciona hasta Capital Ghost',c:'rgba(168,85,247,.12)'},
 ],en:[
 {i:'📱',t:'Unlimited apps',d:'Monitor all addictive apps',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Zombie detector',d:'Alerts you when scrolling mindlessly',c:'rgba(255,184,48,.12)'},
@@ -1315,6 +1317,8 @@ const PRO={es:[
 {i:'🔐',t:'Parent Reports',d:'Weekly PDF with detailed family usage',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Smartwatch alerts, anti-scroll vibration',c:'rgba(59,130,246,.12)'},
 {i:'🏙️',t:'Full Ghost City',d:'Your city evolves to Utopia (11 levels)',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (5 levels)',d:'Your city evolves to Ghost Refuge',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (8 levels)',d:'Your city evolves to Ghost Capital',c:'rgba(168,85,247,.12)'},
 ],fr:[
 {i:'📱',t:'Apps illimitées',d:'Surveille toutes les apps addictives',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Détecteur zombie',d:'T\'alerte quand tu scrolles sans réfléchir',c:'rgba(255,184,48,.12)'},
@@ -1333,6 +1337,8 @@ const PRO={es:[
 {i:'🔐',t:'Rapports Parents',d:'PDF hebdo avec utilisation détaillée par famille',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertes sur ta montre, vibration anti-scroll',c:'rgba(59,130,246,.12)'},
 {i:'🏙️',t:'Ghost City complète',d:'Ta ville évolue jusqu\'à l\'Utopie (11 niveaux)',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (5 niveaux)',d:'Ta ville évolue jusqu\'au Refuge Ghost',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (8 niveaux)',d:'Ta ville évolue jusqu\'à la Capitale Ghost',c:'rgba(168,85,247,.12)'},
 ],pt:[
 {i:'📱',t:'Apps ilimitados',d:'Monitore todos os apps viciantes',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Detector zumbi',d:'Alerta quando você scrolla sem pensar',c:'rgba(255,184,48,.12)'},
@@ -1351,6 +1357,8 @@ const PRO={es:[
 {i:'🔐',t:'Relatórios para Pais',d:'PDF semanal com uso detalhado por família',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertas no smartwatch, vibração anti-scroll',c:'rgba(59,130,246,.12)'},
 {i:'🏙️',t:'Ghost City completa',d:'Sua cidade evolui até Utopia (11 níveis)',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (5 níveis)',d:'Sua cidade evolui até Refúgio Ghost',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (8 níveis)',d:'Sua cidade evolui até Capital Ghost',c:'rgba(168,85,247,.12)'},
 ],ar:[
 {i:'📱',t:'تطبيقات غير محدودة',d:'راقب جميع التطبيقات المسببة للإدمان',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'كاشف الزومبي',d:'ينبهك عندما تتصفح بدون تفكير',c:'rgba(255,184,48,.12)'},
@@ -1369,6 +1377,8 @@ const PRO={es:[
 {i:'🔐',t:'تقارير للوالدين',d:'PDF أسبوعي مع تفاصيل استخدام العائلة',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'تنبيهات على ساعتك الذكية، اهتزاز ضد التصفح',c:'rgba(59,130,246,.12)'},
 {i:'🏙️',t:'Ghost City كاملة',d:'مدينتك تتطور حتى اليوتوبيا (11 مستوى)',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (5 مستويات)',d:'مدينتك تتطور حتى ملجأ الشبح',c:'rgba(168,85,247,.12)'},
+{i:'🏙️',t:'Ghost City (8 مستويات)',d:'مدينتك تتطور حتى عاصمة الشبح',c:'rgba(168,85,247,.12)'},
 ]};
 // Mini ghost SVGs for nav - each with unique personality
 const NAV_GHOSTS={
@@ -2373,9 +2383,9 @@ function showPro(){
 function CPro(){document.getElementById('pro').classList.remove('on')}
 const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
 const PRO_TIERS_FEATURES={
-  0:[0,1,2,3], // Free: apps, zombie, análisis, modo auto (Ghost City hasta lv5)
-  1:[0,1,2,3,4,5,6,7,8], // PRO: +familia, custom, wrapped, nuclear, scroll tracking (City hasta lv8)
-  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] // PRO+: +coach IA, ghost score, salud, dark patterns, selfie, reportes, wearable, ghost city completa
+  0:[0,1,2,3,18], // Free: apps, zombie, análisis, modo auto, Ghost City 5 niveles
+  1:[0,1,2,3,4,5,6,7,8,19], // PRO: +familia, custom, wrapped, nuclear, scroll tracking, City 8 niveles
+  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] // PRO+: todo + ghost city completa 11 niveles
 };
 function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];
 const starL={es:'⭐ ESTRELLA PRO+',en:'⭐ PRO+ STAR',fr:'⭐ ÉTOILE PRO+',pt:'⭐ ESTRELA PRO+',ar:'⭐ نجمة PRO+'};
