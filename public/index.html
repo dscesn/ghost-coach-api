@@ -227,8 +227,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 .xpf::after{content:'';position:absolute;right:0;top:-1px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--v)}
 .xpn{font-size:8px;color:var(--tx3);margin-top:3px;text-align:right}
 .evw{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);margin-bottom:8px}
-.evs{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.3;transition:.3s}.evs.act{opacity:1;transform:scale(1.15)}.evs.done{opacity:.6}
-.evg{width:24px;height:29px}.evg svg{width:100%;height:100%}.evn{font-size:6px;font-weight:700;color:var(--tx3)}.evs.act .evn{color:var(--g)}
+.evs{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.5;transition:.3s}.evs.act{opacity:1;transform:scale(1.2)}.evs.done{opacity:.8}
+.evg{width:28px;height:32px}.evg svg{width:100%;height:100%}.evn{font-size:7px;font-weight:700;color:var(--tx2)}.evs.act .evn{color:var(--g);font-weight:800}
 .evl{flex:1;height:2px;background:var(--sf2);margin:0 1px}.evl.done{background:var(--g)}
 .quest{border-radius:14px;background:var(--sf);border:1px solid var(--bd);padding:10px;margin-bottom:5px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .25s}
 .quest:active{transform:scale(.98)}.quest.done{border-color:rgba(0,232,180,.12);background:var(--gb)}
@@ -267,8 +267,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 .pro-sv{position:absolute;top:-4px;right:1px;font-size:6px;padding:1px 3px;border-radius:3px;background:var(--g);color:#000;font-weight:900}
 .pro-pr{text-align:center;margin:6px 0}.pro-pr .ppn{font-size:28px;font-weight:900}.pro-pr .ppp{font-size:10px;color:var(--tx2)}
 .pro-fi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.pro-fi:last-child{border:0}.pro-fi-i{font-size:18px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.pro-fi b{font-size:11px;font-weight:800;display:block}.pro-fi span{font-size:8px;color:var(--tx2)}
-.pro-cta{width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#ffb830,#ff6830);color:#000;font-size:12px;font-weight:800;cursor:pointer;margin:6px 0 2px}.pro-cta:active{transform:scale(.96)}
-.pro-sk{width:100%;padding:6px;border:none;background:transparent;color:var(--tx3);font-size:9px;cursor:pointer}
+.pro-cta{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,#ffb830,#ff6830);color:#000;font-size:13px;font-weight:800;cursor:pointer;margin:8px 0 4px;letter-spacing:0.5px;box-shadow:0 4px 15px rgba(255,184,48,0.3)}.pro-cta:active{transform:scale(.96)}
+.pro-sk{width:100%;padding:8px;border:none;background:transparent;color:var(--tx2);font-size:10px;cursor:pointer;font-weight:600}
 /* Notification simulation */
 .notif{position:fixed;top:env(safe-area-inset-top,6px);left:8px;right:8px;z-index:999;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform:translateY(-120px);transition:transform .5s cubic-bezier(.25,.46,.45,.94);display:flex;align-items:center;gap:10px;cursor:pointer}
 .notif.on{transform:translateY(0)}
@@ -556,14 +556,45 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
+<!-- GHOST CITY -->
+<div class="pg" id="pg2" style="padding:0;overflow:hidden;position:relative">
+<canvas id="cityCanvas" style="display:block"></canvas>
+<!-- City info cards with background -->
+<div style="position:absolute;top:4px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none">
+<div style="background:rgba(6,6,16,0.8);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,0.2)">
+<div style="font-size:12px;font-weight:800;color:var(--v)" id="ctyName"></div>
+<div style="font-size:8px;color:var(--tx2)" id="ctyLevel"></div>
+<div style="font-size:8px;color:#9ca3af;font-style:italic;max-width:150px;line-height:1.3;margin-top:2px" id="ctySci"></div>
+</div>
+<div style="background:rgba(6,6,16,0.8);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,0.2);text-align:right">
+<div style="font-size:9px;font-weight:600" id="ctyPop"></div>
+<div style="font-size:8px" id="ctyMood"></div>
+<div style="font-size:8px;color:var(--v)" id="ctyGhost"></div>
+</div>
+</div>
+<!-- Bottom controls — above nav bar -->
+<div style="position:absolute;bottom:68px;left:0;right:0;padding:0 10px;pointer-events:all;z-index:5">
+<div style="background:rgba(6,6,16,0.8);border-radius:12px;padding:6px 10px;border:1px solid rgba(168,85,247,0.1)">
+<div style="display:flex;justify-content:space-between;font-size:8px;color:var(--tx3);margin-bottom:2px"><span id="ctyProg"></span><span id="ctyPct"></span></div>
+<div style="height:5px;background:var(--sf2);border-radius:3px;overflow:hidden"><div id="ctyBar" style="height:100%;border-radius:3px;width:0%;transition:width .6s;background:linear-gradient(90deg,var(--v),var(--g))"></div></div>
+<div style="display:flex;gap:5px;margin-top:5px;justify-content:center">
+<button onclick="ctyFocus(1)" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyB1">🧘 +1h</button>
+<button onclick="ctyFocus(3)" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyB3">⚡ +3h</button>
+<button onclick="ctyFocus(8)" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyB8">🔥 +8h</button>
+<button onclick="ctyRelapse()" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyBR">📱</button>
+</div>
+</div>
+</div>
+</div>
+
 <!-- GHOST FEED -->
-<div class="pg" id="pg2" style="scroll-snap-type:y mandatory">
+<div class="pg" id="pg3" style="scroll-snap-type:y mandatory">
 <div style="text-align:center;padding:14px 0 6px;scroll-snap-align:start"><div style="font-size:10px;font-weight:900;color:var(--v);letter-spacing:2px">GHOST FEED</div><div style="font-size:11px;color:var(--tx2);margin-top:3px" id="t_feedsub">Scroll anti-dopamina 💉</div></div>
 <div id="feedList"></div>
 </div>
 
 <!-- CHALLENGE -->
-<div class="pg" id="pg3">
+<div class="pg" id="pg4">
 <div class="sec" id="evT" style="color:var(--g)">Evolución Ghost</div><div class="evw" id="evW"></div>
 <div class="xpw"><div class="xp-top"><span class="xp-lv" id="xpLv">Nivel 2 — Aprendiz</span><span class="xp-vl" id="xpVl">340/500 XP</span></div><div class="xpb"><div class="xpf" id="xpF" style="width:0"></div></div><div class="xpn" id="xpN">160 XP para Nivel 3</div></div>
 <div class="sec" id="qT" style="color:var(--a)">Misiones de hoy</div><div id="qL"></div>
@@ -833,7 +864,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Bottom nav ONLY -->
-<div class="bn"><div class="bn-i" id="bnI"><div class="bn-p" id="bnP" style="left:3px;width:25%"></div></div></div>
+<div class="bn"><div class="bn-i" id="bnI"><div class="bn-p" id="bnP" style="left:3px;width:20%"></div></div></div>
 </div>
 
 <!-- Friction -->
@@ -845,18 +876,18 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="pro-tier" onclick="sPlan(0)" id="pt0" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--bd);background:var(--sf);text-align:center;cursor:pointer;transition:.2s">
 <div style="font-size:9px;color:var(--tx2);font-weight:800;letter-spacing:1px" id="pt0L">GRATIS</div>
 <div style="font-size:18px;font-weight:900;color:var(--tx);margin:4px 0">$0</div>
-<div style="font-size:8px;color:var(--tx3)" id="pt0P">Para siempre</div>
+<div style="font-size:9px;color:var(--tx2);font-weight:600" id="pt0P">Para siempre</div>
 </div>
 <div class="pro-tier" onclick="sPlan(1)" id="pt1" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--g);background:var(--gb);text-align:center;cursor:pointer;transition:.2s;position:relative">
 <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--a);color:#000;font-size:7px;font-weight:900;padding:2px 8px;border-radius:4px;letter-spacing:1px">POPULAR</div>
 <div style="font-size:9px;color:var(--g);font-weight:800;letter-spacing:1px">PRO</div>
 <div style="font-size:18px;font-weight:900;color:var(--g);margin:4px 0">$1.99</div>
-<div style="font-size:8px;color:var(--tx2)" id="pt1P">/mes</div>
+<div style="font-size:9px;color:var(--g);font-weight:600" id="pt1P">/mes</div>
 </div>
 <div class="pro-tier" onclick="sPlan(2)" id="pt2" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--v);background:rgba(168,85,247,.08);text-align:center;cursor:pointer;transition:.2s">
 <div style="font-size:9px;color:var(--v);font-weight:800;letter-spacing:1px">PRO+</div>
 <div style="font-size:18px;font-weight:900;color:var(--v);margin:4px 0">$4.99</div>
-<div style="font-size:8px;color:var(--tx2)" id="pt2P">/mes</div>
+<div style="font-size:9px;color:var(--v);font-weight:600" id="pt2P">/mes</div>
 </div>
 </div>
 <div id="pF"></div><button class="pro-cta" id="pCta" onclick="CPro()">Prueba gratis 7 días</button><button class="pro-sk" onclick="CPro()">Seguir gratis</button></div></div>
@@ -1265,6 +1296,7 @@ const PRO={es:[
 {i:'🤳',t:'Selfie de Streak',d:'Foto diaria para registrar tu racha',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Reportes para Padres',d:'PDF semanal con uso detallado por familia',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertas en tu smartwatch, vibración anti-scroll',c:'rgba(59,130,246,.12)'},
+{i:'🏙️',t:'Ghost City completa',d:'Tu ciudad evoluciona hasta Utopía (11 niveles)',c:'rgba(168,85,247,.12)'},
 ],en:[
 {i:'📱',t:'Unlimited apps',d:'Monitor all addictive apps',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Zombie detector',d:'Alerts you when scrolling mindlessly',c:'rgba(255,184,48,.12)'},
@@ -1282,6 +1314,7 @@ const PRO={es:[
 {i:'🤳',t:'Streak Selfie',d:'Daily photo to log your streak',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Parent Reports',d:'Weekly PDF with detailed family usage',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Smartwatch alerts, anti-scroll vibration',c:'rgba(59,130,246,.12)'},
+{i:'🏙️',t:'Full Ghost City',d:'Your city evolves to Utopia (11 levels)',c:'rgba(168,85,247,.12)'},
 ],fr:[
 {i:'📱',t:'Apps illimitées',d:'Surveille toutes les apps addictives',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Détecteur zombie',d:'T\'alerte quand tu scrolles sans réfléchir',c:'rgba(255,184,48,.12)'},
@@ -1299,6 +1332,7 @@ const PRO={es:[
 {i:'🤳',t:'Selfie de Série',d:'Photo quotidienne pour enregistrer ta série',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Rapports Parents',d:'PDF hebdo avec utilisation détaillée par famille',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertes sur ta montre, vibration anti-scroll',c:'rgba(59,130,246,.12)'},
+{i:'🏙️',t:'Ghost City complète',d:'Ta ville évolue jusqu\'à l\'Utopie (11 niveaux)',c:'rgba(168,85,247,.12)'},
 ],pt:[
 {i:'📱',t:'Apps ilimitados',d:'Monitore todos os apps viciantes',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Detector zumbi',d:'Alerta quando você scrolla sem pensar',c:'rgba(255,184,48,.12)'},
@@ -1316,6 +1350,7 @@ const PRO={es:[
 {i:'🤳',t:'Selfie de Sequência',d:'Foto diária para registrar sua sequência',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Relatórios para Pais',d:'PDF semanal com uso detalhado por família',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'Alertas no smartwatch, vibração anti-scroll',c:'rgba(59,130,246,.12)'},
+{i:'🏙️',t:'Ghost City completa',d:'Sua cidade evolui até Utopia (11 níveis)',c:'rgba(168,85,247,.12)'},
 ],ar:[
 {i:'📱',t:'تطبيقات غير محدودة',d:'راقب جميع التطبيقات المسببة للإدمان',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'كاشف الزومبي',d:'ينبهك عندما تتصفح بدون تفكير',c:'rgba(255,184,48,.12)'},
@@ -1333,6 +1368,7 @@ const PRO={es:[
 {i:'🤳',t:'سيلفي السلسلة',d:'صورة يومية لتسجيل سلسلتك',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'تقارير للوالدين',d:'PDF أسبوعي مع تفاصيل استخدام العائلة',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Ghost Wearable',d:'تنبيهات على ساعتك الذكية، اهتزاز ضد التصفح',c:'rgba(59,130,246,.12)'},
+{i:'🏙️',t:'Ghost City كاملة',d:'مدينتك تتطور حتى اليوتوبيا (11 مستوى)',c:'rgba(168,85,247,.12)'},
 ]};
 // Mini ghost SVGs for nav - each with unique personality
 const NAV_GHOSTS={
@@ -1343,9 +1379,11 @@ const NAV_GHOSTS={
   // FEED: ghost con ojo tipo scroll/lectura y burbuja de texto
   feed:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="14" rx="3.5" ry="4" style="animation:gBlink 3s ease-in-out infinite"/><ellipse fill="var(--gEye)" cx="21" cy="14" rx="3.5" ry="4" style="animation:gBlink 3s ease-in-out infinite;animation-delay:.15s"/><circle fill="#fff" cx="12.5" cy="13" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="13" r="1.5" opacity=".9"/><path fill="var(--gEye)" d="M13 20Q16 23 19 20Q16 21.5 13 20Z"/><path fill="var(--v)" d="M6 24Q6 21 10 21L22 21Q26 21 26 24L26 28Q26 31 22 31L18 31L16 34L14 31L10 31Q6 31 6 28Z" opacity=".7"/><rect fill="#fff" x="10" y="23" width="12" height="1.5" rx=".5" opacity=".6"/><rect fill="#fff" x="10" y="26" width="8" height="1.5" rx=".5" opacity=".4"/></svg>`,
   // DESAFÍO: ghost guerrero con espada/rayo
-  challenge:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="15" rx="3.5" ry="3"/><ellipse fill="var(--gEye)" cx="21" cy="15" rx="3.5" ry="3"/><circle fill="#fff" cx="12.5" cy="14" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="14" r="1.5" opacity=".9"/><path fill="none" stroke="var(--gEye)" stroke-width="1.5" d="M8 11L14 13" opacity=".5"/><path fill="none" stroke="var(--gEye)" stroke-width="1.5" d="M24 11L18 13" opacity=".5"/><path fill="var(--gEye)" d="M13 20Q16 22 19 20Q16 21 13 20Z"/><path fill="var(--a)" d="M15 2L13 7L15.5 7L13 12L19 6L16 6L18 2Z"/><path fill="var(--a)" d="M24 20L28 22L26 24L28 28L24 26L22 28L24 24L22 22Z" opacity=".7"/></svg>`
+  challenge:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="15" rx="3.5" ry="3"/><ellipse fill="var(--gEye)" cx="21" cy="15" rx="3.5" ry="3"/><circle fill="#fff" cx="12.5" cy="14" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="14" r="1.5" opacity=".9"/><path fill="none" stroke="var(--gEye)" stroke-width="1.5" d="M8 11L14 13" opacity=".5"/><path fill="none" stroke="var(--gEye)" stroke-width="1.5" d="M24 11L18 13" opacity=".5"/><path fill="var(--gEye)" d="M13 20Q16 22 19 20Q16 21 13 20Z"/><path fill="var(--a)" d="M15 2L13 7L15.5 7L13 12L19 6L16 6L18 2Z"/><path fill="var(--a)" d="M24 20L28 22L26 24L28 28L24 26L22 28L24 24L22 22Z" opacity=".7"/></svg>`,
+  // CITY: ghost con edificios
+  city:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="14" rx="3.5" ry="4"/><ellipse fill="var(--gEye)" cx="21" cy="14" rx="3.5" ry="4"/><circle fill="#fff" cx="12.5" cy="13" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="13" r="1.5" opacity=".9"/><path fill="var(--gEye)" d="M12 20Q16 24 20 20Q16 22 12 20Z"/><rect fill="var(--v)" x="5" y="24" width="6" height="10" rx="1" opacity=".7"/><rect fill="#3b82f6" x="13" y="21" width="6" height="13" rx="1" opacity=".7"/><rect fill="var(--a)" x="21" y="23" width="6" height="11" rx="1" opacity=".7"/><rect fill="#fff" x="7" y="26" width="2" height="2" rx=".3" opacity=".4"/><rect fill="#fff" x="15" y="23" width="2" height="2" rx=".3" opacity=".4"/><rect fill="#fff" x="15" y="27" width="2" height="2" rx=".3" opacity=".4"/><rect fill="#fff" x="23" y="25" width="2" height="2" rx=".3" opacity=".4"/></svg>`
 };
-const TABS=[{i:NAV_GHOSTS.today,es:'Hoy',en:'Today',fr:"Aujourd'hui",pt:'Hoje',ar:'اليوم'},{i:NAV_GHOSTS.apps,es:'Apps',en:'Apps',fr:'Apps',pt:'Apps',ar:'التطبيقات'},{i:NAV_GHOSTS.feed,es:'Feed',en:'Feed',fr:'Feed',pt:'Feed',ar:'خلاصة'},{i:NAV_GHOSTS.challenge,es:'Desafío',en:'Challenge',fr:'Défi',pt:'Desafio',ar:'تحدي'}];
+const TABS=[{i:NAV_GHOSTS.today,es:'Hoy',en:'Today',fr:"Aujourd'hui",pt:'Hoje',ar:'اليوم'},{i:NAV_GHOSTS.apps,es:'Apps',en:'Apps',fr:'Apps',pt:'Apps',ar:'التطبيقات'},{i:NAV_GHOSTS.city,es:'City',en:'City',fr:'Cité',pt:'Cidade',ar:'مدينة'},{i:NAV_GHOSTS.feed,es:'Feed',en:'Feed',fr:'Feed',pt:'Feed',ar:'خلاصة'},{i:NAV_GHOSTS.challenge,es:'Desafío',en:'Challenge',fr:'Défi',pt:'Desafio',ar:'تحدي'}];
 
 // Onboarding
 const OB_APPS=['🎵 TikTok','📸 Instagram','📺 YouTube','🐦 X/Twitter','💛 Snapchat','🎮 Juegos','🎰 Casinos','💬 Reddit','🛍 Temu/Shein'];
@@ -1428,7 +1466,7 @@ function go(i){
   const bs=document.querySelectorAll('#bnI [data-n]');bs.forEach((b,j)=>b.classList.toggle('on',j===i));
   const p=document.getElementById('bnP');if(bs[i])p.style.left=bs[i].offsetLeft+'px',p.style.width=bs[i].offsetWidth+'px';
   if(!i){spParts();bGoal();bWeekChart();setTimeout(()=>{const bf=document.getElementById('dmBadF');const gf=document.getElementById('dmGoodF');if(bf)bf.style.width='72%';if(gf)gf.style.width='28%';document.getElementById('goalRing').style.strokeDashoffset=175.9*(1-Math.min(gc/dailyGoal,1))},300)}
-  if(i===1)setTimeout(animG,200);if(i===2)bFeed();if(i===3)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
+  if(i===1)setTimeout(animG,200);if(i===2){initCity();startCityRender()}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
 }
 
 function spParts(){const c=document.getElementById('ghPa');c.innerHTML='';for(let i=0;i<8;i++){const p=document.createElement('div');p.className='ghd';p.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*60}%;width:${3+Math.random()*3}px;height:${3+Math.random()*3}px;animation:pF ${1+Math.random()}s ease-out ${i*.15}s forwards`;c.appendChild(p)}}
@@ -1533,10 +1571,11 @@ function addXP(n){
 }
 
 function bEvo(){
-  const el=document.getElementById('evW');el.innerHTML='';const names=EVOS[L]||EVOS.en;const cur=1;
+  const el=document.getElementById('evW');el.innerHTML='';const names=EVOS[L]||EVOS.en;
+  const cur=Math.min(Math.floor(xp/125),names.length-1);
   const evoModes=['calm','calm','worried','angry','celebrate'];
-  const gSVG=(c,i)=>`<span style="display:inline-block;width:24px;filter:drop-shadow(0 0 6px ${c})">${ghostSVG(24,evoModes[i]||'calm',c)}</span>`;
-  const cols=['var(--tx3)','var(--g)','#3b82f6','#a855f7','#ffb830'];
+  const cols=['#6b7280','#00e8b4','#3b82f6','#a855f7','#ffb830'];
+  const gSVG=(c,i)=>`<span style="display:inline-block;width:28px;filter:drop-shadow(0 0 8px ${c})">${ghostSVG(28,evoModes[i]||'calm',c)}</span>`;
   names.forEach((n,i)=>{if(i>0)el.insertAdjacentHTML('beforeend',`<div class="evl${i<=cur?' done':''}"></div>`);el.insertAdjacentHTML('beforeend',`<div class="evs ${i<cur?'done':i===cur?'act':''}"><div class="evg">${gSVG(cols[i],i)}</div><div class="evn">${n}</div></div>`)});
 }
 function bPath(){
@@ -1590,7 +1629,7 @@ const BADGES={es:[
 {i:'🔥',n:'Racha 7',d:'7 días seguidos',done:true},
 {i:'🌙',n:'Guerrero nocturno',d:'Sin apps después de las 23',done:false},
 {i:'🧘',n:'Zen master',d:'10 min sin celular',done:true},
-{i:'🧟‍♂️',n:'TikTok killer',d:'7 días sin TikTok',done:false},
+{i:'💀',n:'TikTok killer',d:'7 días sin TikTok',done:false},
 {i:'⚡',n:'Feed completo',d:'Leíste todo el Ghost Feed',done:false},
 {i:'👻×3',n:'Ghost triple',d:'Ghosteá 3 apps en 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Misión perfecta',d:'Completá todas las misiones',done:false},
@@ -1603,7 +1642,7 @@ const BADGES={es:[
 {i:'🔥',n:'Streak 7',d:'7 days in a row',done:true},
 {i:'🌙',n:'Night warrior',d:'No apps after 11pm',done:false},
 {i:'🧘',n:'Zen master',d:'10 min phone-free',done:true},
-{i:'🧟‍♂️',n:'TikTok killer',d:'7 days without TikTok',done:false},
+{i:'💀',n:'TikTok killer',d:'7 days without TikTok',done:false},
 {i:'⚡',n:'Feed complete',d:'Read the entire Ghost Feed',done:false},
 {i:'👻×3',n:'Triple ghost',d:'Ghost 3 apps in 1 hour',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Perfect mission',d:'Complete all missions',done:false},
@@ -1616,7 +1655,7 @@ const BADGES={es:[
 {i:'🔥',n:'Série 7',d:'7 jours de suite',done:true},
 {i:'🌙',n:'Guerrier nocturne',d:'Pas d\'apps après 23h',done:false},
 {i:'🧘',n:'Maître zen',d:'10 min sans téléphone',done:true},
-{i:'🧟‍♂️',n:'TikTok killer',d:'7 jours sans TikTok',done:false},
+{i:'💀',n:'TikTok killer',d:'7 jours sans TikTok',done:false},
 {i:'⚡',n:'Feed complet',d:'Lu tout le Ghost Feed',done:false},
 {i:'👻×3',n:'Triple ghost',d:'Ghoste 3 apps en 1 heure',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Mission parfaite',d:'Complète toutes les missions',done:false},
@@ -1629,7 +1668,7 @@ const BADGES={es:[
 {i:'🔥',n:'Sequência 7',d:'7 dias seguidos',done:true},
 {i:'🌙',n:'Guerreiro noturno',d:'Sem apps depois das 23h',done:false},
 {i:'🧘',n:'Mestre zen',d:'10 min sem celular',done:true},
-{i:'🧟‍♂️',n:'TikTok killer',d:'7 dias sem TikTok',done:false},
+{i:'💀',n:'TikTok killer',d:'7 dias sem TikTok',done:false},
 {i:'⚡',n:'Feed completo',d:'Leu todo o Ghost Feed',done:false},
 {i:'👻×3',n:'Ghost triplo',d:'Ghosteie 3 apps em 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'Missão perfeita',d:'Complete todas as missões',done:false},
@@ -1642,7 +1681,7 @@ const BADGES={es:[
 {i:'🔥',n:'سلسلة 7',d:'7 أيام متتالية',done:true},
 {i:'🌙',n:'محارب ليلي',d:'بدون تطبيقات بعد 11 مساءً',done:false},
 {i:'🧘',n:'سيد الهدوء',d:'10 دقائق بدون هاتف',done:true},
-{i:'🧟‍♂️',n:'قاتل تيك توك',d:'7 أيام بدون تيك توك',done:false},
+{i:'💀',n:'قاتل تيك توك',d:'7 أيام بدون تيك توك',done:false},
 {i:'⚡',n:'Feed كامل',d:'قرأت كل Ghost Feed',done:false},
 {i:'👻×3',n:'حظر ثلاثي',d:'احظر 3 تطبيقات في ساعة',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
 {i:'🎯',n:'مهمة مثالية',d:'أكمل جميع المهام',done:false},
@@ -2334,9 +2373,9 @@ function showPro(){
 function CPro(){document.getElementById('pro').classList.remove('on')}
 const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
 const PRO_TIERS_FEATURES={
-  0:[0,1,2,3], // Free: apps, zombie, análisis, modo auto
-  1:[0,1,2,3,4,5,6,7,8], // PRO: +familia, custom, wrapped, nuclear, scroll tracking
-  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] // PRO+: +coach IA, ghost score, salud, dark patterns, selfie, reportes, wearable
+  0:[0,1,2,3], // Free: apps, zombie, análisis, modo auto (Ghost City hasta lv5)
+  1:[0,1,2,3,4,5,6,7,8], // PRO: +familia, custom, wrapped, nuclear, scroll tracking (City hasta lv8)
+  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] // PRO+: +coach IA, ghost score, salud, dark patterns, selfie, reportes, wearable, ghost city completa
 };
 function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];
 const starL={es:'⭐ ESTRELLA PRO+',en:'⭐ PRO+ STAR',fr:'⭐ ÉTOILE PRO+',pt:'⭐ ESTRELA PRO+',ar:'⭐ نجمة PRO+'};
@@ -2388,6 +2427,324 @@ document.getElementById('wdgGhost').innerHTML=ghostSVG(48,'happy');
 document.getElementById('msgGhost').innerHTML=ghostSVG(36,'happy');
 U();
 setTimeout(()=>{const b=document.querySelector('#bnI [data-n]');if(b)document.getElementById('bnP').style.width=b.offsetWidth+'px'},100);
+
+// ============ GHOST CITY ============
+const CTY_HOURS=[0,5,15,40,72,120,200,350,500,750,1000];
+const CTY_MAX=10;
+let ctyHours=0,ctyLv=0,ctyProg=0,ctyRaf=null;
+const CTY_T={
+  es:{levels:['Ciudad Zombie','Pueblo Gris','Despertar','Ciudad Consciente','Refugio Ghost','Metrópolis Focus','Ciudad Legendaria','Utopía Focus','Capital Ghost','Metrópolis Eterna','Paraíso Ghost'],descs:['Distopía Digital','Desolación','Primeras señales','Crecimiento','Comunidad','Prosperidad','Iluminación','Transformación','Liderazgo','Trascendencia','Nirvana Digital'],moods:['💀 Contaminada','😰 Desolada','😐 Inquieta','🙂 Esperanzada','😊 Activa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebé','Espíritu Joven','Ghost Guardián','Ghost Guerrero','Ghost Maestro','Ghost Legendario','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Trascendente'],sci:['','72h = primer reset de dopamina cerebral','Uso excesivo reduce materia gris','6h38m promedio diario de pantalla','Receptores dopamina se recuperan','90 días = cambio neuroplástico real','Máx 2h/día recreativo (OMS)','Cerebros adictos muestran menor volumen','Detox mejora sueño y cognición','Reducir 1h/día = beneficios reales','1000h = transformación cerebral completa'],bldZ:['Torre del Scroll','Casino de Likes','Fábrica Notif','Antena Dopamina','Mall Consumo','Hotel Insomnio','Bar Doom-Scroll','Arcade Adictivo','Clínica FOMO','Server de Odio'],bldE:['Biblioteca Focus','Parque Central','Centro Meditación','Observatorio','Gimnasio Ghost','Residencia Wellness','Café del Presente','Teatro de Arte','Universidad Ghost','Jardín de Paz'],signsZ:['99+ notificaciones','Scroll ∞','Like = Tu valor','Tu dato $$$','Solo 5 min más','FOMO: Te lo perdés','Seguí mirando...','Trending ahora!'],signsE:['0 notificaciones','Tu tiempo es tuyo','Tu valor ≠ likes','Tu atención vale oro','Ya estoy libre','Disfruto estar acá','Elegí vivir','Presente > Online'],riverZ:'Río Dopamina Barata',riverE:'Río Cristalino',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Recaída -3h',prog:'Progreso',max:'¡Máximo!',ghosters:'ghosters'},
+  en:{levels:['Zombie City','Grey Town','Awakening','Conscious City','Ghost Refuge','Focus Metropolis','Legendary City','Focus Utopia','Ghost Capital','Eternal Metropolis','Ghost Paradise'],descs:['Digital Dystopia','Desolation','First signs','Growth','Community','Prosperity','Enlightenment','Transformation','Leadership','Transcendence','Digital Nirvana'],moods:['💀 Polluted','😰 Desolate','😐 Restless','🙂 Hopeful','😊 Active','😄 Thriving','🌟 Radiant','✨ Transformed','🏆 Leading','💫 Eternal','🌈 Nirvana'],ghostN:['Baby Ghost','Young Spirit','Guardian Ghost','Warrior Ghost','Master Ghost','Legendary Ghost','Celestial Ghost','Divine Ghost','Eternal Ghost','Cosmic Ghost','Transcendent Ghost'],sci:['','72h = first dopamine brain reset','Excessive use reduces grey matter','6h38m average daily screen time','Dopamine receptors recover','90 days = real neuroplastic change','Max 2h/day recreational (WHO)','Addicted brains show lower volume','Detox improves sleep & cognition','Reducing 1h/day = real benefits','1000h = complete brain transformation'],bldZ:['Scroll Tower','Likes Casino','Notif Factory','Dopamine Antenna','Consumption Mall','Insomnia Hotel','Doom-Scroll Bar','Addictive Arcade','FOMO Clinic','Hate Server'],bldE:['Focus Library','Central Park','Meditation Center','Observatory','Ghost Gym','Wellness Residence','Present Café','Art Theater','Ghost University','Peace Garden'],signsZ:['99+ notifications','Infinite scroll','Like = Your worth','Your data $$$','Just 5 more min','FOMO: Missing out!','Keep watching...','Trending now!'],signsE:['0 notifications','Your time is yours','Your worth ≠ likes','Your attention is gold','I am free now','I enjoy being here','I choose to live','Present > Online'],riverZ:'Cheap Dopamine River',riverE:'Crystal River',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Relapse -3h',prog:'Progress',max:'Max!',ghosters:'ghosters'},
+  fr:{levels:['Ville Zombie','Village Gris','Éveil','Ville Consciente','Refuge Ghost','Métropole Focus','Ville Légendaire','Utopie Focus','Capitale Ghost','Métropole Éternelle','Paradis Ghost'],descs:['Dystopie','Désolation','Premiers signes','Croissance','Communauté','Prospérité','Illumination','Transformation','Leadership','Transcendance','Nirvana'],moods:['💀 Polluée','😰 Désolée','😐 Agitée','🙂 Pleine d\'espoir','😊 Active','😄 Prospère','🌟 Rayonnante','✨ Transformée','🏆 Leader','💫 Éternelle','🌈 Nirvana'],ghostN:['Bébé Fantôme','Jeune Esprit','Ghost Gardien','Ghost Guerrier','Ghost Maître','Ghost Légendaire','Ghost Céleste','Ghost Divin','Ghost Éternel','Ghost Cosmique','Ghost Transcendant'],sci:['','72h = premier reset dopamine','Usage excessif réduit matière grise','6h38m temps écran quotidien','Récepteurs dopamine se régénèrent','90 jours = changement neuroplastique','Max 2h/jour récréatif (OMS)','Cerveaux accros = volume réduit','Détox améliore sommeil','Réduire 1h/jour = bénéfices réels','1000h = transformation cérébrale'],bldZ:['Tour du Scroll','Casino Likes','Usine Notifs','Antenne Dopamine','Centre Commercial','Hôtel Insomnie','Bar Doom-Scroll','Arcade Addictive','Clinique FOMO','Serveur Haine'],bldE:['Bibliothèque Focus','Parc Central','Centre Méditation','Observatoire','Gym Ghost','Résidence Bien-être','Café Présent','Théâtre Art','Université Ghost','Jardin Paix'],signsZ:['99+ notifications','Scroll infini','Like = Ta valeur','Tes données $$$','Encore 5 min','FOMO : Tu rates !','Continue...','Tendance !'],signsE:['0 notification','Ton temps est à toi','Ta valeur ≠ likes','Attention = or','Je suis libre','J\'apprécie être ici','Je choisis vivre','Présent > Ligne'],riverZ:'Rivière Dopamine',riverE:'Rivière Cristalline',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Rechute -3h',prog:'Progrès',max:'Maximum !',ghosters:'ghosters'},
+  pt:{levels:['Cidade Zumbi','Vila Cinza','Despertar','Cidade Consciente','Refúgio Ghost','Metrópole Foco','Cidade Lendária','Utopia Foco','Capital Ghost','Metrópole Eterna','Paraíso Ghost'],descs:['Distopia Digital','Desolação','Primeiros sinais','Crescimento','Comunidade','Prosperidade','Iluminação','Transformação','Liderança','Transcendência','Nirvana Digital'],moods:['💀 Poluída','😰 Desolada','😐 Inquieta','🙂 Esperançosa','😊 Ativa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebê','Espírito Jovem','Ghost Guardião','Ghost Guerreiro','Ghost Mestre','Ghost Lendário','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Transcendente'],sci:['','72h = primeiro reset dopamina','Uso excessivo reduz matéria cinzenta','6h38m tempo médio diário','Receptores dopamina se recuperam','90 dias = mudança neuroplástica','Máx 2h/dia recreativa (OMS)','Cérebros viciados = menor volume','Detox melhora sono e cognição','Reduzir 1h/dia = benefícios reais','1000h = transformação cerebral'],bldZ:['Torre Scroll','Cassino Likes','Fábrica Notif','Antena Dopamina','Shopping Consumo','Hotel Insônia','Bar Doom-Scroll','Fliperama Viciante','Clínica FOMO','Servidor Ódio'],bldE:['Biblioteca Foco','Parque Central','Centro Meditação','Observatório','Academia Ghost','Residência Wellness','Café Presente','Teatro Arte','Universidade Ghost','Jardim Paz'],signsZ:['99+ notificações','Scroll infinito','Like = Seu valor','Seus dados $$$','Só mais 5 min','FOMO: Perdendo!','Continue...','Trending agora!'],signsE:['0 notificações','Seu tempo é seu','Seu valor ≠ likes','Sua atenção = ouro','Estou livre','Curto estar aqui','Escolho viver','Presente > Online'],riverZ:'Rio Dopamina Barata',riverE:'Rio Cristalino',toastF:h=>`🧘 +${h}h foco`,toastR:'📱 Recaída -3h',prog:'Progresso',max:'Máximo!',ghosters:'ghosters'},
+  ar:{levels:['مدينة الزومبي','قرية رمادية','الصحوة','مدينة واعية','ملجأ Ghost','مدينة التركيز','مدينة أسطورية','يوتوبيا التركيز','عاصمة Ghost','مدينة أبدية','جنة Ghost'],descs:['ديستوبيا','خراب','إشارات أولى','نمو','مجتمع','ازدهار','تنوير','تحول','قيادة','تسامي','نيرفانا'],moods:['💀 ملوثة','😰 مقفرة','😐 قلقة','🙂 متفائلة','😊 نشطة','😄 مزدهرة','🌟 مشعة','✨ متحولة','🏆 رائدة','💫 أبدية','🌈 نيرفانا'],ghostN:['شبح صغير','روح شابة','شبح حارس','شبح محارب','شبح خبير','شبح أسطوري','شبح سماوي','شبح إلهي','شبح أبدي','شبح كوني','شبح متعالٍ'],sci:['','72 ساعة = أول إعادة ضبط','الاستخدام المفرط يقلل المادة الرمادية','6س38د متوسط وقت الشاشة','مستقبلات الدوبامين تتعافى','90 يوماً = تغيير عصبي','حد أقصى 2 ساعة/يوم','أدمغة المدمنين = حجم أقل','الديتوكس يحسن النوم','تقليل ساعة/يوم = فوائد','1000 ساعة = تحول كامل'],bldZ:['برج التمرير','كازينو الإعجابات','مصنع الإشعارات','هوائي الدوبامين','مول الاستهلاك','فندق الأرق','بار التمرير','صالة الإدمان','عيادة FOMO','خادم الكراهية'],bldE:['مكتبة التركيز','الحديقة المركزية','مركز التأمل','المرصد','صالة Ghost','سكن العافية','مقهى الحاضر','مسرح الفن','جامعة Ghost','حديقة السلام'],signsZ:['99+ إشعار','تمرير لا نهائي','إعجاب = قيمتك','بياناتك $$$','5 دقائق فقط','ستفوتك!','استمر...','رائج الآن!'],signsE:['0 إشعارات','وقتك ملكك','قيمتك ≠ إعجابات','انتباهك ذهب','أنا حر','أستمتع بوجودي','أختار أن أعيش','الحاضر > الإنترنت'],riverZ:'نهر الدوبامين الرخيص',riverE:'النهر الصافي',toastF:h=>`🧘 +${h} ساعات`,toastR:'📱 انتكاسة -3س',prog:'التقدم',max:'أقصى!',ghosters:'ghosters'}
+};
+function ct(k){return (CTY_T[L]||CTY_T.en)[k]}
+
+const CTY_EVOS=['👶','👦','🛡️','⚔️','🧙','🌟','👼','🔱','♾️','🌌','🌈'];
+let ctyCanvas,ctyCtx,ctyStars=[],ctyBuildings=[];
+
+function initCity(){
+  ctyCanvas=document.getElementById('cityCanvas');
+  if(!ctyCanvas)return;
+  ctyCtx=ctyCanvas.getContext('2d');
+  const r=ctyCanvas.parentElement;
+  ctyCanvas.width=r.clientWidth;ctyCanvas.height=r.clientHeight;
+  ctyCanvas.style.width=r.clientWidth+'px';ctyCanvas.style.height=r.clientHeight+'px';
+  ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
+  updateCityUI();
+}
+
+function startCityRender(){if(ctyRaf)cancelAnimationFrame(ctyRaf);renderCity()}
+
+function renderCity(){
+  ctyRaf=requestAnimationFrame(renderCity);
+  if(!ctyCtx)return;
+  const cv=ctyCanvas,cx=ctyCtx,w=cv.width,h=cv.height;
+  const lv=ctyLv,p=lv/CTY_MAX;
+  const gY=h*0.55;
+
+  // SKY
+  const sky=cx.createLinearGradient(0,0,0,h);
+  const r1=Math.floor(10-p*3),g1=Math.floor(6+p*20),b1=Math.floor(13+p*60);
+  const r2=Math.floor(26-p*10),g2=Math.floor(10+p*38),b2=Math.floor(18+p*90);
+  sky.addColorStop(0,`rgb(${r1},${g1},${b1})`);sky.addColorStop(1,`rgb(${r2},${g2},${b2})`);
+  cx.fillStyle=sky;cx.fillRect(0,0,w,h);
+
+  // STARS
+  ctyStars.forEach(s=>{
+    const tw=0.1+Math.sin(Date.now()/800+s.x*2)*0.2+p*0.3;
+    cx.fillStyle=`rgba(255,255,255,${s.a*tw})`;cx.beginPath();cx.arc(s.x,s.y,s.s*(0.5+p),0,Math.PI*2);cx.fill();
+  });
+
+  // BLOOD MOON (lv0-2) or MOON (lv4+)
+  if(lv<=2){
+    // Blood red moon for zombie levels
+    const bma=0.4+Math.sin(Date.now()/3000)*0.15;
+    cx.fillStyle=`rgba(180,30,30,${bma})`;cx.shadowColor='#aa2020';cx.shadowBlur=30;
+    cx.beginPath();cx.arc(w*0.8,h*0.12,18,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
+    // Craters
+    cx.fillStyle='rgba(120,15,15,0.3)';cx.beginPath();cx.arc(w*0.8-4,h*0.12-3,4,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(w*0.8+5,h*0.12+4,3,0,Math.PI*2);cx.fill();
+  }else if(lv>=4){
+    cx.fillStyle=`rgba(220,200,255,${Math.min((lv-3)/4,0.8)})`;cx.shadowColor='#c084fc';cx.shadowBlur=25;
+    cx.beginPath();cx.arc(w*0.82,h*0.1,14+lv,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
+  }
+
+  // BATS flying (lv0-3) — terrorífico
+  if(lv<=3){const bt=Date.now()/400;for(let i=0;i<4+Math.floor((3-lv)*2);i++){
+    const bx2=(i*120+bt*30*(i%2?1:-1))%w;const by2=h*0.1+i*15+Math.sin(bt+i*3)*15;
+    const wingSpan=Math.sin(bt*3+i*2)*5;
+    cx.fillStyle='rgba(40,20,20,0.7)';cx.beginPath();
+    cx.moveTo(bx2,by2);cx.lineTo(bx2-8,by2-wingSpan);cx.lineTo(bx2-3,by2-1);
+    cx.lineTo(bx2+3,by2-1);cx.lineTo(bx2+8,by2-wingSpan);cx.closePath();cx.fill();
+  }}
+
+  // LIGHTNING flashes (lv0-1) — scary
+  if(lv<=1){const lt=Date.now()/100;if(Math.sin(lt*0.7)>0.97){
+    cx.fillStyle='rgba(255,200,200,0.03)';cx.fillRect(0,0,w,h);
+    const lx=w*0.3+Math.sin(lt)*w*0.3;
+    cx.strokeStyle='rgba(200,50,50,0.4)';cx.lineWidth=2;cx.beginPath();
+    cx.moveTo(lx,0);cx.lineTo(lx+10,h*0.12);cx.lineTo(lx-5,h*0.18);cx.lineTo(lx+8,h*0.3);cx.stroke();
+  }}
+
+  // DARK CLOUDS (lv0-4) — ominous
+  if(lv<=4){const cloudA=0.15*(1-p);const ct2=Date.now()/2000;
+    for(let i=0;i<3+Math.floor((4-lv)*1.5);i++){
+      const cx2=((i*180+ct2*20*(i%2?1:-0.7))%((w+200))-100);const cy2=h*0.06+i*18;
+      cx.fillStyle=lv<=1?`rgba(50,15,15,${cloudA+0.1})`:`rgba(30,30,40,${cloudA})`;
+      cx.beginPath();cx.arc(cx2,cy2,22+i*4,0,Math.PI*2);cx.fill();
+      cx.beginPath();cx.arc(cx2+18,cy2-5,16+i*3,0,Math.PI*2);cx.fill();
+      cx.beginPath();cx.arc(cx2-15,cy2-3,14+i*2,0,Math.PI*2);cx.fill();
+    }
+  }
+  // BRIGHT CLOUDS (lv5+) — peaceful
+  if(lv>=5){const ct2=Date.now()/3000;
+    for(let i=0;i<2;i++){
+      const cx2=((i*250+ct2*15)%(w+150))-75;const cy2=h*0.08+i*20;
+      cx.fillStyle=`rgba(100,80,160,${0.04+p*0.03})`;
+      cx.beginPath();cx.arc(cx2,cy2,20,0,Math.PI*2);cx.fill();
+      cx.beginPath();cx.arc(cx2+16,cy2-4,14,0,Math.PI*2);cx.fill();
+      cx.beginPath();cx.arc(cx2-12,cy2-2,12,0,Math.PI*2);cx.fill();
+    }
+  }
+
+  // AURORA (lv6+)
+  if(lv>=6){for(let i=0;i<3;i++){cx.strokeStyle=`rgba(124,58,237,${0.04+Math.sin(Date.now()/2500+i)*0.03})`;cx.lineWidth=2;cx.beginPath();for(let ax=0;ax<w;ax+=8){const ay=h*0.15+Math.sin(ax*0.01+Date.now()/1800+i*0.7)*20+i*12;ax?cx.lineTo(ax,ay):cx.moveTo(ax,ay)}cx.stroke()}}
+
+  // BIRDS (lv5+) — nature returning
+  if(lv>=5){const brt=Date.now()/600;for(let i=0;i<Math.floor((lv-4)*2);i++){
+    const bx2=((i*160+brt*25)%(w+100))-50;const by2=h*0.08+i*12+Math.sin(brt+i*4)*8;
+    cx.strokeStyle=`rgba(200,180,255,${0.2+p*0.2})`;cx.lineWidth=1.5;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(bx2-5,by2+Math.sin(brt*2+i)*2);cx.lineTo(bx2,by2);cx.lineTo(bx2+5,by2+Math.sin(brt*2+i)*2);cx.stroke();
+  }}
+
+  // SHOOTING STARS (lv8+)
+  if(lv>=8){const st=Date.now()/80;for(let i=0;i<3;i++){const phase=(st+i*1500)%3500;if(phase<500){const sx=(i*200+80)%w+phase*0.9;const sy=15+i*30+phase*0.25;cx.strokeStyle=`rgba(255,255,255,${0.7-phase/700})`;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx-25,sy-10);cx.stroke();cx.fillStyle=`rgba(255,255,255,${0.9-phase/600})`;cx.beginPath();cx.arc(sx,sy,2,0,Math.PI*2);cx.fill()}}}
+
+  // FIREWORKS (lv10)
+  if(lv>=10){const ft=Date.now()/60;for(let f=0;f<3;f++){const phase=(ft+f*400)%600;if(phase<300){const fx=w*0.2+f*w*0.3;const fy=h*0.15+f*8;const spread=phase*0.15;const fa=1-phase/300;const cols=['#ec4899','#a855f7','#22c55e','#f59e0b','#06b6d4','#fff'];for(let s=0;s<10;s++){const a=s*Math.PI*2/10;const sx=fx+Math.cos(a)*spread;const sy=fy+Math.sin(a)*spread+phase*0.05;cx.fillStyle=cols[s%cols.length];cx.globalAlpha=fa;cx.beginPath();cx.arc(sx,sy,2,0,Math.PI*2);cx.fill()}cx.globalAlpha=1}}}
+
+  // GROUND
+  cx.fillStyle=`rgb(${Math.floor(16+p*4)},${Math.floor(14+p*8)},${Math.floor(20+p*45)})`;
+  cx.fillRect(0,gY,w,h-gY);
+  cx.shadowColor='#a855f7';cx.shadowBlur=8+lv*2;cx.strokeStyle=`rgb(${80+p*44},${30+p*28},${100+p*137})`;cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(0,gY);cx.lineTo(w,gY);cx.stroke();cx.shadowBlur=0;
+
+  // GRASS
+  const grassN=Math.floor(p*40);
+  for(let i=0;i<grassN;i++){const gx=(i*63+20)%w;cx.strokeStyle=`rgba(34,${Math.floor(120+p*130)},94,${p*0.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(gx,gY);cx.lineTo(gx+Math.sin(Date.now()/400+i)*2.5,gY-4-Math.random()*3);cx.stroke()}
+
+  // FLOWERS (lv4+)
+  if(lv>=4){const flowerN=Math.floor((lv-3)*4);const flowerCols=['#ec4899','#f59e0b','#8b5cf6','#06b6d4','#f43f5e','#a855f7'];for(let i=0;i<flowerN;i++){const fx=(i*97+50)%w;const sway=Math.sin(Date.now()/600+i*2)*1.5;cx.strokeStyle=`rgba(34,180,94,${p*0.4})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(fx,gY);cx.lineTo(fx+sway,gY-8);cx.stroke();cx.fillStyle=flowerCols[i%flowerCols.length];cx.beginPath();cx.arc(fx+sway,gY-9,2.5,0,Math.PI*2);cx.fill();cx.fillStyle='#fbbf24';cx.beginPath();cx.arc(fx+sway,gY-9,1,0,Math.PI*2);cx.fill()}}
+
+  // TOXIC PUDDLES & CRACKS (lv0-3)
+  if(lv<=3){for(let i=0;i<5-lv;i++){
+    const px=(i*110+30)%w;
+    // cracks in ground
+    cx.strokeStyle=`rgba(100,30,30,${0.2*(1-p)})`;cx.lineWidth=1;
+    cx.beginPath();cx.moveTo(px,gY+3);cx.lineTo(px+15,gY+8);cx.lineTo(px+10,gY+15);cx.stroke();
+    cx.beginPath();cx.moveTo(px+15,gY+8);cx.lineTo(px+28,gY+5);cx.stroke();
+    // toxic puddles (green glow)
+    if(i%2===0){cx.fillStyle=`rgba(80,200,80,${0.06+Math.sin(Date.now()/800+i)*0.03})`;
+    cx.beginPath();cx.ellipse(px+20,gY+60+i*5,12,4,0,0,Math.PI*2);cx.fill()}
+  }
+  // scattered phone/notification debris
+  const debris=['📱','🔔','❤️','👍','💬'];
+  for(let i=0;i<3-lv;i++){
+    cx.globalAlpha=0.15+Math.sin(Date.now()/2000+i)*0.05;
+    cx.font='8px sans-serif';cx.fillText(debris[i%5],(i*140+70)%w,gY+40+i*12);
+  }
+  cx.globalAlpha=1;
+  }
+
+  // RIVER
+  const rY=gY+8,rH=25,clean=p;
+  const rr=Math.floor((1-clean)*130),rg=Math.floor(50+clean*180),rb=Math.floor(70+clean*180);
+  const wGr=cx.createLinearGradient(0,rY,0,rY+rH);
+  wGr.addColorStop(0,`rgba(${rr},${rg},${rb},0.45)`);wGr.addColorStop(1,`rgba(${rr},${rg},${rb},0.15)`);
+  cx.fillStyle=wGr;cx.fillRect(0,rY,w,rH);
+  cx.strokeStyle=`rgba(${rr},${rg},${rb},0.2)`;cx.lineWidth=1;
+  for(let row=0;row<3;row++){cx.beginPath();for(let wx=0;wx<w;wx+=4){const wy=rY+4+row*7+Math.sin(Date.now()/500+wx*0.025+row)*2.5;wx?cx.lineTo(wx,wy):cx.moveTo(wx,wy)}cx.stroke()}
+  if(clean>0.5){for(let i=0;i<6;i++){const sx=(i*120+Date.now()*0.012)%w;cx.fillStyle=`rgba(255,255,255,${0.08+Math.sin(Date.now()/400+i)*0.1})`;cx.beginPath();cx.arc(sx,rY+8,1.2,0,Math.PI*2);cx.fill()}}
+  // toxic bubbles (lv0-3)
+  if(clean<0.4){for(let i=0;i<6;i++){
+    const bx=(i*70+Date.now()*0.008)%w;const by=rY+5+Math.sin(i*5)*6;
+    const bs=1.5+Math.sin(Date.now()/300+i*2)*1;
+    cx.fillStyle=`rgba(${rr},${Math.min(rg+50,200)},${rb},${0.3+Math.sin(Date.now()/400+i)*0.15})`;
+    cx.beginPath();cx.arc(bx,by,bs,0,Math.PI*2);cx.fill();
+  }}
+  cx.font='bold 9px sans-serif';cx.textAlign='center';cx.fillStyle=`rgba(${clean>0.5?'180,220,255':'220,70,70'},${clean>0.5?0.5:0.5})`;
+  cx.fillText(clean>0.5?ct('riverE'):ct('riverZ'),w/2,rY+rH/2+3);
+
+  // HOURS COUNTER
+  cx.font='bold 10px sans-serif';cx.textAlign='center';
+  cx.fillStyle=`rgba(255,255,255,0.3)`;
+  cx.fillText('⏱ '+ctyHours+'h',w/2,rY+rH+14);
+
+  // TREES
+  for(let i=0;i<8;i++){const tx=(i*w/8+w*0.04);drawCityTree(cx,tx,gY,20+i%3*6,p)}
+
+  // BUILDINGS (10)
+  const bData=[{w:48,h:95},{w:65,h:55},{w:52,h:80},{w:36,h:110},{w:60,h:68},{w:50,h:90},{w:42,h:58},{w:56,h:75},{w:50,h:100},{w:44,h:62}];
+  const bIcZ=['📱','🎰','🔔','📡','🛒','😵','📱','🎮','😰','💢'];
+  const bIcE=['📚','🌳','🧘','🔭','💪','😴','☕','🎭','🎓','☮️'];
+  bData.forEach((bd,i)=>{
+    const bx=w*0.03+i*(w*0.094);
+    const evolved=lv>i;
+    const bg=cx.createLinearGradient(bx,gY-bd.h,bx,gY);
+    bg.addColorStop(0,evolved?'#1a2a4a':'#2a1a1a');bg.addColorStop(1,evolved?'#0c1530':'#120808');
+    cx.fillStyle=bg;cx.fillRect(bx,gY-bd.h,bd.w,bd.h);
+    cx.strokeStyle=evolved?'rgba(124,58,237,0.35)':'rgba(120,40,40,0.25)';cx.lineWidth=1;cx.strokeRect(bx,gY-bd.h,bd.w,bd.h);
+    // windows
+    const rows=Math.floor(bd.h/18),cols=Math.floor(bd.w/16);
+    for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){
+      const wx=bx+5+c*16,wy=gY-bd.h+6+r*18;
+      cx.fillStyle=evolved?(Math.sin(wx*5+wy*3+Date.now()/2500)>-0.2?`rgba(180,160,255,${0.1+Math.sin(Date.now()/1800+wx)*0.07})`:'rgba(15,10,35,0.5)'):(Math.sin(Date.now()/150+wx*7)>0.8?'rgba(255,80,40,0.1)':'rgba(8,4,4,0.5)');
+      cx.fillRect(wx,wy,10,12);
+    }}
+    // roof
+    if(evolved){cx.fillStyle='#7c3aed';cx.beginPath();cx.moveTo(bx+bd.w/2,gY-bd.h-12);cx.lineTo(bx+bd.w/2-8,gY-bd.h);cx.lineTo(bx+bd.w/2+8,gY-bd.h);cx.closePath();cx.fill();cx.shadowColor='#a855f7';cx.shadowBlur=6;cx.beginPath();cx.arc(bx+bd.w/2,gY-bd.h-12,2.5,0,Math.PI*2);cx.fill();cx.shadowBlur=0}
+    else{cx.strokeStyle='#3a2020';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(bx+bd.w/2-5,gY-bd.h);cx.lineTo(bx+bd.w/2-8,gY-bd.h-9);cx.stroke()}
+    // icon
+    cx.font='18px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(evolved?bIcE[i]:bIcZ[i],bx+bd.w/2,gY-bd.h/2);
+    // name
+    const names=evolved?ct('bldE'):ct('bldZ');
+    cx.font='bold 8px sans-serif';cx.textAlign='center';
+    const nm=names[i]||'';const tw2=cx.measureText(nm).width+10;
+    cx.fillStyle='rgba(0,0,0,0.65)';cx.beginPath();cx.roundRect(bx+bd.w/2-tw2/2,gY-17,tw2,15,4);cx.fill();
+    cx.fillStyle=evolved?'#d0a0ff':'#aa6060';cx.fillText(nm,bx+bd.w/2,gY-9);
+  });
+
+  // SIGNS
+  const signsArr=lv>=5?ct('signsE'):ct('signsZ');
+  for(let i=0;i<6;i++){
+    const sx=w*0.1+i*(w*0.14);
+    const evolved=lv>=5;
+    cx.save();cx.translate(sx,gY-2);
+    if(!evolved)cx.rotate(Math.sin(Date.now()/800+sx)*0.03);
+    cx.fillStyle=evolved?'#4a3a6a':'#3a2020';cx.fillRect(-2,0,4,20);
+    const stxt=signsArr[i%signsArr.length];
+    cx.font='bold 9px sans-serif';
+    const stw=Math.min(cx.measureText(stxt).width+16,130);
+    cx.fillStyle=evolved?'rgba(20,12,45,0.9)':'rgba(25,8,8,0.9)';
+    cx.strokeStyle=evolved?'#7c3aed':'#6a3030';cx.lineWidth=1.5;
+    cx.beginPath();cx.roundRect(-stw/2,-22,stw,22,5);cx.fill();cx.stroke();
+    if(evolved){cx.shadowColor='#a855f7';cx.shadowBlur=8}
+    cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=evolved?'#f0e0ff':'#cc7070';
+    cx.fillText(stxt,0,-11);cx.shadowBlur=0;cx.restore();
+  }
+
+  // CHARACTERS
+  const charN=5+lv*2;
+  for(let i=0;i<charN;i++){
+    const ccx=((i*w/charN)+Date.now()*0.007*(i%2?1:-1))%w;
+    if(i<charN*(1-p)*0.7){
+      // zombie — terrorífico
+      const zTilt=Math.sin(Date.now()/500+ccx)*0.1;
+      cx.save();cx.translate(ccx,gY);cx.rotate(zTilt);
+      cx.fillStyle=lv===0?'#2a2020':'#3a3a3a';cx.fillRect(-3,-12,6,12);
+      // hunched head
+      cx.fillStyle=lv===0?'#3a3020':'#4a4a3a';cx.beginPath();cx.arc(1,-12,3.5,0,Math.PI*2);cx.fill();
+      // glowing phone screen
+      const phoneGlow=0.4+Math.sin(Date.now()/200+ccx)*0.3;
+      cx.fillStyle='#222';cx.fillRect(2,-8,4,5);
+      cx.fillStyle=`rgba(${lv===0?'255,50,50':lv===1?'200,100,50':'100,200,255'},${phoneGlow})`;
+      cx.fillRect(2.5,-7.5,3,4);
+      // zombie eyes (red in lv0)
+      if(lv<=1){cx.fillStyle=`rgba(255,${lv===0?'30':'100'},30,${0.5+Math.sin(Date.now()/300+ccx)*0.3})`;
+      cx.beginPath();cx.arc(-0.5,-13,1,0,Math.PI*2);cx.arc(2.5,-13,1,0,Math.PI*2);cx.fill()}
+      cx.restore();
+    }else{
+      const cols2=['#4a6a8a','#6a5a7a','#5a8a5a','#7a6a5a','#5a7a8a','#8a6a5a'];
+      cx.fillStyle=cols2[i%6];cx.fillRect(ccx-3,gY-10,6,10);
+      cx.fillStyle='#d4a574';cx.beginPath();cx.arc(ccx,gY-11,2.5,0,Math.PI*2);cx.fill();
+      // activity indicators for high levels
+      if(lv>=5){const act=i%5;if(act===0){cx.strokeStyle=cols2[i%6];cx.lineWidth=1.5;cx.beginPath();cx.moveTo(ccx-4,gY-6);cx.lineTo(ccx-7,gY-9);cx.stroke();cx.beginPath();cx.moveTo(ccx+4,gY-6);cx.lineTo(ccx+7,gY-9);cx.stroke()}else if(act===1){cx.fillStyle='#8a7a5a';cx.fillRect(ccx-4,gY-8,3,4)}else if(act===2&&lv>=7){cx.fillStyle='rgba(168,85,247,0.4)';cx.beginPath();cx.arc(ccx,gY-14,3,0,Math.PI*2);cx.fill()}}
+    }
+  }
+
+  // GHOST MASCOT
+  const gs=18+lv*2.5;
+  const gy2=gY-70-lv*3+Math.sin(Date.now()/600)*5;
+  cx.save();cx.translate(w/2,gy2);
+  if(lv>=5){const aGr=cx.createRadialGradient(0,0,gs*0.3,0,0,gs*1.8);aGr.addColorStop(0,`rgba(168,85,247,${0.08+lv*0.015})`);aGr.addColorStop(1,'transparent');cx.fillStyle=aGr;cx.beginPath();cx.arc(0,0,gs*1.8,0,Math.PI*2);cx.fill()}
+  if(lv>=8){cx.fillStyle='#fbbf24';cx.beginPath();cx.moveTo(-gs*0.25,-gs*0.85);cx.lineTo(-gs*0.15,-gs*1.1);cx.lineTo(0,-gs*0.95);cx.lineTo(gs*0.15,-gs*1.1);cx.lineTo(gs*0.25,-gs*0.85);cx.closePath();cx.fill()}
+  const gg=cx.createLinearGradient(0,-gs,0,gs);
+  if(lv<2){gg.addColorStop(0,'#6b7280');gg.addColorStop(1,'#374151')}else if(lv<5){gg.addColorStop(0,'#c084fc');gg.addColorStop(1,'#7c3aed')}else{gg.addColorStop(0,'#e0b0ff');gg.addColorStop(1,'#9333ea')}
+  cx.shadowColor=lv>=2?'#c084fc':'#555';cx.shadowBlur=lv>=2?15+lv*2:4;cx.fillStyle=gg;
+  cx.beginPath();cx.arc(0,-gs*0.2,gs*0.55,Math.PI,0);cx.lineTo(gs*0.55,gs*0.3);
+  const tm=Date.now()/220;for(let i=5;i>=0;i--)cx.lineTo(gs*0.55-i*(gs*1.1/5),gs*0.3+Math.sin(tm+i*1.5)*gs*0.1);
+  cx.closePath();cx.fill();cx.shadowBlur=0;
+  cx.fillStyle='#fff';cx.beginPath();cx.ellipse(-gs*0.18,-gs*0.25,gs*0.1,gs*0.12,0,0,Math.PI*2);cx.ellipse(gs*0.18,-gs*0.25,gs*0.1,gs*0.12,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle=lv>=7?'#7c3aed':'#1e1b4b';cx.beginPath();cx.arc(-gs*0.16,-gs*0.24,gs*0.05,0,Math.PI*2);cx.arc(gs*0.2,-gs*0.24,gs*0.05,0,Math.PI*2);cx.fill();
+  if(lv>=3){cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.lineCap='round';cx.beginPath();cx.arc(0,-gs*0.25+gs*0.2,gs*0.08,0.1*Math.PI,0.9*Math.PI);cx.stroke()}
+  cx.font=`${gs*0.3}px sans-serif`;cx.textAlign='center';cx.fillText(CTY_EVOS[lv],0,gs*0.55);
+  cx.restore();
+
+  // FOG
+  const fogA=Math.max(0,(1-p)*0.3);
+  if(fogA>0.01){const fGr=cx.createLinearGradient(0,gY-35,0,gY+15);fGr.addColorStop(0,'transparent');fGr.addColorStop(0.5,`rgba(80,25,25,${fogA})`);fGr.addColorStop(1,'transparent');cx.fillStyle=fGr;cx.fillRect(0,gY-35,w,50)}
+
+  // PARTICLES (high levels)
+  if(lv>=7){for(let i=0;i<10+lv;i++){const px=(Date.now()*0.014+i*85)%w;const py=h*0.2+Math.sin(Date.now()/700+i*2.3)*35;cx.fillStyle=`rgba(192,132,252,${0.06+Math.sin(Date.now()/500+i)*0.06})`;cx.beginPath();cx.arc(px,py,1.3,0,Math.PI*2);cx.fill()}}
+}
+
+function drawCityTree(cx,x,y,s,health){
+  cx.save();cx.translate(x,y);
+  cx.fillStyle=health>0.4?'#5a3a2a':'#2a1a15';cx.fillRect(-2.5,-s*0.5,5,s*0.5);
+  if(health>0.2){const g=Math.floor(80+health*170);cx.fillStyle=`rgb(${40-health*30},${g},${40+health*20})`;cx.shadowColor=`rgba(0,${g},50,0.15)`;cx.shadowBlur=health*6;cx.beginPath();cx.arc(0,-s*0.6,s*0.3*health+5,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(-s*0.12,-s*0.45,s*0.22*health+3,0,Math.PI*2);cx.fill();cx.shadowBlur=0}
+  else{cx.strokeStyle='#2a1510';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,-s*0.5);cx.lineTo(-s*0.2,-s*0.7);cx.stroke();cx.beginPath();cx.moveTo(0,-s*0.4);cx.lineTo(s*0.15,-s*0.6);cx.stroke()}
+  cx.restore();
+}
+
+function ctyCalcLevel(){
+  let nl=0;for(let i=CTY_MAX;i>=0;i--){if(ctyHours>=CTY_HOURS[i]){nl=i;break}}
+  if(nl!==ctyLv&&nl>ctyLv)toast(CTY_EVOS[nl]+' '+ct('levels')[nl]+'!','var(--v)');
+  ctyLv=nl;
+  const nH=CTY_HOURS[Math.min(ctyLv+1,CTY_MAX)],pH=CTY_HOURS[ctyLv];
+  ctyProg=ctyLv>=CTY_MAX?1:(ctyHours-pH)/(nH-pH);
+}
+
+function updateCityUI(){
+  const e=id=>document.getElementById(id);
+  if(!e('ctyName'))return;
+  e('ctyName').textContent=ct('levels')[ctyLv];
+  e('ctyLevel').textContent='Lv '+ctyLv+' · '+ct('descs')[ctyLv];
+  e('ctySci').textContent=ct('sci')[ctyLv]||'';
+  const pop=ctyLv*200+Math.floor(ctyProg*180);
+  e('ctyPop').textContent='👤 '+pop+' '+ct('ghosters');
+  e('ctyMood').textContent=ct('moods')[ctyLv];
+  e('ctyGhost').textContent=CTY_EVOS[ctyLv]+' '+ct('ghostN')[ctyLv];
+  const nH=CTY_HOURS[Math.min(ctyLv+1,CTY_MAX)],pH=CTY_HOURS[ctyLv];
+  const pct=ctyLv>=CTY_MAX?100:Math.min(100,Math.floor((ctyHours-pH)/(nH-pH)*100));
+  e('ctyPct').textContent=pct+'%';
+  e('ctyBar').style.width=pct+'%';
+  e('ctyProg').textContent=ctyLv>=CTY_MAX?ct('max'):ctyHours+'h / '+nH+'h → Lv '+(ctyLv+1);
+}
+
+function ctyFocus(h){ctyHours+=h;ctyCalcLevel();updateCityUI();toast(ct('toastF')(h),'var(--g)')}
+function ctyRelapse(){ctyHours=Math.max(0,ctyHours-3);ctyCalcLevel();updateCityUI();toast(ct('toastR'),'var(--r)')}
 </script>
 </body>
 </html>
