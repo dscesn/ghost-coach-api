@@ -2252,11 +2252,15 @@ async function callClaudeAPI(userMsg,retryCount=0){
     try{ud.screenTime='3h 47m';ud.streak='7 días';ud.ghostCount=typeof gc!=='undefined'?gc:0;ud.weakApp='TikTok';ud.level=(typeof evoStage!=='undefined'&&EVOS&&EVOS[0])?EVOS[0][evoStage]||'Semilla':'Semilla';ud.xp=(typeof xp!=='undefined'?xp:0);ud.scrollDistance='847m'}catch(x){}
     const userData=ud;
     const apiUrl=window.location.origin+'/api/coach';
+    const ctrl=new AbortController();
+    const tmout=setTimeout(()=>ctrl.abort(),15000);
     const resp=await fetch(apiUrl,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:userMsg,history:coachHistory.slice(0,-1),language:L,userData})
+      body:JSON.stringify({message:userMsg,history:coachHistory.slice(-6),language:L,userData}),
+      signal:ctrl.signal
     });
+    clearTimeout(tmout);
     if(!resp.ok)throw new Error('HTTP '+resp.status);
     const data=await resp.json();
     if(data.rateLimited)return data.reply;
@@ -2267,9 +2271,9 @@ async function callClaudeAPI(userMsg,retryCount=0){
   }catch(e){
     console.warn('Coach API error:',e);
     coachHistory.pop();
-    // Retry once
-    if(retryCount<1){
-      await new Promise(r=>setTimeout(r,1500));
+    // Retry up to 2 times
+    if(retryCount<2){
+      await new Promise(r=>setTimeout(r,1000));
       return callClaudeAPI(userMsg,retryCount+1);
     }
     const offline={
