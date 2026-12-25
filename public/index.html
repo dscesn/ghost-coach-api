@@ -2363,12 +2363,14 @@ const PRO_TIERS_FEATURES={
 };
 function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];
 const starL={es:'⭐ ESTRELLA PRO+',en:'⭐ PRO+ STAR',fr:'⭐ ÉTOILE PRO+',pt:'⭐ ESTRELA PRO+',ar:'⭐ نجمة PRO+'};
-feats.forEach((f,i)=>{const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);const isStar=i===9;
-if(isStar){
-e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="background:linear-gradient(135deg,rgba(0,232,180,.08),rgba(168,85,247,.08));border:1px solid rgba(0,232,180,.2);border-radius:10px;padding:12px 10px;margin-top:6px;position:relative;${locked?'opacity:.5':''}"><div style="position:absolute;top:-8px;right:8px;font-size:7px;font-weight:800;color:var(--g);background:var(--bg);padding:2px 8px;border-radius:4px;border:1px solid rgba(0,232,180,.2)">${starL[L]||starL.en}</div><div class="pro-fi-i" style="background:${f.c};width:42px;height:42px;border-radius:12px;font-size:22px">${icon}</div><div><b style="font-size:12px;color:var(--g)">${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`);
-}else{
+const starIdx=9;
+// Render Coach IA FIRST (always on top)
+const sf=feats[starIdx];if(sf){const sIcon=sf.i==='gc'?GC_ICON:sf.i;const sLocked=!allowed.includes(starIdx);
+e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="background:linear-gradient(135deg,rgba(0,232,180,.1),rgba(168,85,247,.1));border:1px solid rgba(0,232,180,.25);border-radius:12px;padding:14px 10px;margin-bottom:10px;position:relative;${sLocked?'opacity:.5':''}"><div style="position:absolute;top:-8px;right:8px;font-size:7px;font-weight:800;color:var(--g);background:var(--bg);padding:2px 8px;border-radius:4px;border:1px solid rgba(0,232,180,.2)">${starL[L]||starL.en}</div><div class="pro-fi-i" style="background:${sf.c};width:46px;height:46px;border-radius:14px;font-size:24px">${sIcon}</div><div><b style="font-size:13px;color:var(--g)">${sf.t}</b><span>${sf.d}</span></div>${sLocked?'<div style="margin-left:auto;font-size:16px">🔒</div>':''}</div>`);}
+// Render rest
+feats.forEach((f,i)=>{if(i===starIdx)return;const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);
 e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="${locked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`);
-}})}
+})}
 let selPlan=1,selPeriod=0;
 function sPeriod(p){
   selPeriod=p;
