@@ -2382,26 +2382,24 @@ function showPro(){
 }
 function CPro(){document.getElementById('pro').classList.remove('on')}
 const GC_ICON=`<svg viewBox="0 0 28 32" width="22" height="25"><path fill="var(--g)" d="M14 3C8 3 3 8 3 14L3 26C3 27 4 27 5 26C6 25 7 25 8 26C9 27 10 27 11 26C12 25 13 25 14 26C15 25 16 25 17 26C18 27 19 27 20 26C21 25 22 25 23 26C24 27 25 27 25 26L25 14C25 8 20 3 14 3Z"/><circle fill="var(--gEye)" cx="10" cy="12" r="2.5"/><circle fill="var(--gEye)" cx="18" cy="12" r="2.5"/><circle fill="#fff" cx="10.8" cy="11.3" r="1" opacity=".8"/><circle fill="#fff" cx="18.8" cy="11.3" r="1" opacity=".8"/><circle fill="none" stroke="var(--gEye)" stroke-width="1.5" cx="21" cy="6" r="4"/><path fill="var(--gEye)" d="M21 4L21 6L23 6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round" fill="none"/><line x1="21" y1="2" x2="21" y2="1" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="21" y1="11" x2="21" y2="10" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="17" y1="6" x2="16" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="var(--gEye)" stroke-width="1" stroke-linecap="round"/></svg>`;
-const PRO_TIERS_FEATURES={
-  0:[0,1,2,3,18], // Free: apps, zombie, análisis, modo auto, Ghost City 5 niveles
-  1:[0,1,2,3,4,5,6,7,8,19], // PRO: +familia, custom, wrapped, nuclear, scroll tracking, City 8 niveles
-  2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] // PRO+: todo + ghost city completa 11 niveles
+const PRO_TIERS_SHOW={
+  0:{show:[0,1,2,3,18],hide:[17,19]},
+  1:{show:[0,1,2,3,4,5,6,7,8,19],hide:[17,18]},
+  2:{show:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],hide:[18,19]}
 };
-function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];
+function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);
+const tier=PRO_TIERS_SHOW[selPlan]||PRO_TIERS_SHOW[1];
+const allowed=tier.show;const hidden=tier.hide;
 const starL={es:'⭐ ESTRELLA PRO+',en:'⭐ PRO+ STAR',fr:'⭐ ÉTOILE PRO+',pt:'⭐ ESTRELA PRO+',ar:'⭐ نجمة PRO+'};
 const starIdx=9;
-// Render Coach IA FIRST (always on top)
 const sf=feats[starIdx];if(sf){const sIcon=sf.i==='gc'?GC_ICON:sf.i;const sLocked=!allowed.includes(starIdx);
 e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="background:linear-gradient(135deg,rgba(0,232,180,.1),rgba(168,85,247,.1));border:1px solid rgba(0,232,180,.25);border-radius:12px;padding:14px 10px;margin-bottom:10px;position:relative;${sLocked?'opacity:.5':''}"><div style="position:absolute;top:-8px;right:8px;font-size:7px;font-weight:800;color:var(--g);background:var(--bg);padding:2px 8px;border-radius:4px;border:1px solid rgba(0,232,180,.2)">${starL[L]||starL.en}</div><div class="pro-fi-i" style="background:${sf.c};width:46px;height:46px;border-radius:14px;font-size:24px">${sIcon}</div><div><b style="font-size:13px;color:var(--g)">${sf.t}</b><span>${sf.d}</span></div>${sLocked?'<div style="margin-left:auto;font-size:16px">🔒</div>':''}</div>`);}
-// Ghost City: each plan shows ONLY its variant
-const cityMap2={0:18,1:19,2:17};const myCityIdx2=cityMap2[selPlan]||17;
-const skipCity2=[17,18,19].filter(x=>x!==myCityIdx2);
-const enabled=[],locked=[];
-feats.forEach((f,i)=>{if(i===starIdx||skipCity2.includes(i))return;
+const en2=[],lo2=[];
+feats.forEach((f,i)=>{if(i===starIdx||hidden.includes(i))return;
 const isLocked=!allowed.includes(i);const icon=f.i==='gc'?GC_ICON:f.i;
 const html=`<div class="pro-fi" style="${isLocked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${isLocked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`;
-if(isLocked)locked.push(html);else enabled.push(html);});
-e.insertAdjacentHTML('beforeend',enabled.join('')+locked.join(''))}
+if(isLocked)lo2.push(html);else en2.push(html);});
+e.insertAdjacentHTML('beforeend',en2.join('')+lo2.join(''))}
 let selPlan=1,selPeriod=0;
 function sPeriod(p){
   selPeriod=p;
