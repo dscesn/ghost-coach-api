@@ -2251,7 +2251,7 @@ async function callClaudeAPI(userMsg,retryCount=0){
     const ud={};
     try{ud.screenTime='3h 47m';ud.streak='7 días';ud.ghostCount=typeof gc!=='undefined'?gc:0;ud.weakApp='TikTok';ud.level=(typeof evoStage!=='undefined'&&EVOS&&EVOS[0])?EVOS[0][evoStage]||'Semilla':'Semilla';ud.xp=(typeof xp!=='undefined'?xp:0);ud.scrollDistance='847m'}catch(x){}
     const userData=ud;
-    const apiUrl=window.location.origin+'/api/coach';
+    const apiUrl='https://ghost-coach-api-production.up.railway.app/api/coach';
     const ctrl=new AbortController();
     const tmout=setTimeout(()=>ctrl.abort(),15000);
     const resp=await fetch(apiUrl,{
