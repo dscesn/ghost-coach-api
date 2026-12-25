@@ -195,7 +195,6 @@ app.post('/api/coach', async (req, res) => {
     res.json({
       reply: data.content[0].text,
       response: data.content[0].text, // backward compat
-      remaining: limit.remaining,
       usage: {
         input_tokens: data.usage.input_tokens,
         output_tokens: data.usage.output_tokens
