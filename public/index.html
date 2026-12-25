@@ -2253,7 +2253,7 @@ async function callClaudeAPI(userMsg,retryCount=0){
       weakApp:'TikTok (1h 23m)',level:evoStage>=0?EVOS[0][evoStage]:'Semilla',
       xp:xp+'/'+xpNeeded,scrollDistance:'847m'
     };
-    const resp=await fetch('https://ghost-coach-api-production.up.railway.app/api/coach',{
+    const resp=await fetch('/api/coach',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message:userMsg,history:coachHistory.slice(0,-1),language:L,userData})
