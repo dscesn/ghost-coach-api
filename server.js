@@ -7,6 +7,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// No cache for HTML
+app.use((req,res,next)=>{
+  if(req.path==='/'||req.path.endsWith('.html')){
+    res.set('Cache-Control','no-store,no-cache,must-revalidate');
+    res.set('Pragma','no-cache');
+  }
+  next();
+});
 // Serve the GHOST app HTML
 app.use(express.static(path.join(__dirname, 'public')));
 

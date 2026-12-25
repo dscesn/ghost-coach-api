@@ -2253,12 +2253,13 @@ async function callClaudeAPI(userMsg,retryCount=0){
       weakApp:'TikTok (1h 23m)',level:evoStage>=0?EVOS[0][evoStage]:'Semilla',
       xp:xp+'/'+xpNeeded,scrollDistance:'847m'
     };
-    const resp=await fetch('/api/coach',{
+    const apiUrl=window.location.origin+'/api/coach';
+    const resp=await fetch(apiUrl,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message:userMsg,history:coachHistory.slice(0,-1),language:L,userData})
     });
-    if(!resp.ok)throw new Error('API error '+resp.status);
+    if(!resp.ok)throw new Error('HTTP '+resp.status);
     const data=await resp.json();
     if(data.rateLimited)return data.reply;
     const reply=data.reply||data.response;
@@ -2273,15 +2274,8 @@ async function callClaudeAPI(userMsg,retryCount=0){
       await new Promise(r=>setTimeout(r,1500));
       return callClaudeAPI(userMsg,retryCount+1);
     }
-    // Final fallback — connection issue message
-    const offline={
-      es:'Ghost está teniendo problemas de conexión 😴 Intentá de nuevo en unos segundos. Si sigue fallando, cerrá y volvé a abrir la app.',
-      en:'Ghost is having connection issues 😴 Try again in a few seconds. If it keeps failing, close and reopen the app.',
-      fr:'Ghost a des problèmes de connexion 😴 Réessaie dans quelques secondes. Si ça continue, ferme et rouvre l\'app.',
-      pt:'Ghost está com problemas de conexão 😴 Tente de novo em alguns segundos. Se continuar falhando, feche e reabra o app.',
-      ar:'Ghost يواجه مشاكل في الاتصال 😴 حاول مرة أخرى بعد ثوانٍ. إذا استمرت المشكلة، أغلق وافتح التطبيق.'
-    };
-    return offline[L]||offline.en;
+    // Show real error for debugging, then fallback
+    return 'Ghost debug: '+e.message+' (URL: '+(window.location.origin||'unknown')+')';
   }
 }
 async function sendCoachChip(el,text){
