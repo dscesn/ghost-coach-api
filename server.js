@@ -139,24 +139,32 @@ app.post('/api/coach', async (req, res) => {
 
     const userMsg = message || null;
 
-    let chatMessages;
+    let chatMessages = [];
     if (userMsg) {
-      chatMessages = [...(history || []).slice(-10), { role: 'user', content: userMsg }];
+      // Clean history: only keep valid messages with content
+      const cleanHistory = (history || [])
+        .filter(m => m && m.role && m.content && m.content.length > 0 && !m.content.includes('descansando'))
+        .slice(-6);
+      chatMessages = [...cleanHistory, { role: 'user', content: userMsg }];
     } else if (messages && Array.isArray(messages)) {
-      chatMessages = messages;
+      chatMessages = messages.filter(m => m && m.role && m.content);
     } else {
       return res.status(400).json({ error: 'message or messages array required' });
     }
 
+    // Ensure messages alternate properly (user/assistant/user)
+    const fixed = [];
+    for (const m of chatMessages) {
+      if (fixed.length === 0 || fixed[fixed.length-1].role !== m.role) {
+        fixed.push(m);
+      }
+    }
+    chatMessages = fixed;
+
     const lang = language || 'es';
     const systemPrompt = SYSTEM_PROMPTS[lang] || SYSTEM_PROMPTS.en;
 
-    const userDataStr = userData ? Object.entries(userData)
-      .map(([k, v]) => `- ${k}: ${v}`).join('\n') : '';
-
-    const fullPrompt = userDataStr
-      ? `${systemPrompt}\n\nDatos del usuario:\n${userDataStr}`
-      : systemPrompt;
+    const fullPrompt = systemPrompt;
 
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -169,7 +177,7 @@ app.post('/api/coach', async (req, res) => {
         model: 'claude-haiku-5-5',
         max_tokens: 500,
         system: fullPrompt,
-        messages: chatMessages.slice(-12)
+        messages: chatMessages
       })
     });
 
