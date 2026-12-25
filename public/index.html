@@ -2248,11 +2248,9 @@ let coachHistory=[];
 async function callClaudeAPI(userMsg,retryCount=0){
   coachHistory.push({role:'user',content:userMsg});
   try{
-    const userData={
-      screenTime:'3h 47m',streak:'7 días',ghostCount:gc,
-      weakApp:'TikTok (1h 23m)',level:evoStage>=0?EVOS[0][evoStage]:'Semilla',
-      xp:xp+'/'+xpNeeded,scrollDistance:'847m'
-    };
+    const ud={};
+    try{ud.screenTime='3h 47m';ud.streak='7 días';ud.ghostCount=typeof gc!=='undefined'?gc:0;ud.weakApp='TikTok';ud.level=(typeof evoStage!=='undefined'&&EVOS&&EVOS[0])?EVOS[0][evoStage]||'Semilla':'Semilla';ud.xp=(typeof xp!=='undefined'?xp:0);ud.scrollDistance='847m'}catch(x){}
+    const userData=ud;
     const apiUrl=window.location.origin+'/api/coach';
     const resp=await fetch(apiUrl,{
       method:'POST',
@@ -2274,8 +2272,14 @@ async function callClaudeAPI(userMsg,retryCount=0){
       await new Promise(r=>setTimeout(r,1500));
       return callClaudeAPI(userMsg,retryCount+1);
     }
-    // Show real error for debugging, then fallback
-    return 'Ghost debug: '+e.message+' (URL: '+(window.location.origin||'unknown')+')';
+    const offline={
+      es:'Ghost está descansando 😴 Intentá de nuevo en unos segundos.',
+      en:'Ghost is resting 😴 Try again in a few seconds.',
+      fr:'Ghost se repose 😴 Réessaie dans quelques secondes.',
+      pt:'Ghost está descansando 😴 Tente de novo em alguns segundos.',
+      ar:'Ghost يستريح 😴 حاول مرة أخرى بعد ثوانٍ.'
+    };
+    return offline[L]||offline.en;
   }
 }
 async function sendCoachChip(el,text){
