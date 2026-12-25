@@ -277,7 +277,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 .notif-time{font-size:7px;color:var(--tx3);flex-shrink:0}
 /* Widget preview */
 /* Ghost Coach Chat */
-.coach-fab{position:fixed;bottom:72px;right:12px;z-index:50;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--g),#00b4ff);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,232,180,.3);animation:gHero 3s ease-in-out infinite}
+.coach-fab{position:fixed;bottom:100px;right:12px;z-index:50;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--g),#00b4ff);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,232,180,.3);animation:gHero 3s ease-in-out infinite}
 .coach-fab:active{transform:scale(.9)}
 .coach{position:fixed;inset:0;z-index:210;opacity:0;pointer-events:none;transition:opacity .3s}.coach.on{opacity:1;pointer-events:auto}
 .coach-bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}
@@ -295,7 +295,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 .coach-msg .typing{display:inline-flex;gap:3px}.typing span{width:5px;height:5px;border-radius:50%;background:var(--tx3);animation:typDot 1.4s infinite}
 .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
 @keyframes typDot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
-.coach-input{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--bd);background:var(--bg2)}
+.coach-input{display:flex;gap:8px;padding:10px 16px 60px;border-top:1px solid var(--bd);background:var(--bg2)}
 .coach-input input{flex:1;padding:10px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-size:11px;font-family:inherit;outline:none}
 .coach-input input:focus{border-color:var(--g)}
 .coach-input input::placeholder{color:var(--tx3)}
