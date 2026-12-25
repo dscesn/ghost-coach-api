@@ -2696,7 +2696,8 @@ function renderCity(){
       const bs2=Math.sin(Date.now()/2000+i*1.3);
       if(bs2>-0.2){
         const ba=Math.min(1,(bs2+0.2)*1.5);
-        const stxt=signsArr[Math.floor(i/3)%signsArr.length];
+        const phraseIdx=(Math.floor(i/3)+Math.floor(Date.now()/4000))%signsArr.length;
+        const stxt=signsArr[phraseIdx];
         const bx2=ccx,by2=gY-28;
         cx.save();cx.globalAlpha=ba*0.9;
         cx.font='bold 8px sans-serif';cx.textAlign='center';
