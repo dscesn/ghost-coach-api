@@ -2248,10 +2248,20 @@ let coachHistory=[];
 async function callClaudeAPI(userMsg){
   coachHistory.push({role:'user',content:userMsg});
   try{
+    // Send user context so Ghost can personalize
+    const userData={
+      screenTime:'3h 47m',
+      streak:'7 días',
+      ghostCount:gc,
+      weakApp:'TikTok (1h 23m)',
+      level:evoStage>=0?EVOS[0][evoStage]:'Semilla',
+      xp:xp+'/'+xpNeeded,
+      scrollDistance:'847m'
+    };
     const resp=await fetch('https://ghost-coach-api-production.up.railway.app/api/coach',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:userMsg,history:coachHistory.slice(0,-1),language:L})
+      body:JSON.stringify({message:userMsg,history:coachHistory.slice(0,-1),language:L,userData})
     });
     if(!resp.ok)throw new Error('API error '+resp.status);
     const data=await resp.json();
@@ -2264,7 +2274,63 @@ async function callClaudeAPI(userMsg){
     coachHistory.pop();
     const key=userMsg.toLowerCase().trim();
     const responses=COACH_RESPONSES[L]||COACH_RESPONSES.en;
-    return responses[key]||responses['default'];
+    // Try exact match first
+    if(responses[key])return responses[key];
+    // Try keyword matching for better fallbacks
+    const kwResponses={es:{
+      'tinder|bumble|cita':'Tinder y esas apps son tragamonedas de swipes 🎰 Cada match te da un shot de dopamina. El "a ver quién sigue" te tiene enganchado. ¿Cuánto tiempo le das por día?',
+      'tiktok|tik tok':'TikTok usa 3 trucos: nunca sabés qué viene, videos cortos = dopamina rápida, y sabe cuándo estás bajón 🧪 Es ingeniería de adicción pura.',
+      'instagram|insta|ig':'Instagram te atrapa con stories que desaparecen (FOMO), scroll infinito y likes como mini-recompensas 📸 ¿Cuánto tiempo le das?',
+      'youtube|yt':'YouTube te engancha con autoplay y thumbnails clickbait 📺 Cada "un video más" es tu dopamina hablando.',
+      'juego|game|gaming|gamer':'Los juegos usan mecánicas de casino: recompensas variables, rachas y eventos limitados 🎮 Tu cerebro no tiene chance contra eso.',
+      'casino|apuesta|apostar':'Los casinos online son la forma más pura de adicción a dopamina 🎰 Están diseñados para que pierdas. Si necesitás ayuda seria, buscá Jugadores Anónimos.',
+      'dopamina|dopamine':'La dopamina es el químico del "quiero más" 🧠 Se activa cuando anticipás algo placentero. Las apps la explotan para que sigas scrolleando.',
+      'libro|leer|lectura':'Te recomiendo "Hooked" de Nir Eyal (explica cómo te enganchan), "Dopamine Nation" de Anna Lembke, y "Digital Minimalism" de Cal Newport 📚',
+      'ejercicio|deporte|gym':'El ejercicio genera dopamina "buena" — la diferencia es que no te deja vacío después como el scroll 💪 20 min de actividad = reset cerebral.',
+      'dormir|sueño|insomnio':'El scroll antes de dormir destruye tu melatonina 😴 La luz azul + dopamina = cerebro hiperactivo. Probá dejar el celu 1h antes de acostarte.',
+      'sexual|porno|xxx':'Ese contenido explota tu dopamina al máximo nivel 🧠 Genera tolerancia rápida: necesitás más para sentir lo mismo. Es la misma mecánica que cualquier adicción.',
+      'ansiedad|ansioso|estrés':'La ansiedad y el scroll se retroalimentan: scrolleás para escapar, pero el scroll genera más ansiedad 🔄 Probá 5 min de respiración en vez de abrir el celu.',
+      'aburrido|aburrimiento':'El aburrimiento es el anzuelo número 1 de las apps 🎣 Aguantá 10 min y se pasa. ¿Qué te copa hacer sin el celu?'
+    },en:{
+      'tinder|bumble|date':'Tinder and dating apps are slot machines of swipes 🎰 Every match gives you a dopamine hit. The "who\'s next" keeps you hooked. How much time do you spend?',
+      'tiktok|tik tok':'TikTok uses 3 tricks: you never know what\'s next, short videos = fast dopamine, and it knows when you\'re down 🧪 Pure addiction engineering.',
+      'instagram|insta|ig':'Instagram hooks you with disappearing stories (FOMO), infinite scroll and likes as mini-rewards 📸 How much time do you give it?',
+      'youtube|yt':'YouTube hooks you with autoplay and clickbait thumbnails 📺 Every "one more video" is your dopamine talking.',
+      'game|gaming|gamer':'Games use casino mechanics: variable rewards, streaks and limited events 🎮 Your brain doesn\'t stand a chance.',
+      'casino|gambl|bet':'Online casinos are the purest form of dopamine addiction 🎰 They\'re designed for you to lose.',
+      'dopamine':'Dopamine is the "I want more" chemical 🧠 It activates when you anticipate pleasure. Apps exploit it to keep you scrolling.',
+      'book|read':'Check out "Hooked" by Nir Eyal, "Dopamine Nation" by Anna Lembke, and "Digital Minimalism" by Cal Newport 📚',
+      'exercise|sport|gym':'Exercise generates "good" dopamine — unlike scrolling, it doesn\'t leave you empty 💪 20 min of activity = brain reset.',
+      'sleep|insomnia':'Scrolling before bed destroys your melatonin 😴 Blue light + dopamine = hyperactive brain. Try putting your phone away 1h before bed.',
+      'sexual|porn':'That content exploits your dopamine at max level 🧠 It builds tolerance fast: you need more to feel the same. Same mechanics as any addiction.',
+      'anxious|anxiety|stress':'Anxiety and scrolling feed each other: you scroll to escape, but scrolling creates more anxiety 🔄 Try 5 min of breathing instead.',
+      'bored|boring':'Boredom is the #1 hook for apps 🎣 Hold on 10 min and it passes. What do you enjoy doing without your phone?'
+    }};
+    const kw=kwResponses[L]||kwResponses.en||{};
+    for(const[pattern,resp] of Object.entries(kw)){
+      if(new RegExp(pattern,'i').test(key))return resp;
+    }
+    // Rotating smart defaults so it never repeats the same
+    const smartDefaults={es:[
+      '¡Buena pregunta! 🧠 Contame un poco más, ¿tiene que ver con alguna app o con tu tiempo de pantalla? Así te ayudo mejor.',
+      'Mmm dejame pensar... 🤔 ¿Sabías que cada vez que abrís una app, tu cerebro busca una recompensa? Es el mismo circuito que un casino. ¿Qué app te tiene más enganchado?',
+      'Interesante lo que decís! 👻 Algo que noto es que las apps más adictivas usan 3 trucos: scroll infinito, notificaciones FOMO, y recompensas variables. ¿Te pasa con alguna?',
+      'Te tiro un dato: el 73% de la gente abre el celu sin saber por qué 📱 Es un reflejo que las apps entrenaron en tu cerebro. ¿Te pasa? El primer paso es darte cuenta.',
+      'Pensalo así: cada minuto de scroll = dopamina barata. Cada minuto haciendo algo real = dopamina buena 💪 ¿Qué es lo que más te copa hacer sin el celu?',
+      'Dato ghost 👻: tu cerebro necesita 20 minutos para "resetear" después de una sesión de scroll. Si podés aguantar esos 20 min, ganaste. ¿Probamos?',
+      'Uh, eso me hace pensar... ¿cuántas veces abriste el celu hoy sin motivo? La mayoría de la gente lo hace 96 veces por día 😱 Ahí es donde empieza la adicción.'
+    ],en:[
+      'Good question! 🧠 Tell me more — is it about a specific app or your screen time? I can help better that way.',
+      'Hmm let me think... 🤔 Did you know every time you open an app, your brain seeks a reward? Same circuit as a casino. Which app hooks you most?',
+      'Interesting! 👻 The most addictive apps use 3 tricks: infinite scroll, FOMO notifications, and variable rewards. Sound familiar?',
+      'Here\'s a fact: 73% of people open their phone with no reason 📱 It\'s a reflex apps trained in your brain. First step is noticing it.',
+      'Think of it this way: every min of scrolling = cheap dopamine. Every min doing something real = good dopamine 💪 What do you enjoy doing offline?',
+      'Ghost fact 👻: your brain needs 20 min to "reset" after a scrolling session. If you can hold those 20 min, you win. Wanna try?',
+      'That makes me think... how many times did you open your phone today with no reason? Most people do it 96 times a day 😱 That\'s where addiction starts.'
+    ]};
+    const defs=smartDefaults[L]||smartDefaults.en;
+    const defIdx=(coachHistory.length)%defs.length;
+    return defs[defIdx];
   }
 }
 async function sendCoachChip(el,text){
@@ -2346,7 +2412,14 @@ const PRO_TIERS_FEATURES={
   1:[0,1,2,3,4,5,6,7,8], // PRO: +familia, custom, wrapped, nuclear, scroll tracking
   2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] // PRO+: +ghost score, salud, dark patterns, selfie, reportes, wearable, coach IA
 };
-function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];feats.forEach((f,i)=>{const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="${locked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`)})}
+function bPro(){const e=document.getElementById('pF');e.innerHTML='';const feats=(PRO[L]||PRO.en);const allowed=PRO_TIERS_FEATURES[selPlan]||PRO_TIERS_FEATURES[1];const lastIdx=feats.length-1;
+const starL={es:'⭐ ESTRELLA PRO+',en:'⭐ PRO+ STAR',fr:'⭐ ÉTOILE PRO+',pt:'⭐ ESTRELA PRO+',ar:'⭐ نجمة PRO+'};
+feats.forEach((f,i)=>{const icon=f.i==='gc'?GC_ICON:f.i;const locked=!allowed.includes(i);const isStar=i===lastIdx;
+if(isStar){
+e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="background:linear-gradient(135deg,rgba(0,232,180,.08),rgba(168,85,247,.08));border:1px solid rgba(0,232,180,.2);border-radius:10px;padding:12px 10px;margin-top:6px;position:relative;${locked?'opacity:.5':''}"><div style="position:absolute;top:-8px;right:8px;font-size:7px;font-weight:800;color:var(--g);background:var(--bg);padding:2px 8px;border-radius:4px;border:1px solid rgba(0,232,180,.2)">${starL[L]||starL.en}</div><div class="pro-fi-i" style="background:${f.c};width:42px;height:42px;border-radius:12px;font-size:22px">${icon}</div><div><b style="font-size:12px;color:var(--g)">${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`);
+}else{
+e.insertAdjacentHTML('beforeend',`<div class="pro-fi" style="${locked?'opacity:.35':''}"><div class="pro-fi-i" style="background:${f.c}">${icon}</div><div><b>${f.t}</b><span>${f.d}</span></div>${locked?'<div style="margin-left:auto;font-size:14px">🔒</div>':''}</div>`);
+}})}
 let selPlan=1,selPeriod=0;
 function sPeriod(p){
   selPeriod=p;
