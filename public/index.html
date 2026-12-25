@@ -2650,7 +2650,7 @@ function renderCity(){
     let bh=bBaseH[i]+bGrowH[i]*growFactor;
     // building under construction: partial height with animation
     if(building){bh=bBaseH[i]+bGrowH[i]*ctyProg*0.5;}
-    if(!evolved&&!building)bh=bBaseH[i]*0.7; // zombie buildings are shorter/decayed
+    if(!evolved&&!building)bh=bBaseH[i]; // zombie = full base size so icons/text are readable
     const bw=bW[i];
     const bx=bSpacing*0.5+i*bSpacing-bw/2; // centered spacing
     const bcx=bx+bw/2; // center x of building
