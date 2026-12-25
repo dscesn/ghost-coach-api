@@ -2248,28 +2248,19 @@ let coachHistory=[];
 async function callClaudeAPI(userMsg,retryCount=0){
   coachHistory.push({role:'user',content:userMsg});
   try{
-    const ud={};
-    try{ud.screenTime='3h 47m';ud.streak='7 días';ud.ghostCount=typeof gc!=='undefined'?gc:0;ud.weakApp='TikTok';ud.level=(typeof evoStage!=='undefined'&&EVOS&&EVOS[0])?EVOS[0][evoStage]||'Semilla':'Semilla';ud.xp=(typeof xp!=='undefined'?xp:0);ud.scrollDistance='847m'}catch(x){}
-    const userData=ud;
-    const apiUrl='https://ghost-coach-api-production.up.railway.app/api/coach';
-    const ctrl=new AbortController();
-    const tmout=setTimeout(()=>ctrl.abort(),15000);
-    const resp=await fetch(apiUrl,{
+    const resp=await fetch('https://ghost-coach-api-production.up.railway.app/api/coach',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:userMsg,history:coachHistory.slice(-6),language:L,userData}),
-      signal:ctrl.signal
+      body:JSON.stringify({message:userMsg,history:coachHistory.slice(-4),language:L})
     });
-    clearTimeout(tmout);
     if(!resp.ok)throw new Error('HTTP '+resp.status);
     const data=await resp.json();
-    if(data.rateLimited)return data.reply;
     const reply=data.reply||data.response;
     if(!reply)throw new Error('No reply');
     coachHistory.push({role:'assistant',content:reply});
     return reply;
   }catch(e){
-    console.warn('Coach API error:',e);
+    console.warn('Coach error:',e.message);
     coachHistory.pop();
     // Retry up to 2 times
     if(retryCount<2){
