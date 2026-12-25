@@ -2449,8 +2449,10 @@ function initCity(){
   if(!ctyCanvas)return;
   ctyCtx=ctyCanvas.getContext('2d');
   const r=ctyCanvas.parentElement;
-  ctyCanvas.width=r.clientWidth;ctyCanvas.height=r.clientHeight;
+  const dpr=window.devicePixelRatio||1;
+  ctyCanvas.width=r.clientWidth*dpr;ctyCanvas.height=r.clientHeight*dpr;
   ctyCanvas.style.width=r.clientWidth+'px';ctyCanvas.style.height=r.clientHeight+'px';
+  ctyCtx.scale(dpr,dpr);
   ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
   updateCityUI();
 }
@@ -2460,7 +2462,9 @@ function startCityRender(){if(ctyRaf)cancelAnimationFrame(ctyRaf);renderCity()}
 function renderCity(){
   ctyRaf=requestAnimationFrame(renderCity);
   if(!ctyCtx)return;
-  const cv=ctyCanvas,cx=ctyCtx,w=cv.width,h=cv.height;
+  const cv=ctyCanvas,cx=ctyCtx;
+  const dpr=window.devicePixelRatio||1;
+  const w=cv.width/dpr,h=cv.height/dpr;
   const lv=ctyLv,p=lv/CTY_MAX;
   const gY=h*0.55;
 
@@ -2606,24 +2610,25 @@ function renderCity(){
   cx.font='bold 9px sans-serif';cx.textAlign='center';cx.fillStyle=`rgba(${clean>0.5?'180,220,255':'220,70,70'},${clean>0.5?0.5:0.5})`;
   cx.fillText(clean>0.5?ct('riverE'):ct('riverZ'),w/2,rY+rH/2+3);
 
-  // CITY STATS (below river)
-  const statY=rY+rH+12;
-  cx.font='bold 10px sans-serif';cx.textAlign='center';
-  cx.fillStyle=`rgba(255,255,255,0.35)`;
+  // CITY STATS (below river) — crisp text
+  const statY=rY+rH+14;
+  cx.font='bold 11px sans-serif';cx.textAlign='center';
+  cx.fillStyle='#e0e0e0';
   cx.fillText('⏱ '+ctyHours+'h',w*0.5,statY);
-  // extra stats
-  cx.font='9px sans-serif';
+  cx.font='bold 10px sans-serif';
   const evolved=Math.min(lv,10);
-  cx.fillStyle='rgba(168,85,247,0.4)';
+  cx.fillStyle='#c084fc';
   cx.fillText('🏢 '+evolved+'/10',w*0.18,statY);
-  cx.fillStyle='rgba(0,232,180,0.4)';
+  cx.fillStyle='#00e8b4';
   cx.fillText('👤 '+(lv*200+Math.floor(ctyProg*180)),w*0.82,statY);
   // second row
   if(lv>=2){
-    cx.font='8px sans-serif';cx.fillStyle='rgba(255,255,255,0.2)';
+    cx.font='bold 9px sans-serif';
     const streakDays=Math.floor(ctyHours/4);
-    cx.fillText('🔥 '+streakDays+'d racha',w*0.3,statY+14);
-    cx.fillText('🧠 '+Math.min(Math.floor(lv*10),100)+'% recovery',w*0.7,statY+14);
+    cx.fillStyle='#f59e0b';
+    cx.fillText('🔥 '+streakDays+'d racha',w*0.3,statY+16);
+    cx.fillStyle='#22c55e';
+    cx.fillText('🧠 '+Math.min(Math.floor(lv*10),100)+'% recovery',w*0.7,statY+16);
   }
 
   // TREES
@@ -2667,16 +2672,16 @@ function renderCity(){
     const evolved=lv>=5;
     cx.save();cx.translate(sx,gY-2);
     if(!evolved)cx.rotate(Math.sin(Date.now()/800+sx)*0.03);
-    cx.fillStyle=evolved?'#4a3a6a':'#3a2020';cx.fillRect(-2,0,4,20);
+    cx.fillStyle=evolved?'#4a3a6a':'#3a2020';cx.fillRect(-1.5,0,3,16);
     const stxt=signsArr[i%signsArr.length];
-    cx.font='bold 9px sans-serif';
-    const stw=Math.min(cx.measureText(stxt).width+16,130);
-    cx.fillStyle=evolved?'rgba(20,12,45,0.9)':'rgba(25,8,8,0.9)';
-    cx.strokeStyle=evolved?'#7c3aed':'#6a3030';cx.lineWidth=1.5;
-    cx.beginPath();cx.roundRect(-stw/2,-22,stw,22,5);cx.fill();cx.stroke();
-    if(evolved){cx.shadowColor='#a855f7';cx.shadowBlur=8}
-    cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=evolved?'#f0e0ff':'#cc7070';
-    cx.fillText(stxt,0,-11);cx.shadowBlur=0;cx.restore();
+    cx.font='bold 7px sans-serif';
+    const stw=cx.measureText(stxt).width+10;
+    cx.fillStyle=evolved?'rgba(20,12,45,0.92)':'rgba(25,8,8,0.92)';
+    cx.strokeStyle=evolved?'#7c3aed':'#6a3030';cx.lineWidth=1;
+    cx.beginPath();cx.roundRect(-stw/2,-18,stw,18,4);cx.fill();cx.stroke();
+    if(evolved){cx.shadowColor='#a855f7';cx.shadowBlur=6}
+    cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=evolved?'#f0e0ff':'#dd7070';
+    cx.fillText(stxt,0,-9);cx.shadowBlur=0;cx.restore();
   }
 
   // CHARACTERS
