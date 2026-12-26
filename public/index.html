@@ -330,7 +330,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="margin-bottom:14px">
 <div style="font-size:8px;font-weight:800;color:var(--tx2);letter-spacing:1.5px;margin-bottom:6px;text-transform:uppercase" id="settLangLabel">IDIOMA</div>
 <div style="display:flex;gap:6px" id="settLangs">
-<button onclick="SL('es');updateSettUI()" class="sett-opt" data-lang="es">🇦🇷 ES</button>
+<button onclick="SL('es');updateSettUI()" class="sett-opt" data-lang="es">🇪🇸 ES</button>
 <button onclick="SL('en');updateSettUI()" class="sett-opt" data-lang="en">🇺🇸 EN</button>
 <button onclick="SL('fr');updateSettUI()" class="sett-opt" data-lang="fr">🇫🇷 FR</button>
 <button onclick="SL('pt');updateSettUI()" class="sett-opt" data-lang="pt">🇧🇷 PT</button>
@@ -1059,7 +1059,8 @@ function updateSettUI(){
   document.getElementById('settPerfLabel').textContent=lb.perf;
   document.getElementById('settPerfDesc').textContent=lb.desc;
 }
-let L='es',gc=0,xp=340,plan=0,qD={},ghostName='Ghost',dailyGoal=5;
+const detectedLang=(()=>{const nav=(navigator.language||navigator.userLanguage||'es').toLowerCase();if(nav.startsWith('fr'))return'fr';if(nav.startsWith('pt'))return'pt';if(nav.startsWith('ar'))return'ar';if(nav.startsWith('en'))return'en';return'es'})();
+let L=detectedLang,gc=0,xp=340,plan=0,qD={},ghostName='Ghost',dailyGoal=5;
 // === TRANSLATIONS ===
 const T={
 // Splash
@@ -2544,7 +2545,7 @@ document.getElementById('intvGhost').innerHTML=ghostSVG(90,'angry','#ff3860');
 document.getElementById('proGhost').innerHTML=ghostSVG(48,'pro');
 document.getElementById('wdgGhost').innerHTML=ghostSVG(48,'happy');
 document.getElementById('msgGhost').innerHTML=ghostSVG(36,'happy');
-U();
+SL(detectedLang);
 setTimeout(()=>{const b=document.querySelector('#bnI [data-n]');if(b)document.getElementById('bnP').style.width=b.offsetWidth+'px'},100);
 
 // ============ GHOST CITY ============
