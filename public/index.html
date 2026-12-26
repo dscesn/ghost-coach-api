@@ -700,8 +700,11 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- APPS -->
-<div class="pg" id="pg1"><div class="sec" id="h2" style="color:var(--r)">Amenazas de dopamina</div><div id="aL"></div>
-<div class="sec" style="color:var(--a);display:flex;align-items:center;gap:4px" id="proSec">🔒 DESBLOQUEAR CON PRO</div><div id="aLPro"></div>
+<div class="pg" id="pg1">
+<div class="block-title" id="appsBlockTitle">AMENAZAS</div>
+<div id="aL"></div>
+<div class="block-sep"></div>
+<div class="block-title" style="color:var(--a)" id="proSec">DESBLOQUEAR CON PRO</div><div id="aLPro"></div>
 <div style="display:flex;gap:5px;margin-top:6px">
 <div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="ghostOpenApp()"><div style="font-size:16px">🛡</div><div style="font-size:9px;font-weight:800;color:var(--g);margin-top:2px" id="tryB2">Ghostear</div></div>
 <div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:var(--rb)" onclick="showIntv()"><div style="font-size:16px">💉</div><div style="font-size:9px;font-weight:800;color:var(--r);margin-top:2px" id="tryI">Intervención</div></div>
@@ -747,7 +750,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- GHOST FEED -->
 <div class="pg" id="pg3" style="scroll-snap-type:y mandatory">
-<div style="text-align:center;padding:14px 0 6px;scroll-snap-align:start"><div style="font-size:10px;font-weight:900;color:var(--v);letter-spacing:2px">GHOST FEED</div><div style="font-size:11px;color:var(--tx2);margin-top:3px" id="t_feedsub">Scroll anti-dopamina 💉</div></div>
+<div style="text-align:center;padding:14px 0 6px;scroll-snap-align:start"><div style="font-size:13px;font-weight:900;color:#94a3b8;letter-spacing:2px">GHOST FEED</div><div style="font-size:9px;color:var(--tx2);margin-top:3px" id="t_feedsub">Scroll anti-dopamina barata</div></div>
 <div id="feedList"></div>
 </div>
 
@@ -1234,7 +1237,7 @@ ghSt:{es:'Tu ghost se hace más fuerte',en:'Your ghost is getting stronger',fr:'
 stLb:{es:'RACHA',en:'STREAK',fr:'SÉRIE',pt:'SEQUÊNCIA',ar:'سلسلة'},
 stD:{es:'días',en:'days',fr:'jours',pt:'dias',ar:'أيام'},
 // Today page
-h2:{es:'Amenazas de dopamina barata',en:'Cheap dopamine threats',fr:'Menaces de dopamine bon marché',pt:'Ameaças de dopamina barata',ar:'تهديدات الدوبامين الرخيص'},
+appsBlockTitle:{es:'AMENAZAS',en:'THREATS',fr:'MENACES',pt:'AMEAÇAS',ar:'التهديدات'},
 evT:{es:'Evolución Ghost',en:'Ghost evolution',fr:'Évolution Ghost',pt:'Evolução Ghost',ar:'تطور الشبح'},
 qT:{es:'Misiones de hoy',en:'Today\'s missions',fr:'Missions du jour',pt:'Missões de hoje',ar:'مهام اليوم'},
 h4:{es:'Tu camino',en:'Your path',fr:'Ton chemin',pt:'Seu caminho',ar:'مسارك'},
@@ -1321,7 +1324,7 @@ goalLabel:{es:'Meta: ',en:'Goal: ',fr:'Objectif: ',pt:'Meta: ',ar:'الهدف: '
 todayGoal:{es:'Meta de hoy',en:"Today's goal",fr:"Objectif du jour",pt:'Meta de hoje',ar:'هدف اليوم'},
 goalDone:{es:'¡Meta cumplida! 🎉',en:'Goal completed! 🎉',fr:'Objectif atteint ! 🎉',pt:'Meta cumprida! 🎉',ar:'تم تحقيق الهدف! 🎉'},
 goalPending:{es:'Ghosteá %d apps para completar tu día',en:'Ghost %d apps to complete your day',fr:'Ghoste %d apps pour compléter ta journée',pt:'Ghosteie %d apps para completar seu dia',ar:'احظر %d تطبيقات لإكمال يومك'},
-unlockPro:{es:'🔒 DESBLOQUEAR CON PRO',en:'🔒 UNLOCK WITH PRO',fr:'🔒 DÉBLOQUER AVEC PRO',pt:'🔒 DESBLOQUEAR COM PRO',ar:'🔒 افتح مع PRO'},
+unlockPro:{es:'DESBLOQUEAR CON PRO',en:'UNLOCK WITH PRO',fr:'DÉBLOQUER AVEC PRO',pt:'DESBLOQUEAR COM PRO',ar:'افتح مع PRO'},
 yourTime:{es:'Tu<br>tiempo',en:'Your<br>time',fr:'Ton<br>temps',pt:'Seu<br>tempo',ar:'وقتك'},
 yourHook:{es:'TU GANCHO',en:'YOUR HOOK',fr:'TON PIÈGE',pt:'SEU GANCHO',ar:'خطافك'},
 tryGhost:{es:'Probar ghosteo',en:'Try ghosting',fr:'Essayer le ghosting',pt:'Tentar ghosting',ar:'جرب الحظر'},
