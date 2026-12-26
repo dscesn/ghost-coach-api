@@ -450,20 +450,37 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="c" style="background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(59,130,246,.08));border-color:rgba(168,85,247,.12);cursor:pointer" onclick="showWrapped()">
 <div style="display:flex;align-items:center;justify-content:space-between"><div style="flex:1"><div class="lb" style="color:#94a3b8">GHOST WRAPPED</div><div style="font-size:12px;font-weight:800" id="t_wrp">Tu resumen semanal está listo</div></div><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(59,130,246,.2));display:flex;align-items:center;justify-content:center;animation:gPro 3s ease-in-out infinite;flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="var(--v)" d="M12 2C8 2 4 6 4 10L4 18C4 19 5 19 5.5 18C6 17 7 17 7.5 18C8 19 9 19 9.5 18C10 17 11 17 11.5 18L12 18L12.5 18C13 17 14 17 14.5 18C15 19 16 19 16.5 18C17 17 18 17 18.5 18C19 19 20 19 20 18L20 10C20 6 16 2 12 2Z"/><circle fill="#0c0c18" cx="9" cy="9" r="2"/><circle fill="#0c0c18" cx="15" cy="9" r="2"/><circle fill="#fff" cx="9.7" cy="8.5" r=".8" opacity=".8"/><circle fill="#fff" cx="15.7" cy="8.5" r=".8" opacity=".8"/><rect fill="#0c0c18" x="6" y="13" width="2" height="3" rx=".5" opacity=".4"/><rect fill="#0c0c18" x="9" y="12" width="2" height="4" rx=".5" opacity=".6"/><rect fill="#0c0c18" x="12" y="11" width="2" height="5" rx=".5" opacity=".5"/><rect fill="#0c0c18" x="15" y="12.5" width="2" height="3.5" rx=".5" opacity=".4"/></svg></div></div></div>
 
-<div class="c" style="padding:10px">
-<div style="font-size:9px;font-weight:800;color:var(--tx2);letter-spacing:1px;margin-bottom:8px" id="ghostMapSub">MAPA DE CALOR — CUÁNDO USÁS MÁS EL CELU</div>
-<div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:2px;font-size:7px" id="heatmap"></div>
-<div style="display:flex;justify-content:space-between;margin-top:8px">
-<div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:rgba(0,232,180,.15)"></div><span style="font-size:7px;color:var(--tx3)" id="hmLow">Poco</span></div>
-<div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:rgba(255,184,48,.5)"></div><span style="font-size:7px;color:var(--tx3)" id="hmMed">Medio</span></div>
-<div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:rgba(255,56,96,.7)"></div><span style="font-size:7px;color:var(--tx3)" id="hmHigh">Mucho</span></div>
+<!-- Resumen inteligente de uso -->
+<div style="display:flex;gap:6px">
+<div class="c" style="flex:1;margin:0;border-color:rgba(255,56,96,.12);padding:10px">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--r);box-shadow:0 0 6px var(--r)"></div><div style="font-size:7px;color:var(--tx3)" id="hmPeakLabel">Tu hora pico</div></div>
+<div style="font-size:14px;font-weight:900;color:var(--r)" id="hmPeakTime">22-24h</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmPeakApp">TikTok + Instagram</div>
+<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:85%;height:100%;border-radius:2px;background:var(--r)"></div></div>
 </div>
-<!-- Tooltip for tapped cell -->
-<div id="hmTooltip" style="display:none;margin-top:8px;padding:8px;border-radius:8px;background:var(--sf);border:1px solid var(--bd)">
-<div style="font-size:9px;font-weight:800" id="hmTipTitle"></div>
-<div style="font-size:8px;color:var(--tx2);margin-top:3px" id="hmTipApps"></div>
+<div class="c" style="flex:1;margin:0;border-color:rgba(255,184,48,.12);padding:10px">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 6px var(--a)"></div><div style="font-size:7px;color:var(--tx3)" id="hmWeakLabel">Tu día más débil</div></div>
+<div style="font-size:14px;font-weight:900;color:var(--a)" id="hmWeakDay">Domingo</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmWeakTime">4h 52m promedio</div>
+<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:70%;height:100%;border-radius:2px;background:var(--a)"></div></div>
 </div>
-<div style="font-size:8px;color:var(--r);font-weight:700;margin-top:6px" id="hmWarn">⚠️ Punto crítico: Lunes a Viernes 22-24h — tu cerebro entra en modo zombie</div>
+</div>
+<div style="display:flex;gap:6px;margin-top:6px">
+<div class="c" style="flex:1;margin:0;border-color:rgba(0,232,180,.12);padding:10px">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 6px var(--g)"></div><div style="font-size:7px;color:var(--tx3)" id="hmSafeLabel">Tu zona segura</div></div>
+<div style="font-size:14px;font-weight:900;color:var(--g)" id="hmSafeTime">6-10h</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmSafeDesc">Casi no tocás el celu</div>
+<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:15%;height:100%;border-radius:2px;background:var(--g)"></div></div>
+</div>
+<div class="c" style="flex:1;margin:0;border-color:rgba(168,85,247,.12);padding:10px">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 6px var(--v)"></div><div style="font-size:7px;color:var(--tx3)" id="hmTopLabel">Donde más gastás</div></div>
+<div style="font-size:14px;font-weight:900;color:var(--v)" id="hmTopApp">TikTok</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmTopTime">1h 20m/día</div>
+<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:60%;height:100%;border-radius:2px;background:var(--v)"></div></div>
+</div>
+</div>
+<div class="c" style="margin-top:6px;border-color:rgba(255,56,96,.1);padding:8px">
+<div style="font-size:8px;color:var(--r);font-weight:700" id="hmWarn">⚠️ Domingos de noche + TikTok = tu combo más peligroso de dopamina barata</div>
 </div>
 
 <!-- ═══ BLOQUE 2: CONSCIENCIA ═══ -->
@@ -2231,9 +2248,16 @@ function bNewFeatures(){
     retoBtn:{es:'Retar a un amigo',en:'Challenge a friend',fr:'Défier un ami',pt:'Desafiar um amigo',ar:'تحدَّ صديقاً'},
     retoTime:{es:'⏱ 14:32:00 restantes',en:'⏱ 14:32:00 remaining',fr:'⏱ 14:32:00 restantes',pt:'⏱ 14:32:00 restantes',ar:'⏱ 14:32:00 متبقية'},
     ghostMapT:{es:'Ghost Maps',en:'Ghost Maps',fr:'Ghost Maps',pt:'Ghost Maps',ar:'خرائط Ghost'},
-    ghostMapSub:{es:'MAPA DE CALOR — CUÁNDO USÁS MÁS EL CELU',en:'HEAT MAP — WHEN YOU USE YOUR PHONE MOST',fr:'CARTE DE CHALEUR — QUAND TU UTILISES LE PLUS',pt:'MAPA DE CALOR — QUANDO VOCÊ USA MAIS O CELULAR',ar:'خريطة حرارية — متى تستخدم هاتفك أكثر'},
-    hmLow:{es:'Poco',en:'Low',fr:'Peu',pt:'Pouco',ar:'قليل'},hmMed:{es:'Medio',en:'Medium',fr:'Moyen',pt:'Médio',ar:'متوسط'},hmHigh:{es:'Mucho',en:'High',fr:'Beaucoup',pt:'Muito',ar:'كثير'},
-    hmWarn:{es:'⚠️ Punto crítico: Lunes a Viernes 22-24h — tu cerebro entra en modo zombie',en:'⚠️ Critical point: Mon-Fri 10-12PM — your brain enters zombie mode',fr:'⚠️ Point critique: Lun-Ven 22-24h — ton cerveau entre en mode zombie',pt:'⚠️ Ponto crítico: Seg-Sex 22-24h — seu cérebro entra em modo zumbi',ar:'⚠️ نقطة حرجة: الاثنين-الجمعة 22-24 — دماغك يدخل وضع الزومبي'},
+    hmPeakLabel:{es:'Tu hora pico',en:'Your peak hour',fr:'Ton heure de pointe',pt:'Sua hora pico',ar:'ساعة الذروة'},
+    hmWeakLabel:{es:'Tu día más débil',en:'Your weakest day',fr:'Ton jour le plus faible',pt:'Seu dia mais fraco',ar:'يومك الأضعف'},
+    hmSafeLabel:{es:'Tu zona segura',en:'Your safe zone',fr:'Ta zone sûre',pt:'Sua zona segura',ar:'منطقتك الآمنة'},
+    hmSafeDesc:{es:'Casi no tocás el celu',en:'You barely touch your phone',fr:'Tu touches à peine ton tel',pt:'Quase não toca no celular',ar:'بالكاد تلمس هاتفك'},
+    hmTopLabel:{es:'Donde más gastás',en:'Where you spend most',fr:'Où tu passes le plus',pt:'Onde mais gasta',ar:'أين تقضي أكثر'},
+    hmWarn:{es:'⚠️ Domingos de noche + TikTok = tu combo más peligroso de dopamina barata',en:'⚠️ Sunday nights + TikTok = your most dangerous cheap dopamine combo',fr:'⚠️ Dimanches soir + TikTok = ton combo le plus dangereux de dopamine bon marché',pt:'⚠️ Domingos à noite + TikTok = seu combo mais perigoso de dopamina barata',ar:'⚠️ ليالي الأحد + TikTok = أخطر مزيج دوبامين رخيص'},
+    hmWeakDay:{es:'Domingo',en:'Sunday',fr:'Dimanche',pt:'Domingo',ar:'الأحد'},
+    hmWeakTime:{es:'4h 52m promedio',en:'4h 52m average',fr:'4h 52m en moyenne',pt:'4h 52m em média',ar:'4 ساعات 52 دقيقة متوسط'},
+    hmTopApp:{es:'TikTok',en:'TikTok',fr:'TikTok',pt:'TikTok',ar:'TikTok'},
+    hmTopTime:{es:'1h 20m/día',en:'1h 20m/day',fr:'1h 20m/jour',pt:'1h 20m/dia',ar:'1 ساعة 20 دقيقة/يوم'},
     wearT:{es:'Wearable',en:'Wearable',fr:'Montre connectée',pt:'Wearable',ar:'الساعة الذكية'},
     wearDesc:{es:'Tu Ghost en tu muñeca. Vibra cuando entrás en modo zombie.',en:'Your Ghost on your wrist. Vibrates when you enter zombie mode.',fr:'Ton Ghost à ton poignet. Vibre quand tu entres en mode zombie.',pt:'Seu Ghost no pulso. Vibra quando você entra em modo zumbi.',ar:'Ghost على معصمك. يهتز عند دخولك وضع الزومبي.'},
     wearCompat:{es:'Compatible con Wear OS y Apple Watch',en:'Compatible with Wear OS and Apple Watch',fr:'Compatible Wear OS et Apple Watch',pt:'Compatível com Wear OS e Apple Watch',ar:'متوافق مع Wear OS و Apple Watch'},
