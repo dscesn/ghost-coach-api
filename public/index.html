@@ -622,6 +622,73 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
+<!-- Fricción progresiva -->
+<div class="sec" id="frictionT" style="color:#f59e0b">FRICCIÓN PROGRESIVA</div>
+<div class="c" style="border-color:rgba(245,158,11,.12)">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+<span style="font-size:22px">⏳</span>
+<div style="flex:1"><div style="font-size:10px;font-weight:800;color:#f59e0b" id="fricTitle">Espera antes de abrir</div>
+<div style="font-size:7px;color:var(--tx2)" id="fricDesc">Cada vez que intentás abrir una app de dopamina barata, GHOST te hace esperar</div></div>
+</div>
+<div style="display:flex;gap:4px;margin-bottom:6px">
+<div style="flex:1;background:var(--sf);border-radius:6px;padding:6px;text-align:center">
+<div style="font-size:7px;color:var(--tx3)" id="fricLvl1">NIVEL 1</div>
+<div style="font-size:14px;font-weight:900;color:#f59e0b">5s</div>
+</div>
+<div style="font-size:12px;display:flex;align-items:center;color:var(--tx3)">→</div>
+<div style="flex:1;background:var(--sf);border-radius:6px;padding:6px;text-align:center">
+<div style="font-size:7px;color:var(--tx3)" id="fricLvl2">NIVEL 2</div>
+<div style="font-size:14px;font-weight:900;color:#f59e0b">15s</div>
+</div>
+<div style="font-size:12px;display:flex;align-items:center;color:var(--tx3)">→</div>
+<div style="flex:1;background:rgba(255,56,96,.08);border-radius:6px;padding:6px;text-align:center;border:1px solid rgba(255,56,96,.15)">
+<div style="font-size:7px;color:var(--r)" id="fricLvl3">NIVEL 3</div>
+<div style="font-size:14px;font-weight:900;color:var(--r)">30s</div>
+</div>
+</div>
+<div style="font-size:7px;color:var(--tx3);text-align:center" id="fricNote">Cuanto más usás una app, más tiempo te hace esperar</div>
+</div>
+
+<!-- ¿Por qué abriste esta app? -->
+<div class="sec" id="whyT" style="color:#06b6d4">INTENCIÓN CONSCIENTE</div>
+<div class="c" style="border-color:rgba(6,182,212,.12)">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<span style="font-size:22px">🧠</span>
+<div style="flex:1"><div style="font-size:10px;font-weight:800;color:#06b6d4" id="whyTitle">¿Por qué abriste esta app?</div>
+<div style="font-size:7px;color:var(--tx2)" id="whyDesc">Antes de entrar a una app, GHOST te pregunta tu intención</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);cursor:pointer" onclick="this.style.background='rgba(6,182,212,.15)'">
+<span>📩</span><span style="font-size:9px;color:var(--tx)" id="why1">Responder un mensaje específico</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);cursor:pointer" onclick="this.style.background='rgba(6,182,212,.15)'">
+<span>🔍</span><span style="font-size:9px;color:var(--tx)" id="why2">Buscar algo puntual</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(255,56,96,.06);border:1px solid rgba(255,56,96,.15);cursor:pointer" onclick="this.style.background='rgba(255,56,96,.15)'">
+<span>😶</span><span style="font-size:9px;color:var(--r)" id="why3">No sé, solo abrí sin pensar</span>
+</div>
+</div>
+<div style="font-size:7px;color:var(--tx3);margin-top:6px;text-align:center" id="whyNote">Si elegís "sin pensar", GHOST te sugiere una actividad alternativa</div>
+</div>
+
+<!-- Recaída sin culpa -->
+<div class="sec" id="relapseT" style="color:var(--g)">RECAÍDA SIN CULPA</div>
+<div class="c cg">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+<span style="font-size:22px">💚</span>
+<div style="flex:1"><div style="font-size:10px;font-weight:800;color:var(--g)" id="relapseTitle">¿Recaíste? No pasa nada</div>
+<div style="font-size:7px;color:var(--tx2)" id="relapseSub">Usaste Instagram 45 min. Tu racha sigue. Lo importante es volver.</div></div>
+</div>
+<div style="background:var(--sf);border-radius:8px;padding:10px;margin-bottom:6px">
+<div style="font-size:9px;color:var(--tx);font-style:italic;text-align:center" id="relapseQuote">"Un mal día no borra una buena semana. Volviste, eso es lo que importa."</div>
+<div style="font-size:7px;color:var(--g);text-align:center;margin-top:4px">— Tu Ghost 👻</div>
+</div>
+<div style="display:flex;gap:6px">
+<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--g);background:var(--gb);color:var(--g);font-size:9px;font-weight:700;cursor:pointer" id="relapseBtn1" onclick="showToast(({es:'¡Vamos de nuevo!',en:'Let\'s go again!',fr:'On y retourne!',pt:'Vamos de novo!',ar:'هيا نعيد!'})[L]||'Let\'s go again!')">SEGUIR INTENTANDO</button>
+<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" id="relapseBtn2" onclick="openCoach()">HABLAR CON GHOST</button>
+</div>
+</div>
+
 </div>
 
 <!-- APPS -->
@@ -2169,6 +2236,26 @@ function bNewFeatures(){
     vsLastW:{es:'SEMANA PASADA',en:'LAST WEEK',fr:'SEMAINE DERNIÈRE',pt:'SEMANA PASSADA',ar:'الأسبوع الماضي'},
     vsThisW:{es:'ESTA SEMANA',en:'THIS WEEK',fr:'CETTE SEMAINE',pt:'ESTA SEMANA',ar:'هذا الأسبوع'},
     vsAvgL:{es:'promedio/día',en:'avg/day',fr:'moyenne/jour',pt:'média/dia',ar:'معدل/يوم'},
+    frictionT:{es:'FRICCIÓN PROGRESIVA',en:'PROGRESSIVE FRICTION',fr:'FRICTION PROGRESSIVE',pt:'FRICÇÃO PROGRESSIVA',ar:'احتكاك تدريجي'},
+    fricTitle:{es:'Espera antes de abrir',en:'Wait before opening',fr:'Attends avant d\'ouvrir',pt:'Espere antes de abrir',ar:'انتظر قبل الفتح'},
+    fricDesc:{es:'Cada vez que intentás abrir una app de dopamina barata, GHOST te hace esperar',en:'Every time you try to open a cheap dopamine app, GHOST makes you wait',fr:'Chaque fois que tu ouvres une app de dopamine bon marché, GHOST te fait attendre',pt:'Cada vez que você tenta abrir um app de dopamina barata, GHOST te faz esperar',ar:'كل مرة تحاول فتح تطبيق دوبامين رخيص، GHOST يجعلك تنتظر'},
+    fricLvl1:{es:'NIVEL 1',en:'LEVEL 1',fr:'NIVEAU 1',pt:'NÍVEL 1',ar:'المستوى 1'},
+    fricLvl2:{es:'NIVEL 2',en:'LEVEL 2',fr:'NIVEAU 2',pt:'NÍVEL 2',ar:'المستوى 2'},
+    fricLvl3:{es:'NIVEL 3',en:'LEVEL 3',fr:'NIVEAU 3',pt:'NÍVEL 3',ar:'المستوى 3'},
+    fricNote:{es:'Cuanto más usás una app, más tiempo te hace esperar',en:'The more you use an app, the longer it makes you wait',fr:'Plus tu utilises une app, plus tu attends',pt:'Quanto mais usa um app, mais tempo espera',ar:'كلما استخدمت تطبيقاً أكثر، كلما انتظرت أطول'},
+    whyT:{es:'INTENCIÓN CONSCIENTE',en:'CONSCIOUS INTENT',fr:'INTENTION CONSCIENTE',pt:'INTENÇÃO CONSCIENTE',ar:'النية الواعية'},
+    whyTitle:{es:'¿Por qué abriste esta app?',en:'Why did you open this app?',fr:'Pourquoi as-tu ouvert cette app?',pt:'Por que você abriu este app?',ar:'لماذا فتحت هذا التطبيق؟'},
+    whyDesc:{es:'Antes de entrar a una app, GHOST te pregunta tu intención',en:'Before entering an app, GHOST asks your intention',fr:'Avant d\'entrer dans une app, GHOST te demande ton intention',pt:'Antes de entrar em um app, GHOST pergunta sua intenção',ar:'قبل الدخول لتطبيق، GHOST يسألك نيتك'},
+    why1:{es:'Responder un mensaje específico',en:'Reply to a specific message',fr:'Répondre à un message spécifique',pt:'Responder uma mensagem específica',ar:'الرد على رسالة محددة'},
+    why2:{es:'Buscar algo puntual',en:'Search for something specific',fr:'Chercher quelque chose de précis',pt:'Procurar algo específico',ar:'البحث عن شيء محدد'},
+    why3:{es:'No sé, solo abrí sin pensar',en:'I don\'t know, just opened without thinking',fr:'Je sais pas, j\'ai ouvert sans réfléchir',pt:'Não sei, abri sem pensar',ar:'لا أعرف، فتحت بدون تفكير'},
+    whyNote:{es:'Si elegís "sin pensar", GHOST te sugiere una actividad alternativa',en:'If you choose "without thinking", GHOST suggests an alternative activity',fr:'Si tu choisis "sans réfléchir", GHOST suggère une activité alternative',pt:'Se escolher "sem pensar", GHOST sugere uma atividade alternativa',ar:'إذا اخترت "بدون تفكير"، GHOST يقترح نشاطاً بديلاً'},
+    relapseT:{es:'RECAÍDA SIN CULPA',en:'GUILT-FREE RELAPSE',fr:'RECHUTE SANS CULPABILITÉ',pt:'RECAÍDA SEM CULPA',ar:'انتكاسة بدون ذنب'},
+    relapseTitle:{es:'¿Recaíste? No pasa nada',en:'Relapsed? It\'s okay',fr:'Tu as rechuté? Pas grave',pt:'Recaiu? Tudo bem',ar:'انتكست؟ لا بأس'},
+    relapseSub:{es:'Usaste Instagram 45 min. Tu racha sigue. Lo importante es volver.',en:'Used Instagram 45 min. Your streak continues. What matters is coming back.',fr:'Tu as utilisé Instagram 45 min. Ta série continue. L\'important c\'est de revenir.',pt:'Usou Instagram 45 min. Sua sequência continua. O importante é voltar.',ar:'استخدمت Instagram 45 دقيقة. سلسلتك مستمرة. المهم أنك عدت.'},
+    relapseQuote:{es:'"Un mal día no borra una buena semana. Volviste, eso es lo que importa."',en:'"A bad day doesn\'t erase a good week. You came back, that\'s what matters."',fr:'"Un mauvais jour n\'efface pas une bonne semaine. Tu es revenu, c\'est ça qui compte."',pt:'"Um dia ruim não apaga uma boa semana. Você voltou, é isso que importa."',ar:'"يوم سيء لا يمحو أسبوعاً جيداً. عدت، هذا ما يهم."'},
+    relapseBtn1:{es:'SEGUIR INTENTANDO',en:'KEEP TRYING',fr:'CONTINUER',pt:'CONTINUAR TENTANDO',ar:'استمر بالمحاولة'},
+    relapseBtn2:{es:'HABLAR CON GHOST',en:'TALK TO GHOST',fr:'PARLER À GHOST',pt:'FALAR COM GHOST',ar:'تحدث مع GHOST'},
     globalChalT:{es:'Desafíos Globales',en:'Global Challenges',fr:'Défis Mondiaux',pt:'Desafios Globais',ar:'تحديات عالمية'},
     gcTitle:{es:'SEMANA SIN TIKTOK',en:'WEEK WITHOUT TIKTOK',fr:'SEMAINE SANS TIKTOK',pt:'SEMANA SEM TIKTOK',ar:'أسبوع بدون تيك توك'},
     gcDesc:{es:'12,340 ghosters participando',en:'12,340 ghosters participating',fr:'12 340 ghosters participant',pt:'12.340 ghosters participando',ar:'12,340 شخص يشاركون'},
