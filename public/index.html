@@ -699,20 +699,105 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- APPS -->
 <div class="pg" id="pg1">
-<div class="block-title" id="appsBlockTitle">AMENAZAS</div>
-<div id="aL"></div>
+
+<!-- ═══ TUS APPS ═══ -->
+<div class="block-title" id="appsBlockTitle">TUS APPS</div>
+
+<!-- Ranking de uso -->
+<div class="c" style="padding:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div style="padding:8px;border-radius:8px;background:rgba(255,56,96,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--r);box-shadow:0 0 5px var(--r)"></div><div style="font-size:7px;color:var(--tx3)" id="appTopLabel">Más tiempo</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--r)" id="appTopName">TikTok</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appTopTime">1h 23m hoy</div>
+</div>
+<div style="padding:8px;border-radius:8px;background:rgba(255,184,48,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 5px var(--a)"></div><div style="font-size:7px;color:var(--tx3)" id="appMostOpenLabel">Más aperturas</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--a)" id="appMostOpenName">Instagram</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appMostOpenCount">27 veces hoy</div>
+</div>
+<div style="padding:8px;border-radius:8px;background:rgba(0,232,180,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 5px var(--g)"></div><div style="font-size:7px;color:var(--tx3)" id="appBestLabel">Más mejorada</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--g)" id="appBestName">YouTube</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appBestDelta">-35% vs ayer</div>
+</div>
+<div style="padding:8px;border-radius:8px;background:rgba(168,85,247,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--v);box-shadow:0 0 5px var(--v)"></div><div style="font-size:7px;color:var(--tx3)" id="appGhostLabel">Más ghosteada</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--v)" id="appGhostName">Twitter</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appGhostCount">5 ghosteos hoy</div>
+</div>
+</div>
+</div>
+
+<!-- ═══ AMENAZAS ═══ -->
 <div class="block-sep"></div>
-<div class="block-title" style="color:var(--a)" id="proSec">DESBLOQUEAR CON PRO</div><div id="aLPro"></div>
-<div style="display:flex;gap:5px;margin-top:6px">
-<div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="ghostOpenApp()"><div style="font-size:16px">🛡</div><div style="font-size:9px;font-weight:800;color:var(--g);margin-top:2px" id="tryB2">Ghostear</div></div>
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:var(--rb)" onclick="showIntv()"><div style="font-size:16px">💉</div><div style="font-size:9px;font-weight:800;color:var(--r);margin-top:2px" id="tryI">Intervención</div></div>
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.04)" onclick="showZombie()"><div style="width:22px;height:22px;margin:0 auto"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 4c-7 0-12 5-12 12 0 5 2 8 2 12 1 2 2 4 4 4h12c2 0 3-2 4-4 0-4 2-7 2-12 0-7-5-12-12-12z" fill="#8b9a2b" opacity=".9"/><circle cx="14" cy="15" r="3" fill="#060610"/><circle cx="26" cy="15" r="3" fill="#060610"/><circle cx="15" cy="14" r="1.2" fill="#ff3860"/><circle cx="27" cy="14" r="1.2" fill="#ff3860"/><path d="M14 23h12" stroke="#060610" stroke-width="1.5" stroke-linecap="round"/><path d="M17 23v2M20 23v3M23 23v2" stroke="#060610" stroke-width="1" stroke-linecap="round"/></svg></div><div style="font-size:9px;font-weight:800;color:var(--a);margin-top:2px" id="tryZ">Zombie</div></div>
+<div class="block-title" id="appThreatsTitle">AMENAZAS</div>
+<div id="aL"></div>
+
+<!-- ═══ LÍMITES ═══ -->
+<div class="block-sep"></div>
+<div class="block-title" id="appLimitsTitle">LÍMITES</div>
+
+<div class="c" style="padding:10px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
+<span style="font-size:14px">🎵</span>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:85%;height:100%;border-radius:2px;background:var(--r)"></div></div></div>
+<div style="font-size:8px;font-weight:800;color:var(--r)" id="limTT">51/60m</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
+<span style="font-size:14px">📸</span>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:65%;height:100%;border-radius:2px;background:var(--a)"></div></div></div>
+<div style="font-size:8px;font-weight:800;color:var(--a)" id="limIG">39/60m</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
+<span style="font-size:14px">📺</span>
+<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:35%;height:100%;border-radius:2px;background:var(--g)"></div></div></div>
+<div style="font-size:8px;font-weight:800;color:var(--g)" id="limYT">21/60m</div>
+</div>
+</div>
+<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="limNote">Cuando llegás al límite, GHOST te hace esperar antes de seguir</div>
+</div>
+
+<!-- Historial de ghosteos -->
+<div class="sec" id="appHistoryT" style="color:#94a3b8">Historial de ghosteos</div>
+<div class="c" style="padding:10px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
+<div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">🎵</span><span style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</span></div>
+<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)">8</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--g)">↑3</span></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
+<div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📸</span><span style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</span></div>
+<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)">5</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--g)">↑1</span></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
+<div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📺</span><span style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</span></div>
+<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--a)">2</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--r)">↓1</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══ ACCIONES ═══ -->
+<div class="block-sep"></div>
+<div class="block-title" id="appActionsTitle">ACCIONES</div>
+
+<div style="display:flex;gap:5px">
+<div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="ghostOpenApp()"><div style="font-size:9px;font-weight:800;color:var(--g)" id="tryB2">Ghostear</div></div>
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:var(--rb)" onclick="showIntv()"><div style="font-size:9px;font-weight:800;color:var(--r)" id="tryI">Intervención</div></div>
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.04)" onclick="showZombie()"><div style="font-size:9px;font-weight:800;color:var(--a)" id="tryZ">Zombie</div></div>
+</div>
+<div style="display:flex;gap:5px;margin-top:5px">
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(59,130,246,.12);background:rgba(59,130,246,.04)" onclick="showFam()"><div style="font-size:9px;font-weight:800;color:#3b82f6" id="tryFam">Familia</div></div>
+<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:rgba(255,56,96,.04)" onclick="showNuke()"><div style="font-size:9px;font-weight:800;color:var(--r)" id="tryNuke">Nuclear</div></div>
 </div>
 <div class="sm" style="text-align:center;margin-top:4px" id="tryDesc">Probá cómo GHOST interviene cuando scrolleás demasiado</div>
-<div style="display:flex;gap:5px;margin-top:6px">
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(59,130,246,.12);background:rgba(59,130,246,.04)" onclick="showFam()"><div style="font-size:16px">👨‍👩‍👧‍👦</div><div style="font-size:9px;font-weight:800;color:#3b82f6;margin-top:2px" id="tryFam">Familia</div></div>
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:rgba(255,56,96,.04)" onclick="showNuke()"><div style="width:22px;height:22px;margin:0 auto"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 4c-7 0-12 5-12 12 0 5 2 8 2 12 1 2 2 4 4 4h12c2 0 3-2 4-4 0-4 2-7 2-12 0-7-5-12-12-12z" fill="#ff3860" opacity=".9"/><circle cx="15" cy="15" r="2.5" fill="#060610"/><circle cx="25" cy="15" r="2.5" fill="#060610"/><ellipse cx="20" cy="22" rx="3" ry="1.5" fill="none" stroke="#060610" stroke-width="1.5"/><circle cx="20" cy="22" r="6" fill="none" stroke="#ffb830" stroke-width="1.5" opacity=".8"/><path d="M20 16v6M17 24l3-2 3 2" stroke="#ffb830" stroke-width="1.2" opacity=".8"/></svg></div><div style="font-size:9px;font-weight:800;color:var(--r);margin-top:2px" id="tryNuke">Nuclear</div></div>
-</div>
+
+<!-- ═══ PRO ═══ -->
+<div class="block-sep"></div>
+<div class="block-title" style="color:var(--a)" id="proSec">DESBLOQUEAR CON PRO</div>
+<div id="aLPro"></div>
+
 </div>
 
 <!-- GHOST CITY -->
@@ -1235,7 +1320,16 @@ ghSt:{es:'Tu ghost se hace más fuerte',en:'Your ghost is getting stronger',fr:'
 stLb:{es:'RACHA',en:'STREAK',fr:'SÉRIE',pt:'SEQUÊNCIA',ar:'سلسلة'},
 stD:{es:'días',en:'days',fr:'jours',pt:'dias',ar:'أيام'},
 // Today page
-appsBlockTitle:{es:'AMENAZAS',en:'THREATS',fr:'MENACES',pt:'AMEAÇAS',ar:'التهديدات'},
+appsBlockTitle:{es:'TUS APPS',en:'YOUR APPS',fr:'TES APPS',pt:'SEUS APPS',ar:'تطبيقاتك'},
+appThreatsTitle:{es:'AMENAZAS',en:'THREATS',fr:'MENACES',pt:'AMEAÇAS',ar:'التهديدات'},
+appLimitsTitle:{es:'LÍMITES',en:'LIMITS',fr:'LIMITES',pt:'LIMITES',ar:'الحدود'},
+appHistoryT:{es:'Historial de ghosteos',en:'Ghost history',fr:'Historique des ghosts',pt:'Histórico de ghosts',ar:'سجل الحظر'},
+appActionsTitle:{es:'ACCIONES',en:'ACTIONS',fr:'ACTIONS',pt:'AÇÕES',ar:'إجراءات'},
+appTopLabel:{es:'Más tiempo',en:'Most time',fr:'Plus de temps',pt:'Mais tempo',ar:'أكثر وقتاً'},
+appMostOpenLabel:{es:'Más aperturas',en:'Most opens',fr:'Plus d\'ouvertures',pt:'Mais aberturas',ar:'أكثر فتحاً'},
+appBestLabel:{es:'Más mejorada',en:'Most improved',fr:'Plus améliorée',pt:'Mais melhorada',ar:'الأكثر تحسناً'},
+appGhostLabel:{es:'Más ghosteada',en:'Most ghosted',fr:'Plus ghostée',pt:'Mais ghosteada',ar:'الأكثر حظراً'},
+limNote:{es:'Cuando llegás al límite, GHOST te hace esperar antes de seguir',en:'When you hit the limit, GHOST makes you wait before continuing',fr:'Quand tu atteins la limite, GHOST te fait attendre',pt:'Quando atinge o limite, GHOST te faz esperar',ar:'عند الوصول للحد، GHOST يجعلك تنتظر'},
 evT:{es:'Evolución Ghost',en:'Ghost evolution',fr:'Évolution Ghost',pt:'Evolução Ghost',ar:'تطور الشبح'},
 qT:{es:'Misiones de hoy',en:'Today\'s missions',fr:'Missions du jour',pt:'Missões de hoje',ar:'مهام اليوم'},
 h4:{es:'Tu camino',en:'Your path',fr:'Ton chemin',pt:'Seu caminho',ar:'مسارك'},
