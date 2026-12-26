@@ -572,8 +572,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<!-- Fricción progresiva -->
-<div class="sec" id="frictionT" style="color:#fbbf24">FRICCIÓN PROGRESIVA</div>
+<!-- Pausa inteligente -->
+<div class="sec" id="frictionT" style="color:#fbbf24">PAUSA INTELIGENTE</div>
 <div class="c" style="border-color:rgba(245,158,11,.12)">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">⏳</span>
@@ -737,14 +737,19 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- CHALLENGE -->
 <div class="pg" id="pg4">
-<div class="sec" id="evT" style="color:var(--g)">Evolución Ghost</div><div class="evw" id="evW"></div>
+<!-- ═══ TU NIVEL ═══ -->
+<div class="block-title" id="ch1Title">TU NIVEL</div>
+<div class="sec" id="evT" style="color:#94a3b8">Evolución Ghost</div><div class="evw" id="evW"></div>
 <div class="xpw"><div class="xp-top"><span class="xp-lv" id="xpLv">Nivel 2 — Aprendiz</span><span class="xp-vl" id="xpVl">340/500 XP</span></div><div class="xpb"><div class="xpf" id="xpF" style="width:0"></div></div><div class="xpn" id="xpN">160 XP para Nivel 3</div></div>
-<div class="sec" id="qT" style="color:var(--a)">Misiones de hoy</div><div id="qL"></div>
+<div class="sec" id="qT" style="color:#94a3b8">Misiones de hoy</div><div id="qL"></div>
 
-<div class="sec" id="bdgT" style="color:var(--a)">Logros</div><div id="bdgList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+<!-- ═══ LOGROS ═══ -->
+<div class="block-sep"></div>
+<div class="block-title" id="ch2Title">LOGROS</div>
+<div id="bdgList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
 
 <!-- VS Vos Mismo -->
-<div class="sec" id="vsT" style="color:#8b5cf6">VS VOS MISMO</div>
+<div class="sec" id="vsT" style="color:#94a3b8">VS VOS MISMO</div>
 <div class="c" style="border-color:rgba(139,92,246,.12)">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">⚔️</span>
@@ -765,8 +770,11 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<!-- RANKING — Próximamente -->
-<div class="sec" id="ldrT" style="color:var(--v)">Ranking</div>
+<!-- ═══ SOCIAL ═══ -->
+<div class="block-sep"></div>
+<div class="block-title" id="ch3Title">SOCIAL</div>
+
+<div class="sec" id="ldrT" style="color:#94a3b8">Ranking</div>
 <div style="position:relative">
 <div class="c" id="ldrBoard" style="padding:10px;filter:blur(2px);opacity:.4;pointer-events:none">
 <div style="display:flex;gap:3px;margin-bottom:8px;background:var(--sf);border-radius:8px;padding:2px" id="rkTime">
@@ -795,7 +803,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- COMUNIDAD — Próximamente -->
-<div class="sec" id="cmT" style="color:var(--g)">Comunidad Ghost</div>
+<div class="sec" id="cmT" style="color:#94a3b8">Comunidad Ghost</div>
 <div style="position:relative">
 <div class="c" style="text-align:center;padding:16px;filter:blur(2px);opacity:.4;pointer-events:none">
 <div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">12,847</div>
@@ -818,7 +826,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- DESAFÍOS GLOBALES — Próximamente -->
-<div class="sec" id="globalChalT" style="color:var(--a)">Desafíos Globales</div>
+<div class="sec" id="globalChalT" style="color:#94a3b8">Desafíos Globales</div>
 <div style="position:relative">
 <div class="c" style="border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.03);filter:blur(2px);opacity:.4;pointer-events:none">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
@@ -841,7 +849,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Streaks Compartibles -->
-<div class="sec" id="streakShareT" style="color:var(--g)">Streaks Compartibles</div>
+<div class="sec" id="streakShareT" style="color:#94a3b8">Streaks Compartibles</div>
 <div class="c cg" style="text-align:center">
 <div style="font-size:48px;font-weight:900;color:var(--g)">🔥 7</div>
 <div style="font-size:10px;font-weight:800;color:var(--g)" id="ssTitle">días de racha</div>
@@ -853,7 +861,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Selfie de Streak -->
-<div class="sec" id="selfieT" style="color:var(--v)">Selfie de Streak</div>
+<div class="sec" id="selfieT" style="color:#94a3b8">Selfie de Streak</div>
 <div class="c" style="border-color:rgba(168,85,247,.1);text-align:center">
 <div style="width:60px;height:60px;border-radius:50%;background:var(--vb);border:2px solid var(--v);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px">📸</div>
 <div style="font-size:10px;font-weight:800;color:var(--v);margin-top:8px" id="selfTitle">Foto del día</div>
@@ -862,7 +870,10 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Reportes para padres -->
-<div class="sec" id="parentReportT" style="color:#3b82f6">Reportes para Padres</div>
+<!-- ═══ EXTRAS ═══ -->
+<div class="block-sep"></div>
+<div class="block-title" id="ch4Title">EXTRAS</div>
+<div class="sec" id="parentReportT" style="color:#94a3b8">Reportes para Padres</div>
 <div class="c" style="border-color:rgba(59,130,246,.1)">
 <div style="display:flex;align-items:center;gap:8px">
 <div style="font-size:28px">📋</div>
@@ -879,7 +890,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button style="width:100%;padding:8px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="toast({es:'📋 Reporte generado y enviado por email',en:'📋 Report generated and sent by email',fr:'📋 Rapport généré et envoyé par email',pt:'📋 Relatório gerado e enviado por email',ar:'📋 تم إنشاء التقرير وإرساله بالبريد'}[L])" id="reportBtn">GENERAR REPORTE</button>
 </div>
 
-<div class="sec" id="wdgT" style="color:#3b82f6">Widget de inicio</div>
+<div class="sec" id="wdgT" style="color:#94a3b8">Widget de inicio</div>
 <div class="widget-preview" id="widgetPrev">
 <div style="font-size:7px;color:var(--tx2);font-weight:700;letter-spacing:1px;margin-bottom:8px;text-align:center" id="wdgSub">ASÍ SE VE EN TU PANTALLA DE INICIO</div>
 <div style="display:flex;align-items:center;gap:12px">
@@ -897,7 +908,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<div class="sec" id="ntfT" style="color:var(--r)">Notificaciones</div>
+<div class="sec" id="ntfT" style="color:#94a3b8">Notificaciones</div>
 <div class="c" style="cursor:pointer" onclick="demoNotif()">
 <div style="display:flex;align-items:center;gap:8px">
 <div style="font-size:18px">🔔</div>
@@ -907,7 +918,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Retos entre amigos (stays in Desafío tab) -->
-<div class="sec" id="retosT" style="color:var(--v)">Retos entre amigos</div>
+<div class="sec" id="retosT" style="color:#94a3b8">Retos entre amigos</div>
 <div class="c" style="padding:10px">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <div style="width:32px;height:32px;border-radius:50%;background:var(--gb);display:flex;align-items:center;justify-content:center;font-size:14px" id="retoG1"></div>
@@ -925,7 +936,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button style="width:100%;padding:8px;border-radius:10px;border:none;background:var(--v);color:#fff;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="toast(t('retoSent'))" id="retoBtn">Retar a un amigo</button>
 </div>
 
-<div class="sec" id="h4" style="color:var(--g)">Tu camino</div><div class="pw" id="phW"></div>
+<div class="sec" id="h4" style="color:#94a3b8">Tu camino</div><div class="pw" id="phW"></div>
 </div>
 
 <!-- Family Mode overlay -->
@@ -1732,7 +1743,7 @@ function bApps(){
     h+=`</div></div>`;
     d.tricks.forEach(x=>{h+=`<div class="trk"><strong>⚠ ${x.n}</strong><p>${x.d}</p></div>`});
     h+=`<div class="hk"><b>${t('yourHook')}</b><p>${d.hook}</p></div>`;
-    h+=`<button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--g);color:#000;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="event.stopPropagation();showFr()">${t('tryGhost')}</button>`;
+    h+=`<button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--g);color:#000;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="event.stopPropagation();showFr(${i})">${t('tryGhost')}</button>`;
     h+=`</div></div></div>`;
     (isPro&&elPro?elPro:el).insertAdjacentHTML('beforeend',h);
   });
@@ -1801,10 +1812,11 @@ function bPath(){
 
 // Friction
 let fI;
-function showFr(){
+function showFr(appIdx){
+  if(appIdx===undefined)appIdx=0;
   document.getElementById('fr').classList.add('on');const bo=document.getElementById('fBo');bo.disabled=true;bo.style.opacity='.3';
   let s=5;document.getElementById('fTm').textContent=s;bo.textContent=s+(L==='es'?'s...':'s...');
-  const d=APPS[0][L]||APPS[0].en;
+  const d=APPS[appIdx][L]||APPS[appIdx].en;
   document.getElementById('fS').innerHTML=L==='es'?`Hoy le diste <b>${d.t}</b>. Sabe que <em>${d.cats[0].n.toLowerCase()}</em> te engancha. Cada scroll = <b>dopamina barata</b>.`:`You gave it <b>${d.t}</b> today. Knows <em>${d.cats[0].n.toLowerCase()}</em> hooks you. Every scroll = <b>cheap dopamine</b>.`;
   clearInterval(fI);fI=setInterval(()=>{s--;document.getElementById('fTm').textContent=s;bo.textContent=s?s+(L==='es'?'s...':'s...'):(L==='es'?'Abrir igual':'Open anyway');if(!s){clearInterval(fI);bo.disabled=false;bo.style.opacity='1'}},1000);
   const w=[t('inhale'),t('exhale')];let wi=0;
@@ -1918,7 +1930,7 @@ ar:{n:['روح','حارس','أسطوري','سماوي','متسامٍ'],d:['ال�
 const badgeProgress={ghost:1,streak:1,night:-1,zen:0,tiktok:-1,feed:-1,triple:-1,mission:-1,airplane:-1,zombie:-1,saver:-1,level:-1};
 function bBadges(){
   const el=document.getElementById('bdgList');if(!el)return;el.innerHTML='';
-  document.getElementById('bdgT').textContent=t('achievLabel');
+  const bdgTEl=document.getElementById('bdgT');if(bdgTEl)bdgTEl.textContent=t('achievLabel');
   document.getElementById('ldrT').textContent=t('rankLabel');
   document.getElementById('ldrYou').textContent=t('youLabel');
   BADGE_EVOS.forEach(b=>{
@@ -2250,7 +2262,7 @@ function bNewFeatures(){
     vsLastW:{es:'SEMANA PASADA',en:'LAST WEEK',fr:'SEMAINE DERNIÈRE',pt:'SEMANA PASSADA',ar:'الأسبوع الماضي'},
     vsThisW:{es:'ESTA SEMANA',en:'THIS WEEK',fr:'CETTE SEMAINE',pt:'ESTA SEMANA',ar:'هذا الأسبوع'},
     vsAvgL:{es:'promedio/día',en:'avg/day',fr:'moyenne/jour',pt:'média/dia',ar:'معدل/يوم'},
-    frictionT:{es:'FRICCIÓN PROGRESIVA',en:'PROGRESSIVE FRICTION',fr:'FRICTION PROGRESSIVE',pt:'FRICÇÃO PROGRESSIVA',ar:'احتكاك تدريجي'},
+    frictionT:{es:'PAUSA INTELIGENTE',en:'SMART PAUSE',fr:'PAUSE INTELLIGENTE',pt:'PAUSA INTELIGENTE',ar:'توقف ذكي'},
     fricTitle:{es:'Espera antes de abrir',en:'Wait before opening',fr:'Attends avant d\'ouvrir',pt:'Espere antes de abrir',ar:'انتظر قبل الفتح'},
     fricDesc:{es:'Cada vez que intentás abrir una app de dopamina barata, GHOST te hace esperar',en:'Every time you try to open a cheap dopamine app, GHOST makes you wait',fr:'Chaque fois que tu ouvres une app de dopamine bon marché, GHOST te fait attendre',pt:'Cada vez que você tenta abrir um app de dopamina barata, GHOST te faz esperar',ar:'كل مرة تحاول فتح تطبيق دوبامين رخيص، GHOST يجعلك تنتظر'},
     fricLvl1:{es:'NIVEL 1',en:'LEVEL 1',fr:'NIVEAU 1',pt:'NÍVEL 1',ar:'المستوى 1'},
@@ -2274,6 +2286,10 @@ function bNewFeatures(){
     sec2Title:{es:'CONSCIENCIA',en:'AWARENESS',fr:'CONSCIENCE',pt:'CONSCIÊNCIA',ar:'الوعي'},
     sec3Title:{es:'HERRAMIENTAS',en:'TOOLS',fr:'OUTILS',pt:'FERRAMENTAS',ar:'الأدوات'},
     sec4Title:{es:'BIENESTAR',en:'WELLBEING',fr:'BIEN-ÊTRE',pt:'BEM-ESTAR',ar:'الرفاهية'},
+    ch1Title:{es:'TU NIVEL',en:'YOUR LEVEL',fr:'TON NIVEAU',pt:'SEU NÍVEL',ar:'مستواك'},
+    ch2Title:{es:'LOGROS',en:'ACHIEVEMENTS',fr:'SUCCÈS',pt:'CONQUISTAS',ar:'الإنجازات'},
+    ch3Title:{es:'SOCIAL',en:'SOCIAL',fr:'SOCIAL',pt:'SOCIAL',ar:'اجتماعي'},
+    ch4Title:{es:'EXTRAS',en:'EXTRAS',fr:'EXTRAS',pt:'EXTRAS',ar:'إضافات'},
     globalChalT:{es:'Desafíos Globales',en:'Global Challenges',fr:'Défis Mondiaux',pt:'Desafios Globais',ar:'تحديات عالمية'},
     gcTitle:{es:'SEMANA SIN TIKTOK',en:'WEEK WITHOUT TIKTOK',fr:'SEMAINE SANS TIKTOK',pt:'SEMANA SEM TIKTOK',ar:'أسبوع بدون تيك توك'},
     gcDesc:{es:'12,340 ghosters participando',en:'12,340 ghosters participating',fr:'12 340 ghosters participant',pt:'12.340 ghosters participando',ar:'12,340 شخص يشاركون'},
