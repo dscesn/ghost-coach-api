@@ -399,7 +399,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<div class="c cr"><div class="lb" style="color:var(--r)" id="t_calc">Calculadora de vida</div><div style="font-size:16px;font-weight:900" id="t_calcd">46 días al año</div><div class="sm" id="t_calcs">le regalás a apps que explotan tu dopamina barata.</div></div>
+<!-- ═══ BLOQUE 1: TU PROGRESO ═══ -->
+<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:12px 0 6px;padding:0 2px" id="sec1Title">📊 TU PROGRESO</div>
 
 <div class="c" id="dopaMeter" style="position:relative;overflow:hidden">
 <div style="font-size:8px;font-weight:800;letter-spacing:1.5px;color:var(--r);margin-bottom:8px" id="t_dopa">NIVEL DE DOPAMINA EN TU CEREBRO</div>
@@ -407,9 +408,36 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--g);min-width:60px" id="t_real">💚 Real</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmGoodF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g),#00b4ff);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--g);min-width:28px;text-align:right">28%</span></div>
 <div style="font-size:9px;color:var(--tx2);line-height:1.5;padding:8px;border-radius:8px;background:var(--rb);display:flex;align-items:center;gap:6px"><span style="font-size:14px">⚠</span> <span id="t_warn">Tu cerebro recibe más inyecciones de dopamina barata que real. Ghosteá más para invertir la balanza.</span></div>
 </div>
-<!-- Ghost Wrapped card -->
-<div class="c" style="background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(59,130,246,.08));border-color:rgba(168,85,247,.12);cursor:pointer" onclick="showWrapped()">
-<div style="display:flex;align-items:center;justify-content:space-between"><div style="flex:1"><div class="lb" style="color:var(--v)">GHOST WRAPPED</div><div style="font-size:12px;font-weight:800" id="t_wrp">Tu resumen semanal está listo</div></div><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(59,130,246,.2));display:flex;align-items:center;justify-content:center;animation:gPro 3s ease-in-out infinite;flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="var(--v)" d="M12 2C8 2 4 6 4 10L4 18C4 19 5 19 5.5 18C6 17 7 17 7.5 18C8 19 9 19 9.5 18C10 17 11 17 11.5 18L12 18L12.5 18C13 17 14 17 14.5 18C15 19 16 19 16.5 18C17 17 18 17 18.5 18C19 19 20 19 20 18L20 10C20 6 16 2 12 2Z"/><circle fill="#0c0c18" cx="9" cy="9" r="2"/><circle fill="#0c0c18" cx="15" cy="9" r="2"/><circle fill="#fff" cx="9.7" cy="8.5" r=".8" opacity=".8"/><circle fill="#fff" cx="15.7" cy="8.5" r=".8" opacity=".8"/><rect fill="#0c0c18" x="6" y="13" width="2" height="3" rx=".5" opacity=".4"/><rect fill="#0c0c18" x="9" y="12" width="2" height="4" rx=".5" opacity=".6"/><rect fill="#0c0c18" x="12" y="11" width="2" height="5" rx=".5" opacity=".5"/><rect fill="#0c0c18" x="15" y="12.5" width="2" height="3.5" rx=".5" opacity=".4"/></svg></div></div></div>
+
+<div class="c cr"><div class="lb" style="color:var(--r)" id="t_calc">Calculadora de vida</div><div style="font-size:16px;font-weight:900" id="t_calcd">46 días al año</div><div class="sm" id="t_calcs">le regalás a apps que explotan tu dopamina barata.</div></div>
+
+<!-- Ghost Score -->
+<div class="sec" id="ghostScoreT" style="color:var(--g)">Ghost Score</div>
+<div class="c cg" style="text-align:center">
+<div style="position:relative;width:80px;height:80px;margin:0 auto">
+<svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
+<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--sf)" stroke-width="3"/>
+<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--g)" stroke-width="3" stroke-dasharray="72 100" stroke-linecap="round"/>
+</svg>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--g)">72</div>
+</div>
+<div style="font-size:9px;color:var(--tx2);margin-top:6px" id="gsLevel">Nivel: Bueno</div>
+<div style="font-size:7px;color:var(--tx3);margin-top:2px" id="gsDesc">Tu puntaje de bienestar digital. Ghosteá más para subirlo.</div>
+<div style="display:flex;gap:4px;margin-top:8px;justify-content:center">
+<div style="font-size:7px;padding:3px 8px;border-radius:6px;background:var(--gb);color:var(--g);font-weight:700">📤 Compartir</div>
+</div>
+</div>
+
+<!-- Scroll Tracking -->
+<div class="sec" id="scrollTrackT" style="color:var(--r)">Scroll Tracking</div>
+<div class="c" style="border-color:rgba(255,56,96,.1)">
+<div style="display:flex;justify-content:space-between;margin-bottom:8px">
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stScrolls">SCROLLS HOY</div><div style="font-size:22px;font-weight:900;color:var(--r)">1,247</div></div>
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stDist">DISTANCIA</div><div style="font-size:22px;font-weight:900;color:var(--a)">847m</div></div>
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stSpeed">VELOCIDAD</div><div style="font-size:22px;font-weight:900;color:var(--g)">Normal</div></div>
+</div>
+<div style="font-size:8px;color:var(--tx2);text-align:center;padding:6px;border-radius:6px;background:var(--sf)" id="stMsg">📊 847 metros = 8 cuadras caminadas con tu dedo. Vos no fuiste a ningún lado.</div>
+</div>
 
 <!-- Money calculator -->
 <div class="c" style="border-color:rgba(255,184,48,.1)">
@@ -418,34 +446,9 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:8px;color:var(--tx2);margin-top:4px;line-height:1.5" id="t_moneyS">3h 47m/día × $5/hora de tu tiempo = plata que regalás a apps que te explotan.</div>
 </div>
 
-<!-- Ghost mood/frase -->
-<div class="c cg" style="display:flex;align-items:center;gap:10px" id="ghostMsg">
-<span style="display:inline-block;width:36px;animation:gHero 3s ease-in-out infinite;filter:drop-shadow(0 0 8px var(--gGlow))" id="msgGhost"></span>
-<div><div style="font-size:10px;font-weight:700;color:var(--g)" id="t_gmsg">Llevás 2h sin abrir Instagram</div><div style="font-size:8px;color:var(--tx2);margin-top:1px" id="t_gmsgs">Tu cerebro te lo agradece 💚</div></div>
-</div>
-
-<!-- Modo Focus -->
-<div class="sec" id="focusT" style="color:var(--g)">Modo Focus</div>
-<div class="c" style="text-align:center;padding:14px;border-color:rgba(0,232,180,.12);background:var(--gb)">
-<div style="position:relative;width:80px;height:80px;margin:0 auto">
-<svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
-<circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--sf2)" stroke-width="2.5"/>
-<circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-dasharray="97.4" stroke-dashoffset="97.4" stroke-linecap="round" id="focusRing"/>
-</svg>
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--g)" id="focusTime">25:00</div>
-</div>
-<div style="font-size:9px;color:var(--tx2);margin:8px 0 10px" id="focusDesc">Apps bloqueadas mientras te concentrás</div>
-<div style="display:flex;gap:6px;justify-content:center">
-<button style="padding:8px 20px;border-radius:12px;border:none;background:var(--g);color:#000;font-size:11px;font-weight:800;cursor:pointer" onclick="startFocus()" id="focusBtn">Iniciar Focus</button>
-<button style="padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:11px;font-weight:700;cursor:pointer" onclick="stopFocus()" id="focusStop">Parar</button>
-</div>
-<div style="display:flex;gap:4px;justify-content:center;margin-top:8px">
-<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(15)">15m</button>
-<button style="padding:4px 10px;border-radius:8px;border:1px solid rgba(0,232,180,.2);background:var(--gb);color:var(--g);font-size:9px;cursor:pointer;font-weight:700" onclick="setFocusDur(25)">25m</button>
-<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(45)">45m</button>
-<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(60)">60m</button>
-</div>
-</div>
+<!-- Ghost Wrapped card -->
+<div class="c" style="background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(59,130,246,.08));border-color:rgba(168,85,247,.12);cursor:pointer" onclick="showWrapped()">
+<div style="display:flex;align-items:center;justify-content:space-between"><div style="flex:1"><div class="lb" style="color:var(--v)">GHOST WRAPPED</div><div style="font-size:12px;font-weight:800" id="t_wrp">Tu resumen semanal está listo</div></div><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(59,130,246,.2));display:flex;align-items:center;justify-content:center;animation:gPro 3s ease-in-out infinite;flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="var(--v)" d="M12 2C8 2 4 6 4 10L4 18C4 19 5 19 5.5 18C6 17 7 17 7.5 18C8 19 9 19 9.5 18C10 17 11 17 11.5 18L12 18L12.5 18C13 17 14 17 14.5 18C15 19 16 19 16.5 18C17 17 18 17 18.5 18C19 19 20 19 20 18L20 10C20 6 16 2 12 2Z"/><circle fill="#0c0c18" cx="9" cy="9" r="2"/><circle fill="#0c0c18" cx="15" cy="9" r="2"/><circle fill="#fff" cx="9.7" cy="8.5" r=".8" opacity=".8"/><circle fill="#fff" cx="15.7" cy="8.5" r=".8" opacity=".8"/><rect fill="#0c0c18" x="6" y="13" width="2" height="3" rx=".5" opacity=".4"/><rect fill="#0c0c18" x="9" y="12" width="2" height="4" rx=".5" opacity=".6"/><rect fill="#0c0c18" x="12" y="11" width="2" height="5" rx=".5" opacity=".5"/><rect fill="#0c0c18" x="15" y="12.5" width="2" height="3.5" rx=".5" opacity=".4"/></svg></div></div></div>
 
 <!-- Ghost Maps -->
 <div class="sec" id="ghostMapT" style="color:var(--v)">Ghost Maps</div>
@@ -465,75 +468,59 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:8px;color:var(--r);font-weight:700;margin-top:6px" id="hmWarn">⚠️ Punto crítico: Lunes a Viernes 22-24h — tu cerebro entra en modo zombie</div>
 </div>
 
-<!-- Resumen diario -->
-<div class="sec" id="dailyPushT" style="color:#06b6d4">Resumen diario</div>
-<div class="c" style="padding:10px;border-color:rgba(168,85,247,.12);background:var(--vb)">
-<div style="display:flex;align-items:center;gap:8px">
-<div style="width:36px;height:36px;border-radius:10px;background:var(--vb);border:1px solid rgba(168,85,247,.15);display:flex;align-items:center;justify-content:center" id="dailyGhost"></div>
-<div style="flex:1">
-<div style="font-size:10px;font-weight:800" id="dailyTitle">Resumen del día</div>
-<div style="font-size:8px;color:var(--tx2)" id="dailySub">Todos los días a las 22:00</div>
-</div>
-<div style="font-size:7px;color:var(--tx3)">22:00</div>
-</div>
-<div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--sf);font-size:9px;color:var(--tx2);line-height:1.6" id="dailyMsg"></div>
-</div>
+<!-- ═══ BLOQUE 2: CONSCIENCIA ═══ -->
+<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:16px 0 6px;padding:0 2px" id="sec2Title">🧠 CONSCIENCIA</div>
 
-<!-- Night mode -->
-<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(168,85,247,.1)">
-<div><div class="lb" style="color:var(--v)" id="t_night">MODO NOCHE</div><div style="font-size:9px;color:var(--tx2)" id="t_nightd">Bloquear apps después de las 23:00</div></div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--v);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--v)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="1"><div style="position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+<!-- Journaling rápido -->
+<div class="sec" id="journalT" style="color:var(--g)">JOURNALING</div>
+<div class="c cg" style="cursor:pointer" onclick="openJournal()">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+<span style="font-size:22px">📝</span>
+<div><div style="font-size:10px;font-weight:800;color:var(--g)" id="journalTitle">¿Cómo te sentís ahora?</div>
+<div style="font-size:7px;color:var(--tx2)" id="journalSub">Registrá tu estado post-ghosteo en 10 segundos</div></div>
 </div>
-
-<!-- Scroll Tracking -->
-<div class="sec" id="scrollTrackT" style="color:var(--r)">Scroll Tracking</div>
-<div class="c" style="border-color:rgba(255,56,96,.1)">
-<div style="display:flex;justify-content:space-between;margin-bottom:8px">
-<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stScrolls">SCROLLS HOY</div><div style="font-size:22px;font-weight:900;color:var(--r)">1,247</div></div>
-<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stDist">DISTANCIA</div><div style="font-size:22px;font-weight:900;color:var(--a)">847m</div></div>
-<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stSpeed">VELOCIDAD</div><div style="font-size:22px;font-weight:900;color:var(--g)">Normal</div></div>
-</div>
-<div style="font-size:8px;color:var(--tx2);text-align:center;padding:6px;border-radius:6px;background:var(--sf)" id="stMsg">📊 847 metros = 8 cuadras caminadas con tu dedo. Vos no fuiste a ningún lado.</div>
-</div>
-
-<!-- Ghost Score -->
-<div class="sec" id="ghostScoreT" style="color:var(--g)">Ghost Score</div>
-<div class="c cg" style="text-align:center">
-<div style="position:relative;width:80px;height:80px;margin:0 auto">
-<svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
-<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--sf)" stroke-width="3"/>
-<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--g)" stroke-width="3" stroke-dasharray="72 100" stroke-linecap="round"/>
-</svg>
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--g)">72</div>
-</div>
-<div style="font-size:9px;color:var(--tx2);margin-top:6px" id="gsLevel">Nivel: Bueno</div>
-<div style="font-size:7px;color:var(--tx3);margin-top:2px" id="gsDesc">Tu puntaje de bienestar digital. Ghosteá más para subirlo.</div>
-<div style="display:flex;gap:4px;margin-top:8px;justify-content:center">
-<div style="font-size:7px;padding:3px 8px;border-radius:6px;background:var(--gb);color:var(--g);font-weight:700">📤 Compartir</div>
+<div style="display:flex;gap:6px;justify-content:center" id="moodBtns">
+<button class="mood-btn" onclick="event.stopPropagation();logMood('great')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😄</button>
+<button class="mood-btn" onclick="event.stopPropagation();logMood('good')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">🙂</button>
+<button class="mood-btn" onclick="event.stopPropagation();logMood('meh')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😐</button>
+<button class="mood-btn" onclick="event.stopPropagation();logMood('bad')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😔</button>
+<button class="mood-btn" onclick="event.stopPropagation();logMood('awful')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😩</button>
 </div>
 </div>
 
-<!-- Google Fit / Health -->
-<div class="sec" id="healthT" style="color:#06b6d4">Salud + Pantalla</div>
-<div class="c" style="border-color:rgba(6,182,212,.1)">
-<div style="display:flex;gap:8px">
-<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
-<div style="font-size:14px">😴</div>
-<div style="font-size:14px;font-weight:900;color:#06b6d4" id="hSleep">6h 20m</div>
-<div style="font-size:7px;color:var(--tx3)" id="hSleepL">Sueño</div>
+<!-- Intención consciente -->
+<div class="sec" id="whyT" style="color:#06b6d4">INTENCIÓN CONSCIENTE</div>
+<div class="c" style="border-color:rgba(6,182,212,.12)">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<span style="font-size:22px">🧠</span>
+<div style="flex:1"><div style="font-size:10px;font-weight:800;color:#06b6d4" id="whyTitle">¿Por qué abriste esta app?</div>
+<div style="font-size:7px;color:var(--tx2)" id="whyDesc">Antes de entrar a una app, GHOST te pregunta tu intención</div></div>
 </div>
-<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
-<div style="font-size:14px">📱</div>
-<div style="font-size:14px;font-weight:900;color:var(--r)" id="hNight">1h 42m</div>
-<div style="font-size:7px;color:var(--tx3)" id="hNightL">Scroll nocturno</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);cursor:pointer" onclick="this.style.background='rgba(6,182,212,.15)'">
+<span>📩</span><span style="font-size:9px;color:var(--tx)" id="why1">Responder un mensaje específico</span>
 </div>
-<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
-<div style="font-size:14px">🏃</div>
-<div style="font-size:14px;font-weight:900;color:var(--g)" id="hSteps">4,230</div>
-<div style="font-size:7px;color:var(--tx3)" id="hStepsL">Pasos</div>
+<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);cursor:pointer" onclick="this.style.background='rgba(6,182,212,.15)'">
+<span>🔍</span><span style="font-size:9px;color:var(--tx)" id="why2">Buscar algo puntual</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(255,56,96,.06);border:1px solid rgba(255,56,96,.15);cursor:pointer" onclick="this.style.background='rgba(255,56,96,.15)'">
+<span>😶</span><span style="font-size:9px;color:var(--r)" id="why3">No sé, solo abrí sin pensar</span>
 </div>
 </div>
-<div style="font-size:8px;color:var(--a);margin-top:8px;padding:6px;border-radius:6px;background:rgba(255,184,48,.06)" id="hMsg">⚠️ Dormiste 1h 42m menos por scroll nocturno. Tu cerebro necesita 7-8h.</div>
+<div style="font-size:7px;color:var(--tx3);margin-top:6px;text-align:center" id="whyNote">Si elegís "sin pensar", GHOST te sugiere una actividad alternativa</div>
+</div>
+
+<!-- Dato impactante -->
+<div class="sec" id="impactT" style="color:var(--r)">DATO IMPACTANTE</div>
+<div class="c" id="impactCard" style="border-color:rgba(255,56,96,.12);cursor:pointer" onclick="nextImpactFact()">
+<div style="display:flex;align-items:flex-start;gap:8px">
+<span style="font-size:28px">💀</span>
+<div>
+<div style="font-size:11px;font-weight:800;color:var(--r)" id="impactNum">2.5 horas</div>
+<div style="font-size:9px;color:var(--tx);margin-top:2px" id="impactText">Es lo que el usuario promedio pierde en redes sociales por día. Son 912 horas al año.</div>
+<div style="font-size:7px;color:var(--tx3);margin-top:4px" id="impactSrc">📊 Fuente: DataReportal 2024</div>
+</div>
+</div>
 </div>
 
 <!-- Dark Patterns Detector -->
@@ -559,44 +546,29 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<!-- Modo Auto -->
-<div class="sec" id="autoModeT" style="color:#3b82f6">Modo Auto</div>
-<div class="c" style="border-color:rgba(59,130,246,.1);display:flex;align-items:center;gap:10px">
-<div style="font-size:28px">🚗</div>
-<div style="flex:1">
-<div style="font-size:10px;font-weight:800;color:var(--tx)" id="autoTitle">Bloqueo al conducir</div>
-<div style="font-size:8px;color:var(--tx2)" id="autoDesc">Detecta movimiento vehicular y bloquea todas las apps automáticamente</div>
-</div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#3b82f6':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
-</div>
+<!-- ═══ BLOQUE 3: HERRAMIENTAS ═══ -->
+<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:16px 0 6px;padding:0 2px" id="sec3Title">🛡 HERRAMIENTAS</div>
 
-<!-- Journaling rápido -->
-<div class="sec" id="journalT" style="color:var(--g)">JOURNALING</div>
-<div class="c cg" style="cursor:pointer" onclick="openJournal()">
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-<span style="font-size:22px">📝</span>
-<div><div style="font-size:10px;font-weight:800;color:var(--g)" id="journalTitle">¿Cómo te sentís ahora?</div>
-<div style="font-size:7px;color:var(--tx2)" id="journalSub">Registrá tu estado post-ghosteo en 10 segundos</div></div>
+<!-- Modo Focus -->
+<div class="sec" id="focusT" style="color:var(--g)">Modo Focus</div>
+<div class="c" style="text-align:center;padding:14px;border-color:rgba(0,232,180,.12);background:var(--gb)">
+<div style="position:relative;width:80px;height:80px;margin:0 auto">
+<svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
+<circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--sf2)" stroke-width="2.5"/>
+<circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-dasharray="97.4" stroke-dashoffset="97.4" stroke-linecap="round" id="focusRing"/>
+</svg>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--g)" id="focusTime">25:00</div>
 </div>
-<div style="display:flex;gap:6px;justify-content:center" id="moodBtns">
-<button class="mood-btn" onclick="event.stopPropagation();logMood('great')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😄</button>
-<button class="mood-btn" onclick="event.stopPropagation();logMood('good')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">🙂</button>
-<button class="mood-btn" onclick="event.stopPropagation();logMood('meh')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😐</button>
-<button class="mood-btn" onclick="event.stopPropagation();logMood('bad')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😔</button>
-<button class="mood-btn" onclick="event.stopPropagation();logMood('awful')" style="font-size:20px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer">😩</button>
+<div style="font-size:9px;color:var(--tx2);margin:8px 0 10px" id="focusDesc">Apps bloqueadas mientras te concentrás</div>
+<div style="display:flex;gap:6px;justify-content:center">
+<button style="padding:8px 20px;border-radius:12px;border:none;background:var(--g);color:#000;font-size:11px;font-weight:800;cursor:pointer" onclick="startFocus()" id="focusBtn">Iniciar Focus</button>
+<button style="padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:11px;font-weight:700;cursor:pointer" onclick="stopFocus()" id="focusStop">Parar</button>
 </div>
-</div>
-
-<!-- Dato impactante -->
-<div class="sec" id="impactT" style="color:var(--r)">DATO IMPACTANTE</div>
-<div class="c" id="impactCard" style="border-color:rgba(255,56,96,.12);cursor:pointer" onclick="nextImpactFact()">
-<div style="display:flex;align-items:flex-start;gap:8px">
-<span style="font-size:28px">💀</span>
-<div>
-<div style="font-size:11px;font-weight:800;color:var(--r)" id="impactNum">2.5 horas</div>
-<div style="font-size:9px;color:var(--tx);margin-top:2px" id="impactText">Es lo que el usuario promedio pierde en redes sociales por día. Son 912 horas al año.</div>
-<div style="font-size:7px;color:var(--tx3);margin-top:4px" id="impactSrc">📊 Fuente: DataReportal 2024</div>
-</div>
+<div style="display:flex;gap:4px;justify-content:center;margin-top:8px">
+<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(15)">15m</button>
+<button style="padding:4px 10px;border-radius:8px;border:1px solid rgba(0,232,180,.2);background:var(--gb);color:var(--g);font-size:9px;cursor:pointer;font-weight:700" onclick="setFocusDur(25)">25m</button>
+<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(45)">45m</button>
+<button style="padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;cursor:pointer" onclick="setFocusDur(60)">60m</button>
 </div>
 </div>
 
@@ -627,26 +599,53 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:7px;color:var(--tx3);text-align:center" id="fricNote">Cuanto más usás una app, más tiempo te hace esperar</div>
 </div>
 
-<!-- ¿Por qué abriste esta app? -->
-<div class="sec" id="whyT" style="color:#06b6d4">INTENCIÓN CONSCIENTE</div>
-<div class="c" style="border-color:rgba(6,182,212,.12)">
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-<span style="font-size:22px">🧠</span>
-<div style="flex:1"><div style="font-size:10px;font-weight:800;color:#06b6d4" id="whyTitle">¿Por qué abriste esta app?</div>
-<div style="font-size:7px;color:var(--tx2)" id="whyDesc">Antes de entrar a una app, GHOST te pregunta tu intención</div></div>
+<!-- Modo Auto -->
+<div class="sec" id="autoModeT" style="color:#3b82f6">Modo Auto</div>
+<div class="c" style="border-color:rgba(59,130,246,.1);display:flex;align-items:center;gap:10px">
+<div style="font-size:28px">🚗</div>
+<div style="flex:1">
+<div style="font-size:10px;font-weight:800;color:var(--tx)" id="autoTitle">Bloqueo al conducir</div>
+<div style="font-size:8px;color:var(--tx2)" id="autoDesc">Detecta movimiento vehicular y bloquea todas las apps automáticamente</div>
 </div>
-<div style="display:flex;flex-direction:column;gap:4px">
-<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);cursor:pointer" onclick="this.style.background='rgba(6,182,212,.15)'">
-<span>📩</span><span style="font-size:9px;color:var(--tx)" id="why1">Responder un mensaje específico</span>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#3b82f6':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
 </div>
-<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);cursor:pointer" onclick="this.style.background='rgba(6,182,212,.15)'">
-<span>🔍</span><span style="font-size:9px;color:var(--tx)" id="why2">Buscar algo puntual</span>
+
+<!-- Night mode -->
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(168,85,247,.1)">
+<div><div class="lb" style="color:var(--v)" id="t_night">MODO NOCHE</div><div style="font-size:9px;color:var(--tx2)" id="t_nightd">Bloquear apps después de las 23:00</div></div>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--v);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--v)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="1"><div style="position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
 </div>
-<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:rgba(255,56,96,.06);border:1px solid rgba(255,56,96,.15);cursor:pointer" onclick="this.style.background='rgba(255,56,96,.15)'">
-<span>😶</span><span style="font-size:9px;color:var(--r)" id="why3">No sé, solo abrí sin pensar</span>
+
+<!-- ═══ BLOQUE 4: BIENESTAR ═══ -->
+<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:16px 0 6px;padding:0 2px" id="sec4Title">💚 BIENESTAR</div>
+
+<!-- Ghost mood/frase -->
+<div class="c cg" style="display:flex;align-items:center;gap:10px" id="ghostMsg">
+<span style="display:inline-block;width:36px;animation:gHero 3s ease-in-out infinite;filter:drop-shadow(0 0 8px var(--gGlow))" id="msgGhost"></span>
+<div><div style="font-size:10px;font-weight:700;color:var(--g)" id="t_gmsg">Llevás 2h sin abrir Instagram</div><div style="font-size:8px;color:var(--tx2);margin-top:1px" id="t_gmsgs">Tu cerebro te lo agradece 💚</div></div>
+</div>
+
+<!-- Salud + Pantalla -->
+<div class="sec" id="healthT" style="color:#06b6d4">Salud + Pantalla</div>
+<div class="c" style="border-color:rgba(6,182,212,.1)">
+<div style="display:flex;gap:8px">
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:14px">😴</div>
+<div style="font-size:14px;font-weight:900;color:#06b6d4" id="hSleep">6h 20m</div>
+<div style="font-size:7px;color:var(--tx3)" id="hSleepL">Sueño</div>
+</div>
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:14px">📱</div>
+<div style="font-size:14px;font-weight:900;color:var(--r)" id="hNight">1h 42m</div>
+<div style="font-size:7px;color:var(--tx3)" id="hNightL">Scroll nocturno</div>
+</div>
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
+<div style="font-size:14px">🏃</div>
+<div style="font-size:14px;font-weight:900;color:var(--g)" id="hSteps">4,230</div>
+<div style="font-size:7px;color:var(--tx3)" id="hStepsL">Pasos</div>
 </div>
 </div>
-<div style="font-size:7px;color:var(--tx3);margin-top:6px;text-align:center" id="whyNote">Si elegís "sin pensar", GHOST te sugiere una actividad alternativa</div>
+<div style="font-size:8px;color:var(--a);margin-top:8px;padding:6px;border-radius:6px;background:rgba(255,184,48,.06)" id="hMsg">⚠️ Dormiste 1h 42m menos por scroll nocturno. Tu cerebro necesita 7-8h.</div>
 </div>
 
 <!-- Recaída sin culpa -->
@@ -665,6 +664,20 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--g);background:var(--gb);color:var(--g);font-size:9px;font-weight:700;cursor:pointer" id="relapseBtn1" onclick="showToast(({es:'¡Vamos de nuevo!',en:'Let\'s go again!',fr:'On y retourne!',pt:'Vamos de novo!',ar:'هيا نعيد!'})[L]||'Let\'s go again!')">SEGUIR INTENTANDO</button>
 <button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" id="relapseBtn2" onclick="openCoach()">HABLAR CON GHOST</button>
 </div>
+</div>
+
+<!-- Resumen diario -->
+<div class="sec" id="dailyPushT" style="color:#06b6d4">Resumen diario</div>
+<div class="c" style="padding:10px;border-color:rgba(168,85,247,.12);background:var(--vb)">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="width:36px;height:36px;border-radius:10px;background:var(--vb);border:1px solid rgba(168,85,247,.15);display:flex;align-items:center;justify-content:center" id="dailyGhost"></div>
+<div style="flex:1">
+<div style="font-size:10px;font-weight:800" id="dailyTitle">Resumen del día</div>
+<div style="font-size:8px;color:var(--tx2)" id="dailySub">Todos los días a las 22:00</div>
+</div>
+<div style="font-size:7px;color:var(--tx3)">22:00</div>
+</div>
+<div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--sf);font-size:9px;color:var(--tx2);line-height:1.6" id="dailyMsg"></div>
 </div>
 
 </div>
@@ -2256,6 +2269,10 @@ function bNewFeatures(){
     relapseQuote:{es:'"Un mal día no borra una buena semana. Volviste, eso es lo que importa."',en:'"A bad day doesn\'t erase a good week. You came back, that\'s what matters."',fr:'"Un mauvais jour n\'efface pas une bonne semaine. Tu es revenu, c\'est ça qui compte."',pt:'"Um dia ruim não apaga uma boa semana. Você voltou, é isso que importa."',ar:'"يوم سيء لا يمحو أسبوعاً جيداً. عدت، هذا ما يهم."'},
     relapseBtn1:{es:'SEGUIR INTENTANDO',en:'KEEP TRYING',fr:'CONTINUER',pt:'CONTINUAR TENTANDO',ar:'استمر بالمحاولة'},
     relapseBtn2:{es:'HABLAR CON GHOST',en:'TALK TO GHOST',fr:'PARLER À GHOST',pt:'FALAR COM GHOST',ar:'تحدث مع GHOST'},
+    sec1Title:{es:'📊 TU PROGRESO',en:'📊 YOUR PROGRESS',fr:'📊 TES PROGRÈS',pt:'📊 SEU PROGRESSO',ar:'📊 تقدمك'},
+    sec2Title:{es:'🧠 CONSCIENCIA',en:'🧠 AWARENESS',fr:'🧠 CONSCIENCE',pt:'🧠 CONSCIÊNCIA',ar:'🧠 الوعي'},
+    sec3Title:{es:'🛡 HERRAMIENTAS',en:'🛡 TOOLS',fr:'🛡 OUTILS',pt:'🛡 FERRAMENTAS',ar:'🛡 الأدوات'},
+    sec4Title:{es:'💚 BIENESTAR',en:'💚 WELLBEING',fr:'💚 BIEN-ÊTRE',pt:'💚 BEM-ESTAR',ar:'💚 الرفاهية'},
     globalChalT:{es:'Desafíos Globales',en:'Global Challenges',fr:'Défis Mondiaux',pt:'Desafios Globais',ar:'تحديات عالمية'},
     gcTitle:{es:'SEMANA SIN TIKTOK',en:'WEEK WITHOUT TIKTOK',fr:'SEMAINE SANS TIKTOK',pt:'SEMANA SEM TIKTOK',ar:'أسبوع بدون تيك توك'},
     gcDesc:{es:'12,340 ghosters participando',en:'12,340 ghosters participating',fr:'12 340 ghosters participant',pt:'12.340 ghosters participando',ar:'12,340 شخص يشاركون'},
