@@ -451,35 +451,33 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;align-items:center;justify-content:space-between"><div style="flex:1"><div class="lb" style="color:#94a3b8">GHOST WRAPPED</div><div style="font-size:12px;font-weight:800" id="t_wrp">Tu resumen semanal está listo</div></div><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(59,130,246,.2));display:flex;align-items:center;justify-content:center;animation:gPro 3s ease-in-out infinite;flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="var(--v)" d="M12 2C8 2 4 6 4 10L4 18C4 19 5 19 5.5 18C6 17 7 17 7.5 18C8 19 9 19 9.5 18C10 17 11 17 11.5 18L12 18L12.5 18C13 17 14 17 14.5 18C15 19 16 19 16.5 18C17 17 18 17 18.5 18C19 19 20 19 20 18L20 10C20 6 16 2 12 2Z"/><circle fill="#0c0c18" cx="9" cy="9" r="2"/><circle fill="#0c0c18" cx="15" cy="9" r="2"/><circle fill="#fff" cx="9.7" cy="8.5" r=".8" opacity=".8"/><circle fill="#fff" cx="15.7" cy="8.5" r=".8" opacity=".8"/><rect fill="#0c0c18" x="6" y="13" width="2" height="3" rx=".5" opacity=".4"/><rect fill="#0c0c18" x="9" y="12" width="2" height="4" rx=".5" opacity=".6"/><rect fill="#0c0c18" x="12" y="11" width="2" height="5" rx=".5" opacity=".5"/><rect fill="#0c0c18" x="15" y="12.5" width="2" height="3.5" rx=".5" opacity=".4"/></svg></div></div></div>
 
 <!-- Resumen inteligente de uso -->
-<div style="display:flex;gap:6px">
-<div class="c" style="flex:1;margin:0;border-color:rgba(255,56,96,.12);padding:10px">
-<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--r);box-shadow:0 0 6px var(--r)"></div><div style="font-size:7px;color:var(--tx3)" id="hmPeakLabel">Tu hora pico</div></div>
-<div style="font-size:14px;font-weight:900;color:var(--r)" id="hmPeakTime">22-24h</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmPeakApp">TikTok + Instagram</div>
-<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:85%;height:100%;border-radius:2px;background:var(--r)"></div></div>
+<div class="c" style="padding:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div style="padding:8px;border-radius:8px;background:rgba(255,56,96,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--r);box-shadow:0 0 5px var(--r)"></div><div style="font-size:7px;color:var(--tx3)" id="hmPeakLabel">Tu hora pico</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--r)" id="hmPeakTime">22-24h</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmPeakApp">TikTok + IG</div>
 </div>
-<div class="c" style="flex:1;margin:0;border-color:rgba(255,184,48,.12);padding:10px">
-<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 6px var(--a)"></div><div style="font-size:7px;color:var(--tx3)" id="hmWeakLabel">Tu día más débil</div></div>
-<div style="font-size:14px;font-weight:900;color:var(--a)" id="hmWeakDay">Domingo</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmWeakTime">4h 52m promedio</div>
-<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:70%;height:100%;border-radius:2px;background:var(--a)"></div></div>
+<div style="padding:8px;border-radius:8px;background:rgba(255,184,48,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 5px var(--a)"></div><div style="font-size:7px;color:var(--tx3)" id="hmWeakLabel">Tu día más débil</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--a)" id="hmWeakDay">Domingo</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmWeakTime">4h 52m prom.</div>
 </div>
+<div style="padding:8px;border-radius:8px;background:rgba(0,232,180,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 5px var(--g)"></div><div style="font-size:7px;color:var(--tx3)" id="hmSafeLabel">Tu zona segura</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--g)" id="hmSafeTime">6-10h</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmSafeDesc">Casi no tocás el celu</div>
 </div>
-<div style="display:flex;gap:6px;margin-top:6px">
-<div class="c" style="flex:1;margin:0;border-color:rgba(0,232,180,.12);padding:10px">
-<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 6px var(--g)"></div><div style="font-size:7px;color:var(--tx3)" id="hmSafeLabel">Tu zona segura</div></div>
-<div style="font-size:14px;font-weight:900;color:var(--g)" id="hmSafeTime">6-10h</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmSafeDesc">Casi no tocás el celu</div>
-<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:15%;height:100%;border-radius:2px;background:var(--g)"></div></div>
-</div>
-<div class="c" style="flex:1;margin:0;border-color:rgba(168,85,247,.12);padding:10px">
-<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 6px var(--v)"></div><div style="font-size:7px;color:var(--tx3)" id="hmTopLabel">Donde más gastás</div></div>
-<div style="font-size:14px;font-weight:900;color:var(--v)" id="hmTopApp">TikTok</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="hmTopTime">1h 20m/día</div>
-<div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:6px;overflow:hidden"><div style="width:60%;height:100%;border-radius:2px;background:var(--v)"></div></div>
+<div style="padding:8px;border-radius:8px;background:rgba(168,85,247,.06)">
+<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--v);box-shadow:0 0 5px var(--v)"></div><div style="font-size:7px;color:var(--tx3)" id="hmTopLabel">Donde más gastás</div></div>
+<div style="font-size:13px;font-weight:900;color:var(--v)" id="hmTopApp">TikTok</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmTopTime">1h 20m/día</div>
 </div>
 </div>
-<div class="c" style="margin-top:6px;border-color:rgba(255,56,96,.1);padding:8px">
+<div style="margin-top:8px;padding:6px;border-radius:6px;background:rgba(255,56,96,.06)">
+<div style="font-size:7px;color:var(--r);font-weight:700" id="hmWarn">⚠️ Domingos de noche + TikTok = tu combo más peligroso de dopamina barata</div>
+</div>
+</div>
 <div style="font-size:8px;color:var(--r);font-weight:700" id="hmWarn">⚠️ Domingos de noche + TikTok = tu combo más peligroso de dopamina barata</div>
 </div>
 
@@ -628,8 +626,9 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Night mode -->
+<div class="sec" id="nightModeT" style="color:#94a3b8">Modo Noche</div>
 <div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(168,85,247,.1)">
-<div><div class="lb" style="color:#94a3b8" id="t_night">MODO NOCHE</div><div style="font-size:9px;color:var(--tx2)" id="t_nightd">Bloquear apps después de las 23:00</div></div>
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="t_night">Bloqueo nocturno</div><div style="font-size:8px;color:var(--tx2)" id="t_nightd">Bloquear apps después de las 23:00</div></div>
 <div style="width:36px;height:20px;border-radius:10px;background:var(--v);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--v)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="1"><div style="position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
 </div>
 
