@@ -985,6 +985,37 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script>
+// === PERFORMANCE ADAPTIVE SYSTEM ===
+const PERF={level:'high',fps:60,blur:true,particles:true};
+(function detectPerf(){
+  const canvas=document.createElement('canvas');canvas.width=200;canvas.height=200;
+  const gl=canvas.getContext('webgl');
+  const renderer=gl?gl.getParameter(gl.RENDERER):'';
+  const cores=navigator.hardwareConcurrency||2;
+  const ram=navigator.deviceMemory||2;
+  // Auto-detect: low=gama baja, mid=gama media, high=gama alta
+  if(ram<=2||cores<=4){PERF.level='low';PERF.fps=24;PERF.blur=false;PERF.particles=false}
+  else if(ram<=4||cores<=6){PERF.level='mid';PERF.fps=30;PERF.blur=true;PERF.particles=true}
+  else{PERF.level='high';PERF.fps=60;PERF.blur=true;PERF.particles=true}
+  // Check localStorage for manual override
+  try{const saved=localStorage.getItem('ghost_perf');if(saved){const s=JSON.parse(saved);Object.assign(PERF,s)}}catch(e){}
+  // Apply blur optimization for low-end devices
+  if(!PERF.blur){
+    document.documentElement.style.setProperty('--glass','rgba(10,10,20,.92)');
+    const style=document.createElement('style');
+    style.textContent='.notif,.toast,.bn-i,.coach-box,.pro-bx,.fam-bx{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}';
+    document.head.appendChild(style);
+  }
+  console.log('GHOST Performance:',PERF.level,'FPS:',PERF.fps,'Cores:',cores,'RAM:',ram+'GB');
+})();
+function setPerfLevel(level){
+  if(level==='high'){PERF.fps=60;PERF.blur=true;PERF.particles=true}
+  else if(level==='mid'){PERF.fps=30;PERF.blur=true;PERF.particles=true}
+  else{PERF.fps=24;PERF.blur=false;PERF.particles=false}
+  PERF.level=level;
+  try{localStorage.setItem('ghost_perf',JSON.stringify(PERF))}catch(e){}
+  location.reload();
+}
 let L='es',gc=0,xp=340,plan=0,qD={},ghostName='Ghost',dailyGoal=5;
 // === TRANSLATIONS ===
 const T={
@@ -1474,7 +1505,7 @@ function go(i){
   const bs=document.querySelectorAll('#bnI [data-n]');bs.forEach((b,j)=>b.classList.toggle('on',j===i));
   const p=document.getElementById('bnP');if(bs[i])p.style.left=bs[i].offsetLeft+'px',p.style.width=bs[i].offsetWidth+'px';
   if(!i){spParts();bGoal();bWeekChart();setTimeout(()=>{const bf=document.getElementById('dmBadF');const gf=document.getElementById('dmGoodF');if(bf)bf.style.width='72%';if(gf)gf.style.width='28%';document.getElementById('goalRing').style.strokeDashoffset=175.9*(1-Math.min(gc/dailyGoal,1))},300)}
-  if(i===1)setTimeout(animG,200);if(i===2){initCity();startCityRender()}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
+  if(i===1)setTimeout(animG,200);if(i===2){initCity();startCityRender()}else{if(ctyRaf){cancelAnimationFrame(ctyRaf);ctyRaf=null}}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
 }
 
 function spParts(){const c=document.getElementById('ghPa');c.innerHTML='';for(let i=0;i<8;i++){const p=document.createElement('div');p.className='ghd';p.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*60}%;width:${3+Math.random()*3}px;height:${3+Math.random()*3}px;animation:pF ${1+Math.random()}s ease-out ${i*.15}s forwards`;c.appendChild(p)}}
@@ -2504,8 +2535,11 @@ function initCity(){
 
 function startCityRender(){if(ctyRaf)cancelAnimationFrame(ctyRaf);renderCity()}
 
+let lastCityFrame=0;
 function renderCity(){
   ctyRaf=requestAnimationFrame(renderCity);
+  const now=performance.now();const interval=1000/PERF.fps;
+  if(now-lastCityFrame<interval)return;lastCityFrame=now;
   if(!ctyCtx)return;
   const cv=ctyCanvas,cx=ctyCtx;
   const dpr=window.devicePixelRatio||1;
