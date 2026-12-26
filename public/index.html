@@ -1631,79 +1631,113 @@ function closeIntv(left){
 }
 
 // Community bars
-// Badges
-const BADGES={es:[
-{i:'🛡',n:'Primera ghosteada',d:'Resististe por primera vez',done:true},
-{i:'🔥',n:'Racha 7',d:'7 días seguidos',done:true},
-{i:'🌙',n:'Guerrero nocturno',d:'Sin apps después de las 23',done:false},
-{i:'🧘',n:'Zen master',d:'10 min sin celular',done:true},
-{i:'💀',n:'TikTok killer',d:'7 días sin TikTok',done:false},
-{i:'⚡',n:'Feed completo',d:'Leíste todo el Ghost Feed',done:false},
-{i:'👻×3',n:'Ghost triple',d:'Ghosteá 3 apps en 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
-{i:'🎯',n:'Misión perfecta',d:'Completá todas las misiones',done:false},
-{i:'📵',n:'Modo avión',d:'2h sin abrir ninguna app',done:false},
-{i:'🧟‍♂️',n:'Anti-zombie',d:'Resistí 5 alertas zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
-{i:'💰',n:'Ahorrista',d:'Ahorrá $1000 en tiempo',done:false},
-{i:'⭐',n:'Ghost Libre',d:'Alcanzá nivel 5',done:false}
-],en:[
-{i:'🛡',n:'First ghost',d:'Resisted for the first time',done:true},
-{i:'🔥',n:'Streak 7',d:'7 days in a row',done:true},
-{i:'🌙',n:'Night warrior',d:'No apps after 11pm',done:false},
-{i:'🧘',n:'Zen master',d:'10 min phone-free',done:true},
-{i:'💀',n:'TikTok killer',d:'7 days without TikTok',done:false},
-{i:'⚡',n:'Feed complete',d:'Read the entire Ghost Feed',done:false},
-{i:'👻×3',n:'Triple ghost',d:'Ghost 3 apps in 1 hour',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
-{i:'🎯',n:'Perfect mission',d:'Complete all missions',done:false},
-{i:'📵',n:'Airplane mode',d:'2h without opening any app',done:false},
-{i:'🧟‍♂️',n:'Anti-zombie',d:'Resist 5 zombie alerts',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
-{i:'💰',n:'Saver',d:'Save $1000 in time',done:false},
-{i:'⭐',n:'Ghost Free',d:'Reach level 5',done:false}
-],fr:[
-{i:'🛡',n:'Premier ghost',d:'Résisté pour la première fois',done:true},
-{i:'🔥',n:'Série 7',d:'7 jours de suite',done:true},
-{i:'🌙',n:'Guerrier nocturne',d:'Pas d\'apps après 23h',done:false},
-{i:'🧘',n:'Maître zen',d:'10 min sans téléphone',done:true},
-{i:'💀',n:'TikTok killer',d:'7 jours sans TikTok',done:false},
-{i:'⚡',n:'Feed complet',d:'Lu tout le Ghost Feed',done:false},
-{i:'👻×3',n:'Triple ghost',d:'Ghoste 3 apps en 1 heure',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
-{i:'🎯',n:'Mission parfaite',d:'Complète toutes les missions',done:false},
-{i:'📵',n:'Mode avion',d:'2h sans ouvrir aucune app',done:false},
-{i:'🧟‍♂️',n:'Anti-zombie',d:'Résiste à 5 alertes zombie',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
-{i:'💰',n:'Économe',d:'Économise 1000$ en temps',done:false},
-{i:'⭐',n:'Ghost Libre',d:'Atteins le niveau 5',done:false}
-],pt:[
-{i:'🛡',n:'Primeiro ghost',d:'Resistiu pela primeira vez',done:true},
-{i:'🔥',n:'Sequência 7',d:'7 dias seguidos',done:true},
-{i:'🌙',n:'Guerreiro noturno',d:'Sem apps depois das 23h',done:false},
-{i:'🧘',n:'Mestre zen',d:'10 min sem celular',done:true},
-{i:'💀',n:'TikTok killer',d:'7 dias sem TikTok',done:false},
-{i:'⚡',n:'Feed completo',d:'Leu todo o Ghost Feed',done:false},
-{i:'👻×3',n:'Ghost triplo',d:'Ghosteie 3 apps em 1 hora',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
-{i:'🎯',n:'Missão perfeita',d:'Complete todas as missões',done:false},
-{i:'📵',n:'Modo avião',d:'2h sem abrir nenhum app',done:false},
-{i:'🧟‍♂️',n:'Anti-zumbi',d:'Resista a 5 alertas zumbi',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
-{i:'💰',n:'Econômico',d:'Economize R$1000 em tempo',done:false},
-{i:'⭐',n:'Ghost Livre',d:'Alcance o nível 5',done:false}
-],ar:[
-{i:'🛡',n:'أول حظر',d:'قاومت للمرة الأولى',done:true},
-{i:'🔥',n:'سلسلة 7',d:'7 أيام متتالية',done:true},
-{i:'🌙',n:'محارب ليلي',d:'بدون تطبيقات بعد 11 مساءً',done:false},
-{i:'🧘',n:'سيد الهدوء',d:'10 دقائق بدون هاتف',done:true},
-{i:'💀',n:'قاتل تيك توك',d:'7 أيام بدون تيك توك',done:false},
-{i:'⚡',n:'Feed كامل',d:'قرأت كل Ghost Feed',done:false},
-{i:'👻×3',n:'حظر ثلاثي',d:'احظر 3 تطبيقات في ساعة',done:false,svg:true,gen:()=>ghostSVG(18,'celebrate')},
-{i:'🎯',n:'مهمة مثالية',d:'أكمل جميع المهام',done:false},
-{i:'📵',n:'وضع الطيران',d:'ساعتان بدون فتح أي تطبيق',done:false},
-{i:'🧟‍♂️',n:'مضاد الزومبي',d:'قاوم 5 تنبيهات زومبي',done:false,svg:true,gen:()=>zombieGhostSVG(18)},
-{i:'💰',n:'موفر',d:'وفر $1000 من الوقت',done:false},
-{i:'⭐',n:'Ghost حر',d:'وصل للمستوى 5',done:false}
-]};
+// Badges — Evolutionary system: 12 badges × 5 levels = 60 achievements
+const BADGE_EVOS=[
+{id:'ghost',icons:['🛡','🛡️','🏰','🔰','👑'],
+es:{n:['Novato','Guardián','Defensor','Fortaleza','Invencible'],d:['1 ghosteo','10 ghosteos','50 ghosteos','200 ghosteos','500 ghosteos']},
+en:{n:['Rookie','Guardian','Defender','Fortress','Invincible'],d:['1 ghost','10 ghosts','50 ghosts','200 ghosts','500 ghosts']},
+fr:{n:['Débutant','Gardien','Défenseur','Forteresse','Invincible'],d:['1 ghost','10 ghosts','50 ghosts','200 ghosts','500 ghosts']},
+pt:{n:['Novato','Guardião','Defensor','Fortaleza','Invencível'],d:['1 ghost','10 ghosts','50 ghosts','200 ghosts','500 ghosts']},
+ar:{n:['مبتدئ','حارس','مدافع','قلعة','لا يُقهر'],d:['1 حظر','10 حظر','50 حظر','200 حظر','500 حظر']}},
+{id:'streak',icons:['🔥','🔥','🌋','☀️','💫'],
+es:{n:['Chispa','Llama','Volcán','Supernova','Inmortal'],d:['7 días','14 días','30 días','60 días','90 días']},
+en:{n:['Spark','Flame','Volcano','Supernova','Immortal'],d:['7 days','14 days','30 days','60 days','90 days']},
+fr:{n:['Étincelle','Flamme','Volcan','Supernova','Immortel'],d:['7 jours','14 jours','30 jours','60 jours','90 jours']},
+pt:{n:['Faísca','Chama','Vulcão','Supernova','Imortal'],d:['7 dias','14 dias','30 dias','60 dias','90 dias']},
+ar:{n:['شرارة','لهب','بركان','مستعر','خالد'],d:['7 أيام','14 يوم','30 يوم','60 يوم','90 يوم']}},
+{id:'night',icons:['🌙','🌗','🌕','🌟','🌌'],
+es:{n:['Búho','Guardián Lunar','Luna Llena','Estrella','Constelación'],d:['1 noche sin apps','7 noches','14 noches','30 noches','60 noches']},
+en:{n:['Owl','Moon Guardian','Full Moon','Star','Constellation'],d:['1 night app-free','7 nights','14 nights','30 nights','60 nights']},
+fr:{n:['Hibou','Gardien Lunaire','Pleine Lune','Étoile','Constellation'],d:['1 nuit sans apps','7 nuits','14 nuits','30 nuits','60 nuits']},
+pt:{n:['Coruja','Guardião Lunar','Lua Cheia','Estrela','Constelação'],d:['1 noite sem apps','7 noites','14 noites','30 noites','60 noites']},
+ar:{n:['بومة','حارس القمر','بدر','نجمة','كوكبة'],d:['ليلة بلا تطبيقات','7 ليالٍ','14 ليلة','30 ليلة','60 ليلة']}},
+{id:'zen',icons:['🧘','🧘','🪷','🕉️','☯️'],
+es:{n:['Principiante','Aprendiz','Practicante','Maestro','Iluminado'],d:['10 min sin celu','30 min','1 hora','3 horas','8 horas']},
+en:{n:['Beginner','Apprentice','Practitioner','Master','Enlightened'],d:['10 min phone-free','30 min','1 hour','3 hours','8 hours']},
+fr:{n:['Débutant','Apprenti','Pratiquant','Maître','Illuminé'],d:['10 min sans tel','30 min','1 heure','3 heures','8 heures']},
+pt:{n:['Iniciante','Aprendiz','Praticante','Mestre','Iluminado'],d:['10 min sem cel','30 min','1 hora','3 horas','8 horas']},
+ar:{n:['مبتدئ','متعلم','ممارس','أستاذ','مستنير'],d:['10 دقائق بلا هاتف','30 دقيقة','ساعة','3 ساعات','8 ساعات']}},
+{id:'tiktok',icons:['💀','☠️','🗡️','⚔️','🩸'],
+es:{n:['Sobreviviente','Cazador','Asesino','Exterminador','Leyenda'],d:['24h sin TikTok','3 días','7 días','30 días','90 días']},
+en:{n:['Survivor','Hunter','Slayer','Exterminator','Legend'],d:['24h no TikTok','3 days','7 days','30 days','90 days']},
+fr:{n:['Survivant','Chasseur','Tueur','Exterminateur','Légende'],d:['24h sans TikTok','3 jours','7 jours','30 jours','90 jours']},
+pt:{n:['Sobrevivente','Caçador','Assassino','Exterminador','Lenda'],d:['24h sem TikTok','3 dias','7 dias','30 dias','90 dias']},
+ar:{n:['ناجٍ','صياد','قاتل','مُبيد','أسطورة'],d:['24 ساعة بلا تيك توك','3 أيام','7 أيام','30 يوم','90 يوم']}},
+{id:'feed',icons:['📖','📚','🎓','🧬','🧠'],
+es:{n:['Curioso','Estudiante','Lector','Erudito','Sabio'],d:['Leé el feed 1 vez','7 veces','30 veces','60 veces','100 veces']},
+en:{n:['Curious','Student','Reader','Scholar','Sage'],d:['Read feed once','7 times','30 times','60 times','100 times']},
+fr:{n:['Curieux','Étudiant','Lecteur','Érudit','Sage'],d:['Lis le feed 1 fois','7 fois','30 fois','60 fois','100 fois']},
+pt:{n:['Curioso','Estudante','Leitor','Erudito','Sábio'],d:['Leia o feed 1 vez','7 vezes','30 vezes','60 vezes','100 vezes']},
+ar:{n:['فضولي','طالب','قارئ','عالم','حكيم'],d:['اقرأ الفيد مرة','7 مرات','30 مرة','60 مرة','100 مرة']}},
+{id:'triple',icons:['👻','👻','💨','⚡','🌀'],
+es:{n:['Triple','Penta Ghost','Velocista','Relámpago','Fantasma Supremo'],d:['3 ghosteos/1h','5/1h','3/30min','5/30min','10/1h']},
+en:{n:['Triple','Penta Ghost','Speedster','Lightning','Supreme Ghost'],d:['3 ghosts/1h','5/1h','3/30min','5/30min','10/1h']},
+fr:{n:['Triple','Penta Ghost','Sprinter','Éclair','Fantôme Suprême'],d:['3 ghosts/1h','5/1h','3/30min','5/30min','10/1h']},
+pt:{n:['Triplo','Penta Ghost','Velocista','Relâmpago','Fantasma Supremo'],d:['3 ghosts/1h','5/1h','3/30min','5/30min','10/1h']},
+ar:{n:['ثلاثي','خماسي','سريع','برق','شبح أعلى'],d:['3 حظر/ساعة','5/ساعة','3/30د','5/30د','10/ساعة']}},
+{id:'mission',icons:['🎯','🎯','🏅','🏆','💎'],
+es:{n:['Cumplidor','Disciplinado','Comprometido','Imparable','Perfeccionista'],d:['1 día completo','7 días seguidos','14 días','30 días','60 días']},
+en:{n:['Achiever','Disciplined','Committed','Unstoppable','Perfectionist'],d:['1 full day','7 days straight','14 days','30 days','60 days']},
+fr:{n:['Accompli','Discipliné','Engagé','Inarrêtable','Perfectionniste'],d:['1 jour complet','7 jours','14 jours','30 jours','60 jours']},
+pt:{n:['Cumpridor','Disciplinado','Comprometido','Imparável','Perfeccionista'],d:['1 dia completo','7 dias seguidos','14 dias','30 dias','60 dias']},
+ar:{n:['منجز','منضبط','ملتزم','لا يوقف','كمالي'],d:['يوم كامل','7 أيام','14 يوم','30 يوم','60 يوم']}},
+{id:'airplane',icons:['📵','📵','🏝️','🏔️','🌍'],
+es:{n:['Desconectado','Libre','Isla','Cumbre','Offline Total'],d:['2h sin apps','4h','8h','16h','24h']},
+en:{n:['Disconnected','Free','Island','Summit','Total Offline'],d:['2h no apps','4h','8h','16h','24h']},
+fr:{n:['Déconnecté','Libre','Île','Sommet','Hors ligne total'],d:['2h sans apps','4h','8h','16h','24h']},
+pt:{n:['Desconectado','Livre','Ilha','Cume','Offline Total'],d:['2h sem apps','4h','8h','16h','24h']},
+ar:{n:['منقطع','حر','جزيرة','قمة','غير متصل'],d:['ساعتان بلا تطبيقات','4 ساعات','8 ساعات','16 ساعة','24 ساعة']}},
+{id:'zombie',icons:['🧟','🧟','🪖','🔱','🐉'],
+es:{n:['Despierto','Alerta','Inmune','Cazador de Zombies','Exterminador'],d:['5 alertas resistidas','15 alertas','30 alertas','50 alertas','100 alertas']},
+en:{n:['Awake','Alert','Immune','Zombie Hunter','Exterminator'],d:['5 alerts resisted','15 alerts','30 alerts','50 alerts','100 alerts']},
+fr:{n:['Éveillé','Alerte','Immunisé','Chasseur de Zombies','Exterminateur'],d:['5 alertes résistées','15 alertes','30 alertes','50 alertes','100 alertes']},
+pt:{n:['Acordado','Alerta','Imune','Caçador de Zumbis','Exterminador'],d:['5 alertas resistidas','15 alertas','30 alertas','50 alertas','100 alertas']},
+ar:{n:['مستيقظ','متنبه','محصّن','صياد زومبي','مُبيد'],d:['5 تنبيهات','15 تنبيه','30 تنبيه','50 تنبيه','100 تنبيه']}},
+{id:'saver',icons:['💰','💰','💎','🏦','🤑'],
+es:{n:['Tacaño','Ahorrista','Inversor','Banquero','Millonario del Tiempo'],d:['$100 ahorrados','$500','$1,000','$5,000','$10,000']},
+en:{n:['Penny Pincher','Saver','Investor','Banker','Time Millionaire'],d:['$100 saved','$500','$1,000','$5,000','$10,000']},
+fr:{n:['Radin','Économe','Investisseur','Banquier','Millionnaire du Temps'],d:['100$ économisés','500$','1 000$','5 000$','10 000$']},
+pt:{n:['Pão-duro','Econômico','Investidor','Banqueiro','Milionário do Tempo'],d:['R$100 economizados','R$500','R$1.000','R$5.000','R$10.000']},
+ar:{n:['بخيل','موفر','مستثمر','مصرفي','مليونير الوقت'],d:['100$ موفرة','500$','1,000$','5,000$','10,000$']}},
+{id:'level',icons:['⭐','⭐','✨','🪐','🌈'],
+es:{n:['Espíritu','Guardián','Legendario','Celestial','Trascendente'],d:['Nivel 2','Nivel 4','Nivel 6','Nivel 8','Nivel 10']},
+en:{n:['Spirit','Guardian','Legendary','Celestial','Transcendent'],d:['Level 2','Level 4','Level 6','Level 8','Level 10']},
+fr:{n:['Esprit','Gardien','Légendaire','Céleste','Transcendant'],d:['Niveau 2','Niveau 4','Niveau 6','Niveau 8','Niveau 10']},
+pt:{n:['Espírito','Guardião','Lendário','Celestial','Transcendente'],d:['Nível 2','Nível 4','Nível 6','Nível 8','Nível 10']},
+ar:{n:['روح','حارس','أسطوري','سماوي','متسامٍ'],d:['المستوى 2','المستوى 4','المستوى 6','المستوى 8','المستوى 10']}}
+];
+// Simulated progress per badge (0-4 = level achieved, -1 = not started)
+const badgeProgress={ghost:1,streak:1,night:-1,zen:0,tiktok:-1,feed:-1,triple:-1,mission:-1,airplane:-1,zombie:-1,saver:-1,level:-1};
 function bBadges(){
   const el=document.getElementById('bdgList');if(!el)return;el.innerHTML='';
   document.getElementById('bdgT').textContent=t('achievLabel');
   document.getElementById('ldrT').textContent=t('rankLabel');
   document.getElementById('ldrYou').textContent=t('youLabel');
-  (BADGES[L]||BADGES.en).forEach(b=>{const icon=b.svg&&b.gen?`<div style="width:18px;height:22px;margin:0 auto">${b.gen()}</div>`:`<div style="font-size:18px">${b.i}</div>`;el.insertAdjacentHTML('beforeend',`<div style="width:calc(33.3% - 4px);padding:8px 4px;border-radius:10px;background:${b.done?'var(--gb)':'var(--sf)'};border:1px solid ${b.done?'rgba(0,232,180,.12)':'var(--bd)'};text-align:center;opacity:${b.done?1:.4}">${icon}<div style="font-size:7px;font-weight:700;margin-top:2px;${b.done?'color:var(--g)':''}">${b.n}</div><div style="font-size:6px;color:var(--tx3);margin-top:1px">${b.d}</div></div>`)});
+  BADGE_EVOS.forEach(b=>{
+    const prog=badgeProgress[b.id];const lv=Math.max(prog,0);const unlocked=prog>=0;
+    const lang=b[L]||b.en;const icon=b.icons[unlocked?lv:0];
+    const name=lang.n[unlocked?lv:0];const desc=lang.d[unlocked?lv:0];
+    const nextLv=unlocked&&lv<4?lv+1:null;
+    const pBar=nextLv!==null?`<div style="height:3px;background:var(--sf2);border-radius:2px;margin-top:3px;overflow:hidden"><div style="height:100%;width:${(lv+1)*20}%;background:var(--g);border-radius:2px"></div></div>`:'';
+    const lvLabel=unlocked?`<div style="font-size:5px;color:var(--v);font-weight:800;margin-top:1px">Lv ${lv+1}/5</div>`:'';
+    el.insertAdjacentHTML('beforeend',`<div style="width:calc(33.3% - 4px);padding:8px 4px;border-radius:10px;background:${unlocked?'var(--gb)':'var(--sf)'};border:1px solid ${unlocked?'rgba(0,232,180,.12)':'var(--bd)'};text-align:center;opacity:${unlocked?1:.35};cursor:pointer" onclick="showBadgeDetail('${b.id}')"><div style="font-size:${unlocked?'22':'16'}px">${icon}</div><div style="font-size:7px;font-weight:700;margin-top:2px;${unlocked?'color:var(--g)':''}">${name}</div><div style="font-size:6px;color:var(--tx3);margin-top:1px">${desc}</div>${lvLabel}${pBar}</div>`);
+  });
+}
+function showBadgeDetail(id){
+  const b=BADGE_EVOS.find(x=>x.id===id);if(!b)return;
+  const prog=badgeProgress[id];const lang=b[L]||b.en;
+  let html='<div style="padding:16px;text-align:center">';
+  html+=`<div style="font-size:14px;font-weight:900;color:var(--g);margin-bottom:12px">${lang.n[Math.max(prog,0)]}</div>`;
+  for(let i=0;i<5;i++){
+    const done=i<=prog;const current=i===prog;
+    html+=`<div style="display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;margin:3px 0;${current?'background:var(--gb);border:1px solid rgba(0,232,180,.2)':done?'opacity:.7':'opacity:.3'}"><div style="font-size:18px">${b.icons[i]}</div><div style="flex:1;text-align:left"><div style="font-size:9px;font-weight:700;${done?'color:var(--g)':''}">${lang.n[i]}</div><div style="font-size:7px;color:var(--tx2)">${lang.d[i]}</div></div><div style="font-size:10px">${done?'✅':current?'🔄':'🔒'}</div></div>`;
+  }
+  html+='</div>';
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px';
+  overlay.onclick=()=>overlay.remove();
+  overlay.innerHTML=`<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:16px;max-width:300px;width:100%" onclick="event.stopPropagation()">${html}<button style="width:calc(100% - 32px);margin:0 16px 16px;padding:8px;border-radius:8px;border:none;background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" onclick="this.closest('div[style*=fixed]').remove()">OK</button></div>`;
+  document.body.appendChild(overlay);
 }
 function showWrapped(){document.getElementById('wrap').classList.add('on');
   const es=L==='es';
