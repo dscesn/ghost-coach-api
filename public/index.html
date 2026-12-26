@@ -2671,9 +2671,11 @@ function renderCity(){
     cx.font='bold 9px sans-serif';
     const streakDays=Math.floor(ctyHours/4);
     cx.fillStyle='#f59e0b';
-    cx.fillText('🔥 '+streakDays+'d racha',w*0.3,statY+16);
+    const ctyRacha={es:'racha',en:'streak',fr:'série',pt:'sequência',ar:'سلسلة'};
+    const ctyRecov={es:'recuperación',en:'recovery',fr:'récupération',pt:'recuperação',ar:'تعافي'};
+    cx.fillText('🔥 '+streakDays+'d '+(ctyRacha[L]||ctyRacha.en),w*0.3,statY+16);
     cx.fillStyle='#22c55e';
-    cx.fillText('🧠 '+Math.min(Math.floor(lv*10),100)+'% recovery',w*0.7,statY+16);
+    cx.fillText('🧠 '+Math.min(Math.floor(lv*10),100)+'% '+(ctyRecov[L]||ctyRecov.en),w*0.7,statY+16);
   }
 
   // TREES
