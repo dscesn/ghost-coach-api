@@ -351,6 +351,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <style>
 .sett-opt{padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:10px;font-weight:700;cursor:pointer;flex:1;text-align:center;transition:.2s}
 .sett-opt.on{border-color:var(--g);background:var(--gb);color:var(--g)}
+.block-title{font-size:11px;font-weight:900;color:var(--g);letter-spacing:1.5px;margin:6px 0 8px;padding:0 2px}
+.block-sep{height:1px;background:linear-gradient(90deg,transparent,var(--bd),transparent);margin:16px 0 4px}
 </style>
 
 <!-- Pages -->
@@ -389,6 +391,9 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="c" style="display:flex;align-items:center;justify-content:space-between"><div><div class="lb" style="color:var(--a)" id="stLb">RACHA</div><div style="font-size:13px;font-weight:900;color:var(--a)">7 <span style="font-size:9px;color:var(--tx2);font-weight:400" id="stD">días</span></div></div><div class="stw" id="stW"></div></div>
 <div class="r2"><div class="c"><div class="lb" style="color:var(--a)" id="t_scr">Pantalla</div><div class="vl" style="color:var(--a)">3h 47m</div><div class="sm" style="color:var(--g)" id="t_scrd">↓ 23m vs ayer</div></div><div class="c"><div class="lb" style="color:var(--g)" id="t_gh">Ghosteadas</div><div class="vl" style="color:var(--g)" id="gV">0</div><div class="sm" id="z2d">veces que resististe</div></div></div>
 <div class="r2"><div class="c"><div class="lb" style="color:var(--g)" id="t_rec">Recuperaste</div><div class="vl" style="color:var(--g)">1h 20m</div><div class="sm" id="t_recd">de vida real</div></div><div class="c"><div class="lb" style="color:var(--a)">Scroll</div><div class="vl" style="color:var(--a)">847m</div><div class="sm" id="t_blk">≈ 8 cuadras</div></div></div>
+<!-- ═══ BLOQUE 1: TU PROGRESO ═══ -->
+<div class="block-title" id="sec1Title">📊 TU PROGRESO</div>
+
 <!-- Gráfico semanal -->
 <div class="c" style="padding:12px">
 <div class="lb" style="color:var(--v)" id="t_weekly">PROGRESO SEMANAL</div>
@@ -398,9 +403,6 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <span style="font-size:7px;color:var(--g)" id="t_wkbest">Mejor: Miércoles</span>
 </div>
 </div>
-
-<!-- ═══ BLOQUE 1: TU PROGRESO ═══ -->
-<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:12px 0 6px;padding:0 2px" id="sec1Title">📊 TU PROGRESO</div>
 
 <div class="c" id="dopaMeter" style="position:relative;overflow:hidden">
 <div style="font-size:8px;font-weight:800;letter-spacing:1.5px;color:var(--r);margin-bottom:8px" id="t_dopa">NIVEL DE DOPAMINA EN TU CEREBRO</div>
@@ -412,7 +414,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="c cr"><div class="lb" style="color:var(--r)" id="t_calc">Calculadora de vida</div><div style="font-size:16px;font-weight:900" id="t_calcd">46 días al año</div><div class="sm" id="t_calcs">le regalás a apps que explotan tu dopamina barata.</div></div>
 
 <!-- Ghost Score -->
-<div class="sec" id="ghostScoreT" style="color:var(--g)">Ghost Score</div>
+<div class="sec" id="ghostScoreT" style="color:var(--tx2)">Ghost Score</div>
 <div class="c cg" style="text-align:center">
 <div style="position:relative;width:80px;height:80px;margin:0 auto">
 <svg viewBox="0 0 36 36" style="width:80px;height:80px;transform:rotate(-90deg)">
@@ -429,7 +431,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Scroll Tracking -->
-<div class="sec" id="scrollTrackT" style="color:var(--r)">Scroll Tracking</div>
+<div class="sec" id="scrollTrackT" style="color:var(--tx2)">Scroll Tracking</div>
 <div class="c" style="border-color:rgba(255,56,96,.1)">
 <div style="display:flex;justify-content:space-between;margin-bottom:8px">
 <div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stScrolls">SCROLLS HOY</div><div style="font-size:22px;font-weight:900;color:var(--r)">1,247</div></div>
@@ -451,7 +453,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;align-items:center;justify-content:space-between"><div style="flex:1"><div class="lb" style="color:var(--v)">GHOST WRAPPED</div><div style="font-size:12px;font-weight:800" id="t_wrp">Tu resumen semanal está listo</div></div><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(59,130,246,.2));display:flex;align-items:center;justify-content:center;animation:gPro 3s ease-in-out infinite;flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="var(--v)" d="M12 2C8 2 4 6 4 10L4 18C4 19 5 19 5.5 18C6 17 7 17 7.5 18C8 19 9 19 9.5 18C10 17 11 17 11.5 18L12 18L12.5 18C13 17 14 17 14.5 18C15 19 16 19 16.5 18C17 17 18 17 18.5 18C19 19 20 19 20 18L20 10C20 6 16 2 12 2Z"/><circle fill="#0c0c18" cx="9" cy="9" r="2"/><circle fill="#0c0c18" cx="15" cy="9" r="2"/><circle fill="#fff" cx="9.7" cy="8.5" r=".8" opacity=".8"/><circle fill="#fff" cx="15.7" cy="8.5" r=".8" opacity=".8"/><rect fill="#0c0c18" x="6" y="13" width="2" height="3" rx=".5" opacity=".4"/><rect fill="#0c0c18" x="9" y="12" width="2" height="4" rx=".5" opacity=".6"/><rect fill="#0c0c18" x="12" y="11" width="2" height="5" rx=".5" opacity=".5"/><rect fill="#0c0c18" x="15" y="12.5" width="2" height="3.5" rx=".5" opacity=".4"/></svg></div></div></div>
 
 <!-- Ghost Maps -->
-<div class="sec" id="ghostMapT" style="color:var(--v)">Ghost Maps</div>
+<div class="sec" id="ghostMapT" style="color:var(--tx2)">Ghost Maps</div>
 <div class="c" style="padding:10px">
 <div style="font-size:9px;font-weight:800;color:var(--tx2);letter-spacing:1px;margin-bottom:8px" id="ghostMapSub">MAPA DE CALOR — CUÁNDO USÁS MÁS EL CELU</div>
 <div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:2px;font-size:7px" id="heatmap"></div>
@@ -469,10 +471,11 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- ═══ BLOQUE 2: CONSCIENCIA ═══ -->
-<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:16px 0 6px;padding:0 2px" id="sec2Title">🧠 CONSCIENCIA</div>
+<div class="block-sep"></div>
+<div class="block-title" id="sec2Title">🧠 CONSCIENCIA</div>
 
 <!-- Journaling rápido -->
-<div class="sec" id="journalT" style="color:var(--g)">JOURNALING</div>
+<div class="sec" id="journalT" style="color:#06b6d4">JOURNALING</div>
 <div class="c cg" style="cursor:pointer" onclick="openJournal()">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">📝</span>
@@ -511,7 +514,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Dato impactante -->
-<div class="sec" id="impactT" style="color:var(--r)">DATO IMPACTANTE</div>
+<div class="sec" id="impactT" style="color:#06b6d4">DATO IMPACTANTE</div>
 <div class="c" id="impactCard" style="border-color:rgba(255,56,96,.12);cursor:pointer" onclick="nextImpactFact()">
 <div style="display:flex;align-items:flex-start;gap:8px">
 <span style="font-size:28px">💀</span>
@@ -524,7 +527,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Dark Patterns Detector -->
-<div class="sec" id="darkPT" style="color:var(--a)">Dark Patterns Detector</div>
+<div class="sec" id="darkPT" style="color:#06b6d4">Dark Patterns Detector</div>
 <div class="c" style="border-color:rgba(255,184,48,.1)">
 <div style="font-size:8px;font-weight:800;color:var(--a);margin-bottom:6px" id="dpTitle">🔍 MANIPULACIONES DETECTADAS HOY</div>
 <div style="display:flex;flex-direction:column;gap:4px">
@@ -547,7 +550,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- ═══ BLOQUE 3: HERRAMIENTAS ═══ -->
-<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:16px 0 6px;padding:0 2px" id="sec3Title">🛡 HERRAMIENTAS</div>
+<div class="block-sep"></div>
+<div class="block-title" id="sec3Title">🛡 HERRAMIENTAS</div>
 
 <!-- Modo Focus -->
 <div class="sec" id="focusT" style="color:var(--g)">Modo Focus</div>
@@ -573,7 +577,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Fricción progresiva -->
-<div class="sec" id="frictionT" style="color:#f59e0b">FRICCIÓN PROGRESIVA</div>
+<div class="sec" id="frictionT" style="color:var(--g)">FRICCIÓN PROGRESIVA</div>
 <div class="c" style="border-color:rgba(245,158,11,.12)">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">⏳</span>
@@ -600,7 +604,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Modo Auto -->
-<div class="sec" id="autoModeT" style="color:#3b82f6">Modo Auto</div>
+<div class="sec" id="autoModeT" style="color:var(--g)">Modo Auto</div>
 <div class="c" style="border-color:rgba(59,130,246,.1);display:flex;align-items:center;gap:10px">
 <div style="font-size:28px">🚗</div>
 <div style="flex:1">
@@ -617,7 +621,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- ═══ BLOQUE 4: BIENESTAR ═══ -->
-<div style="font-size:7px;font-weight:900;color:var(--tx3);letter-spacing:2px;margin:16px 0 6px;padding:0 2px" id="sec4Title">💚 BIENESTAR</div>
+<div class="block-sep"></div>
+<div class="block-title" id="sec4Title">💚 BIENESTAR</div>
 
 <!-- Ghost mood/frase -->
 <div class="c cg" style="display:flex;align-items:center;gap:10px" id="ghostMsg">
@@ -626,7 +631,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Salud + Pantalla -->
-<div class="sec" id="healthT" style="color:#06b6d4">Salud + Pantalla</div>
+<div class="sec" id="healthT" style="color:#a78bfa">Salud + Pantalla</div>
 <div class="c" style="border-color:rgba(6,182,212,.1)">
 <div style="display:flex;gap:8px">
 <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
@@ -649,7 +654,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Recaída sin culpa -->
-<div class="sec" id="relapseT" style="color:var(--g)">RECAÍDA SIN CULPA</div>
+<div class="sec" id="relapseT" style="color:#a78bfa">RECAÍDA SIN CULPA</div>
 <div class="c cg">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">💚</span>
@@ -667,7 +672,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- Resumen diario -->
-<div class="sec" id="dailyPushT" style="color:#06b6d4">Resumen diario</div>
+<div class="sec" id="dailyPushT" style="color:#a78bfa">Resumen diario</div>
 <div class="c" style="padding:10px;border-color:rgba(168,85,247,.12);background:var(--vb)">
 <div style="display:flex;align-items:center;gap:8px">
 <div style="width:36px;height:36px;border-radius:10px;background:var(--vb);border:1px solid rgba(168,85,247,.15);display:flex;align-items:center;justify-content:center" id="dailyGhost"></div>
