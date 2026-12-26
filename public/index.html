@@ -320,7 +320,38 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </style>
 
 <div class="app" id="app">
-<div class="hd"><div class="hd-l"><span class="hd-g" id="hdGhost"></span><span>GHOST</span></div><div class="hd-r"><span class="pro-b" onclick="showPro()">PRO</span><button class="hd-b" onclick="TL()" id="lB" style="font-size:9px;font-weight:700">EN</button></div></div>
+<div class="hd"><div class="hd-l"><span class="hd-g" id="hdGhost"></span><span>GHOST</span></div><div class="hd-r"><span class="pro-b" onclick="showPro()">PRO</span><button class="hd-b" onclick="openSettings()" style="font-size:12px">⚙️</button></div></div>
+<!-- Settings panel -->
+<div id="settingsPanel" style="display:none;position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.7)" onclick="closeSettings()">
+<div style="position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border:1px solid var(--bd);border-bottom:0;border-radius:16px 16px 0 0;padding:16px;max-height:60vh;overflow-y:auto" onclick="event.stopPropagation()">
+<div style="width:24px;height:3px;border-radius:2px;background:var(--sf2);margin:0 auto 12px"></div>
+<div style="font-size:12px;font-weight:900;color:var(--tx);margin-bottom:14px;text-align:center" id="settTitle">AJUSTES</div>
+<!-- Language -->
+<div style="margin-bottom:14px">
+<div style="font-size:8px;font-weight:800;color:var(--tx2);letter-spacing:1.5px;margin-bottom:6px;text-transform:uppercase" id="settLangLabel">IDIOMA</div>
+<div style="display:flex;gap:6px" id="settLangs">
+<button onclick="SL('es');updateSettUI()" class="sett-opt" data-lang="es">🇦🇷 ES</button>
+<button onclick="SL('en');updateSettUI()" class="sett-opt" data-lang="en">🇺🇸 EN</button>
+<button onclick="SL('fr');updateSettUI()" class="sett-opt" data-lang="fr">🇫🇷 FR</button>
+<button onclick="SL('pt');updateSettUI()" class="sett-opt" data-lang="pt">🇧🇷 PT</button>
+<button onclick="SL('ar');updateSettUI()" class="sett-opt" data-lang="ar">🇸🇦 AR</button>
+</div></div>
+<!-- Performance -->
+<div style="margin-bottom:14px">
+<div style="font-size:8px;font-weight:800;color:var(--tx2);letter-spacing:1.5px;margin-bottom:6px;text-transform:uppercase" id="settPerfLabel">RENDIMIENTO</div>
+<div style="display:flex;gap:6px" id="settPerfs">
+<button onclick="setPerfLevel('low');updateSettUI()" class="sett-opt" data-perf="low">🔋 24fps</button>
+<button onclick="setPerfLevel('mid');updateSettUI()" class="sett-opt" data-perf="mid">⚡ 30fps</button>
+<button onclick="setPerfLevel('high');updateSettUI()" class="sett-opt" data-perf="high">🔥 60fps</button>
+</div>
+<div style="font-size:7px;color:var(--tx3);margin-top:4px" id="settPerfDesc">Auto-detectado según tu dispositivo</div>
+</div>
+<button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--sf);color:var(--tx2);font-size:10px;font-weight:700;cursor:pointer" onclick="closeSettings()">OK</button>
+</div></div>
+<style>
+.sett-opt{padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:10px;font-weight:700;cursor:pointer;flex:1;text-align:center;transition:.2s}
+.sett-opt.on{border-color:var(--g);background:var(--gb);color:var(--g)}
+</style>
 
 <!-- Pages -->
 <div class="pg on" id="pg0">
@@ -1016,6 +1047,18 @@ function setPerfLevel(level){
   try{localStorage.setItem('ghost_perf',JSON.stringify(PERF))}catch(e){}
   location.reload();
 }
+function openSettings(){document.getElementById('settingsPanel').style.display='block';updateSettUI()}
+function closeSettings(){document.getElementById('settingsPanel').style.display='none'}
+function updateSettUI(){
+  document.querySelectorAll('#settLangs .sett-opt').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
+  document.querySelectorAll('#settPerfs .sett-opt').forEach(b=>b.classList.toggle('on',b.dataset.perf===PERF.level));
+  const labels={es:{title:'AJUSTES',lang:'IDIOMA',perf:'RENDIMIENTO',desc:'Auto-detectado según tu dispositivo'},en:{title:'SETTINGS',lang:'LANGUAGE',perf:'PERFORMANCE',desc:'Auto-detected based on your device'},fr:{title:'PARAMÈTRES',lang:'LANGUE',perf:'PERFORMANCE',desc:'Auto-détecté selon votre appareil'},pt:{title:'CONFIGURAÇÕES',lang:'IDIOMA',perf:'DESEMPENHO',desc:'Auto-detectado com base no dispositivo'},ar:{title:'الإعدادات',lang:'اللغة',perf:'الأداء',desc:'تم الكشف تلقائياً'}};
+  const lb=labels[L]||labels.en;
+  document.getElementById('settTitle').textContent=lb.title;
+  document.getElementById('settLangLabel').textContent=lb.lang;
+  document.getElementById('settPerfLabel').textContent=lb.perf;
+  document.getElementById('settPerfDesc').textContent=lb.desc;
+}
 let L='es',gc=0,xp=340,plan=0,qD={},ghostName='Ghost',dailyGoal=5;
 // === TRANSLATIONS ===
 const T={
@@ -1463,12 +1506,12 @@ function obFinish(){
   if(typeof confetti==='function')confetti({particleCount:60,spread:70,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
 }
 
-function SL(l){L=l;document.querySelectorAll('.sp-lg button').forEach(b=>b.classList.toggle('on',b.textContent.trim().toLowerCase()===l));U()}
+function SL(l){L=l;document.querySelectorAll('.sp-lg button').forEach(b=>b.classList.toggle('on',b.textContent.trim().toLowerCase()===l));U();if(document.getElementById('settingsPanel').style.display!=='none')updateSettUI()}
 function TL(){const langs=['es','en','fr','pt','ar'];const i=langs.indexOf(L);L=langs[(i+1)%langs.length];U()}
 function TM(){const h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;document.querySelectorAll('#mB,#spM').forEach(b=>b.textContent=n==='dark'?'☀️':'🌙')}
 
 function U(){
-  document.getElementById('lB').textContent=L.toUpperCase();
+  const lbEl=document.getElementById('lB');if(lbEl)lbEl.textContent=L.toUpperCase();
   // Apply all translations from T object
   Object.keys(T).forEach(k=>{const el=document.getElementById(k);if(el){const v=t(k);if(v){if(v.includes('<'))el.innerHTML=v;else el.textContent=v;}}});
   // Dynamic values
