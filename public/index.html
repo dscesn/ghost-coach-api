@@ -687,7 +687,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="pg" id="pg1"><div class="sec" id="h2" style="color:var(--r)">Amenazas de dopamina</div><div id="aL"></div>
 <div class="sec" style="color:var(--a);display:flex;align-items:center;gap:4px" id="proSec">🔒 DESBLOQUEAR CON PRO</div><div id="aLPro"></div>
 <div style="display:flex;gap:5px;margin-top:6px">
-<div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="showFr()"><div style="font-size:16px">🛡</div><div style="font-size:9px;font-weight:800;color:var(--g);margin-top:2px" id="tryB2">Ghostear</div></div>
+<div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="ghostOpenApp()"><div style="font-size:16px">🛡</div><div style="font-size:9px;font-weight:800;color:var(--g);margin-top:2px" id="tryB2">Ghostear</div></div>
 <div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:var(--rb)" onclick="showIntv()"><div style="font-size:16px">💉</div><div style="font-size:9px;font-weight:800;color:var(--r);margin-top:2px" id="tryI">Intervención</div></div>
 <div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.04)" onclick="showZombie()"><div style="width:22px;height:22px;margin:0 auto"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 4c-7 0-12 5-12 12 0 5 2 8 2 12 1 2 2 4 4 4h12c2 0 3-2 4-4 0-4 2-7 2-12 0-7-5-12-12-12z" fill="#8b9a2b" opacity=".9"/><circle cx="14" cy="15" r="3" fill="#060610"/><circle cx="26" cy="15" r="3" fill="#060610"/><circle cx="15" cy="14" r="1.2" fill="#ff3860"/><circle cx="27" cy="14" r="1.2" fill="#ff3860"/><path d="M14 23h12" stroke="#060610" stroke-width="1.5" stroke-linecap="round"/><path d="M17 23v2M20 23v3M23 23v2" stroke="#060610" stroke-width="1" stroke-linecap="round"/></svg></div><div style="font-size:9px;font-weight:800;color:var(--a);margin-top:2px" id="tryZ">Zombie</div></div>
 </div>
@@ -1749,6 +1749,11 @@ function bApps(){
   });
 }
 function togA(i){document.getElementById('ac'+i).classList.toggle('open')}
+function ghostOpenApp(){
+  const open=document.querySelector('.ac.open');
+  if(open){const idx=parseInt(open.id.replace('ac',''));showFr(idx)}
+  else{showFr(0)}
+}
 function animG(){APPS.forEach((a,i)=>{const g=document.getElementById('ag'+i);if(g)g.style.strokeDashoffset=g.dataset.off})}
 
 // === GHOST FEED ===
@@ -1816,8 +1821,11 @@ function showFr(appIdx){
   if(appIdx===undefined)appIdx=0;
   document.getElementById('fr').classList.add('on');const bo=document.getElementById('fBo');bo.disabled=true;bo.style.opacity='.3';
   let s=5;document.getElementById('fTm').textContent=s;bo.textContent=s+(L==='es'?'s...':'s...');
-  const d=APPS[appIdx][L]||APPS[appIdx].en;
-  document.getElementById('fS').innerHTML=L==='es'?`Hoy le diste <b>${d.t}</b>. Sabe que <em>${d.cats[0].n.toLowerCase()}</em> te engancha. Cada scroll = <b>dopamina barata</b>.`:`You gave it <b>${d.t}</b> today. Knows <em>${d.cats[0].n.toLowerCase()}</em> hooks you. Every scroll = <b>cheap dopamine</b>.`;
+  const app=APPS[appIdx];const d=app[L]||app.en;const appName=(L==='en'&&app.ne)?app.ne:app.n;
+  const qTexts={es:`¿Realmente querés abrir ${appName}?`,en:`Do you really want to open ${appName}?`,fr:`Tu veux vraiment ouvrir ${appName}?`,pt:`Você realmente quer abrir ${appName}?`,ar:`هل تريد حقاً فتح ${appName}؟`};
+  document.getElementById('fQ').textContent=qTexts[L]||qTexts.en;
+  const sTexts={es:`Hoy le diste <b>${d.t}</b>. Sabe que <em>${d.cats[0].n.toLowerCase()}</em> te engancha. Cada scroll = <b>dopamina barata</b>.`,en:`You gave it <b>${d.t}</b> today. Knows <em>${d.cats[0].n.toLowerCase()}</em> hooks you. Every scroll = <b>cheap dopamine</b>.`,fr:`Tu lui as donné <b>${d.t}</b> aujourd'hui. Sait que <em>${d.cats[0].n.toLowerCase()}</em> t'accroche. Chaque scroll = <b>dopamine bon marché</b>.`,pt:`Você deu <b>${d.t}</b> hoje. Sabe que <em>${d.cats[0].n.toLowerCase()}</em> te prende. Cada scroll = <b>dopamina barata</b>.`,ar:`أعطيته <b>${d.t}</b> اليوم. يعرف أن <em>${d.cats[0].n.toLowerCase()}</em> يدمنك. كل تمرير = <b>دوبامين رخيص</b>.`};
+  document.getElementById('fS').innerHTML=sTexts[L]||sTexts.en;
   clearInterval(fI);fI=setInterval(()=>{s--;document.getElementById('fTm').textContent=s;bo.textContent=s?s+(L==='es'?'s...':'s...'):(L==='es'?'Abrir igual':'Open anyway');if(!s){clearInterval(fI);bo.disabled=false;bo.style.opacity='1'}},1000);
   const w=[t('inhale'),t('exhale')];let wi=0;
   const bi=setInterval(()=>{if(!document.getElementById('fr').classList.contains('on')){clearInterval(bi);return}wi=1-wi;document.getElementById('fCl').textContent=w[wi]},2000);
