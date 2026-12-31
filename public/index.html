@@ -12,6 +12,10 @@
 :root{--bg:#060610;--bg2:#0c0c18;--sf:rgba(255,255,255,.035);--sf2:rgba(255,255,255,.06);--tx:#f0f0f4;--tx2:#6a6a80;--tx3:#3e3e55;--bd:rgba(255,255,255,.05);--g:#00e8b4;--gb:rgba(0,232,180,.06);--gb2:rgba(0,232,180,.14);--a:#ffb830;--r:#ff3860;--rb:rgba(255,56,96,.05);--v:#a855f7;--vb:rgba(168,85,247,.08);--glass:rgba(10,10,20,.85);--gEye:#060610;--gGlow:rgba(0,232,180,.15);--langOff:#555;--langBd:rgba(255,255,255,.08)}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;transition:background .5s,color .5s}
 button{font-family:inherit}::-webkit-scrollbar{display:none}
+.gtg{width:36px;height:20px;border-radius:10px;background:var(--sf2);position:relative;cursor:pointer;flex:none;transition:background .2s}.gtg>div{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}.gtg.on{background:var(--g)}.gtg.on>div{left:18px}
+.gchip{flex:1;padding:6px 4px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer}.gchip.on{background:var(--gb);color:var(--g);border-color:rgba(0,232,180,.25)}
+.gbtn{width:100%;padding:8px;border-radius:8px;border:1px solid var(--g);background:var(--gb);color:var(--g);font-size:9px;font-weight:800;cursor:pointer}.gbtn-s{width:auto;padding:4px 10px;font-size:8px}
+.gtime{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:3px 6px;font-size:10px;color-scheme:dark}
 </style>
 </head>
 <body>
@@ -564,7 +568,22 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="block-sep"></div>
 <div class="block-title" id="sec3Title">HERRAMIENTAS</div>
 
+<!-- Protección en el celular: permisos reales -->
+<div class="sec" id="gpPermT" style="color:#94a3b8">Protección en tu celular</div>
+<div class="c" style="padding:10px;border-color:rgba(0,232,180,.12)" id="gpPermCard">
+<div style="font-size:8px;color:var(--tx2);margin-bottom:6px;line-height:1.5" id="gpPermDesc"></div>
+<div id="gpPermList" style="display:flex;flex-direction:column;gap:4px"></div>
+</div>
+
+<!-- Límite diario -->
+<div class="sec" id="gpLimitT" style="color:#94a3b8">Tu límite diario</div>
+<div class="c" style="padding:10px;border-color:rgba(168,85,247,.12)">
+<div style="font-size:8px;color:var(--tx2);margin-bottom:8px;line-height:1.5" id="gpLimitDesc"></div>
+<div style="display:flex;gap:4px" id="gpLimitBtns"></div>
+</div>
+
 <!-- Modo Focus -->
+
 <div class="sec" id="focusT" style="color:#94a3b8">Modo Focus</div>
 <div class="c" style="text-align:center;padding:14px;border-color:rgba(0,232,180,.12);background:var(--gb)">
 <div style="position:relative;width:80px;height:80px;margin:0 auto">
@@ -587,31 +606,28 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<!-- Pausa inteligente -->
+<!-- Pausa inteligente + intervención (sobre otras apps) -->
 <div class="sec" id="frictionT" style="color:#94a3b8">PAUSA INTELIGENTE</div>
 <div class="c" style="border-color:rgba(245,158,11,.12)">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">⏳</span>
 <div style="flex:1"><div style="font-size:10px;font-weight:800;color:#f59e0b" id="fricTitle">Espera antes de abrir</div>
 <div style="font-size:7px;color:var(--tx2)" id="fricDesc">Cada vez que intentás abrir una app de dopamina barata, GHOST te hace esperar</div></div>
+<div class="gtg" id="tg_pause" onclick="gToggle('pause')"><div></div></div>
 </div>
 <div style="display:flex;gap:4px;margin-bottom:6px">
-<div style="flex:1;background:var(--sf);border-radius:6px;padding:6px;text-align:center">
-<div style="font-size:7px;color:var(--tx3)" id="fricLvl1">NIVEL 1</div>
-<div style="font-size:14px;font-weight:900;color:#f59e0b">5s</div>
-</div>
+<div style="flex:1;background:var(--sf);border-radius:6px;padding:6px;text-align:center"><div style="font-size:7px;color:var(--tx3)" id="fricLvl1">NIVEL 1</div><div style="font-size:14px;font-weight:900;color:#f59e0b">5s</div></div>
 <div style="font-size:12px;display:flex;align-items:center;color:var(--tx3)">→</div>
-<div style="flex:1;background:var(--sf);border-radius:6px;padding:6px;text-align:center">
-<div style="font-size:7px;color:var(--tx3)" id="fricLvl2">NIVEL 2</div>
-<div style="font-size:14px;font-weight:900;color:#f59e0b">15s</div>
-</div>
+<div style="flex:1;background:var(--sf);border-radius:6px;padding:6px;text-align:center"><div style="font-size:7px;color:var(--tx3)" id="fricLvl2">NIVEL 2</div><div style="font-size:14px;font-weight:900;color:#f59e0b">15s</div></div>
 <div style="font-size:12px;display:flex;align-items:center;color:var(--tx3)">→</div>
-<div style="flex:1;background:rgba(255,56,96,.08);border-radius:6px;padding:6px;text-align:center;border:1px solid rgba(255,56,96,.15)">
-<div style="font-size:7px;color:var(--r)" id="fricLvl3">NIVEL 3</div>
-<div style="font-size:14px;font-weight:900;color:var(--r)">30s</div>
+<div style="flex:1;background:rgba(255,56,96,.08);border-radius:6px;padding:6px;text-align:center;border:1px solid rgba(255,56,96,.15)"><div style="font-size:7px;color:var(--r)" id="fricLvl3">NIVEL 3</div><div style="font-size:14px;font-weight:900;color:var(--r)">30s</div></div>
 </div>
+<div style="font-size:7px;color:var(--tx3);text-align:center;margin-bottom:10px" id="gpFricNote"></div>
+<div style="display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--bd)">
+<div style="flex:1"><div style="font-size:10px;font-weight:800;color:var(--tx)" id="gpIntvTitle"></div><div style="font-size:7px;color:var(--tx2)" id="gpIntvDesc"></div></div>
+<div class="gtg" id="tg_intv" onclick="gToggle('intv')"><div></div></div>
 </div>
-<div style="font-size:7px;color:var(--tx3);text-align:center" id="fricNote">Cuanto más usás una app, más tiempo te hace esperar</div>
+<div style="display:flex;gap:4px;margin-top:6px" id="gpIntvBtns"></div>
 </div>
 
 <!-- Modo Auto -->
@@ -620,54 +636,60 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:28px">🚗</div>
 <div style="flex:1">
 <div style="font-size:10px;font-weight:800;color:var(--tx)" id="autoTitle">Bloqueo al conducir</div>
-<div style="font-size:8px;color:var(--tx2)" id="autoDesc">Detecta movimiento vehicular y bloquea todas las apps automáticamente</div>
+<div style="font-size:8px;color:var(--tx2)" id="gpAutoDesc"></div>
 </div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#3b82f6':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+<div class="gtg" id="tg_auto" onclick="gToggle('auto')"><div></div></div>
 </div>
 
-<!-- Night mode -->
+<!-- Modo Noche -->
 <div class="sec" id="nightModeT" style="color:#94a3b8">Modo Noche</div>
-<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(168,85,247,.1)">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="t_night">Bloqueo nocturno</div><div style="font-size:8px;color:var(--tx2)" id="t_nightd">Bloquear apps después de las 23:00</div></div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--v);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--v)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="1"><div style="position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+<div class="c" style="border-color:rgba(168,85,247,.1)">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="t_night">Bloqueo nocturno</div><div style="font-size:8px;color:var(--tx2)" id="gpNightDesc"></div></div>
+<div class="gtg" id="tg_night" onclick="gToggle('night')"><div></div></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:8px;align-items:center;font-size:8px;color:var(--tx2)">
+<input type="time" class="gtime" id="nightStart" onchange="gSetTime('night','start',this.value)"> → <input type="time" class="gtime" id="nightEnd" onchange="gSetTime('night','end',this.value)">
+</div>
 </div>
 
 <!-- Modo Examen -->
 <div class="sec" id="examModeT" style="color:#94a3b8">Modo Examen</div>
-<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(59,130,246,.1)">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="examTitle">Bloqueo total para estudiar</div><div style="font-size:8px;color:var(--tx2)" id="examDesc">Bloquea TODAS las apps de dopamina barata por el tiempo que elijas</div></div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#3b82f6':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+<div class="c" style="border-color:rgba(59,130,246,.1)">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="examTitle">Bloqueo total para estudiar</div><div style="font-size:8px;color:var(--tx2)" id="gpExamDesc"></div></div>
+<div style="display:flex;gap:4px;margin-top:8px" id="gpExamBtns"></div>
+<div style="font-size:11px;font-weight:900;color:#3b82f6;text-align:center;margin-top:6px" id="gpExamLeft"></div>
 </div>
 
 <!-- Bloqueo por horario -->
 <div class="sec" id="scheduleT" style="color:#94a3b8">Bloqueo por horario</div>
 <div class="c" style="border-color:rgba(168,85,247,.1);padding:10px">
-<div style="display:flex;justify-content:space-between;margin-bottom:8px">
-<div style="font-size:9px;font-weight:700;color:var(--tx)" id="schedTitle">Horarios de bloqueo</div>
+<div style="font-size:9px;font-weight:700;color:var(--tx);margin-bottom:8px" id="schedTitle">Horarios de bloqueo</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="padding:6px 8px;border-radius:6px;background:var(--sf)">
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:9px;font-weight:700;color:var(--tx)" id="schedWork">Trabajo/Estudio</span><div class="gtg" id="tg_sch0" onclick="gToggle('sch0')"><div></div></div></div>
+<div style="display:flex;gap:6px;align-items:center;margin-top:5px;font-size:8px;color:var(--tx2)"><input type="time" class="gtime" id="sch0Start" onchange="gSetTime('sch0','start',this.value)"> → <input type="time" class="gtime" id="sch0End" onchange="gSetTime('sch0','end',this.value)"> <span id="sch0Days"></span></div>
 </div>
-<div style="display:flex;flex-direction:column;gap:4px">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:6px;background:var(--sf)">
-<span style="font-size:8px;color:var(--tx)" id="schedWork">Trabajo/Estudio</span>
-<span style="font-size:8px;font-weight:800;color:var(--v)">08:00 - 17:00</span>
-</div>
-<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:6px;background:var(--sf)">
-<span style="font-size:8px;color:var(--tx)" id="schedSleep">Dormir</span>
-<span style="font-size:8px;font-weight:800;color:var(--v)">23:00 - 07:00</span>
+<div style="padding:6px 8px;border-radius:6px;background:var(--sf)">
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:9px;font-weight:700;color:var(--tx)" id="schedSleep">Dormir</span><div class="gtg" id="tg_sch1" onclick="gToggle('sch1')"><div></div></div></div>
+<div style="display:flex;gap:6px;align-items:center;margin-top:5px;font-size:8px;color:var(--tx2)"><input type="time" class="gtime" id="sch1Start" onchange="gSetTime('sch1','start',this.value)"> → <input type="time" class="gtime" id="sch1End" onchange="gSetTime('sch1','end',this.value)"> <span id="sch1Days"></span></div>
 </div>
 </div>
 </div>
 
-<!-- Modo Grayscale -->
+<!-- Escala de grises -->
 <div class="sec" id="grayscaleT" style="color:#94a3b8">Modo Grayscale</div>
-<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(148,163,184,.1);opacity:.5">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div><div style="font-size:8px;color:var(--tx2)" id="grayDesc">Próximamente</div></div>
-<div style="font-size:8px;color:var(--tx3)">🔒</div>
+<div class="c" style="border-color:rgba(148,163,184,.1)">
+<div style="font-size:10px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div>
+<div style="font-size:8px;color:var(--tx2);line-height:1.5;margin:4px 0 8px" id="gpGrayDesc"></div>
+<button class="gbtn" onclick="gOpenGray()" id="gpGrayBtn"></button>
 </div>
 
+<!-- Postura -->
 <div class="sec" id="postureT" style="color:#94a3b8">Alerta de postura</div>
-<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(6,182,212,.1);opacity:.5">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="postureTitle">Detector de posición</div><div style="font-size:8px;color:var(--tx2)" id="postureDesc">Próximamente</div></div>
-<div style="font-size:8px;color:var(--tx3)">🔒</div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(6,182,212,.1)">
+<div style="flex:1;padding-right:8px"><div style="font-size:10px;font-weight:800;color:var(--tx)" id="postureTitle">Detector de posición</div><div style="font-size:8px;color:var(--tx2)" id="gpPostureDesc"></div></div>
+<div class="gtg" id="tg_posture" onclick="gToggle('posture')"><div></div></div>
 </div>
 
 <!-- ═══ BLOQUE 4: BIENESTAR ═══ -->
@@ -730,24 +752,25 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:10px;font-weight:800" id="dailyTitle">Resumen del día</div>
 <div style="font-size:8px;color:var(--tx2)" id="dailySub">Todos los días a las 22:00</div>
 </div>
-<div style="font-size:7px;color:var(--tx3)">22:00</div>
+<div class="gtg" id="tg_daily" onclick="gToggle('daily')"><div></div></div>
 </div>
+<div style="font-size:7px;color:var(--tx3);margin-top:6px" id="gpDailyDesc"></div>
 <div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--sf);font-size:9px;color:var(--tx2);line-height:1.6" id="dailyMsg"></div>
 </div>
 
 <!-- Detección carga nocturna -->
 <div class="sec" id="nightChargeT" style="color:#94a3b8">Carga nocturna</div>
 <div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(255,184,48,.1)">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="nightChargeTitle">Alerta de carga nocturna</div><div style="font-size:8px;color:var(--tx2)" id="nightChargeDesc">Próximamente</div></div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--a)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="nightChargeTitle">Alerta de carga nocturna</div><div style="font-size:8px;color:var(--tx2)" id="nightChargeDesc"></div></div>
+<div class="gtg" id="tg_charge" onclick="gToggle('charge')"><div></div></div>
 </div>
 
 <!-- Exportar datos -->
 <div class="sec" id="exportT" style="color:#94a3b8">Exportar datos</div>
 <div class="c" style="padding:10px">
 <div style="display:flex;gap:6px">
-<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" onclick="showToast({es:'📄 CSV generado',en:'📄 CSV generated',fr:'📄 CSV généré',pt:'📄 CSV gerado',ar:'📄 تم إنشاء CSV'}[L])" id="exportCSV">CSV</button>
-<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" onclick="showToast({es:'📄 PDF generado',en:'📄 PDF generated',fr:'📄 PDF généré',pt:'📄 PDF gerado',ar:'📄 تم إنشاء PDF'}[L])" id="exportPDF">PDF</button>
+<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" onclick="gExport('csv')" id="exportCSV">CSV</button>
+<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" onclick="gExport('pdf')" id="exportPDF">PDF</button>
 </div>
 <div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:4px" id="exportDesc">Exportá tu historial de uso y ghosteos</div>
 </div>
@@ -1772,7 +1795,7 @@ function obFinish(){
   }catch(e){}
 }
 
-function SL(l){L=l;document.querySelectorAll('.sp-lg button').forEach(b=>b.classList.toggle('on',b.textContent.trim().toLowerCase()===l));U();if(document.getElementById('settingsPanel').style.display!=='none')updateSettUI()}
+function SL(l){L=l;if(typeof gcfg!=='undefined'&&gcfg&&gcfg.pause)setTimeout(syncCfg,0);document.querySelectorAll('.sp-lg button').forEach(b=>b.classList.toggle('on',b.textContent.trim().toLowerCase()===l));U();if(document.getElementById('settingsPanel').style.display!=='none')updateSettUI()}
 function TL(){const langs=['es','en','fr','pt','ar'];const i=langs.indexOf(L);L=langs[(i+1)%langs.length];U()}
 function TM(){const h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;document.querySelectorAll('#mB,#spM').forEach(b=>b.textContent=n==='dark'?'☀️':'🌙')}
 
@@ -1803,6 +1826,7 @@ function U(){
   // RTL for Arabic
   document.body.style.direction=L==='ar'?'rtl':'ltr';
   sP(plan);bNav();bApps();bFeed();bQuests();bEvo();bPath();bStreak();bPro();bComm();bBadges();bRanking();if(typeof bNewFeatures==='function')bNewFeatures();
+  renderProtect();
 }
 
 function bNav(){
@@ -1879,10 +1903,21 @@ async function bFeed(){
   // Try dynamic feed from API, fallback to static
   let items=FEED[L]||FEED.en;
   try{
-    const screenMin=nativeData.screenTime?nativeData.screenTime.totalMin:0;
-    const topApp=nativeData.todayUsage&&nativeData.todayUsage[0]?nativeData.todayUsage[0].name:'apps';
-    const r=await fetch('https://ghost-coach-api-production.up.railway.app/api/feed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:L,screenTime:screenMin,topApp:topApp,ghostCount:gc})});
-    if(r.ok){const data=await r.json();if(data.cards&&data.cards.length>0)items=[...data.cards,...items.slice(data.cards.length)]}
+    const ck='ghost_ai_feed_'+L;let cache=null;try{cache=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
+    let cards=cache&&Date.now()-cache.t<6*3600000?cache.cards:null;
+    if(!cards){
+      const dopa=(nativeData.todayUsage||[]).filter(a=>a.category!=='chat');
+      const userData=nativeData.screenTime?{screenMinutesToday:nativeData.screenTime.totalMin,cheapDopamineMinutesToday:dopa.reduce((x,a)=>x+(a.timeMin|0),0),unlocksToday:nativeData.unlocks,topApps:dopa.slice(0,3).map(a=>({name:a.name,minutes:a.timeMin})),ghostsToday:gLog('ghost_log')[dayKey()]||0,dailyLimitMinutes:ctyLimit()}:null;
+      const r=await fetch('https://ghost-coach-api-production.up.railway.app/api/feed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:L,userData})});
+      if(r.ok){
+        const data=await r.json();const raw=data.feed||data.cards||[];
+        const esc=x=>String(x).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+        const kind=c=>{c=String(c||'').toLowerCase();return /desa|chal|déf|defi|تحد/.test(c)?'challenge':/refl|تأمل/.test(c)?'quote':'fact'};
+        cards=raw.filter(c=>c&&c.title&&(c.body||c.text)).slice(0,5).map(c=>{const ty=kind(c.category);return {type:ty,color:ty==='challenge'?'var(--g)':ty==='quote'?'var(--v)':'var(--a)',title:esc((c.emoji?c.emoji+' ':'')+c.title),text:esc(c.body||c.text)}});
+        if(cards.length)try{localStorage.setItem(ck,JSON.stringify({t:Date.now(),cards}))}catch(e){}
+      }
+    }
+    if(cards&&cards.length)items=[...items.slice(0,2),...cards,...items.slice(2)];
   }catch(e){}
   // Personal cards only with real data; without it they are not shown
   const unl=nativeData.unlocks,dopaT=(nativeData.todayUsage||[]).filter(a=>a.category!=='chat').reduce((x,a)=>x+(a.timeMin|0),0);
@@ -2322,13 +2357,15 @@ function closeNotif(){document.getElementById('notif').classList.remove('on')}
 // === Focus Mode (Pomodoro) ===
 let focusDur=25,focusOn=false,focusInt=null,focusLeft=0;
 function setFocusDur(m){focusDur=m;document.getElementById('focusTime').textContent=m+':00';document.querySelectorAll('#focusBtn').forEach(b=>b.closest('.c').querySelectorAll('button[onclick*="setFocusDur"]').forEach((b2,i)=>{b2.style.background=parseInt(b2.textContent)===m?'var(--gb)':'transparent';b2.style.color=parseInt(b2.textContent)===m?'var(--g)':'var(--tx2)';b2.style.borderColor=parseInt(b2.textContent)===m?'rgba(0,232,180,.2)':'var(--bd)';b2.style.fontWeight=parseInt(b2.textContent)===m?700:400}))}
-function startFocus(){
-  if(focusOn)return;focusOn=true;focusLeft=focusDur*60;playSound('quest');
+function startFocus(rem){
+  if(focusOn)return;focusOn=true;focusLeft=rem||focusDur*60;
+  if(!rem){gcfg.focusUntil=Date.now()+focusDur*60000;syncCfg();if(gState&&!gState.overlay)gAskOnce('overlay')}
+  playSound('quest');
   const ring=document.getElementById('focusRing');const total=focusDur*60;
   document.getElementById('focusBtn').textContent=t('focusing');
   document.getElementById('focusBtn').style.opacity='.5';
   focusInt=setInterval(()=>{
-    focusLeft--;if(focusLeft<=0){clearInterval(focusInt);focusOn=false;
+    focusLeft--;if(focusLeft<=0){clearInterval(focusInt);focusOn=false;gcfg.focusUntil=0;syncCfg();
       document.getElementById('focusTime').textContent={es:'¡LISTO!',en:'DONE!',fr:'FINI!',pt:'PRONTO!',ar:'انتهى!'}[L]||'DONE!';
       ring.style.strokeDashoffset='0';addXP(40);playSound('quest');
       toast(t('focusDone'));
@@ -2340,7 +2377,7 @@ function startFocus(){
     ring.style.strokeDashoffset=(focusLeft/total*97.4).toFixed(1);
   },1000);
 }
-function stopFocus(){if(!focusOn)return;clearInterval(focusInt);focusOn=false;document.getElementById('focusTime').textContent=focusDur+':00';document.getElementById('focusRing').style.strokeDashoffset='97.4';document.getElementById('focusBtn').textContent={es:'Iniciar Focus',en:'Start Focus',fr:'Démarrer Focus',pt:'Iniciar Focus',ar:'ابدأ التركيز'}[L]||'Start Focus';document.getElementById('focusBtn').style.opacity='1'}
+function stopFocus(){if(!focusOn)return;clearInterval(focusInt);focusOn=false;gcfg.focusUntil=0;syncCfg();document.getElementById('focusTime').textContent=focusDur+':00';document.getElementById('focusRing').style.strokeDashoffset='97.4';document.getElementById('focusBtn').textContent={es:'Iniciar Focus',en:'Start Focus',fr:'Démarrer Focus',pt:'Iniciar Focus',ar:'ابدأ التركيز'}[L]||'Start Focus';document.getElementById('focusBtn').style.opacity='1'}
 
 // === Ghost Maps (Heatmap) ===
 const HM_DATA=[[1,2,1,0,1,0,0],[2,3,2,1,2,1,1],[1,1,1,1,1,1,0],[0,1,0,1,1,2,1],[2,3,3,2,3,2,2],[1,2,2,2,2,3,3],[3,3,3,3,3,2,2],[4,4,3,3,4,3,2],[5,5,4,4,5,3,3],[3,3,2,2,3,2,1]];
@@ -2440,7 +2477,7 @@ function bNewFeatures(){
     hSleepL:{es:'Sueño',en:'Sleep',fr:'Sommeil',pt:'Sono',ar:'النوم'},
     hNightL:{es:'Scroll nocturno',en:'Night scroll',fr:'Scroll nocturne',pt:'Scroll noturno',ar:'تصفح ليلي'},
     hStepsL:{es:'Pasos',en:'Steps',fr:'Pas',pt:'Passos',ar:'خطوات'},
-    hMsg:{es:'⚠️ Dormiste 1h 42m menos por scroll nocturno. Tu cerebro necesita 7-8h.',en:'⚠️ You slept 1h 42m less due to night scrolling. Your brain needs 7-8h.',fr:'⚠️ Tu as dormi 1h 42m de moins à cause du scroll nocturne. Ton cerveau a besoin de 7-8h.',pt:'⚠️ Você dormiu 1h 42m a menos por scroll noturno. Seu cérebro precisa de 7-8h.',ar:'⚠️ نمت 1 ساعة 42 دقيقة أقل بسبب التصفح الليلي. دماغك يحتاج 7-8 ساعات.'},
+    hMsg:{es:'Los datos de salud salen de tu uso real del celular',en:'Health data comes from your real phone use',fr:'Les données de santé viennent de ton usage réel',pt:'Os dados de saúde vêm do seu uso real do celular',ar:'بيانات الصحة من استخدامك الحقيقي للهاتف'},
     darkPT:{es:'Detector de Patrones Oscuros',en:'Dark Patterns Detector',fr:'Détecteur de Patterns Sombres',pt:'Detector de Padrões Obscuros',ar:'كاشف الأنماط المظلمة'},
     dpTitle:{es:'🔍 MANIPULACIONES DETECTADAS HOY',en:'🔍 MANIPULATIONS DETECTED TODAY',fr:'🔍 MANIPULATIONS DÉTECTÉES AUJOURD\'HUI',pt:'🔍 MANIPULAÇÕES DETECTADAS HOJE',ar:'🔍 التلاعبات المكتشفة اليوم'},
     dp1:{es:'Autoplay infinito + contenido personalizado',en:'Infinite autoplay + personalized content',fr:'Autoplay infini + contenu personnalisé',pt:'Autoplay infinito + conteúdo personalizado',ar:'تشغيل تلقائي لانهائي + محتوى مخصص'},
@@ -2537,11 +2574,11 @@ function bNewFeatures(){
   const stFmt=nativeData.screenTime?(nativeData.screenTime.formatted||stMin+'m'):'---';
   const topAppName=nativeData.todayUsage&&nativeData.todayUsage[0]?nativeData.todayUsage[0].name:'---';
   const dailyMsgs={
-    es:'"Hoy: '+stFmt+' de pantalla. Ghosteaste '+gc+' veces. Tu app más usada: '+topAppName+'. ¡Buenas noches! 🌙"',
-    en:'"Today: '+stFmt+' screen time. You ghosted '+gc+' times. Most used app: '+topAppName+'. Good night! 🌙"',
-    fr:'"Aujourd\'hui: '+stFmt+' d\'écran. Tu as ghosté '+gc+' fois. App la plus utilisée: '+topAppName+'. Bonne nuit! 🌙"',
-    pt:'"Hoje: '+stFmt+' de tela. Ghosteou '+gc+' vezes. App mais usado: '+topAppName+'. Boa noite! 🌙"',
-    ar:'"اليوم: '+stFmt+' شاشة. حظرت '+gc+' مرات. التطبيق الأكثر استخداماً: '+topAppName+'. تصبح على خير! 🌙"'
+    es:'"Hoy: '+stFmt+' de pantalla. Ghosteaste '+(gLog('ghost_log')[dayKey()]||0)+' veces. Tu app más usada: '+topAppName+'. ¡Buenas noches! 🌙"',
+    en:'"Today: '+stFmt+' screen time. You ghosted '+(gLog('ghost_log')[dayKey()]||0)+' times. Most used app: '+topAppName+'. Good night! 🌙"',
+    fr:'"Aujourd\'hui: '+stFmt+' d\'écran. Tu as ghosté '+(gLog('ghost_log')[dayKey()]||0)+' fois. App la plus utilisée: '+topAppName+'. Bonne nuit! 🌙"',
+    pt:'"Hoje: '+stFmt+' de tela. Ghosteou '+(gLog('ghost_log')[dayKey()]||0)+' vezes. App mais usado: '+topAppName+'. Boa noite! 🌙"',
+    ar:'"اليوم: '+stFmt+' شاشة. حظرت '+(gLog('ghost_log')[dayKey()]||0)+' مرات. التطبيق الأكثر استخداماً: '+topAppName+'. تصبح على خير! 🌙"'
   };
   document.getElementById('dailyMsg').textContent=dailyMsgs[L]||dailyMsgs.en;
   // Impact fact
@@ -2808,6 +2845,7 @@ const NUKE_STEPS={es:[
 {n:'🔒',t:'تفعيل مراقبة ضد إعادة التثبيت 30 يوماً'}
 ]};
 function showNuke(){
+  pickNukeTarget();
   document.getElementById('nuke').classList.add('on');
   document.getElementById('nukeGhost').innerHTML=`<svg viewBox="0 0 60 72" style="width:72px;height:86px">
 <defs><linearGradient id="nkG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff3860"/><stop offset="100%" stop-color="#ff1040"/></linearGradient></defs>
@@ -2835,18 +2873,19 @@ function showNuke(){
   document.getElementById('nukeSteps').style.display='';
   document.getElementById('nukeTitle').style.color='';
   document.getElementById('nukeTitle').textContent=t('nukeTitle');
-  document.getElementById('nukeSub').textContent=t('nukeSub');
+  document.getElementById('nukeSub').textContent=({es:a=>`${a} queda bloqueada 30 días. Después te abrimos el desinstalador de Android.`,en:a=>`${a} gets blocked for 30 days. Then we open Android's uninstaller.`,fr:a=>`${a} est bloquée 30 jours. Puis on ouvre le désinstalleur.`,pt:a=>`${a} fica bloqueado por 30 dias. Depois abrimos o desinstalador.`,ar:a=>`يُحظر ${a} لمدة 30 يوماً ثم نفتح أداة إلغاء التثبيت.`}[L]||(a=>a))(nukeTarget.name);
+  document.getElementById('nukeApp').textContent='📱 '+nukeTarget.name;
   document.getElementById('nukeBtn').textContent=t('nukeBtn');
   document.getElementById('nukeBtn').style.display='';
   document.getElementById('nukeCancel').style.display='';
   document.getElementById('nukeCancel').textContent=t('nukeCancel');
   document.getElementById('nukeCount').style.display='none';
   const el=document.getElementById('nukeSteps');el.innerHTML='';
-  (NUKE_STEPS[L]||NUKE_STEPS.en).forEach(s=>{el.insertAdjacentHTML('beforeend',`<div class="nuke-step"><div class="nuke-step-n">${s.n}</div><div class="nuke-step-t">${s.t}</div></div>`)});
+  tp('nukeSteps')(nukeTarget.name).map((t2,i)=>({n:String(i+1),t:t2})).forEach(s=>{el.insertAdjacentHTML('beforeend',`<div class="nuke-step"><div class="nuke-step-n">${s.n}</div><div class="nuke-step-t">${s.t}</div></div>`)});
   playSound('click');
 }
 function confirmNuke(){
-  playSound('quest');
+  playSound('quest');applyNuke();
   document.getElementById('nukeBtn').style.display='none';
   document.getElementById('nukeCancel').style.display='none';
   document.getElementById('nukeSub').textContent={es:'Ghost está ejecutando el protocolo...',en:'Ghost is executing the protocol...',fr:'Ghost exécute le protocole...',pt:'Ghost está executando o protocolo...',ar:'Ghost ينفذ البروتوكول...'}[L]||'Ghost is executing the protocol...';
@@ -2870,8 +2909,7 @@ function confirmNuke(){
         document.getElementById('nukeGhost').style.animation='gCeleb 2s ease-in-out infinite';
         if(typeof confetti==='function')confetti({particleCount:80,spread:70,origin:{y:.4},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
         addXP(50);
-        let d=30;const el=document.getElementById('nukeCount');el.style.color='var(--g)';
-        const ci=setInterval(()=>{d--;el.textContent=d;if(d<=0){clearInterval(ci);el.textContent={es:'¡LIBRE!',en:'FREE!',fr:'LIBRE !',pt:'LIVRE!',ar:'حر!'}[L]||'FREE!';if(typeof confetti==='function')confetti({particleCount:100,spread:80,origin:{y:.4},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});setTimeout(()=>{closeNuke();toast({es:'🚀 Pacto Nuclear activado — 30 días',en:'🚀 Nuclear Pact activated — 30 days',fr:'🚀 Pacte Nucléaire activé — 30 jours',pt:'🚀 Pacto Nuclear ativado — 30 dias',ar:'🚀 تم تفعيل الميثاق النووي — 30 يوماً'}[L]||'🚀 Nuclear Pact activated')},2000)}},80);
+        const el=document.getElementById('nukeCount');el.style.display='';el.style.color='var(--g)';el.textContent=tp('nukeDays');setTimeout(()=>closeNuke(),4000);
       },600);
       return;
     }
@@ -3142,15 +3180,15 @@ SL(detectedLang);
 setTimeout(()=>{const b=document.querySelector('#bnI [data-n]');if(b)document.getElementById('bnP').style.width=b.offsetWidth+'px'},100);
 
 // ============ GHOST CITY ============
-const CTY_HOURS=[0,5,15,40,72,120,200,350,500,750,1000];
+const CTY_HOURS=[0,2,6,12,20,32,48,70,100,135,180]; // hours gained under your daily limit (max +2h/day -> ~90 days)
 const CTY_MAX=10;
 var ctyHours=0,ctyLv=0,ctyProg=0,ctyRaf=null,ctyDaysGood=0,ctyDaysBad=0,ctyHasData=false,ctyFw=[],ctyLastFw=0,ctyPrevLv=null;
 const CTY_T={
-  es:{levels:['Ciudad Zombie','Pueblo Gris','Despertar','Ciudad Consciente','Refugio Ghost','Metrópolis Focus','Ciudad Legendaria','Utopía Focus','Capital Ghost','Metrópolis Eterna','Paraíso Ghost'],descs:['Distopía Digital','Desolación','Primeras señales','Crecimiento','Comunidad','Prosperidad','Iluminación','Transformación','Liderazgo','Trascendencia','Nirvana Digital'],moods:['💀 Contaminada','😰 Desolada','😐 Inquieta','🙂 Esperanzada','😊 Activa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebé','Espíritu Joven','Ghost Guardián','Ghost Guerrero','Ghost Maestro','Ghost Legendario','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Trascendente'],sci:['','72h = primer reset de dopamina cerebral','Uso excesivo reduce materia gris','6h38m promedio diario de pantalla','Receptores dopamina se recuperan','90 días = cambio neuroplástico real','Máx 2h/día recreativo (OMS)','Cerebros adictos muestran menor volumen','Detox mejora sueño y cognición','Reducir 1h/día = beneficios reales','1000h = transformación cerebral completa'],bldZ:['Torre del Scroll','Casino de Likes','Fábrica Notif','Antena Dopamina','Mall Consumo','Hotel Insomnio','Bar Doom-Scroll','Arcade Adictivo','Clínica FOMO','Server de Odio'],bldE:['Biblioteca Focus','Parque Central','Centro Meditación','Observatorio','Gimnasio Ghost','Residencia Wellness','Café del Presente','Teatro de Arte','Universidad Ghost','Jardín de Paz'],signsZ:['99+ notif','No puedo parar','5 min más...','Qué me perdí?','Un reel más','Necesito likes','Estoy aburrido','Ya es tarde?!','Me siento solo','Odio todo','No duermo','Dame dopamina','Otro scroll...','Nadie me habla','Qué vacío','Otra pelea online','Me comparé de nuevo','3 AM y sigo acá','Debería estudiar','Mañana arranco','Perdí 4 horas','Me duelen los ojos','Qué dijo de mí?','Necesito validación','Todo me da ansiedad'],signsE:['Estoy en paz','Leí 2 capítulos','Qué linda noche','Hoy medité','Llamé a mamá','Cociné algo rico','Dormí 8 horas','Sin celular ✓','Salí a caminar','Me siento bien','Hablé con amigos','Mente clara','Hoy fui libre','Estudié 2 horas','Respiro tranquilo','Terminé el libro','Hoy no toqué el cel','Jugué con mi perro','Me concentré 2h','Escribí en mi diario','Escuché música','Miré las estrellas','Hablé cara a cara','Hoy me elegí','Mi mente está quieta'],riverZ:'Río Dopamina Barata',riverE:'Río Cristalino',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Recaída -3h',prog:'Progreso',max:'¡Máximo!',ghosters:'ghosters'},
-  en:{levels:['Zombie City','Grey Town','Awakening','Conscious City','Ghost Refuge','Focus Metropolis','Legendary City','Focus Utopia','Ghost Capital','Eternal Metropolis','Ghost Paradise'],descs:['Digital Dystopia','Desolation','First signs','Growth','Community','Prosperity','Enlightenment','Transformation','Leadership','Transcendence','Digital Nirvana'],moods:['💀 Polluted','😰 Desolate','😐 Restless','🙂 Hopeful','😊 Active','😄 Thriving','🌟 Radiant','✨ Transformed','🏆 Leading','💫 Eternal','🌈 Nirvana'],ghostN:['Baby Ghost','Young Spirit','Guardian Ghost','Warrior Ghost','Master Ghost','Legendary Ghost','Celestial Ghost','Divine Ghost','Eternal Ghost','Cosmic Ghost','Transcendent Ghost'],sci:['','72h = first dopamine brain reset','Excessive use reduces grey matter','6h38m average daily screen time','Dopamine receptors recover','90 days = real neuroplastic change','Max 2h/day recreational (WHO)','Addicted brains show lower volume','Detox improves sleep & cognition','Reducing 1h/day = real benefits','1000h = complete brain transformation'],bldZ:['Scroll Tower','Likes Casino','Notif Factory','Dopamine Antenna','Consumption Mall','Insomnia Hotel','Doom-Scroll Bar','Addictive Arcade','FOMO Clinic','Hate Server'],bldE:['Focus Library','Central Park','Meditation Center','Observatory','Ghost Gym','Wellness Residence','Present Café','Art Theater','Ghost University','Peace Garden'],signsZ:['99+ notif','Can\'t stop','5 more min...','What did I miss?','One more reel','Need likes','So bored','Is it late?!','I feel alone','Hate everything','Can\'t sleep','Give me dopamine','Another scroll...','Nobody texts me','So empty','Another fight online','Compared myself again','3 AM still here','Should be studying','I\'ll start tomorrow','Lost 4 hours','My eyes hurt','What did they say?','Need validation','Everything gives anxiety'],signsE:['I\'m at peace','Read 2 chapters','Beautiful night','Meditated today','Called my mom','Cooked dinner','Slept 8 hours','Phone free ✓','Went for a walk','Feeling great','Talked to friends','Clear mind','I was free today','Studied 2 hours','Breathing easy','Finished the book','Didn\'t touch phone','Played with my dog','Focused for 2h','Wrote in my journal','Listened to music','Watched the stars','Talked face to face','Chose myself today','My mind is quiet'],riverZ:'Cheap Dopamine River',riverE:'Crystal River',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Relapse -3h',prog:'Progress',max:'Max!',ghosters:'ghosters'},
-  fr:{levels:['Ville Zombie','Village Gris','Éveil','Ville Consciente','Refuge Ghost','Métropole Focus','Ville Légendaire','Utopie Focus','Capitale Ghost','Métropole Éternelle','Paradis Ghost'],descs:['Dystopie','Désolation','Premiers signes','Croissance','Communauté','Prospérité','Illumination','Transformation','Leadership','Transcendance','Nirvana'],moods:['💀 Polluée','😰 Désolée','😐 Agitée','🙂 Pleine d\'espoir','😊 Active','😄 Prospère','🌟 Rayonnante','✨ Transformée','🏆 Leader','💫 Éternelle','🌈 Nirvana'],ghostN:['Bébé Fantôme','Jeune Esprit','Ghost Gardien','Ghost Guerrier','Ghost Maître','Ghost Légendaire','Ghost Céleste','Ghost Divin','Ghost Éternel','Ghost Cosmique','Ghost Transcendant'],sci:['','72h = premier reset dopamine','Usage excessif réduit matière grise','6h38m temps écran quotidien','Récepteurs dopamine se régénèrent','90 jours = changement neuroplastique','Max 2h/jour récréatif (OMS)','Cerveaux accros = volume réduit','Détox améliore sommeil','Réduire 1h/jour = bénéfices réels','1000h = transformation cérébrale'],bldZ:['Tour du Scroll','Casino Likes','Usine Notifs','Antenne Dopamine','Centre Commercial','Hôtel Insomnie','Bar Doom-Scroll','Arcade Addictive','Clinique FOMO','Serveur Haine'],bldE:['Bibliothèque Focus','Parc Central','Centre Méditation','Observatoire','Gym Ghost','Résidence Bien-être','Café Présent','Théâtre Art','Université Ghost','Jardin Paix'],signsZ:['99+ notif','Je peux pas arrêter','Encore 5 min','Quoi de neuf?','Une vidéo de plus','J\'ai besoin de likes','Je m\'ennuie','Il est tard?!','Je suis seul','Je déteste tout','Insomnie','Donne dopamine','Encore un scroll','Personne m\'écrit','Quel vide','Dispute en ligne','Je me compare','3h du mat ici','Je devrais étudier','Demain je commence','4h perdues','Mes yeux brûlent','Qu\'ont-ils dit?','Besoin de validation','Tout m\'angoisse'],signsE:['Je suis en paix','Lu 2 chapitres','Belle nuit','Médité aujourd\'hui','Appelé maman','Cuisiné un bon plat','Dormi 8 heures','Sans téléphone ✓','Sorti marcher','Je me sens bien','Parlé aux amis','Esprit clair','Libre aujourd\'hui','Étudié 2 heures','Je respire bien','Fini le livre','Pas touché le tel','Joué avec mon chien','Concentré 2h','Écrit mon journal','Écouté de la musique','Regardé les étoiles','Parlé en personne','Je me suis choisi','Mon esprit est calme'],riverZ:'Rivière Dopamine',riverE:'Rivière Cristalline',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Rechute -3h',prog:'Progrès',max:'Maximum !',ghosters:'ghosters'},
-  pt:{levels:['Cidade Zumbi','Vila Cinza','Despertar','Cidade Consciente','Refúgio Ghost','Metrópole Foco','Cidade Lendária','Utopia Foco','Capital Ghost','Metrópole Eterna','Paraíso Ghost'],descs:['Distopia Digital','Desolação','Primeiros sinais','Crescimento','Comunidade','Prosperidade','Iluminação','Transformação','Liderança','Transcendência','Nirvana Digital'],moods:['💀 Poluída','😰 Desolada','😐 Inquieta','🙂 Esperançosa','😊 Ativa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebê','Espírito Jovem','Ghost Guardião','Ghost Guerreiro','Ghost Mestre','Ghost Lendário','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Transcendente'],sci:['','72h = primeiro reset dopamina','Uso excessivo reduz matéria cinzenta','6h38m tempo médio diário','Receptores dopamina se recuperam','90 dias = mudança neuroplástica','Máx 2h/dia recreativa (OMS)','Cérebros viciados = menor volume','Detox melhora sono e cognição','Reduzir 1h/dia = benefícios reais','1000h = transformação cerebral'],bldZ:['Torre Scroll','Cassino Likes','Fábrica Notif','Antena Dopamina','Shopping Consumo','Hotel Insônia','Bar Doom-Scroll','Fliperama Viciante','Clínica FOMO','Servidor Ódio'],bldE:['Biblioteca Foco','Parque Central','Centro Meditação','Observatório','Academia Ghost','Residência Wellness','Café Presente','Teatro Arte','Universidade Ghost','Jardim Paz'],signsZ:['99+ notif','Não consigo parar','Mais 5 min...','O que perdi?','Mais um reel','Preciso de likes','Tô entediado','Já é tarde?!','Me sinto só','Odeio tudo','Não durmo','Me dá dopamina','Outro scroll...','Ninguém me fala','Que vazio','Briga online','Me comparei de novo','3 da manhã aqui','Devia estudar','Amanhã eu começo','Perdi 4 horas','Meus olhos doem','O que falaram?','Preciso validação','Tudo me dá ansiedade'],signsE:['Estou em paz','Li 2 capítulos','Que noite linda','Meditei hoje','Liguei pra mãe','Cozinhei algo bom','Dormi 8 horas','Sem celular ✓','Saí pra caminhar','Me sinto bem','Falei com amigos','Mente clara','Fui livre hoje','Estudei 2 horas','Respiro tranquilo','Terminei o livro','Não mexi no cel','Brinquei com meu dog','Me concentrei 2h','Escrevi no diário','Ouvi música em paz','Olhei as estrelas','Falei cara a cara','Hoje me escolhi','Minha mente tá quieta'],riverZ:'Rio Dopamina Barata',riverE:'Rio Cristalino',toastF:h=>`🧘 +${h}h foco`,toastR:'📱 Recaída -3h',prog:'Progresso',max:'Máximo!',ghosters:'ghosters'},
-  ar:{levels:['مدينة الزومبي','قرية رمادية','الصحوة','مدينة واعية','ملجأ Ghost','مدينة التركيز','مدينة أسطورية','يوتوبيا التركيز','عاصمة Ghost','مدينة أبدية','جنة Ghost'],descs:['ديستوبيا','خراب','إشارات أولى','نمو','مجتمع','ازدهار','تنوير','تحول','قيادة','تسامي','نيرفانا'],moods:['💀 ملوثة','😰 مقفرة','😐 قلقة','🙂 متفائلة','😊 نشطة','😄 مزدهرة','🌟 مشعة','✨ متحولة','🏆 رائدة','💫 أبدية','🌈 نيرفانا'],ghostN:['شبح صغير','روح شابة','شبح حارس','شبح محارب','شبح خبير','شبح أسطوري','شبح سماوي','شبح إلهي','شبح أبدي','شبح كوني','شبح متعالٍ'],sci:['','72 ساعة = أول إعادة ضبط','الاستخدام المفرط يقلل المادة الرمادية','6س38د متوسط وقت الشاشة','مستقبلات الدوبامين تتعافى','90 يوماً = تغيير عصبي','حد أقصى 2 ساعة/يوم','أدمغة المدمنين = حجم أقل','الديتوكس يحسن النوم','تقليل ساعة/يوم = فوائد','1000 ساعة = تحول كامل'],bldZ:['برج التمرير','كازينو الإعجابات','مصنع الإشعارات','هوائي الدوبامين','مول الاستهلاك','فندق الأرق','بار التمرير','صالة الإدمان','عيادة FOMO','خادم الكراهية'],bldE:['مكتبة التركيز','الحديقة المركزية','مركز التأمل','المرصد','صالة Ghost','سكن العافية','مقهى الحاضر','مسرح الفن','جامعة Ghost','حديقة السلام'],signsZ:['99+ إشعار','لا أستطيع التوقف','5 دقائق بس','ماذا فاتني؟','فيديو كمان','أحتاج إعجابات','أنا زهقان','متأخر؟!','أشعر بالوحدة','أكره كل شيء','ما أنام','أعطني دوبامين','تمرير آخر','لا أحد يكلمني','فراغ','شجار أونلاين','قارنت نفسي','3 صباحاً وأنا هنا','لازم أدرس','بكرا أبدأ','ضيعت 4 ساعات','عيوني تؤلمني','ماذا قالوا عني؟','أحتاج اعتراف','كل شيء يقلقني'],signsE:['أنا بسلام','قرأت فصلين','ليلة جميلة','تأملت اليوم','اتصلت بأمي','طبخت شيء لذيذ','نمت 8 ساعات','بدون هاتف ✓','مشيت قليلاً','أشعر بالراحة','تكلمت مع أصدقاء','عقل صافي','كنت حراً اليوم','درست ساعتين','أتنفس بهدوء','أنهيت الكتاب','ما لمست الهاتف','لعبت مع كلبي','تركزت ساعتين','كتبت بمذكرتي','سمعت موسيقى','شاهدت النجوم','تكلمت وجهاً لوجه','اخترت نفسي اليوم','عقلي هادئ'],riverZ:'نهر الدوبامين الرخيص',riverE:'النهر الصافي',toastF:h=>`🧘 +${h} ساعات`,toastR:'📱 انتكاسة -3س',prog:'التقدم',max:'أقصى!',ghosters:'ghosters'}
+  es:{levels:['Ciudad Zombie','Pueblo Gris','Despertar','Ciudad Consciente','Refugio Ghost','Metrópolis Focus','Ciudad Legendaria','Utopía Focus','Capital Ghost','Metrópolis Eterna','Paraíso Ghost'],descs:['Distopía Digital','Desolación','Primeras señales','Crecimiento','Comunidad','Prosperidad','Iluminación','Transformación','Liderazgo','Trascendencia','Nirvana Digital'],moods:['💀 Contaminada','😰 Desolada','😐 Inquieta','🙂 Esperanzada','😊 Activa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebé','Espíritu Joven','Ghost Guardián','Ghost Guerrero','Ghost Maestro','Ghost Legendario','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Trascendente'],sci:['','72h = primer reset de dopamina cerebral','Uso excesivo reduce materia gris','6h38m promedio diario de pantalla','Receptores dopamina se recuperan','90 días = cambio neuroplástico real','Máx 2h/día recreativo (OMS)','Cerebros adictos muestran menor volumen','Detox mejora sueño y cognición','Reducir 1h/día = beneficios reales','180h ganadas = 3 meses cumpliendo tu límite'],bldZ:['Torre del Scroll','Casino de Likes','Fábrica Notif','Antena Dopamina','Mall Consumo','Hotel Insomnio','Bar Doom-Scroll','Arcade Adictivo','Clínica FOMO','Server de Odio'],bldE:['Biblioteca Focus','Parque Central','Centro Meditación','Observatorio','Gimnasio Ghost','Residencia Wellness','Café del Presente','Teatro de Arte','Universidad Ghost','Jardín de Paz'],signsZ:['99+ notif','No puedo parar','5 min más...','Qué me perdí?','Un reel más','Necesito likes','Estoy aburrido','Ya es tarde?!','Me siento solo','Odio todo','No duermo','Dame dopamina','Otro scroll...','Nadie me habla','Qué vacío','Otra pelea online','Me comparé de nuevo','3 AM y sigo acá','Debería estudiar','Mañana arranco','Perdí 4 horas','Me duelen los ojos','Qué dijo de mí?','Necesito validación','Todo me da ansiedad'],signsE:['Estoy en paz','Leí 2 capítulos','Qué linda noche','Hoy medité','Llamé a mamá','Cociné algo rico','Dormí 8 horas','Sin celular ✓','Salí a caminar','Me siento bien','Hablé con amigos','Mente clara','Hoy fui libre','Estudié 2 horas','Respiro tranquilo','Terminé el libro','Hoy no toqué el cel','Jugué con mi perro','Me concentré 2h','Escribí en mi diario','Escuché música','Miré las estrellas','Hablé cara a cara','Hoy me elegí','Mi mente está quieta'],riverZ:'Río Dopamina Barata',riverE:'Río Cristalino',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Recaída -3h',prog:'Progreso',max:'¡Máximo!',ghosters:'ghosters'},
+  en:{levels:['Zombie City','Grey Town','Awakening','Conscious City','Ghost Refuge','Focus Metropolis','Legendary City','Focus Utopia','Ghost Capital','Eternal Metropolis','Ghost Paradise'],descs:['Digital Dystopia','Desolation','First signs','Growth','Community','Prosperity','Enlightenment','Transformation','Leadership','Transcendence','Digital Nirvana'],moods:['💀 Polluted','😰 Desolate','😐 Restless','🙂 Hopeful','😊 Active','😄 Thriving','🌟 Radiant','✨ Transformed','🏆 Leading','💫 Eternal','🌈 Nirvana'],ghostN:['Baby Ghost','Young Spirit','Guardian Ghost','Warrior Ghost','Master Ghost','Legendary Ghost','Celestial Ghost','Divine Ghost','Eternal Ghost','Cosmic Ghost','Transcendent Ghost'],sci:['','72h = first dopamine brain reset','Excessive use reduces grey matter','6h38m average daily screen time','Dopamine receptors recover','90 days = real neuroplastic change','Max 2h/day recreational (WHO)','Addicted brains show lower volume','Detox improves sleep & cognition','Reducing 1h/day = real benefits','180h earned = 3 months within your limit'],bldZ:['Scroll Tower','Likes Casino','Notif Factory','Dopamine Antenna','Consumption Mall','Insomnia Hotel','Doom-Scroll Bar','Addictive Arcade','FOMO Clinic','Hate Server'],bldE:['Focus Library','Central Park','Meditation Center','Observatory','Ghost Gym','Wellness Residence','Present Café','Art Theater','Ghost University','Peace Garden'],signsZ:['99+ notif','Can\'t stop','5 more min...','What did I miss?','One more reel','Need likes','So bored','Is it late?!','I feel alone','Hate everything','Can\'t sleep','Give me dopamine','Another scroll...','Nobody texts me','So empty','Another fight online','Compared myself again','3 AM still here','Should be studying','I\'ll start tomorrow','Lost 4 hours','My eyes hurt','What did they say?','Need validation','Everything gives anxiety'],signsE:['I\'m at peace','Read 2 chapters','Beautiful night','Meditated today','Called my mom','Cooked dinner','Slept 8 hours','Phone free ✓','Went for a walk','Feeling great','Talked to friends','Clear mind','I was free today','Studied 2 hours','Breathing easy','Finished the book','Didn\'t touch phone','Played with my dog','Focused for 2h','Wrote in my journal','Listened to music','Watched the stars','Talked face to face','Chose myself today','My mind is quiet'],riverZ:'Cheap Dopamine River',riverE:'Crystal River',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Relapse -3h',prog:'Progress',max:'Max!',ghosters:'ghosters'},
+  fr:{levels:['Ville Zombie','Village Gris','Éveil','Ville Consciente','Refuge Ghost','Métropole Focus','Ville Légendaire','Utopie Focus','Capitale Ghost','Métropole Éternelle','Paradis Ghost'],descs:['Dystopie','Désolation','Premiers signes','Croissance','Communauté','Prospérité','Illumination','Transformation','Leadership','Transcendance','Nirvana'],moods:['💀 Polluée','😰 Désolée','😐 Agitée','🙂 Pleine d\'espoir','😊 Active','😄 Prospère','🌟 Rayonnante','✨ Transformée','🏆 Leader','💫 Éternelle','🌈 Nirvana'],ghostN:['Bébé Fantôme','Jeune Esprit','Ghost Gardien','Ghost Guerrier','Ghost Maître','Ghost Légendaire','Ghost Céleste','Ghost Divin','Ghost Éternel','Ghost Cosmique','Ghost Transcendant'],sci:['','72h = premier reset dopamine','Usage excessif réduit matière grise','6h38m temps écran quotidien','Récepteurs dopamine se régénèrent','90 jours = changement neuroplastique','Max 2h/jour récréatif (OMS)','Cerveaux accros = volume réduit','Détox améliore sommeil','Réduire 1h/jour = bénéfices réels','180h gagnées = 3 mois dans ta limite'],bldZ:['Tour du Scroll','Casino Likes','Usine Notifs','Antenne Dopamine','Centre Commercial','Hôtel Insomnie','Bar Doom-Scroll','Arcade Addictive','Clinique FOMO','Serveur Haine'],bldE:['Bibliothèque Focus','Parc Central','Centre Méditation','Observatoire','Gym Ghost','Résidence Bien-être','Café Présent','Théâtre Art','Université Ghost','Jardin Paix'],signsZ:['99+ notif','Je peux pas arrêter','Encore 5 min','Quoi de neuf?','Une vidéo de plus','J\'ai besoin de likes','Je m\'ennuie','Il est tard?!','Je suis seul','Je déteste tout','Insomnie','Donne dopamine','Encore un scroll','Personne m\'écrit','Quel vide','Dispute en ligne','Je me compare','3h du mat ici','Je devrais étudier','Demain je commence','4h perdues','Mes yeux brûlent','Qu\'ont-ils dit?','Besoin de validation','Tout m\'angoisse'],signsE:['Je suis en paix','Lu 2 chapitres','Belle nuit','Médité aujourd\'hui','Appelé maman','Cuisiné un bon plat','Dormi 8 heures','Sans téléphone ✓','Sorti marcher','Je me sens bien','Parlé aux amis','Esprit clair','Libre aujourd\'hui','Étudié 2 heures','Je respire bien','Fini le livre','Pas touché le tel','Joué avec mon chien','Concentré 2h','Écrit mon journal','Écouté de la musique','Regardé les étoiles','Parlé en personne','Je me suis choisi','Mon esprit est calme'],riverZ:'Rivière Dopamine',riverE:'Rivière Cristalline',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Rechute -3h',prog:'Progrès',max:'Maximum !',ghosters:'ghosters'},
+  pt:{levels:['Cidade Zumbi','Vila Cinza','Despertar','Cidade Consciente','Refúgio Ghost','Metrópole Foco','Cidade Lendária','Utopia Foco','Capital Ghost','Metrópole Eterna','Paraíso Ghost'],descs:['Distopia Digital','Desolação','Primeiros sinais','Crescimento','Comunidade','Prosperidade','Iluminação','Transformação','Liderança','Transcendência','Nirvana Digital'],moods:['💀 Poluída','😰 Desolada','😐 Inquieta','🙂 Esperançosa','😊 Ativa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebê','Espírito Jovem','Ghost Guardião','Ghost Guerreiro','Ghost Mestre','Ghost Lendário','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Transcendente'],sci:['','72h = primeiro reset dopamina','Uso excessivo reduz matéria cinzenta','6h38m tempo médio diário','Receptores dopamina se recuperam','90 dias = mudança neuroplástica','Máx 2h/dia recreativa (OMS)','Cérebros viciados = menor volume','Detox melhora sono e cognição','Reduzir 1h/dia = benefícios reais','180h ganhas = 3 meses no seu limite'],bldZ:['Torre Scroll','Cassino Likes','Fábrica Notif','Antena Dopamina','Shopping Consumo','Hotel Insônia','Bar Doom-Scroll','Fliperama Viciante','Clínica FOMO','Servidor Ódio'],bldE:['Biblioteca Foco','Parque Central','Centro Meditação','Observatório','Academia Ghost','Residência Wellness','Café Presente','Teatro Arte','Universidade Ghost','Jardim Paz'],signsZ:['99+ notif','Não consigo parar','Mais 5 min...','O que perdi?','Mais um reel','Preciso de likes','Tô entediado','Já é tarde?!','Me sinto só','Odeio tudo','Não durmo','Me dá dopamina','Outro scroll...','Ninguém me fala','Que vazio','Briga online','Me comparei de novo','3 da manhã aqui','Devia estudar','Amanhã eu começo','Perdi 4 horas','Meus olhos doem','O que falaram?','Preciso validação','Tudo me dá ansiedade'],signsE:['Estou em paz','Li 2 capítulos','Que noite linda','Meditei hoje','Liguei pra mãe','Cozinhei algo bom','Dormi 8 horas','Sem celular ✓','Saí pra caminhar','Me sinto bem','Falei com amigos','Mente clara','Fui livre hoje','Estudei 2 horas','Respiro tranquilo','Terminei o livro','Não mexi no cel','Brinquei com meu dog','Me concentrei 2h','Escrevi no diário','Ouvi música em paz','Olhei as estrelas','Falei cara a cara','Hoje me escolhi','Minha mente tá quieta'],riverZ:'Rio Dopamina Barata',riverE:'Rio Cristalino',toastF:h=>`🧘 +${h}h foco`,toastR:'📱 Recaída -3h',prog:'Progresso',max:'Máximo!',ghosters:'ghosters'},
+  ar:{levels:['مدينة الزومبي','قرية رمادية','الصحوة','مدينة واعية','ملجأ Ghost','مدينة التركيز','مدينة أسطورية','يوتوبيا التركيز','عاصمة Ghost','مدينة أبدية','جنة Ghost'],descs:['ديستوبيا','خراب','إشارات أولى','نمو','مجتمع','ازدهار','تنوير','تحول','قيادة','تسامي','نيرفانا'],moods:['💀 ملوثة','😰 مقفرة','😐 قلقة','🙂 متفائلة','😊 نشطة','😄 مزدهرة','🌟 مشعة','✨ متحولة','🏆 رائدة','💫 أبدية','🌈 نيرفانا'],ghostN:['شبح صغير','روح شابة','شبح حارس','شبح محارب','شبح خبير','شبح أسطوري','شبح سماوي','شبح إلهي','شبح أبدي','شبح كوني','شبح متعالٍ'],sci:['','72 ساعة = أول إعادة ضبط','الاستخدام المفرط يقلل المادة الرمادية','6س38د متوسط وقت الشاشة','مستقبلات الدوبامين تتعافى','90 يوماً = تغيير عصبي','حد أقصى 2 ساعة/يوم','أدمغة المدمنين = حجم أقل','الديتوكس يحسن النوم','تقليل ساعة/يوم = فوائد','180 ساعة = 3 أشهر ضمن حدك'],bldZ:['برج التمرير','كازينو الإعجابات','مصنع الإشعارات','هوائي الدوبامين','مول الاستهلاك','فندق الأرق','بار التمرير','صالة الإدمان','عيادة FOMO','خادم الكراهية'],bldE:['مكتبة التركيز','الحديقة المركزية','مركز التأمل','المرصد','صالة Ghost','سكن العافية','مقهى الحاضر','مسرح الفن','جامعة Ghost','حديقة السلام'],signsZ:['99+ إشعار','لا أستطيع التوقف','5 دقائق بس','ماذا فاتني؟','فيديو كمان','أحتاج إعجابات','أنا زهقان','متأخر؟!','أشعر بالوحدة','أكره كل شيء','ما أنام','أعطني دوبامين','تمرير آخر','لا أحد يكلمني','فراغ','شجار أونلاين','قارنت نفسي','3 صباحاً وأنا هنا','لازم أدرس','بكرا أبدأ','ضيعت 4 ساعات','عيوني تؤلمني','ماذا قالوا عني؟','أحتاج اعتراف','كل شيء يقلقني'],signsE:['أنا بسلام','قرأت فصلين','ليلة جميلة','تأملت اليوم','اتصلت بأمي','طبخت شيء لذيذ','نمت 8 ساعات','بدون هاتف ✓','مشيت قليلاً','أشعر بالراحة','تكلمت مع أصدقاء','عقل صافي','كنت حراً اليوم','درست ساعتين','أتنفس بهدوء','أنهيت الكتاب','ما لمست الهاتف','لعبت مع كلبي','تركزت ساعتين','كتبت بمذكرتي','سمعت موسيقى','شاهدت النجوم','تكلمت وجهاً لوجه','اخترت نفسي اليوم','عقلي هادئ'],riverZ:'نهر الدوبامين الرخيص',riverE:'النهر الصافي',toastF:h=>`🧘 +${h} ساعات`,toastR:'📱 انتكاسة -3س',prog:'التقدم',max:'أقصى!',ghosters:'ghosters'}
 };
 function ct(k){return (CTY_T[L]||CTY_T.en)[k]}
 
@@ -3368,19 +3406,21 @@ function updateCityUI(){
 async function initNativeBridge(){
   if(!IS_NATIVE||!window.GhostNative)return;
   try{
-    // Check and request usage permission
+    syncCfg();refreshProtect();resumeFocusIfRunning();
     const hasPerm=await window.GhostNative.hasUsagePermission();
     if(!hasPerm){
-      window.GhostNative.requestUsagePermission();
+      // ask once automatically; after that the "Protección en tu celular" card has the button
+      if(!localStorage.getItem('ghost_usage_asked')){localStorage.setItem('ghost_usage_asked','1');window.GhostNative.requestUsagePermission()}
       return;
     }
-    // Start monitor service
-    await window.GhostNative.startMonitor();
-    nativeData.monitorRunning=true;
-    // Fetch real data
+    if(!window._ghostStarted){
+      window._ghostStarted=true;
+      await window.GhostNative.startMonitor();
+      nativeData.monitorRunning=true;
+      setInterval(()=>{refreshNativeData();refreshProtect()},60000);
+    }
     await refreshNativeData();
-    // Auto-refresh every 60 seconds
-    setInterval(refreshNativeData,60000);
+    refreshProtect();
   }catch(e){console.log('Native bridge init error:',e)}
 }
 
@@ -3750,6 +3790,295 @@ function applyNativeData(){
   console.log('✅ Native data applied — real usage displayed');
 }
 
+
+// ===== GHOST PROTECTIONS ON THE PHONE (native overlays, modes, health, export) =====
+var gcfg=(function(){try{return JSON.parse(localStorage.getItem('ghost_cfg')||'{}')}catch(e){return {}}})();
+(function gcfgDefaults(){
+  if(!gcfg.pause)gcfg.pause={on:true};
+  if(!gcfg.intervention)gcfg.intervention={on:true,minutes:15};
+  if(!gcfg.night)gcfg.night={on:false,start:'23:00',end:'07:00'};
+  if(!gcfg.schedules)gcfg.schedules=[{id:'work',on:false,start:'08:00',end:'17:00',days:[1,2,3,4,5]},{id:'sleep',on:false,start:'23:00',end:'07:00',days:[]}];
+  if(!gcfg.auto)gcfg.auto={on:false};
+  if(!gcfg.posture)gcfg.posture={on:false};
+  if(!gcfg.charge)gcfg.charge={on:false};
+  if(!gcfg.daily)gcfg.daily={on:true,hour:22};
+  if(!gcfg.nuclear)gcfg.nuclear=[];
+})();
+var gState=null;
+async function ctl(m){const a=[].slice.call(arguments,1);if(!IS_NATIVE||!window.GhostNative||typeof window.GhostNative.ctl!=='function')return null;try{return await window.GhostNative.ctl(m,a)}catch(e){return null}}
+function gLog(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
+function webGhostsToday(){const k=dayKey();return Math.max(0,(gLog('ghost_log')[k]||0)-(gLog('ghost_native_log')[k]||0))}
+var TP={
+ es:{perm:'Para que GHOST te proteja dentro de TikTok, Instagram y otras apps, Android necesita estos permisos:',web:'Estas protecciones funcionan en la app de GHOST para Android.',
+   usage:'Acceso de uso (tiempo real por app)',overlay:'Mostrarse sobre otras apps (pausas y bloqueos)',notifications:'Notificaciones (resumen y alertas)',activity:'Actividad física (pasos y manejo)',on:'Activo',grant:'Activar',
+   limitDesc:'Si usás menos que esto por día en apps de dopamina barata, tu ciudad crece. Si te pasás, retrocede.',
+   fricNote:'Más veces la abrís en el día, más tenés que esperar. Funciona encima de la app.',
+   intvT:'Alerta de sesión larga',intvD:'Te frena si estás muchos minutos seguidos en la misma app',intvMin:'min',
+   autoD:'Si Android detecta que vas en un vehículo, bloquea las apps de dopamina.',
+   nightD:'Bloquea las apps de dopamina en este horario.',
+   examD:'Bloquea TODAS las apps de dopamina. Una vez activado no se puede cancelar.',examLeft:'Modo Examen activo: quedan ',examStart:'Bloquear ',
+   grayD:'Android no deja que una app ponga la pantalla en gris por su cuenta. Te abrimos el ajuste: Accesibilidad › Corrección de color › Escala de grises.',grayB:'Abrir ajuste de Android',
+   postureD:'Te avisa si mirás el celular hacia abajo 10 minutos seguidos.',
+   chargeD:'Te avisa si usás el celular mientras carga, de noche (23 a 5 h).',
+   dailyD:'Notificación con tus números reales del día',
+   work:'Trabajo/Estudio',sleep:'Dormir',weekdays:'lun a vie',everyday:'todos los días',
+   rest:'Descanso sin celular',night:'Dopamina de noche',steps:'Pasos hoy',
+   restMsg:(m,a,b)=>`Anoche la pantalla estuvo apagada ${m} seguidas (de ${a} a ${b}).`,noRest:'Todavía no hay datos de anoche.',
+   stepsOff:'Activá "Actividad física" para contar pasos.',
+   csvHead:'fecha,minutos_dopamina,minutos_pantalla,desbloqueos,ghosteos',pdfTitle:'GHOST — tu historial real',exported:'📄 Archivo listo para compartir',noData:'Todavía no hay datos para exportar',
+   nukeSteps:a=>[`Bloqueo total de ${a} por 30 días: si la abrís, GHOST la tapa`,`Te abrimos el desinstalador de Android (vos confirmás)`,`Si la reinstalás, sigue bloqueada hasta que pasen los 30 días`],nukeDays:'30 días',nukeWeb:'El bloqueo nuclear funciona en la app de Android.',
+   overlayGhost:a=>`👻 Ghosteaste ${a} desde la alerta`},
+ en:{perm:'For GHOST to protect you inside TikTok, Instagram and other apps, Android needs these permissions:',web:'These protections work in the GHOST Android app.',
+   usage:'Usage access (real time per app)',overlay:'Display over other apps (pauses and blocks)',notifications:'Notifications (summary and alerts)',activity:'Physical activity (steps and driving)',on:'On',grant:'Turn on',
+   limitDesc:'Use cheap-dopamine apps less than this per day and your city grows. Go over and it falls back.',
+   fricNote:'The more times you open it in a day, the longer you wait. Works on top of the app.',
+   intvT:'Long session alert',intvD:'Stops you after many minutes in a row in the same app',intvMin:'min',
+   autoD:'If Android detects you are in a vehicle, cheap-dopamine apps are blocked.',
+   nightD:'Blocks cheap-dopamine apps during these hours.',
+   examD:'Blocks ALL cheap-dopamine apps. Once on, it cannot be cancelled.',examLeft:'Exam mode on: ',examStart:'Block ',
+   grayD:'Android does not let apps turn the screen gray by themselves. We open the setting: Accessibility › Color correction › Grayscale.',grayB:'Open Android setting',
+   postureD:'Alerts you after 10 minutes in a row looking down at your phone.',
+   chargeD:'Alerts you if you use your phone while it charges at night (11 PM to 5 AM).',
+   dailyD:'Notification with your real numbers of the day',
+   work:'Work/Study',sleep:'Sleep',weekdays:'Mon to Fri',everyday:'every day',
+   rest:'Rest without phone',night:'Night dopamine',steps:'Steps today',
+   restMsg:(m,a,b)=>`Last night your screen was off for ${m} in a row (${a} to ${b}).`,noRest:'No data from last night yet.',
+   stepsOff:'Turn on "Physical activity" to count steps.',
+   csvHead:'date,dopamine_minutes,screen_minutes,unlocks,ghosts',pdfTitle:'GHOST — your real history',exported:'📄 File ready to share',noData:'No data to export yet',
+   nukeSteps:a=>[`Full block of ${a} for 30 days: if you open it, GHOST covers it`,`We open Android's uninstaller (you confirm)`,`If you reinstall it, it stays blocked until the 30 days end`],nukeDays:'30 days',nukeWeb:'Nuclear block works in the Android app.',
+   overlayGhost:a=>`👻 You ghosted ${a} from the alert`},
+ fr:{perm:'Pour que GHOST te protège dans TikTok, Instagram et d\'autres apps, Android a besoin de ces autorisations :',web:'Ces protections fonctionnent dans l\'app Android GHOST.',
+   usage:'Accès à l\'utilisation',overlay:'Afficher par-dessus les autres apps',notifications:'Notifications',activity:'Activité physique (pas et conduite)',on:'Actif',grant:'Activer',
+   limitDesc:'Utilise moins que ça par jour et ta ville grandit. Si tu dépasses, elle recule.',
+   fricNote:'Plus tu l\'ouvres dans la journée, plus tu attends.',
+   intvT:'Alerte session longue',intvD:'T\'arrête après beaucoup de minutes d\'affilée',intvMin:'min',
+   autoD:'Si Android détecte que tu es en voiture, les apps de dopamine sont bloquées.',
+   nightD:'Bloque les apps de dopamine pendant ces heures.',
+   examD:'Bloque TOUTES les apps de dopamine. Impossible d\'annuler une fois activé.',examLeft:'Mode Examen actif : ',examStart:'Bloquer ',
+   grayD:'Android ne permet pas aux apps de mettre l\'écran en gris. On ouvre le réglage : Accessibilité › Correction des couleurs › Niveaux de gris.',grayB:'Ouvrir le réglage',
+   postureD:'T\'alerte après 10 minutes à regarder ton téléphone vers le bas.',
+   chargeD:'T\'alerte si tu utilises ton téléphone pendant qu\'il charge la nuit.',
+   dailyD:'Notification avec tes vrais chiffres du jour',
+   work:'Travail/Études',sleep:'Dormir',weekdays:'lun à ven',everyday:'tous les jours',
+   rest:'Repos sans téléphone',night:'Dopamine de nuit',steps:'Pas aujourd\'hui',
+   restMsg:(m,a,b)=>`Cette nuit l'écran est resté éteint ${m} d'affilée (${a} à ${b}).`,noRest:'Pas encore de données de la nuit.',
+   stepsOff:'Active "Activité physique" pour compter tes pas.',
+   csvHead:'date,minutes_dopamine,minutes_ecran,deverrouillages,ghosts',pdfTitle:'GHOST — ton historique réel',exported:'📄 Fichier prêt à partager',noData:'Pas encore de données',
+   nukeSteps:a=>[`Blocage total de ${a} pendant 30 jours`,`On ouvre le désinstalleur d'Android (tu confirmes)`,`Si tu la réinstalles, elle reste bloquée 30 jours`],nukeDays:'30 jours',nukeWeb:'Le blocage nucléaire fonctionne dans l\'app Android.',
+   overlayGhost:a=>`👻 Tu as ghosté ${a} depuis l'alerte`},
+ pt:{perm:'Para o GHOST te proteger dentro do TikTok, Instagram e outros apps, o Android precisa destas permissões:',web:'Estas proteções funcionam no app GHOST para Android.',
+   usage:'Acesso de uso (tempo real por app)',overlay:'Sobrepor a outros apps (pausas e bloqueios)',notifications:'Notificações (resumo e alertas)',activity:'Atividade física (passos e direção)',on:'Ativo',grant:'Ativar',
+   limitDesc:'Se usar menos que isso por dia em apps de dopamina barata, sua cidade cresce. Se passar, ela regride.',
+   fricNote:'Quanto mais vezes abrir no dia, mais você espera. Funciona por cima do app.',
+   intvT:'Alerta de sessão longa',intvD:'Te para depois de muitos minutos seguidos no mesmo app',intvMin:'min',
+   autoD:'Se o Android detectar que você está num veículo, bloqueia os apps de dopamina.',
+   nightD:'Bloqueia os apps de dopamina nesse horário.',
+   examD:'Bloqueia TODOS os apps de dopamina. Depois de ativado não dá para cancelar.',examLeft:'Modo Prova ativo: faltam ',examStart:'Bloquear ',
+   grayD:'O Android não deixa um app deixar a tela cinza sozinho. Abrimos o ajuste: Acessibilidade › Correção de cor › Escala de cinza.',grayB:'Abrir ajuste do Android',
+   postureD:'Avisa se você olhar o celular para baixo 10 minutos seguidos.',
+   chargeD:'Avisa se você usar o celular enquanto carrega à noite (23h às 5h).',
+   dailyD:'Notificação com seus números reais do dia',
+   work:'Trabalho/Estudo',sleep:'Dormir',weekdays:'seg a sex',everyday:'todos os dias',
+   rest:'Descanso sem celular',night:'Dopamina à noite',steps:'Passos hoje',
+   restMsg:(m,a,b)=>`Ontem à noite a tela ficou apagada ${m} seguidas (de ${a} a ${b}).`,noRest:'Ainda não há dados da noite.',
+   stepsOff:'Ative "Atividade física" para contar passos.',
+   csvHead:'data,minutos_dopamina,minutos_tela,desbloqueios,ghosts',pdfTitle:'GHOST — seu histórico real',exported:'📄 Arquivo pronto para compartilhar',noData:'Ainda não há dados para exportar',
+   nukeSteps:a=>[`Bloqueio total do ${a} por 30 dias: se abrir, o GHOST cobre`,`Abrimos o desinstalador do Android (você confirma)`,`Se reinstalar, continua bloqueado até acabarem os 30 dias`],nukeDays:'30 dias',nukeWeb:'O bloqueio nuclear funciona no app Android.',
+   overlayGhost:a=>`👻 Você ghosteou ${a} pelo alerta`},
+ ar:{perm:'ليحميك GHOST داخل تيك توك وإنستغرام وتطبيقات أخرى، يحتاج أندرويد هذه الأذونات:',web:'هذه الحمايات تعمل في تطبيق GHOST لأندرويد.',
+   usage:'الوصول إلى الاستخدام',overlay:'الظهور فوق التطبيقات',notifications:'الإشعارات',activity:'النشاط البدني (خطوات وقيادة)',on:'مفعل',grant:'تفعيل',
+   limitDesc:'إذا استخدمت أقل من هذا يومياً تنمو مدينتك. إذا تجاوزته تتراجع.',
+   fricNote:'كلما فتحته أكثر في اليوم، انتظرت أكثر.',
+   intvT:'تنبيه الجلسة الطويلة',intvD:'يوقفك بعد دقائق متواصلة في نفس التطبيق',intvMin:'د',
+   autoD:'إذا اكتشف أندرويد أنك في مركبة، تُحظر تطبيقات الدوبامين.',
+   nightD:'يحظر تطبيقات الدوبامين في هذه الساعات.',
+   examD:'يحظر كل تطبيقات الدوبامين. لا يمكن الإلغاء بعد التفعيل.',examLeft:'وضع الامتحان: متبقي ',examStart:'حظر ',
+   grayD:'لا يسمح أندرويد للتطبيقات بجعل الشاشة رمادية. نفتح لك الإعداد: إمكانية الوصول › تصحيح الألوان › تدرج رمادي.',grayB:'افتح إعداد أندرويد',
+   postureD:'ينبهك بعد 10 دقائق من النظر للأسفل إلى هاتفك.',
+   chargeD:'ينبهك إذا استخدمت الهاتف أثناء شحنه ليلاً.',
+   dailyD:'إشعار بأرقامك الحقيقية لليوم',
+   work:'عمل/دراسة',sleep:'نوم',weekdays:'الإثنين إلى الجمعة',everyday:'كل يوم',
+   rest:'راحة بدون هاتف',night:'دوبامين ليلي',steps:'خطوات اليوم',
+   restMsg:(m,a,b)=>`الليلة الماضية بقيت الشاشة مطفأة ${m} متواصلة (${a} إلى ${b}).`,noRest:'لا توجد بيانات من الليلة بعد.',
+   stepsOff:'فعّل "النشاط البدني" لعد الخطوات.',
+   csvHead:'date,dopamine_minutes,screen_minutes,unlocks,ghosts',pdfTitle:'GHOST — سجلك الحقيقي',exported:'📄 الملف جاهز للمشاركة',noData:'لا توجد بيانات بعد',
+   nukeSteps:a=>[`حظر كامل لـ ${a} لمدة 30 يوماً`,`نفتح أداة إلغاء التثبيت (أنت تؤكد)`,`إذا أعدت تثبيته يبقى محظوراً حتى نهاية 30 يوماً`],nukeDays:'30 يوماً',nukeWeb:'الحظر النووي يعمل في تطبيق أندرويد.',
+   overlayGhost:a=>`👻 تجاهلت ${a} من التنبيه`}
+};
+function tp(k){return (TP[L]||TP.en)[k]}
+
+function syncCfg(){
+  gcfg.lang=L;gcfg.limitMin=ctyLimit();gcfg.webGhostsToday=webGhostsToday();
+  gcfg.schedules.forEach(s=>{s.name=tp(s.id)||s.id});
+  try{localStorage.setItem('ghost_cfg',JSON.stringify(gcfg))}catch(e){}
+  ctl('setConfig',JSON.stringify(gcfg));
+}
+
+function gToggle(k){
+  const tgl=(o)=>{o.on=!o.on;return o.on};
+  let on=false;
+  if(k==='pause')on=tgl(gcfg.pause);
+  else if(k==='intv')on=tgl(gcfg.intervention);
+  else if(k==='night')on=tgl(gcfg.night);
+  else if(k==='auto'){on=tgl(gcfg.auto);if(on&&gState&&!gState.activity)gAskOnce('activity')}
+  else if(k==='posture')on=tgl(gcfg.posture);
+  else if(k==='charge')on=tgl(gcfg.charge);
+  else if(k==='daily')on=tgl(gcfg.daily);
+  else if(k==='sch0')on=tgl(gcfg.schedules[0]);
+  else if(k==='sch1')on=tgl(gcfg.schedules[1]);
+  if(on&&gState&&!gState.overlay&&['pause','intv','night','auto','sch0','sch1'].includes(k))gAskOnce('overlay');
+  playSound('click');syncCfg();renderProtect();
+}
+function gSetTime(k,field,v){
+  if(!v)return;
+  if(k==='night')gcfg.night[field]=v;else if(k==='sch0')gcfg.schedules[0][field]=v;else if(k==='sch1')gcfg.schedules[1][field]=v;
+  syncCfg();
+}
+function gSetIntv(m){gcfg.intervention.minutes=m;gcfg.intervention.on=true;syncCfg();renderProtect()}
+function gSetLimit(m){try{localStorage.setItem('ghost_daily_limit',String(m))}catch(e){}ctyCalcLevel();updateCityUI();syncCfg();renderProtect()}
+function gStartExam(h){
+  if(gcfg.examUntil&&gcfg.examUntil>Date.now())return;
+  gcfg.examUntil=Date.now()+h*3600000;syncCfg();renderProtect();playSound('quest');
+  if(gState&&!gState.overlay)gAskOnce('overlay');
+}
+function gOpenGray(){if(IS_NATIVE)ctl('openGrayscaleSettings');else showToast(tp('web'))}
+var gAsked={};
+function gAskOnce(w){if(gAsked[w])return;gAsked[w]=1;ctl('requestPermission',w)}
+async function gGrant(w){
+  if(w==='usage'){if(window.GhostNative&&window.GhostNative.requestUsagePermission)window.GhostNative.requestUsagePermission();return}
+  await ctl('requestPermission',w);
+}
+
+function fmtClock(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+
+function renderProtect(){
+  if(typeof gcfg==="undefined"||!gcfg||!gcfg.pause)return;
+  const $=id=>document.getElementById(id);
+  if(!$('gpPermList'))return;
+  const setT=(id,on)=>{const e=$(id);if(e)e.classList.toggle('on',!!on)};
+  // permissions
+  $('gpPermDesc').textContent=IS_NATIVE?tp('perm'):tp('web');
+  const pl=$('gpPermList');pl.innerHTML='';
+  if(IS_NATIVE){
+    ['usage','overlay','notifications','activity'].forEach(w=>{
+      const ok=gState?gState[w]:false;
+      pl.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:6px;background:var(--sf)"><span style="font-size:8px;color:var(--tx)">${tp(w)}</span>${ok?`<span style="font-size:8px;font-weight:800;color:var(--g)">✓ ${tp('on')}</span>`:`<button class="gbtn gbtn-s" onclick="gGrant('${w}')">${tp('grant')}</button>`}</div>`);
+    });
+  }
+  // limit
+  $('gpLimitDesc').textContent=tp('limitDesc');
+  const lim=ctyLimit(),lb=$('gpLimitBtns');lb.innerHTML='';
+  [60,90,120,180].forEach(m=>lb.insertAdjacentHTML('beforeend',`<button class="gchip${m===lim?' on':''}" onclick="gSetLimit(${m})">${fmtHM(m)}</button>`));
+  // pause + intervention
+  setT('tg_pause',gcfg.pause.on);setT('tg_intv',gcfg.intervention.on);
+  $('gpFricNote').textContent=tp('fricNote');$('gpIntvTitle').textContent=tp('intvT');$('gpIntvDesc').textContent=tp('intvD');
+  const ib=$('gpIntvBtns');ib.innerHTML='';
+  [10,15,30,45].forEach(m=>ib.insertAdjacentHTML('beforeend',`<button class="gchip${gcfg.intervention.on&&gcfg.intervention.minutes===m?' on':''}" onclick="gSetIntv(${m})">${m} ${tp('intvMin')}</button>`));
+  // auto, night
+  setT('tg_auto',gcfg.auto.on);$('gpAutoDesc').textContent=tp('autoD');
+  setT('tg_night',gcfg.night.on);$('gpNightDesc').textContent=tp('nightD');
+  $('nightStart').value=gcfg.night.start;$('nightEnd').value=gcfg.night.end;
+  // exam
+  $('gpExamDesc').textContent=tp('examD');
+  const eb=$('gpExamBtns'),left=(gcfg.examUntil||0)-Date.now();eb.innerHTML='';
+  if(left>0){$('gpExamLeft').textContent=tp('examLeft')+fmtHM(Math.ceil(left/60000))}
+  else{$('gpExamLeft').textContent='';[1,2,3,4].forEach(h=>eb.insertAdjacentHTML('beforeend',`<button class="gchip" onclick="gStartExam(${h})">${tp('examStart')}${h}h</button>`))}
+  // schedules
+  [0,1].forEach(i=>{const s=gcfg.schedules[i];setT('tg_sch'+i,s.on);$('sch'+i+'Start').value=s.start;$('sch'+i+'End').value=s.end;$('sch'+i+'Days').textContent='· '+(s.days&&s.days.length?tp('weekdays'):tp('everyday'))});
+  $('schedWork').textContent=tp('work');$('schedSleep').textContent=tp('sleep');
+  // grayscale, posture
+  $('gpGrayDesc').textContent=tp('grayD');$('gpGrayBtn').textContent=tp('grayB');
+  setT('tg_posture',gcfg.posture.on);$('gpPostureDesc').textContent=tp('postureD');
+  // wellbeing toggles
+  setT('tg_charge',gcfg.charge.on);setT('tg_daily',gcfg.daily.on);
+  const cd=$('nightChargeDesc');if(cd)cd.textContent=tp('chargeD');
+  const ds=$('gpDailyDesc');if(ds)ds.textContent=tp('dailyD');
+}
+
+// Health: real rest without phone, night dopamine and steps
+async function updateHealth(){
+  const $=id=>document.getElementById(id);if(!$('hSleep'))return;
+  $('hSleepL').textContent=tp('rest');$('hNightL').textContent=tp('night');$('hStepsL').textContent=tp('steps');
+  const today=dayKey(),yk=dayKey(new Date(Date.now()-86400000)),td=dayHist[today],yd=dayHist[yk];
+  if((td&&td.hours)||(yd&&yd.hours)){let n=(yd&&yd.hours?yd.hours[23]||0:0);if(td&&td.hours)for(let h=0;h<6;h++)n+=td.hours[h]||0;$('hNight').textContent=fmtHM(n)}else $('hNight').textContent='---';
+  if(!IS_NATIVE){$('hSleep').textContent='---';$('hSteps').textContent='---';$('hMsg').textContent=tp('web');return}
+  const rest=await ctl('getRest');
+  if(rest&&rest.minutes>0){$('hSleep').textContent=fmtHM(rest.minutes);$('hMsg').textContent=tp('restMsg')(fmtHM(rest.minutes),fmtClock(rest.from),fmtClock(rest.to))}
+  else{$('hSleep').textContent='---';$('hMsg').textContent=tp('noRest')}
+  if(gState&&gState.steps>=0)$('hSteps').textContent=Math.round(gState.steps).toLocaleString();
+  else{$('hSteps').textContent='---';if(gState&&!gState.activity)$('hMsg').textContent+=' '+tp('stepsOff')}
+}
+
+// Ghosts made from the native alerts count like the ones made in the app
+function registerGhost(name,fromNative){
+  gc++;const k=dayKey();
+  try{
+    localStorage.setItem('ghost_gc',String(gc));
+    const gl=gLog('ghost_log');gl[k]=(gl[k]||0)+1;localStorage.setItem('ghost_log',JSON.stringify(gl));
+    if(fromNative){const nl=gLog('ghost_native_log');nl[k]=(nl[k]||0)+1;localStorage.setItem('ghost_native_log',JSON.stringify(nl))}
+    if(name){const m=gLog('ghost_by_app');m[name]=(m[name]||0)+1;localStorage.setItem('ghost_by_app',JSON.stringify(m))}
+  }catch(e){}
+  const gv=document.getElementById('gV');if(gv)gv.textContent=gc;
+  if(gc>=1)badgeProgress.ghost=Math.max(badgeProgress.ghost,0);if(gc>=10)badgeProgress.ghost=Math.max(badgeProgress.ghost,1);if(gc>=50)badgeProgress.ghost=Math.max(badgeProgress.ghost,2);if(gc>=100)badgeProgress.ghost=Math.max(badgeProgress.ghost,3);if(gc>=500)badgeProgress.ghost=4;
+  if(gc>=3)badgeProgress.triple=Math.max(badgeProgress.triple,0);
+  try{localStorage.setItem('ghost_badges',JSON.stringify(badgeProgress))}catch(e){}
+  addXP(20);bGoal();checkQuestProgress();
+}
+async function consumeNativeEvents(){
+  const raw=await ctl('consumeEvents');if(!raw)return;
+  let evs=[];try{evs=JSON.parse(raw)}catch(e){}
+  let last='';
+  evs.forEach(e=>{if(e.type==='ghost'||e.type==='exit'){registerGhost(e.name,true);last=e.name}});
+  if(last){toast(tp('overlayGhost')(last));bQuests();bBadges()}
+}
+
+async function refreshProtect(){
+  if(IS_NATIVE){gState=await ctl('getState');await consumeNativeEvents()}
+  renderProtect();updateHealth();
+}
+
+// Export the real history (CSV / PDF)
+async function gExport(kind){
+  const keys=Object.keys(dayHist).sort();
+  if(!keys.length){showToast(tp('noData'));return}
+  const gl=gLog('ghost_log');
+  const rows=keys.map(k=>{const d=dayHist[k];return [k,d.dopaMin|0,d.screenMin|0,d.unlocks|0,gl[k]||0]});
+  if(kind==='csv'){
+    const csv=tp('csvHead')+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n';
+    if(IS_NATIVE&&await ctl('shareCsv','ghost-historial.csv',csv)){showToast(tp('exported'));return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ghost-historial.csv';document.body.appendChild(a);a.click();a.remove();showToast(tp('exported'));
+  }else{
+    const h=tp('csvHead').split(',');
+    const lines=[h.join('   ·   ')].concat(rows.map(r=>`${r[0]}   ·   ${fmtHM(r[1])}   ·   ${fmtHM(r[2])}   ·   ${r[3]}   ·   ${r[4]}`));
+    lines.push('');lines.push(({es:'Límite diario: ',en:'Daily limit: ',fr:'Limite quotidienne : ',pt:'Limite diário: ',ar:'الحد اليومي: '}[L]||'')+fmtHM(ctyLimit()));
+    if(IS_NATIVE&&await ctl('sharePdf','ghost-historial.pdf',tp('pdfTitle'),lines)){showToast(tp('exported'));return}
+    const w=window.open('','_blank');if(w){w.document.write('<pre style="font:12px sans-serif">'+tp('pdfTitle')+'\n\n'+lines.join('\n')+'</pre>');w.document.close();w.print()}
+  }
+}
+
+// Nuclear: real block for 30 days + Android's uninstall dialog
+var nukeTarget={pkg:'com.zhiliaoapp.musically',name:'TikTok'};
+function pickNukeTarget(){
+  const u=(nativeData.todayUsage||[]).filter(a=>a.category!=='chat'&&a.package);
+  nukeTarget=u[0]?{pkg:u[0].package,name:u[0].name}:{pkg:'com.zhiliaoapp.musically',name:'TikTok'};
+}
+function applyNuke(){
+  const until=Date.now()+30*86400000;
+  gcfg.nuclear=(gcfg.nuclear||[]).filter(n=>n.pkg!==nukeTarget.pkg&&n.until>Date.now());
+  gcfg.nuclear.push({pkg:nukeTarget.pkg,name:nukeTarget.name,until});
+  syncCfg();
+  if(IS_NATIVE){if(gState&&!gState.overlay)gAskOnce('overlay');setTimeout(()=>ctl('uninstallApp',nukeTarget.pkg),1800)}
+  else showToast(tp('nukeWeb'));
+}
+
+// Focus timer survives closing the app
+function resumeFocusIfRunning(){
+  const left=Math.round(((gcfg.focusUntil||0)-Date.now())/1000);
+  if(left>5&&!focusOn){focusDur=Math.ceil(left/60);startFocus(left)}
+}
+
+window.addEventListener('ghostResume',()=>{if(IS_NATIVE){initNativeBridge();refreshProtect();if(typeof refreshNativeData==='function')refreshNativeData()}});
+
 // ===== SUPABASE INTEGRATION =====
 const SUPABASE_URL='https://whkwmdrkhojygpocxanb.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indoa3dtZHJraG9qeWdwb2N4YW5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MjM0NjEsImV4cCI6MjExNDI5OTQ2MX0.N2sRwG_lq3AxPLreXLsJEvRjh2V8q7wU5Y2i6Ez_RJk';
@@ -3807,6 +4136,7 @@ if(IS_NATIVE){
   setTimeout(async()=>{await initSupabase();await loadFamily()},3000);
 }else{
   // Web mode — init Supabase only
+  setTimeout(()=>{renderProtect();updateHealth();resumeFocusIfRunning()},2500);
   setTimeout(async()=>{await initSupabase();await loadFamily()},2000);
 }
 </script>

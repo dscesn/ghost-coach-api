@@ -232,7 +232,9 @@ app.post('/api/feed', async (req, res) => {
     const lang = language || 'es';
     const prompt = FEED_PROMPT[lang] || FEED_PROMPT.en;
 
-    const userContext = userData ? `\nContexto del usuario: ${JSON.stringify(userData)}` : '';
+    const userContext = userData ? `\nContexto real del usuario (datos medidos en su celular hoy): ${JSON.stringify(userData)}` : '';
+    // Never invent personal numbers: only the ones measured on the phone, copied exactly
+    const rules = `\n\nRULES: Write in the requested language. If user context is given, at most 2 cards may mention the user's personal numbers, and every personal number must be copied exactly from that context (never estimate, round up or invent scrolls, meters, sleep or anything not given). If no user context is given, do not mention the user's personal data at all. General facts: only widely published figures, and name the source briefly inside the body (e.g. "(OMS)", "(Pew Research)"). Output only the JSON array.`;
 
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -245,7 +247,7 @@ app.post('/api/feed', async (req, res) => {
         model: 'claude-haiku-5-5',
         max_tokens: 800,
         system: 'You are a JSON generator. Output ONLY valid JSON arrays, no markdown, no explanation.',
-        messages: [{ role: 'user', content: prompt + userContext }]
+        messages: [{ role: 'user', content: prompt + userContext + rules }]
       })
     });
 
