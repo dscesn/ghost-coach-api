@@ -427,12 +427,12 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </svg>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
 <span style="font-size:16px;font-weight:900;color:var(--g)" id="goalNum">0</span>
-<span style="font-size:9px;color:var(--tx3)">/5</span>
+<span style="font-size:9px;color:var(--tx3)">/3</span>
 </div>
 </div>
 <div style="flex:1">
 <div style="font-size:13px;font-weight:800" id="t_goal">Meta de hoy</div>
-<div style="font-size:11.5px;color:var(--tx2);margin-top:2px" id="t_goald">Ghosteá 5 apps para completar tu día</div>
+<div style="font-size:11.5px;color:var(--tx2);margin-top:2px" id="t_goald">Ghosteá 3 apps para completar tu día</div>
 <div style="display:flex;gap:3px;margin-top:6px" id="goalDots"></div>
 </div>
 </div>
@@ -623,7 +623,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">⏳</span>
 <div style="flex:1"><div style="font-size:12.5px;font-weight:800;color:#f59e0b" id="fricTitle">Espera antes de abrir</div>
-<div style="font-size:10px;color:var(--tx2)" id="fricDesc">Cada vez que intentás abrir una app de dopamina barata, GHOST te hace esperar</div></div>
+<div style="font-size:10px;color:var(--tx2)" id="fricDesc">GHOST te hace esperar unos segundos antes de abrir una app de dopamina barata</div></div>
 <div class="gtg" id="tg_pause" onclick="gToggle('pause')"><div></div></div>
 </div>
 <div style="display:flex;gap:4px;margin-bottom:6px">
@@ -634,6 +634,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="flex:1;background:rgba(255,56,96,.08);border-radius:6px;padding:6px;text-align:center;border:1px solid rgba(255,56,96,.15)"><div style="font-size:10px;color:var(--r)" id="fricLvl3">NIVEL 3</div><div style="font-size:14px;font-weight:900;color:var(--r)">30s</div></div>
 </div>
 <div style="font-size:10px;color:var(--tx3);text-align:center;margin-bottom:10px" id="gpFricNote"></div>
+<div style="padding-top:8px;border-top:1px solid var(--bd);margin-bottom:10px"><div style="font-size:12.5px;font-weight:800;color:var(--tx)" id="pfT"></div><div style="display:flex;gap:4px;margin-top:6px" id="pfB"></div><div style="font-size:12px;color:var(--tx2);line-height:1.5;margin-top:6px" id="pfN"></div></div>
 <div style="display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--bd)">
 <div style="flex:1"><div style="font-size:12.5px;font-weight:800;color:var(--tx)" id="gpIntvTitle"></div><div style="font-size:10px;color:var(--tx2)" id="gpIntvDesc"></div></div>
 <div class="gtg" id="tg_intv" onclick="gToggle('intv')"><div></div></div>
@@ -708,9 +709,10 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- Escala de grises -->
 <div class="sec" id="grayscaleT" style="color:#94a3b8">Modo Grayscale</div>
 <div class="c" style="border-color:rgba(148,163,184,.1)">
-<div style="font-size:12.5px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div>
-<div style="font-size:11px;color:var(--tx2);line-height:1.5;margin:4px 0 8px" id="gpGrayDesc"></div>
-<button class="gbtn" onclick="gOpenGray()" id="gpGrayBtn"></button>
+<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-size:13px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div>
+<div style="font-size:12px;color:var(--tx2);line-height:1.5;margin-top:3px" id="gpGrayDesc"></div></div><div class="gtg" id="tg_gray" role="switch" style="display:none;flex:none" onclick="grayTap()"><div></div></div></div>
+<button class="gbtn" style="margin-top:9px" onclick="gOpenGray()" id="gpGrayBtn"></button>
+<button onclick="gOpenGray()" id="gpGrayAlt" style="display:none;margin-top:8px;padding:6px 0;border:none;background:none;color:var(--tx2);font-size:12px;text-decoration:underline;font-family:inherit;cursor:pointer"></button>
 </div>
 
 <!-- Postura -->
@@ -1297,7 +1299,7 @@ var IS_NATIVE=!!window.ReactNativeWebView;
 var nativeData={screenTime:null,unlocks:null,todayUsage:null,installedApps:null,deviceInfo:null,monitorRunning:false};
 const detectedLang=(()=>{const nav=(navigator.language||navigator.userLanguage||'es').toLowerCase();if(nav.startsWith('fr'))return'fr';if(nav.startsWith('pt'))return'pt';if(nav.startsWith('ar'))return'ar';if(nav.startsWith('en'))return'en';return'es'})();
 var READY=false;
-let L=detectedLang,gc=parseInt(localStorage.getItem('ghost_gc')||'0'),xp=parseInt(localStorage.getItem('ghost_xp')||'0'),plan=0,qD=JSON.parse(localStorage.getItem('ghost_qd')||'{}'),ghostName=localStorage.getItem('ghost_name')||'Ghost',dailyGoal=5;
+let L=detectedLang,gc=parseInt(localStorage.getItem('ghost_gc')||'0'),xp=parseInt(localStorage.getItem('ghost_xp')||'0'),plan=0,qD=JSON.parse(localStorage.getItem('ghost_qd')||'{}'),ghostName=localStorage.getItem('ghost_name')||'Ghost',dailyGoal=3;
 // Auto-enter if onboarding done
 if(localStorage.getItem('ghost_ob_done')){setTimeout(()=>{enter()},800)}
 // === TRANSLATIONS ===
@@ -1407,7 +1409,6 @@ goalPending:{es:'Ghosteá %d apps para completar tu día',en:'Ghost %d apps to c
 unlockPro:{es:'DESBLOQUEAR CON PRO',en:'UNLOCK WITH PRO',fr:'DÉBLOQUER AVEC PRO',pt:'DESBLOQUEAR COM PRO',ar:'افتح مع PRO'},
 yourTime:{es:'Tu<br>tiempo',en:'Your<br>time',fr:'Ton<br>temps',pt:'Seu<br>tempo',ar:'وقتك'},
 yourHook:{es:'TU GANCHO',en:'YOUR HOOK',fr:'TON PIÈGE',pt:'SEU GANCHO',ar:'خطافك'},
-tryGhost:{es:'Probar ghosteo',en:'Try ghosting',fr:'Essayer le ghosting',pt:'Tentar ghosting',ar:'جرب الحظر'},
 feedEnd:{es:'Llegaste al final',en:'You reached the end',fr:'Tu as atteint la fin',pt:'Você chegou ao final',ar:'وصلت إلى النهاية'},
 feedEndText:{es:'Este feed tiene un final. TikTok no.<br><b style="color:var(--g)">Ahora andá a vivir.</b>',en:'This feed has an end. TikTok doesn\'t.<br><b style="color:var(--g)">Now go live.</b>',fr:'Ce feed a une fin. TikTok non.<br><b style="color:var(--g)">Maintenant va vivre.</b>',pt:'Este feed tem um final. TikTok não.<br><b style="color:var(--g)">Agora vá viver.</b>',ar:'هذه الخلاصة لها نهاية. تيك توك لا.<br><b style="color:var(--g)">الآن اذهب وعش.</b>'},
 dataInj:{es:'💉 INYECCIÓN DE DATOS',en:'💉 DATA INJECTION',fr:'💉 INJECTION DE DONNÉES',pt:'💉 INJEÇÃO DE DADOS',ar:'💉 حقنة بيانات'},
@@ -1557,6 +1558,7 @@ const PRO={es:[
 {i:'🤳',t:'Selfie de Streak',d:'Foto diaria para registrar tu racha',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Reportes para Padres',d:'PDF semanal con uso detallado por familia',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Alertas en el reloj',d:'Las alertas te vibran en la muñeca y podés salir desde el reloj',c:'rgba(59,130,246,.12)'},
+{i:'🎯',t:'Agregar apps a mano',d:'Sumá las apps que GHOST no detecta: juegos, casinos o las que te enganchen',c:'rgba(0,232,180,.12)'},
 ],en:[
 {i:'📱',t:'Social media',d:'Monitor TikTok, Instagram, YouTube & more',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Zombie detector',d:'Alerts you when scrolling mindlessly',c:'rgba(255,184,48,.12)'},
@@ -1573,6 +1575,7 @@ const PRO={es:[
 {i:'🤳',t:'Streak Selfie',d:'Daily photo to log your streak',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Parent Reports',d:'Weekly PDF with detailed family usage',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Watch alerts',d:'Alerts buzz on your wrist and you can leave from the watch',c:'rgba(59,130,246,.12)'},
+{i:'🎯',t:'Add apps by hand',d:'Add the ones GHOST does not detect: games, casinos or whatever hooks you',c:'rgba(0,232,180,.12)'},
 ],fr:[
 {i:'📱',t:'Réseaux sociaux',d:'Surveille TikTok, Instagram, YouTube et plus',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Détecteur zombie',d:'T\'alerte quand tu scrolles sans réfléchir',c:'rgba(255,184,48,.12)'},
@@ -1589,6 +1592,7 @@ const PRO={es:[
 {i:'🤳',t:'Selfie de Série',d:'Photo quotidienne pour enregistrer ta série',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Rapports Parents',d:'PDF hebdo avec utilisation détaillée par famille',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Alertes sur la montre',d:'Les alertes vibrent au poignet et tu peux quitter depuis la montre',c:'rgba(59,130,246,.12)'},
+{i:'🎯',t:'Ajouter des apps',d:'Ajoute celles que GHOST ne détecte pas : jeux, casinos ou autres',c:'rgba(0,232,180,.12)'},
 ],pt:[
 {i:'📱',t:'Redes sociais',d:'Monitore TikTok, Instagram, YouTube e mais',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'Detector zumbi',d:'Alerta quando você scrolla sem pensar',c:'rgba(255,184,48,.12)'},
@@ -1605,6 +1609,7 @@ const PRO={es:[
 {i:'🤳',t:'Selfie de Sequência',d:'Foto diária para registrar sua sequência',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'Relatórios para Pais',d:'PDF semanal com uso detalhado por família',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'Alertas no relógio',d:'Os alertas vibram no pulso e você sai pelo relógio',c:'rgba(59,130,246,.12)'},
+{i:'🎯',t:'Adicionar apps',d:'Some os que o GHOST não detecta: jogos, cassinos ou o que prende você',c:'rgba(0,232,180,.12)'},
 ],ar:[
 {i:'📱',t:'شبكات التواصل',d:'راقب TikTok، Instagram، YouTube والمزيد',c:'rgba(0,232,180,.12)'},
 {i:'🧟‍♂️',t:'كاشف الزومبي',d:'ينبهك عندما تتصفح بدون تفكير',c:'rgba(255,184,48,.12)'},
@@ -1621,6 +1626,7 @@ const PRO={es:[
 {i:'🤳',t:'سيلفي السلسلة',d:'صورة يومية لتسجيل سلسلتك',c:'rgba(168,85,247,.12)'},
 {i:'🔐',t:'تقارير للوالدين',d:'PDF أسبوعي مع تفاصيل استخدام العائلة',c:'rgba(59,130,246,.12)'},
 {i:'⌚',t:'تنبيهات الساعة',d:'تهتز التنبيهات على معصمك ويمكنك الخروج من الساعة',c:'rgba(59,130,246,.12)'},
+{i:'🎯',t:'إضافة تطبيقات يدوياً',d:'أضف ما لا يكتشفه GHOST: ألعاب أو كازينو أو ما يشدّك',c:'rgba(0,232,180,.12)'},
 ]};
 // Mini ghost SVGs for nav - each with unique personality
 const NAV_GHOSTS={
@@ -1790,7 +1796,6 @@ function bApps(){
     h+=`<div class="ac-det"><div class="ac-det-in">`;
     {const lbl={es:'Tiempo hoy',en:'Time today',fr:"Temps aujourd'hui",pt:'Tempo hoje',ar:'الوقت اليوم'}[L]||'Time today';const src={es:'Dato real del uso de tu celular',en:'Real data from your phone usage',fr:'Données réelles de ton téléphone',pt:'Dado real do uso do seu celular',ar:'بيانات حقيقية من هاتفك'}[L]||'Real data from your phone usage';h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:var(--sf2);margin-bottom:8px"><span style="font-size:12.5px;color:var(--tx2)">${lbl}</span><span style="font-size:16px;font-weight:800;color:${a.c}">${d.t}</span></div><div style="font-size:11px;color:var(--tx3);margin:-4px 0 8px">${src}</div>`;}
     d.tricks.forEach(x=>{h+=`<div class="trk"><strong>⚠ ${x.n}</strong><p>${x.d}</p></div>`});
-    h+=`<button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--g);color:#000;font-size:12.5px;font-weight:800;cursor:pointer;margin-top:6px" onclick="event.stopPropagation();showFr(${i})">${t('tryGhost')}</button>`;
     if(X3)h+=`<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${a._opens?`<div style="font-size:11.5px;color:var(--tx2);text-align:center">${x3('opens')(a._opens)}</div>`:''}<button style="width:100%;padding:9px;border-radius:10px;border:1px solid rgba(255,56,96,.3);background:var(--rb);color:var(--r);font-size:12.5px;font-weight:800;cursor:pointer" onclick="event.stopPropagation();showNuke(${i})">${x3('nuke')}</button></div>`;
     h+=`</div></div></div>`;
     (isPro&&elPro?elPro:el).insertAdjacentHTML('beforeend',h);
@@ -1799,11 +1804,6 @@ function bApps(){
   if(ot.length&&X3)el.insertAdjacentHTML('beforeend',`<div class="c" style="padding:12px"><div style="font-size:12.5px;font-weight:800;color:var(--tx2);margin-bottom:6px">${x3('other')}</div>${ot.map(u=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0"><span>${escH(u.name)}${u.opens?` <span style="color:var(--tx2);font-size:11.5px">${x3('opens')(u.opens)}</span>`:''}</span><b style="color:var(--a)">${fmtHM(u.timeMin)}</b></div>`).join('')}</div>`);
 }
 function togA(i){document.getElementById('ac'+i).classList.toggle('open')}
-function ghostOpenApp(){
-  const open=document.querySelector('.ac.open');
-  if(open){const idx=parseInt(open.id.replace('ac',''));showFr(idx)}
-  else{showFr(0)}
-}
 function animG(){APPS.forEach((a,i)=>{const g=document.getElementById('ag'+i);if(g)g.style.strokeDashoffset=g.dataset.off})}
 
 // === GHOST FEED ===
@@ -1865,7 +1865,6 @@ async function bFeed(){
 function doCta(btn){
   btn.textContent='✓';btn.style.background='var(--gb2)';btn.style.color='var(--g)';btn.disabled=true;
   if(typeof confetti==='function')confetti({particleCount:30,spread:50,origin:{y:.6},colors:['#00e8b4','#a855f7','#3b82f6']});
-  addXP(15);
 }
 
 // Quests
@@ -1895,9 +1894,8 @@ function showFr(appIdx){window._frApp=appIdx;
   const app=APPS[appIdx];const d=app[L]||app.en;const appName=(L==='en'&&app.ne)?app.ne:app.n;
   const qTexts={es:`¿Realmente querés abrir ${appName}?`,en:`Do you really want to open ${appName}?`,fr:`Tu veux vraiment ouvrir ${appName}?`,pt:`Você realmente quer abrir ${appName}?`,ar:`هل تريد حقاً فتح ${appName}؟`};
   document.getElementById('fQ').textContent=qTexts[L]||qTexts.en;
-  const sTexts={es:`Hoy le diste <b>${d.t}</b>. Cada scroll = <b>dopamina barata</b>.`,en:`You gave it <b>${d.t}</b> today. Every scroll = <b>cheap dopamine</b>.`,fr:`Tu lui as donné <b>${d.t}</b> aujourd'hui. Chaque scroll = <b>dopamine bon marché</b>.`,pt:`Você deu <b>${d.t}</b> hoje. Cada scroll = <b>dopamina barata</b>.`,ar:`أعطيته <b>${d.t}</b> اليوم. كل تمرير = <b>دوبامين رخيص</b>.`};
-  document.getElementById('fS').innerHTML=((window._mm=READY?myMsg():'')?`<div style="font-size:15px;font-weight:700;color:var(--a);margin-bottom:8px">“${escH(window._mm)}”</div>`:'')+(sTexts[L]||sTexts.en);
-  clearInterval(fI);fI=setInterval(()=>{s--;document.getElementById('fTm').textContent=s;bo.textContent=s?s+(L==='es'?'s...':'s...'):(L==='es'?'Abrir igual':'Open anyway');if(!s){clearInterval(fI);bo.disabled=false;bo.style.opacity='1'}},1000);
+  document.getElementById('fS').innerHTML=((window._mm=READY?myMsg():'')?`<div style="font-size:15px;font-weight:700;color:var(--a);margin-bottom:8px">“${escH(window._mm)}”</div>`:'')+pauseTxt(app);
+  clearInterval(fI);fI=setInterval(()=>{s--;document.getElementById('fTm').textContent=s;bo.textContent=s?s+(L==='es'?'s...':'s...'):xp6('open');if(!s){clearInterval(fI);bo.disabled=false;bo.style.opacity='1'}},1000);
   const w=[t('inhale'),t('exhale')];let wi=0;
   const bi=setInterval(()=>{if(!document.getElementById('fr').classList.contains('on')){clearInterval(bi);return}wi=1-wi;document.getElementById('fCl').textContent=w[wi]},2000);
 }
@@ -2178,7 +2176,7 @@ function bNewFeatures(){
     vsAvgL:{es:'promedio/día',en:'avg/day',fr:'moyenne/jour',pt:'média/dia',ar:'معدل/يوم'},
     frictionT:{es:'PAUSA INTELIGENTE',en:'SMART PAUSE',fr:'PAUSE INTELLIGENTE',pt:'PAUSA INTELIGENTE',ar:'توقف ذكي'},
     fricTitle:{es:'Espera antes de abrir',en:'Wait before opening',fr:'Attends avant d\'ouvrir',pt:'Espere antes de abrir',ar:'انتظر قبل الفتح'},
-    fricDesc:{es:'Cada vez que intentás abrir una app de dopamina barata, GHOST te hace esperar',en:'Every time you try to open a cheap dopamine app, GHOST makes you wait',fr:'Chaque fois que tu ouvres une app de dopamine bon marché, GHOST te fait attendre',pt:'Cada vez que você tenta abrir um app de dopamina barata, GHOST te faz esperar',ar:'كل مرة تحاول فتح تطبيق دوبامين رخيص، GHOST يجعلك تنتظر'},
+    fricDesc:{es:'GHOST te hace esperar unos segundos antes de abrir una app de dopamina barata',en:'GHOST makes you wait a few seconds before opening a cheap-dopamine app',fr:'GHOST te fait attendre quelques secondes avant d\'ouvrir une app de dopamine',pt:'O GHOST faz você esperar uns segundos antes de abrir um app de dopamina barata',ar:'يجعلك GHOST تنتظر بضع ثوانٍ قبل فتح تطبيق دوبامين رخيص'},
     fricLvl1:{es:'NIVEL 1',en:'LEVEL 1',fr:'NIVEAU 1',pt:'NÍVEL 1',ar:'المستوى 1'},
     fricLvl2:{es:'NIVEL 2',en:'LEVEL 2',fr:'NIVEAU 2',pt:'NÍVEL 2',ar:'المستوى 2'},
     fricLvl3:{es:'NIVEL 3',en:'LEVEL 3',fr:'NIVEAU 3',pt:'NÍVEL 3',ar:'المستوى 3'},
@@ -2339,7 +2337,7 @@ function confirmNuke(){
         document.getElementById('nukeGhost').style.filter='drop-shadow(0 0 40px rgba(0,232,180,.6))';
         document.getElementById('nukeGhost').style.animation='gCeleb 2s ease-in-out infinite';
         if(typeof confetti==='function')confetti({particleCount:80,spread:70,origin:{y:.4},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
-        addXP(50);
+        if(svWeek().all.some(a=>a.m>=10&&(a.p?a.p===nukeTarget.pkg:a.n===nukeTarget.name)))addXP(50); // only for an app really in use
         const el=document.getElementById('nukeCount');el.style.display='';el.style.color='var(--g)';el.textContent=tp('nukeDays');setTimeout(()=>closeNuke(),4000);
       },600);
       return;
@@ -3141,7 +3139,7 @@ function syncCfg(){
   gcfg.schedules.forEach(s=>{s.name=tp(s.id)||s.id});
   try{localStorage.setItem('ghost_cfg',JSON.stringify(gcfg))}catch(e){}
   const h=gcfg.haptics||{phone:true,watch:true},l=proLevel();
-  ctl('setConfig',JSON.stringify(Object.assign({},gcfg,{haptics:{phone:h.phone,watch:!!h.watch&&l>=2},msgs:l>=1?gcfg.msgs||[]:[]})));
+  ctl('setConfig',JSON.stringify(Object.assign({},gcfg,{haptics:{phone:h.phone,watch:!!h.watch&&l>=2},msgs:l>=1?gcfg.msgs||[]:[],apps:userApps()})));
 }
 
 function gToggle(k){
@@ -3203,7 +3201,7 @@ function renderProtect(){
   [60,90,120,180].forEach(m=>lb.insertAdjacentHTML('beforeend',`<button class="gchip${m===lim?' on':''}" onclick="gSetLimit(${m})">${fmtHM(m)}</button>`));
   // pause + intervention
   setT('tg_pause',gcfg.pause.on);setT('tg_intv',gcfg.intervention.on);
-  $('gpFricNote').textContent=tp('fricNote');$('gpIntvTitle').textContent=tp('intvT');$('gpIntvDesc').textContent=tp('intvD');
+  $('gpFricNote').textContent=tp('fricNote');bPauseFrom();$('gpIntvTitle').textContent=tp('intvT');$('gpIntvDesc').textContent=tp('intvD');
   const ib=$('gpIntvBtns');ib.innerHTML='';
   [10,15,30,45].forEach(m=>ib.insertAdjacentHTML('beforeend',`<button class="gchip${gcfg.intervention.on&&gcfg.intervention.minutes===m?' on':''}" onclick="gSetIntv(${m})">${m} ${tp('intvMin')}</button>`));
   // auto, night
@@ -3219,7 +3217,7 @@ function renderProtect(){
   [0,1].forEach(i=>{const s=gcfg.schedules[i];setT('tg_sch'+i,s.on);$('sch'+i+'Start').value=s.start;$('sch'+i+'End').value=s.end;$('sch'+i+'Days').textContent='· '+(s.days&&s.days.length?tp('weekdays'):tp('everyday'))});
   $('schedWork').textContent=tp('work');$('schedSleep').textContent=tp('sleep');
   // grayscale, posture
-  $('gpGrayDesc').textContent=tp('grayD');$('gpGrayBtn').textContent=tp('grayB');
+  bGray();
   setT('tg_posture',gcfg.posture.on);$('gpPostureDesc').textContent=tp('postureD');
   // wellbeing toggles
   if(READY)bHaptics();
@@ -3267,7 +3265,7 @@ async function consumeNativeEvents(){
 
 async function refreshProtect(){
   if(IS_NATIVE){gState=await ctl('getState');await consumeNativeEvents()}
-  renderProtect();updateHealth();
+  renderProtect();updateHealth();grayRefresh();
 }
 
 // Export the real history (CSV / PDF)
@@ -3768,7 +3766,7 @@ function applyPro(){
 }
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.plk');if(c){e.preventDefault();e.stopPropagation();showPro(+c.dataset.pro)}},true);
 function setPlan(p){
-  try{localStorage.setItem('ghost_plan',String(p))}catch(e){}
+  freezeDays();try{localStorage.setItem('ghost_plan',String(p))}catch(e){}
   CPro();U();syncCfg();applyPro();showToast(x5('on')(planName(p)));playSound('quest');
 }
 function proCta(){if(!PRO_TEST){proSoon();return}if(selPlan===proLevel())CPro();else setPlan(selPlan)}
@@ -3780,7 +3778,7 @@ function bProCta(){
 }
 // From the plan list, go to the feature itself
 function goFeat(i){
-  const W=[[1,'aL'],[0,'gpIntvTitle'],[1,'aL'],[0,'autoModeT'],[4,'famCardT'],[0,'cmsgT'],[0,'t_wrp'],[1,'aL'],[1,'acGame'],[4,'coach'],[0,'gsValue'],[0,'healthT'],[4,'selfieT'],[4,'parentReportT'],[0,'hapT']][i];if(!W)return;
+  const W=[[1,'aL'],[0,'gpIntvTitle'],[1,'aL'],[0,'autoModeT'],[4,'famCardT'],[0,'cmsgT'],[0,'t_wrp'],[1,'aL'],[1,'acGame'],[4,'coach'],[0,'gsValue'],[0,'healthT'],[4,'selfieT'],[4,'parentReportT'],[0,'hapT'],[1,'apT']][i];if(!W)return;
   CPro();if(W[1]==='coach'){openCoach();return}
   go(W[0]);setTimeout(()=>{
     let e=document.getElementById(W[1]);if(W[1]==='acGame')e=document.getElementById('ac'+APPS.findIndex(a=>a.pro));
@@ -3838,7 +3836,7 @@ es:{svT:'Mostrar mi app del desafío',svOff:'Apagado: nadie ve qué app es',svOn
   under:p=>p?[`Ayer, ${p}% por debajo de tu límite`,`Haber terminado ayer con ${p}% menos que tu límite`]:['Ayer, bajo tu límite','Haber terminado el día de ayer bajo tu límite diario'],
   focus:p=>[`${p} minutos de Focus`,'Sumá los minutos de hoy en Modo Focus'],unl:['Ayer, menos desbloqueos','Haber desbloqueado el celular menos que tu promedio'],
   night:['Noche sin apps','Nada de apps de dopamina entre las 23 y las 6'],morning:['Mañana sin apps','Nada de apps de dopamina de 6 a 12. Se confirma a las 12'],notop:['Un día sin tu app más usada','Ayer no abriste la que más usaste en la semana']},
- apT:'ELEGIR MIS APPS',apC:'GHOST reconoce redes, juegos y casinos. Si falta alguna o sobra otra, lo decidís vos.',apB:'Elegir qué apps cuentan',apS:'Buscar una app',apL:'Cargando tus apps…',apN:'No encontré ninguna con ese nombre',apO:'Esto funciona en la app de Android',apE:'No pude cargar la lista. Instalá la última versión de GHOST.',apK:{none:'No cuenta',social:'Red o video',game:'Juego',casino:'Casino'},apY:'Cuentan como dopamina',apZ:'No cuentan',apD:'El cambio vale desde hoy: los días que ya pasaron no se tocan.',apX:'Mientras esté bloqueada no se puede sacar',apQ:'Elegido por vos',
+ apT:'ELEGIR MIS APPS',apC:'GHOST reconoce redes, juegos y casinos. Si detectó mal alguna, la sacás gratis. Agregar otras es de PRO+.',apF:'Sacar una app mal detectada es gratis. Agregar es de PRO+.',apB:'Elegir qué apps cuentan',apS:'Buscar una app',apL:'Cargando tus apps…',apN:'No encontré ninguna con ese nombre',apO:'Esto funciona en la app de Android',apE:'No pude cargar la lista. Instalá la última versión de GHOST.',apK:{none:'No cuenta',social:'Red o video',game:'Juego',casino:'Casino'},apY:'Cuentan como dopamina',apZ:'No cuentan',apD:'El cambio vale desde hoy: los días que ya pasaron no se tocan.',apX:'Mientras esté bloqueada no se puede sacar',apQ:'Elegido por vos',
  frT:'Modo Amigos',frC:'Ranking y desafíos entre ustedes, hasta 20 personas. Se suman con un código.',frB:'ABRIR MODO AMIGOS',frP:'Qué se comparte: tu nombre, tu nivel, tu racha y cuántos días de la semana terminaste bajo tu límite. En un desafío, también tu avance. Nunca cuánto tiempo usás las apps, a qué hora ni cuáles, salvo la de tu desafío Sobreviviente si vos lo activás. Todos ven lo mismo y nadie controla a nadie. Podés salir cuando quieras y se borra lo tuyo.',
  frN:'Crear un grupo',frG:'Nombre del grupo',frI:'Tengo un código',frR:'Ranking de esta semana',frW:n=>`${n} ${n===1?'día':'días'} bajo el límite`,frS:(l,s)=>`Nivel ${l} · racha de ${s}`,frH:'El día de hoy cuenta cuando termina. Los datos de cada uno se actualizan cuando abre GHOST.',frA:'Invitá a alguien para que empiece el ranking.',
  chT:'Desafío del grupo',chP:'Propongan uno. Dura 7 días y arranca hoy.',ch:{under:['Bajo el límite','Terminar 5 días bajo tu límite'],night:['Noches libres','5 noches sin apps entre las 23 y las 6'],focus:['Maratón Focus','150 minutos de Focus en total']},chGo:'Empezar',chBy:n=>`Lo propuso ${n}`,chL:n=>n===0?'Termina hoy':n===1?'Queda 1 día':`Quedan ${n} días`,chE:'Terminó',chD:'¡Cumplido!',chW:'🏆 Cumpliste el desafío del grupo',
@@ -3850,7 +3848,7 @@ en:{svT:'Show my challenge app',svOff:'Off: nobody sees which app it is',svOnT:a
   under:p=>p?[`Yesterday, ${p}% under your limit`,`Finish yesterday ${p}% below your limit`]:['Yesterday, under your limit','Finish yesterday under your daily limit'],
   focus:p=>[`${p} minutes of Focus`,'Add up today\'s minutes in Focus mode'],unl:['Yesterday, fewer unlocks','Unlock your phone less than your average'],
   night:['App-free night','No dopamine apps from 11 PM to 6 AM'],morning:['App-free morning','No dopamine apps from 6 to 12. Confirmed at noon'],notop:['A day without your top app','Yesterday you did not open the one you used most this week']},
- apT:'CHOOSE MY APPS',apC:'GHOST recognises social apps, games and casinos. If one is missing or should not count, you decide.',apB:'Choose which apps count',apS:'Search an app',apL:'Loading your apps…',apN:'No app with that name',apO:'This works in the Android app',apE:'Could not load the list. Install the latest GHOST version.',apK:{none:'Does not count',social:'Social or video',game:'Game',casino:'Casino'},apY:'Count as dopamine',apZ:'Do not count',apD:'Changes apply from today: past days stay as they were.',apX:'It cannot be removed while it is blocked',apQ:'Chosen by you',
+ apT:'CHOOSE MY APPS',apC:'GHOST recognises social apps, games and casinos. If it got one wrong, take it out for free. Adding others is PRO+.',apF:'Taking out a wrongly detected app is free. Adding is PRO+.',apB:'Choose which apps count',apS:'Search an app',apL:'Loading your apps…',apN:'No app with that name',apO:'This works in the Android app',apE:'Could not load the list. Install the latest GHOST version.',apK:{none:'Does not count',social:'Social or video',game:'Game',casino:'Casino'},apY:'Count as dopamine',apZ:'Do not count',apD:'Changes apply from today: past days stay as they were.',apX:'It cannot be removed while it is blocked',apQ:'Chosen by you',
  frT:'Friends mode',frC:'Ranking and challenges among you, up to 20 people. Join with a code.',frB:'OPEN FRIENDS MODE',frP:'What is shared: your name, level, streak and how many days this week you finished under your limit. In a challenge, your progress too. Never how long you use apps, at what time or which ones, except your Survivor challenge app if you turn that on. Everyone sees the same and nobody controls anyone. Leave anytime and your data is deleted.',
  frN:'Create a group',frG:'Group name',frI:'I have a code',frR:'This week\'s ranking',frW:n=>`${n} ${n===1?'day':'days'} under the limit`,frS:(l,s)=>`Level ${l} · streak of ${s}`,frH:'Today counts once it ends. Each person\'s data updates when they open GHOST.',frA:'Invite someone to start the ranking.',
  chT:'Group challenge',chP:'Propose one. It lasts 7 days and starts today.',ch:{under:['Under the limit','Finish 5 days under your limit'],night:['Free nights','5 nights without apps from 11 PM to 6 AM'],focus:['Focus marathon','150 minutes of Focus in total']},chGo:'Start',chBy:n=>`Proposed by ${n}`,chL:n=>n===0?'Ends today':n===1?'1 day left':`${n} days left`,chE:'Finished',chD:'Done!',chW:'🏆 You completed the group challenge',
@@ -3862,7 +3860,7 @@ fr:{svT:'Montrer l\'app de mon défi',svOff:'Désactivé : personne ne voit de q
   under:p=>p?[`Hier, ${p} % sous ta limite`,`Avoir fini hier ${p} % en dessous de ta limite`]:['Hier, sous ta limite','Avoir fini hier sous ta limite quotidienne'],
   focus:p=>[`${p} minutes de Focus`,'Additionne tes minutes du jour en Mode Focus'],unl:['Hier, moins de déverrouillages','Avoir déverrouillé moins que ta moyenne'],
   night:['Nuit sans apps','Aucune app de dopamine de 23 h à 6 h'],morning:['Matin sans apps','Aucune app de dopamine de 6 h à 12 h. Confirmé à midi'],notop:['Un jour sans ton app n°1','Hier tu n\'as pas ouvert la plus utilisée de la semaine']},
- apT:'CHOISIR MES APPS',apC:'GHOST reconnaît réseaux, jeux et casinos. S\'il en manque ou s\'il y en a en trop, c\'est toi qui décides.',apB:'Choisir les apps qui comptent',apS:'Chercher une app',apL:'Chargement de tes apps…',apN:'Aucune app avec ce nom',apO:'Cela fonctionne dans l\'app Android',apE:'Impossible de charger la liste. Installe la dernière version de GHOST.',apK:{none:'Ne compte pas',social:'Réseau ou vidéo',game:'Jeu',casino:'Casino'},apY:'Comptent comme dopamine',apZ:'Ne comptent pas',apD:'Le changement vaut dès aujourd\'hui : les jours passés ne changent pas.',apX:'Impossible de l\'enlever tant qu\'elle est bloquée',apQ:'Choisi par toi',
+ apT:'CHOISIR MES APPS',apC:'GHOST reconnaît réseaux, jeux et casinos. S\'il s\'est trompé, tu retires l\'app gratuitement. En ajouter est PRO+.',apF:'Retirer une app mal détectée est gratuit. En ajouter est PRO+.',apB:'Choisir les apps qui comptent',apS:'Chercher une app',apL:'Chargement de tes apps…',apN:'Aucune app avec ce nom',apO:'Cela fonctionne dans l\'app Android',apE:'Impossible de charger la liste. Installe la dernière version de GHOST.',apK:{none:'Ne compte pas',social:'Réseau ou vidéo',game:'Jeu',casino:'Casino'},apY:'Comptent comme dopamine',apZ:'Ne comptent pas',apD:'Le changement vaut dès aujourd\'hui : les jours passés ne changent pas.',apX:'Impossible de l\'enlever tant qu\'elle est bloquée',apQ:'Choisi par toi',
  frT:'Mode Amis',frC:'Classement et défis entre vous, jusqu\'à 20 personnes. On rejoint avec un code.',frB:'OUVRIR LE MODE AMIS',frP:'Ce qui est partagé : ton nom, ton niveau, ta série et le nombre de jours de la semaine finis sous ta limite. Dans un défi, aussi ta progression. Jamais combien de temps tu utilises tes apps, à quelle heure ni lesquelles, sauf celle de ton défi Survivant si tu l\'actives. Tout le monde voit la même chose et personne ne contrôle personne. Tu peux partir quand tu veux et tes données sont supprimées.',
  frN:'Créer un groupe',frG:'Nom du groupe',frI:'J\'ai un code',frR:'Classement de la semaine',frW:n=>`${n} ${n>1?'jours':'jour'} sous la limite`,frS:(l,s)=>`Niveau ${l} · série de ${s}`,frH:'La journée compte une fois terminée. Les données se mettent à jour quand chacun ouvre GHOST.',frA:'Invite quelqu\'un pour lancer le classement.',
  chT:'Défi du groupe',chP:'Proposez-en un. Il dure 7 jours et commence aujourd\'hui.',ch:{under:['Sous la limite','Finir 5 jours sous ta limite'],night:['Nuits libres','5 nuits sans apps de 23 h à 6 h'],focus:['Marathon Focus','150 minutes de Focus au total']},chGo:'Commencer',chBy:n=>`Proposé par ${n}`,chL:n=>n===0?'Se termine aujourd\'hui':n===1?'1 jour restant':`${n} jours restants`,chE:'Terminé',chD:'Réussi !',chW:'🏆 Tu as réussi le défi du groupe',
@@ -3874,7 +3872,7 @@ pt:{svT:'Mostrar o app do meu desafio',svOff:'Desligado: ninguém vê qual app �
   under:p=>p?[`Ontem, ${p}% abaixo do limite`,`Ter terminado ontem ${p}% abaixo do seu limite`]:['Ontem, abaixo do limite','Ter terminado ontem abaixo do seu limite diário'],
   focus:p=>[`${p} minutos de Foco`,'Some os minutos de hoje no Modo Foco'],unl:['Ontem, menos desbloqueios','Ter desbloqueado o celular menos que sua média'],
   night:['Noite sem apps','Nada de apps de dopamina das 23h às 6h'],morning:['Manhã sem apps','Nada de apps de dopamina das 6h às 12h. Confirma ao meio-dia'],notop:['Um dia sem seu app nº 1','Ontem você não abriu o que mais usou na semana']},
- apT:'ESCOLHER MEUS APPS',apC:'O GHOST reconhece redes, jogos e cassinos. Se faltar ou sobrar algum, você decide.',apB:'Escolher quais apps contam',apS:'Procurar um app',apL:'Carregando seus apps…',apN:'Nenhum app com esse nome',apO:'Isto funciona no app Android',apE:'Não consegui carregar a lista. Instale a última versão do GHOST.',apK:{none:'Não conta',social:'Rede ou vídeo',game:'Jogo',casino:'Cassino'},apY:'Contam como dopamina',apZ:'Não contam',apD:'A mudança vale a partir de hoje: os dias que já passaram não mudam.',apX:'Não dá para tirar enquanto estiver bloqueado',apQ:'Escolhido por você',
+ apT:'ESCOLHER MEUS APPS',apC:'O GHOST reconhece redes, jogos e cassinos. Se detectou algum errado, você tira de graça. Adicionar outros é PRO+.',apF:'Tirar um app detectado errado é grátis. Adicionar é PRO+.',apB:'Escolher quais apps contam',apS:'Procurar um app',apL:'Carregando seus apps…',apN:'Nenhum app com esse nome',apO:'Isto funciona no app Android',apE:'Não consegui carregar a lista. Instale a última versão do GHOST.',apK:{none:'Não conta',social:'Rede ou vídeo',game:'Jogo',casino:'Cassino'},apY:'Contam como dopamina',apZ:'Não contam',apD:'A mudança vale a partir de hoje: os dias que já passaram não mudam.',apX:'Não dá para tirar enquanto estiver bloqueado',apQ:'Escolhido por você',
  frT:'Modo Amigos',frC:'Ranking e desafios entre vocês, até 20 pessoas. Entra com um código.',frB:'ABRIR MODO AMIGOS',frP:'O que é compartilhado: seu nome, nível, sequência e quantos dias da semana terminou abaixo do limite. Em um desafio, também seu avanço. Nunca por quanto tempo usa os apps, em que horário nem quais, exceto o do seu desafio Sobrevivente se você ativar. Todos veem o mesmo e ninguém controla ninguém. Você pode sair quando quiser e seus dados são apagados.',
  frN:'Criar um grupo',frG:'Nome do grupo',frI:'Tenho um código',frR:'Ranking desta semana',frW:n=>`${n} ${n===1?'dia':'dias'} abaixo do limite`,frS:(l,s)=>`Nível ${l} · sequência de ${s}`,frH:'O dia conta quando termina. Os dados de cada um atualizam quando abre o GHOST.',frA:'Convide alguém para começar o ranking.',
  chT:'Desafio do grupo',chP:'Proponham um. Dura 7 dias e começa hoje.',ch:{under:['Abaixo do limite','Terminar 5 dias abaixo do seu limite'],night:['Noites livres','5 noites sem apps das 23h às 6h'],focus:['Maratona de Foco','150 minutos de Foco no total']},chGo:'Começar',chBy:n=>`Proposto por ${n}`,chL:n=>n===0?'Termina hoje':n===1?'Falta 1 dia':`Faltam ${n} dias`,chE:'Terminou',chD:'Cumprido!',chW:'🏆 Você cumpriu o desafio do grupo',
@@ -3886,7 +3884,7 @@ ar:{svT:'إظهار تطبيق تحديّ',svOff:'متوقف: لا أحد يرى
   under:p=>p?[`أمس، أقل من حدك بـ ${p}%`,`أن تنهي أمس بأقل من حدك بنسبة ${p}%`]:['أمس، تحت حدك','أن تنهي يوم أمس تحت حدك اليومي'],
   focus:p=>[`${p} دقيقة تركيز`,'اجمع دقائق اليوم في وضع التركيز'],unl:['أمس، مرات فتح أقل','أن تفتح هاتفك أقل من متوسطك'],
   night:['ليلة بلا تطبيقات','لا تطبيقات دوبامين من 11 مساءً إلى 6 صباحاً'],morning:['صباح بلا تطبيقات','لا تطبيقات دوبامين من 6 إلى 12. يُؤكد ظهراً'],notop:['يوم بلا تطبيقك الأول','أمس لم تفتح أكثر تطبيق استخدمته هذا الأسبوع']},
- apT:'اختيار تطبيقاتي',apC:'يتعرف GHOST على الشبكات والألعاب والكازينو. إذا نقص أحدها أو زاد، فالقرار لك.',apB:'اختر التطبيقات المحسوبة',apS:'ابحث عن تطبيق',apL:'جارٍ تحميل تطبيقاتك…',apN:'لا يوجد تطبيق بهذا الاسم',apO:'يعمل هذا في تطبيق أندرويد',apE:'تعذر تحميل القائمة. ثبّت أحدث إصدار من GHOST.',apK:{none:'لا يُحسب',social:'شبكة أو فيديو',game:'لعبة',casino:'كازينو'},apY:'تُحسب كدوبامين',apZ:'لا تُحسب',apD:'يسري التغيير من اليوم: الأيام الماضية لا تتغير.',apX:'لا يمكن إزالته وهو محظور',apQ:'اخترته أنت',
+ apT:'اختيار تطبيقاتي',apC:'يتعرف GHOST على الشبكات والألعاب والكازينو. إذا أخطأ في أحدها فأزله مجاناً. إضافة غيرها ضمن PRO+.',apF:'إزالة تطبيق اكتُشف خطأً مجانية. الإضافة ضمن PRO+.',apB:'اختر التطبيقات المحسوبة',apS:'ابحث عن تطبيق',apL:'جارٍ تحميل تطبيقاتك…',apN:'لا يوجد تطبيق بهذا الاسم',apO:'يعمل هذا في تطبيق أندرويد',apE:'تعذر تحميل القائمة. ثبّت أحدث إصدار من GHOST.',apK:{none:'لا يُحسب',social:'شبكة أو فيديو',game:'لعبة',casino:'كازينو'},apY:'تُحسب كدوبامين',apZ:'لا تُحسب',apD:'يسري التغيير من اليوم: الأيام الماضية لا تتغير.',apX:'لا يمكن إزالته وهو محظور',apQ:'اخترته أنت',
  frT:'وضع الأصدقاء',frC:'ترتيب وتحديات بينكم، حتى 20 شخصاً. الانضمام برمز.',frB:'فتح وضع الأصدقاء',frP:'ما يُشارك: اسمك ومستواك وسلسلتك وعدد أيام الأسبوع التي أنهيتها تحت حدك. وفي التحدي تقدمك أيضاً. لا نشارك أبداً المدة ولا الوقت ولا التطبيقات، باستثناء تطبيق تحدي الناجي إذا فعّلته. الجميع يرى الشيء نفسه ولا أحد يتحكم بأحد. يمكنك المغادرة متى شئت وتُحذف بياناتك.',
  frN:'إنشاء مجموعة',frG:'اسم المجموعة',frI:'لدي رمز',frR:'ترتيب هذا الأسبوع',frW:n=>`${n} أيام تحت الحد`,frS:(l,s)=>`المستوى ${l} · سلسلة ${s}`,frH:'يُحسب اليوم عند انتهائه. تتحدث بيانات كل شخص عندما يفتح GHOST.',frA:'ادعُ شخصاً ليبدأ الترتيب.',
  chT:'تحدي المجموعة',chP:'اقترحوا تحدياً. مدته 7 أيام ويبدأ اليوم.',ch:{under:['تحت الحد','إنهاء 5 أيام تحت حدك'],night:['ليالٍ حرة','5 ليالٍ بلا تطبيقات من 11 مساءً إلى 6 صباحاً'],focus:['ماراثون التركيز','150 دقيقة تركيز إجمالاً']},chGo:'ابدأ',chBy:n=>`اقترحه ${n}`,chL:n=>n===0?'ينتهي اليوم':`بقي ${n} أيام`,chE:'انتهى',chD:'تم!',chW:'🏆 أكملت تحدي المجموعة',
@@ -3930,7 +3928,7 @@ function showEvolved(a,b){
 }
 
 // ---------- Missions of each stage (all measured on the phone) ----------
-var STAGE_Q=[[['g3',50],['feed',25],['under',40,0],['top',35]],[['under',60,10],['focus',50,25],['feed',30],['top',40]],[['under',80,20],['night',70],['focus',60,45],['unl',50]],[['under',100,30],['morning',90],['night',80],['focus',70,60]],[['notop',140],['under',120,40],['morning',100],['focus',90,90]]];
+var STAGE_Q=[[['focus',50,15],['feed',25],['under',40,0],['top',35]],[['under',60,10],['focus',50,25],['feed',30],['top',40]],[['under',80,20],['night',70],['focus',60,45],['unl',50]],[['under',100,30],['morning',90],['night',80],['focus',70,60]],[['notop',140],['under',120,40],['morning',100],['focus',90,90]]];
 function focusMin(k){return lsGet('ghost_focus_log',{})[k]||0}
 function addFocus(m){const l=lsGet('ghost_focus_log',{}),k=dayKey();l[k]=(l[k]||0)+m;Object.keys(l).sort().slice(0,-40).forEach(x=>delete l[x]);lsSet('ghost_focus_log',l)}
 function finishedDay(k){const h=dayHist[k];return h&&k>=ghostStartDay()&&k<dayKey()&&h.screenMin>0?h:null}
@@ -3958,10 +3956,12 @@ function bQuests(){
 // ---------- Choose my apps ----------
 var apList=null;
 function bApps6(){const $=i=>document.getElementById(i);if(!$('apT'))return;$('apT').textContent=x6('apT');$('apC').textContent=x6('apC');$('apB').textContent=x6('apB')}
-function apCat(a){return (gcfg.apps||{})[a.pkg]||a.auto||'none'}
+function apCat(a){return userApps()[a.pkg]||a.auto||'none'}
 function apLocked(a){const now=Date.now();return (gcfg.examUntil||0)>now||(gcfg.focusUntil||0)>now||(gcfg.nuclear||[]).some(n=>n.pkg===a.pkg&&n.until>now)}
+// Taking out an app GHOST got wrong is free. Adding apps or changing their type is PRO+ (kept, but not applied, on a lower plan)
+function userApps(){const a=gcfg.apps||{};return proLevel()>=2?a:Object.fromEntries(Object.entries(a).filter(e=>e[1]==='none'))}
 async function showApps(){
-  openSheet(`<div style="font-size:18px;font-weight:900;text-align:center">${x6('apB')}</div><div style="font-size:12.5px;color:var(--tx2);text-align:center;line-height:1.5;margin:6px 0 12px">${x6('apD')}</div><input class="shi" id="apQ" placeholder="${x6('apS')}" oninput="apRender()" autocomplete="off" style="margin-bottom:10px"><div id="apL" style="min-height:40vh"><div style="text-align:center;padding:24px;color:var(--tx2);font-size:13.5px">${IS_NATIVE?x6('apL'):x6('apO')}</div></div><button class="shb" style="margin-top:10px" onclick="closeSheet()">${x3('close')}</button>`);
+  openSheet(`<div style="font-size:18px;font-weight:900;text-align:center">${x6('apB')}</div><div style="font-size:12.5px;color:var(--tx2);text-align:center;line-height:1.5;margin:6px 0 12px">${proLevel()<2?`<b style="color:var(--tx)">${x6('apF')}</b><br>`:''}${x6('apD')}</div><input class="shi" id="apQ" placeholder="${x6('apS')}" oninput="apRender()" autocomplete="off" style="margin-bottom:10px"><div id="apL" style="min-height:40vh"><div style="text-align:center;padding:24px;color:var(--tx2);font-size:13.5px">${IS_NATIVE?x6('apL'):x6('apO')}</div></div><button class="shb" style="margin-top:10px" onclick="closeSheet()">${x3('close')}</button>`);
   if(!IS_NATIVE)return;
   const r=await ctl('listApps');const l=document.getElementById('apL');if(!l)return;
   if(!Array.isArray(r)){l.innerHTML=`<div style="text-align:center;padding:24px;color:var(--tx2);font-size:13.5px">${x6('apE')}</div>`;return}
@@ -3970,12 +3970,13 @@ async function showApps(){
 function apRender(){
   const l=document.getElementById('apL'),qi=document.getElementById('apQ');if(!l||!apList)return;
   const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=nz(qi.value.trim()),v=apList.filter(a=>!q||nz(a.name).includes(q)),K=x6('apK');
-  const row=a=>{const c=apCat(a),me=(gcfg.apps||{})[a.pkg],i=apList.indexOf(a);return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--sf);margin-bottom:5px">${a.icon&&/^[A-Za-z0-9+/=]+$/.test(a.icon)?`<img src="data:image/webp;base64,${a.icon}" width="34" height="34" alt="" style="border-radius:8px;flex:none">`:'<span style="width:34px;font-size:22px;text-align:center;flex:none">📱</span>'}<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(a.name)}</div>${me?`<div style="font-size:11px;color:var(--v)">${x6('apQ')}</div>`:''}</div><select onchange="apSet(${i},this)" aria-label="${escH(a.name)}" style="flex:none;max-width:132px;padding:9px 8px;border-radius:9px;border:1px solid ${c==='none'?'var(--bd)':'rgba(0,232,180,.35)'};background:var(--bg2);color:${c==='none'?'var(--tx2)':'var(--g)'};font-size:12.5px;font-weight:700;font-family:inherit">${Object.keys(K).map(k=>`<option value="${k}"${k===c?' selected':''}>${K[k]}</option>`).join('')}</select></div>`};
+  const full=proLevel()>=2,row=a=>{const c=apCat(a),me=userApps()[a.pkg],i=apList.indexOf(a),ks=full?Object.keys(K):[a.auto,'none'];return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--sf);margin-bottom:5px">${a.icon&&/^[A-Za-z0-9+/=]+$/.test(a.icon)?`<img src="data:image/webp;base64,${a.icon}" width="34" height="34" alt="" style="border-radius:8px;flex:none">`:'<span style="width:34px;font-size:22px;text-align:center;flex:none">📱</span>'}<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(a.name)}</div>${me?`<div style="font-size:11px;color:var(--v)">${x6('apQ')}</div>`:''}</div>${!full&&(a.auto||'none')==='none'?`<button onclick="closeSheet();showPro(2)" aria-label="${escH(a.name)} PRO+" style="flex:none;padding:9px 12px;border-radius:9px;border:1px solid rgba(255,184,48,.3);background:rgba(255,184,48,.08);color:var(--a);font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer">🔒 PRO+</button></div>`:`<select onchange="apSet(${i},this)" aria-label="${escH(a.name)}" style="flex:none;max-width:132px;padding:9px 8px;border-radius:9px;border:1px solid ${c==='none'?'var(--bd)':'rgba(0,232,180,.35)'};background:var(--bg2);color:${c==='none'?'var(--tx2)':'var(--g)'};font-size:12.5px;font-weight:700;font-family:inherit">${ks.map(k=>`<option value="${k}"${k===c?' selected':''}>${K[k]}</option>`).join('')}</select></div>`}`};
   const y=v.filter(a=>apCat(a)!=='none'),n=v.filter(a=>apCat(a)==='none'),hd=(t,k)=>`<div style="font-size:12px;font-weight:800;color:var(--tx2);margin:12px 2px 7px">${t} (${k})</div>`;
   l.innerHTML=v.length?(y.length?hd(x6('apY'),y.length)+y.map(row).join(''):'')+(n.length?hd(x6('apZ'),n.length)+n.map(row).join(''):''):`<div style="text-align:center;padding:24px;color:var(--tx2);font-size:13.5px">${x6('apN')}</div>`;
 }
 async function apSet(i,sel){
   const a=apList[i],v=sel.value;if(v==='none'&&apCat(a)!=='none'&&apLocked(a)){sel.value=apCat(a);showToast(x6('apX'));return}
+  if(proLevel()<2&&v!=='none'&&v!==a.auto){sel.value=apCat(a);closeSheet();showPro(2);return}
   freezeDays();gcfg.apps=gcfg.apps||{};if(v===a.auto)delete gcfg.apps[a.pkg];else gcfg.apps[a.pkg]=v;
   syncCfg();playSound('click');const b=document.querySelector('#ghSheet .fam-bx'),t=b?b.scrollTop:0;apRender();if(b)b.scrollTop=t;await refreshNativeData();
 }
@@ -4067,7 +4068,7 @@ function svGet(){return lsGet('ghost_sv',null)}
 function svWeek(){
   const t=dayKey(),d=[];for(let i=1;i<=10&&d.length<7;i++){const h=dayHist[addDays(t,-i)];if(h&&h.screenMin>0)d.push(h)}
   const A={};d.forEach(h=>(h.apps||[]).forEach(a=>{const o=A[a.n]=A[a.n]||{n:a.n,m:0,d:0};o.m+=a.m|0;if(a.m>0)o.d++;if(a.p)o.p=a.p}));
-  const all=Object.values(A).filter(a=>!(a.p&&(gcfg.apps||{})[a.p]==='none')).sort((x,y)=>y.m-x.m);
+  const all=Object.values(A).filter(a=>!(a.p&&userApps()[a.p]==='none')).sort((x,y)=>y.m-x.m);
   return {days:d.length,all,top:d.length<7?[]:all.filter(a=>a.d>=3&&a.m>=70)};
 }
 function svIs(s,a){return a.m>0&&(s.p&&a.p?a.p===s.p:a.n===s.n)}
@@ -4081,7 +4082,7 @@ function svPick(a){const o=svGet(),b=o?Math.max(o.best||0,svRun(o).best):0;lsSet
 // Chooses the app by itself and keeps it while the streak is alive; returns the best run ever
 function svUpdate(){
   const w=svWeek();let s=svGet();
-  if(!s||(s.p&&(gcfg.apps||{})[s.p]==='none')){if(w.top.length&&(!s||w.top[0].n!==s.n)){svPick(w.top[0]);if(s)showToast(x7('new')(w.top[0].n))}else if(s&&!s.off){s.off=1;s.best=Math.max(s.best||0,svRun(s).best);lsSet('ghost_sv',s)}}
+  if(!s||(s.p&&userApps()[s.p]==='none')){if(w.top.length&&(!s||w.top[0].n!==s.n)){svPick(w.top[0]);if(s)showToast(x7('new')(w.top[0].n))}else if(s&&!s.off){s.off=1;s.best=Math.max(s.best||0,svRun(s).best);lsSet('ghost_sv',s)}}
   else{if(s.off){delete s.off;s.since=dayKey();lsSet('ghost_sv',s)}
     const t=w.top[0],me=w.all.find(a=>a.n===s.n);
     if(t&&t.n!==s.n&&svRun(s).cur===0&&addDays(s.since,7)<=dayKey()&&t.m>=1.5*(me?me.m:0)){svPick(t);showToast(x7('new')(t.n))}}
@@ -4095,6 +4096,50 @@ function svInfo(){
   const r=svRun(s),o=w.top.filter(a=>a.n!==s.n).slice(0,3);window._svO=o;
   return bx([x7('app')(escH(s.n),fmtHM(s.avg)),x7('run')(r.cur,Math.max(r.best,s.best||0)),x7('today')(r.used),x7('min')].join('<br>'))+(o.length?`<div style="font-size:12px;color:var(--tx2);margin:2px 0 7px">${x7('ch')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px">${o.map((a,i)=>`<button class="shb" style="width:auto;padding:9px 13px;font-size:12.5px" onclick="twoTap(this,()=>{svPick(_svO[${i}]);calcBadges(true);this.closest('.bdgo').remove();showBadgeDetail('survivor')})">${escH(a.n)}</button>`).join('')}</div>`:'');
 }
+
+// ---------- Black and white screen with one tap ----------
+var XG={
+es:{d:'Un toque y todo el celular queda en blanco y negro. No silencia llamadas ni mensajes.',n:'GHOST · Blanco y negro',old:'Con Android 15 o más nuevo y la última versión de GHOST se activa con un toque. En este celular se hace desde el ajuste: Accesibilidad › Corrección de color › Escala de grises.',pT:'Un permiso, una sola vez',pB:'Android solo deja cambiar el color de la pantalla a las apps con acceso a <b>No molestar</b>. GHOST lo usa nada más que para el blanco y negro: no silencia llamadas ni mensajes.<br><br>En la pantalla que se abre, buscá GHOST y activalo. Al volver, tu celular ya queda en blanco y negro.',pY:'Dar el permiso',pN:'Ahora no',on:'Celular en blanco y negro',off:'Volvieron los colores',f:'¿No cambió el color? Abrir el ajuste de Android',e:'No se pudo cambiar el color. Probá desde el ajuste de Android.'},
+en:{d:'One tap and your whole phone turns black and white. Calls and messages are not silenced.',n:'GHOST · Black and white',old:'With Android 15 or later and the latest GHOST version it turns on with one tap. On this phone, use the setting: Accessibility › Color correction › Grayscale.',pT:'One permission, just once',pB:'Android only lets apps with <b>Do Not Disturb</b> access change the screen colour. GHOST uses it only for black and white: it does not silence calls or messages.<br><br>On the next screen, find GHOST and turn it on. When you come back, your phone will already be black and white.',pY:'Give permission',pN:'Not now',on:'Phone in black and white',off:'Colours are back',f:'Colour did not change? Open the Android setting',e:'Could not change the colour. Try the Android setting.'},
+fr:{d:'Un geste et tout ton téléphone passe en noir et blanc. Les appels et messages ne sont pas coupés.',n:'GHOST · Noir et blanc',old:'Avec Android 15 ou plus récent et la dernière version de GHOST, un geste suffit. Sur ce téléphone, passe par le réglage : Accessibilité › Correction des couleurs › Niveaux de gris.',pT:'Une autorisation, une seule fois',pB:'Android ne laisse changer la couleur de l\'écran qu\'aux apps ayant accès à <b>Ne pas déranger</b>. GHOST l\'utilise seulement pour le noir et blanc : il ne coupe ni appels ni messages.<br><br>Sur l\'écran qui s\'ouvre, cherche GHOST et active-le. À ton retour, le téléphone sera déjà en noir et blanc.',pY:'Donner l\'autorisation',pN:'Pas maintenant',on:'Téléphone en noir et blanc',off:'Les couleurs sont revenues',f:'La couleur n\'a pas changé ? Ouvrir le réglage Android',e:'Impossible de changer la couleur. Essaie depuis le réglage Android.'},
+pt:{d:'Um toque e o celular inteiro fica em preto e branco. Não silencia ligações nem mensagens.',n:'GHOST · Preto e branco',old:'Com Android 15 ou mais novo e a última versão do GHOST, liga com um toque. Neste celular, use o ajuste: Acessibilidade › Correção de cor › Escala de cinza.',pT:'Uma permissão, uma única vez',pB:'O Android só deixa mudar a cor da tela aos apps com acesso ao <b>Não perturbe</b>. O GHOST usa isso apenas para o preto e branco: não silencia ligações nem mensagens.<br><br>Na tela que abrir, procure GHOST e ative. Ao voltar, o celular já fica em preto e branco.',pY:'Dar permissão',pN:'Agora não',on:'Celular em preto e branco',off:'As cores voltaram',f:'A cor não mudou? Abrir o ajuste do Android',e:'Não foi possível mudar a cor. Tente pelo ajuste do Android.'},
+ar:{d:'لمسة واحدة ويصبح الهاتف كله بالأبيض والأسود. لا يكتم المكالمات ولا الرسائل.',n:'GHOST · أبيض وأسود',old:'مع أندرويد 15 أو أحدث وآخر إصدار من GHOST يعمل بلمسة واحدة. على هذا الهاتف استخدم الإعداد: إمكانية الوصول › تصحيح الألوان › تدرج رمادي.',pT:'إذن واحد ولمرة واحدة',pB:'لا يسمح أندرويد بتغيير لون الشاشة إلا للتطبيقات التي لديها إذن <b>عدم الإزعاج</b>. يستخدمه GHOST للأبيض والأسود فقط: لا يكتم المكالمات ولا الرسائل.<br><br>في الشاشة التالية ابحث عن GHOST وفعّله. عند عودتك سيكون هاتفك بالأبيض والأسود.',pY:'منح الإذن',pN:'ليس الآن',on:'الهاتف بالأبيض والأسود',off:'عادت الألوان',f:'لم يتغير اللون؟ افتح إعداد أندرويد',e:'تعذر تغيير اللون. جرّب من إعداد أندرويد.'}};
+function xg(k){return (XG[L]||XG.en)[k]}
+var grayS=null,grayWant=false;
+function bGray(){
+  const $=i=>document.getElementById(i);if(!$('tg_gray'))return;const ok=grayS&&grayS!=='unsupported',on=grayS==='on';
+  $('gpGrayDesc').textContent=ok?xg('d'):xg('old');$('tg_gray').style.display=ok?'':'none';$('tg_gray').classList.toggle('on',on);$('tg_gray').setAttribute('aria-checked',on);
+  $('gpGrayBtn').style.display=ok?'none':'';$('gpGrayBtn').textContent=tp('grayB');$('gpGrayAlt').style.display=on?'':'none';$('gpGrayAlt').textContent=xg('f');
+}
+async function graySet(on){
+  const r=await ctl('setGray',on,xg('n'));if(r==='on'||r==='off'){grayS=r;showToast(xg(r))}else if(r==='permission')grayS=r;else showToast(xg('e'));bGray();
+}
+async function grayTap(){
+  playSound('click');if(grayS!=='permission'){await graySet(grayS!=='on');return}
+  if(!await askBox(xg('pT'),xg('pB'),xg('pY'),xg('pN')))return;grayWant=true;if(!await ctl('askGrayPermission')){grayWant=false;showToast(xg('e'))}
+}
+// Also runs when the user comes back from Android's permission screen
+async function grayRefresh(){
+  if(!IS_NATIVE)return bGray();const r=await ctl('getGray');grayS=typeof r==='string'?r:null;bGray();
+  if(grayWant&&grayS!=='permission'){grayWant=false;if(grayS==='off')await graySet(true)}
+}
+
+// ---------- When the pause starts to appear ----------
+var XP={
+es:{t:'¿Desde cuándo te frena?',a:'Siempre',n:m=>m?`Con menos de ${m} minutos en esa app durante el día, abre directo. Si ya la abriste 5 veces, te frena igual.`:'Te frena cada vez que abrís una app de dopamina.',over:l=>`Ya te pasaste de tu límite de <b>${l}</b>.`,min:x=>`Hoy ya le diste <b>${x}</b>.`,calm:'Respirá un segundo antes de entrar.',open:'Abrir igual'},
+en:{t:'When does it stop you?',a:'Always',n:m=>m?`Under ${m} minutes on that app during the day, it opens straight away. From the 5th opening it stops you anyway.`:'It stops you every time you open a dopamine app.',over:l=>`You are already over your <b>${l}</b> limit.`,min:x=>`You already gave it <b>${x}</b> today.`,calm:'Take one breath before you go in.',open:'Open anyway'},
+fr:{t:'À partir de quand te freiner ?',a:'Toujours',n:m=>m?`Avec moins de ${m} minutes sur cette app dans la journée, elle s'ouvre directement. À partir de la 5e ouverture, elle te freine quand même.`:'Elle te freine à chaque ouverture d\'une app de dopamine.',over:l=>`Tu as déjà dépassé ta limite de <b>${l}</b>.`,min:x=>`Tu lui as déjà donné <b>${x}</b> aujourd'hui.`,calm:'Respire un instant avant d\'entrer.',open:'Ouvrir quand même'},
+pt:{t:'A partir de quando te freia?',a:'Sempre',n:m=>m?`Com menos de ${m} minutos nesse app durante o dia, abre direto. A partir da 5ª abertura, freia do mesmo jeito.`:'Freia toda vez que você abre um app de dopamina.',over:l=>`Você já passou do seu limite de <b>${l}</b>.`,min:x=>`Hoje você já deu <b>${x}</b> a ele.`,calm:'Respire um segundo antes de entrar.',open:'Abrir mesmo assim'},
+ar:{t:'متى يوقفك؟',a:'دائماً',n:m=>m?`بأقل من ${m} دقيقة في التطبيق خلال اليوم يفتح مباشرة. ومن المرة الخامسة يوقفك على أي حال.`:'يوقفك في كل مرة تفتح فيها تطبيق دوبامين.',over:l=>`تجاوزت حدك وهو <b>${l}</b>.`,min:x=>`أعطيته <b>${x}</b> اليوم.`,calm:'خذ نفساً قبل الدخول.',open:'افتح على أي حال'}};
+function xp6(k){return (XP[L]||XP.en)[k]}
+function pauseFrom(){const f=gcfg.pause&&gcfg.pause.from;return typeof f==='number'?f:10}
+function setPauseFrom(m){gcfg.pause.from=m;gcfg.pause.on=true;syncCfg();renderProtect();playSound('click')}
+function bPauseFrom(){
+  const $=i=>document.getElementById(i);if(!$('pfT'))return;const f=pauseFrom();$('pfT').textContent=xp6('t');$('pfN').textContent=xp6('n')(f);
+  $('pfB').innerHTML=[0,10,20,30].map(m=>`<button class="gchip${gcfg.pause.on&&f===m?' on':''}" onclick="setPauseFrom(${m})">${m?m+' '+tp('intvMin'):xp6('a')}</button>`).join('');
+}
+// Same rule inside the app: minutes only when they mean something
+function pauseTxt(a){const d=dayHist[dayKey()],l=ctyLimit(),o=[];if(d&&d.dopaMin>l)o.push(xp6('over')(fmtHM(l)));if((a._min|0)>=10)o.push(xp6('min')(fmtHM(a._min)));return o.join(' ')||xp6('calm')}
 
 var X4={
 es:{gm:['Vas bien, seguí así 💚','Mañana arrancás de cero. Tu Ghost sigue con vos 💚'],over:m=>`Hoy te pasaste ${m} de tu límite`,left:m=>`Hoy te quedan ${m} de tu límite`,cty:h=>`Se llega con ${h} h ganadas bajo tu límite`,score:'Hasta 60 puntos por tu tiempo de hoy contra tu límite, 20 por ghosteos de hoy y 20 por tu racha.',share:'📤 Compartir',scoreTxt:n=>`Mi Ghost Score de hoy: ${n}/100 👻 #GHOST`,avg:x=>`promedio ${x}`,few:'Faltan días de datos',safeD:x=>`tu franja más tranquila: ${x}`,
