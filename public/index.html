@@ -3100,6 +3100,7 @@ function enter(){
     setTimeout(()=>{
       document.getElementById('app').classList.add('on');
       document.getElementById('ghName').textContent=ghostName;
+      U(); // generates nav bar, translates UI, builds all sections
       go(0);spParts();
     },500);
     return;
