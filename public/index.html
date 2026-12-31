@@ -797,23 +797,23 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
 <div style="padding:8px;border-radius:8px;background:rgba(255,56,96,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--r);box-shadow:0 0 5px var(--r)"></div><div style="font-size:7px;color:var(--tx3)" id="appTopLabel">Más tiempo</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--r)" id="appTopName">TikTok</div>
+<div style="font-size:13px;font-weight:900;color:var(--r)" id="appTopName">---</div>
 <div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appTopTime">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(255,184,48,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 5px var(--a)"></div><div style="font-size:7px;color:var(--tx3)" id="appMostOpenLabel">Más adictiva</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--a)" id="appMostOpenName">Instagram</div>
+<div style="font-size:13px;font-weight:900;color:var(--a)" id="appMostOpenName">---</div>
 <div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appMostOpenCount">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(0,232,180,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 5px var(--g)"></div><div style="font-size:7px;color:var(--tx3)" id="appBestLabel">Tu mejor logro</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--g)" id="appBestName">YouTube</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appBestDelta">-35% vs ayer</div>
+<div style="font-size:13px;font-weight:900;color:var(--g)" id="appBestName">---</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appBestDelta">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(168,85,247,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--v);box-shadow:0 0 5px var(--v)"></div><div style="font-size:7px;color:var(--tx3)" id="appGhostLabel">Más ghosteada</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--v)" id="appGhostName">Twitter</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appGhostCount">5 ghosteos hoy</div>
+<div style="font-size:13px;font-weight:900;color:var(--v)" id="appGhostName">---</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appGhostCount">---</div>
 </div>
 </div>
 </div>
@@ -828,22 +828,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="block-title" id="appLimitsTitle">LÍMITES</div>
 
 <div class="c" style="padding:10px">
-<div style="display:flex;flex-direction:column;gap:6px">
-<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
-<span style="font-size:14px">🎵</span>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:85%;height:100%;border-radius:2px;background:var(--r)"></div></div></div>
-<div style="font-size:8px;font-weight:800;color:var(--r)" id="limTT">0/60m</div>
-</div>
-<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
-<span style="font-size:14px">📸</span>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:65%;height:100%;border-radius:2px;background:var(--a)"></div></div></div>
-<div style="font-size:8px;font-weight:800;color:var(--a)" id="limIG">0/60m</div>
-</div>
-<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
-<span style="font-size:14px">📺</span>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:35%;height:100%;border-radius:2px;background:var(--g)"></div></div></div>
-<div style="font-size:8px;font-weight:800;color:var(--g)" id="limYT">0/60m</div>
-</div>
+<div style="display:flex;flex-direction:column;gap:6px" id="limList">
+<div style="font-size:8px;color:var(--tx3);text-align:center;padding:10px" id="limEmpty">Usá el celular para que GHOST registre tus apps</div>
 </div>
 <div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="limNote">Cuando llegás al límite, GHOST te hace esperar antes de seguir</div>
 </div>
@@ -851,19 +837,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- Historial de ghosteos -->
 <div class="sec" id="appHistoryT" style="color:#94a3b8">Historial de ghosteos</div>
 <div class="c" style="padding:10px">
-<div style="display:flex;flex-direction:column;gap:4px">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
-<div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">🎵</span><span style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</span></div>
-<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)" id="ghHist1">0</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--tx3)">---</span></div>
-</div>
-<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
-<div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📸</span><span style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</span></div>
-<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)" id="ghHist2">0</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--tx3)">---</span></div>
-</div>
-<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
-<div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📺</span><span style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</span></div>
-<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--a)" id="ghHist3">0</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--tx3)">---</span></div>
-</div>
+<div style="display:flex;flex-direction:column;gap:4px" id="ghHistList">
+<div style="font-size:8px;color:var(--tx3);text-align:center;padding:10px">Ghosteá apps para ver tu historial</div>
 </div>
 </div>
 
@@ -880,7 +855,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(59,130,246,.12);background:rgba(59,130,246,.04)" onclick="showFam()"><div style="font-size:9px;font-weight:800;color:#3b82f6" id="tryFam">Familia</div></div>
 <div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:rgba(255,56,96,.04)" onclick="showNuke()"><div style="font-size:9px;font-weight:800;color:var(--r)" id="tryNuke">Nuclear</div></div>
 </div>
-<div class="sm" style="text-align:center;margin-top:4px" id="tryDesc">Probá cómo GHOST interviene cuando scrolleás demasiado</div>
+<div class="sm" style="text-align:center;margin-top:4px" id="tryDesc">Acciones manuales de GHOST</div>
 
 <!-- ═══ PRO ═══ -->
 <div class="block-sep"></div>
@@ -890,8 +865,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- GHOST CITY -->
-<div class="pg" id="pg2" style="padding:0;overflow:hidden;position:relative;height:100vh">
-<canvas id="cityCanvas" style="display:block;width:100%;height:100%;position:absolute;inset:0"></canvas>
+<div class="pg" id="pg2" style="padding:0;overflow:hidden;position:relative">
+<canvas id="cityCanvas" style="display:block"></canvas>
 <!-- City info cards with background -->
 <div style="position:absolute;top:4px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none">
 <div style="background:rgba(6,6,16,0.8);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,0.2)">
@@ -1907,7 +1882,7 @@ function go(i){
   const bs=document.querySelectorAll('#bnI [data-n]');bs.forEach((b,j)=>b.classList.toggle('on',j===i));
   const p=document.getElementById('bnP');if(bs[i])p.style.left=bs[i].offsetLeft+'px',p.style.width=bs[i].offsetWidth+'px';
   if(!i){spParts();bGoal();bWeekChart();setTimeout(()=>{const bf=document.getElementById('dmBadF');const gf=document.getElementById('dmGoodF');if(bf)bf.style.width='0%';if(gf)gf.style.width='0%';document.getElementById('goalRing').style.strokeDashoffset=175.9*(1-Math.min(gc/dailyGoal,1))},300)}
-  if(i===1)setTimeout(animG,200);if(i===2){setTimeout(()=>{initCity();startCityRender()},100)}else{if(ctyRaf){cancelAnimationFrame(ctyRaf);ctyRaf=null}}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
+  if(i===1)setTimeout(animG,200);if(i===2){setTimeout(()=>{initCity();startCityRender()},300)}else{if(ctyRaf){cancelAnimationFrame(ctyRaf);ctyRaf=null}}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
 }
 
 function spParts(){const c=document.getElementById('ghPa');c.innerHTML='';for(let i=0;i<8;i++){const p=document.createElement('div');p.className='ghd';p.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*60}%;width:${3+Math.random()*3}px;height:${3+Math.random()*3}px;animation:pF ${1+Math.random()}s ease-out ${i*.15}s forwards`;c.appendChild(p)}}
@@ -3232,13 +3207,15 @@ function initCity(){
   ctyCanvas=document.getElementById('cityCanvas');
   if(!ctyCanvas)return;
   ctyCtx=ctyCanvas.getContext('2d');
-  const r=ctyCanvas.parentElement;
   const dpr=window.devicePixelRatio||1;
-  const w=r.clientWidth||window.innerWidth;
-  const h=r.clientHeight||window.innerHeight-80;
+  // Force canvas to fill the visible area
+  const w=window.innerWidth;
+  const h=window.innerHeight-70; // minus nav bar
   ctyCanvas.width=w*dpr;ctyCanvas.height=h*dpr;
   ctyCanvas.style.width=w+'px';ctyCanvas.style.height=h+'px';
+  ctyCanvas.style.display='block';
   ctyCtx.scale(dpr,dpr);
+  console.log('City canvas init:',w,'x',h);
   ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
   updateCityUI();
 }
@@ -3816,12 +3793,48 @@ function applyNativeData(){
     const appMostEl=el('appMostOpenCount');
     if(appMostEl&&usage[0])appMostEl.textContent=usage[0].timeMin+'m hoy';
 
-    // Update limits with real usage
-    const limTT=el('limTT');if(limTT&&usage[0])limTT.textContent=Math.min(usage[0].timeMin,60)+'/60m';
-    const limIG=el('limIG');if(limIG&&usage.length>1)limIG.textContent=Math.min(usage[1].timeMin,60)+'/60m';
-    const limYT=el('limYT');if(limYT&&usage.length>2)limYT.textContent=Math.min(usage[2].timeMin,60)+'/60m';
-    // Update limit bar widths
-    const limBars=document.querySelectorAll('#pg1 .lim-bar, [id^="limBar"]');
+    // Update TUS APPS ranking cards with real data
+    const appTopName=el('appTopName');if(appTopName&&usage[0])appTopName.textContent=usage[0].name;
+    const appMostOpenName=el('appMostOpenName');if(appMostOpenName&&usage.length>1)appMostOpenName.textContent=usage[1].name;
+    const appBestName=el('appBestName');
+    if(appBestName){
+      // Find app with least usage (best control)
+      const least=usage[usage.length-1];
+      if(least)appBestName.textContent=least.name;
+      const appBestDelta=el('appBestDelta');if(appBestDelta&&least)appBestDelta.textContent=least.timeMin+'m hoy';
+    }
+    const appGhostName=el('appGhostName');if(appGhostName)appGhostName.textContent=gc>0?(usage[0]?usage[0].name:'---'):'---';
+    const appGhostCount=el('appGhostCount');if(appGhostCount)appGhostCount.textContent=gc+' ghosteos';
+
+    // Generate LIMITS dynamically from real usage
+    const limList=el('limList');
+    if(limList&&usage.length>0){
+      limList.innerHTML='';
+      usage.slice(0,5).forEach(app=>{
+        const pct=Math.min(100,Math.round(app.timeMin/60*100));
+        const color=pct>80?'var(--r)':pct>50?'var(--a)':'var(--g)';
+        limList.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
+          <span style="font-size:14px">${app.category==='game'?'🎮':app.category==='casino'?'🎰':'📱'}</span>
+          <div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">${app.name}</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:${pct}%;height:100%;border-radius:2px;background:${color}"></div></div></div>
+          <div style="font-size:8px;font-weight:800;color:${color}">${app.timeMin}/60m</div>
+        </div>`);
+      });
+    }
+
+    // Generate HISTORY dynamically
+    const ghHistList=el('ghHistList');
+    if(ghHistList){
+      if(gc>0&&usage.length>0){
+        ghHistList.innerHTML='';
+        usage.slice(0,5).forEach(app=>{
+          const ghostsForApp=Math.floor(gc/usage.length); // distribute evenly for now
+          ghHistList.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
+            <div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📱</span><span style="font-size:9px;font-weight:700;color:var(--tx)">${app.name}</span></div>
+            <div style="font-size:9px;font-weight:800;color:var(--g)">${ghostsForApp} ghosteos</div>
+          </div>`);
+        });
+      }
+    }
 
     // Update screen time in money section
     const rdScreen=el('rdScreen');if(rdScreen)rdScreen.textContent=totalFmt;
