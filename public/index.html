@@ -836,74 +836,23 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 </div>
 
-<!-- GHOST CITY (HTML/CSS) -->
-<style>
-#pg2{background:linear-gradient(180deg,#0a0818 0%,#12102a 40%,#1a1535 55%,#0e0e18 55.1%,#080810 100%);position:relative;overflow:hidden}
-.cty-stars{position:absolute;top:0;left:0;right:0;height:55%;overflow:hidden;pointer-events:none}
-.cty-star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:ctyTwinkle 2s ease-in-out infinite alternate}
-@keyframes ctyTwinkle{0%{opacity:.15}100%{opacity:.6}}
-.cty-moon{position:absolute;top:8%;right:15%;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#c83030 30%,#8a1515 70%,transparent 100%);box-shadow:0 0 40px 15px rgba(200,40,40,.4),0 0 80px 30px rgba(150,20,20,.2);animation:ctyMoonPulse 4s ease-in-out infinite alternate}
-@keyframes ctyMoonPulse{0%{box-shadow:0 0 40px 15px rgba(200,40,40,.3),0 0 80px 30px rgba(150,20,20,.15)}100%{box-shadow:0 0 50px 20px rgba(200,40,40,.5),0 0 90px 35px rgba(150,20,20,.25)}}
-.cty-ground{position:absolute;top:55%;left:0;right:0;bottom:0;border-top:2px solid rgba(124,58,237,.4);box-shadow:0 -4px 15px rgba(124,58,237,.2)}
-.cty-buildings{position:absolute;bottom:45%;left:0;right:0;display:flex;align-items:flex-end;gap:2px;padding:0 1px}
-.cty-bld{flex:1;border-radius:3px 3px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(120,40,40,.25);border-bottom:none;transition:all 1s}
-.cty-bld.zombie{background:linear-gradient(180deg,#2a1a1a,#120808)}
-.cty-bld.evolved{background:linear-gradient(180deg,#1a2a4a,#0c1530);border-color:rgba(124,58,237,.4)}
-.cty-bld .ico{font-size:16px;filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
-.cty-bld .wins{position:absolute;inset:5px 2px;display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start;overflow:hidden;pointer-events:none}
-.cty-bld .wins .w{width:7px;height:8px;border-radius:1px;animation:ctyWinFlicker 3s ease-in-out infinite alternate}
-.cty-bld.zombie .wins .w{background:rgba(255,60,30,.08)}
-.cty-bld.evolved .wins .w{background:rgba(140,120,255,.15)}
-@keyframes ctyWinFlicker{0%{opacity:.3}50%{opacity:1}100%{opacity:.5}}
-.cty-chars{position:absolute;top:56%;left:0;right:0;height:30%;pointer-events:none;overflow:hidden}
-.cty-char{position:absolute;bottom:0;font-size:10px;animation:ctyWalk 12s linear infinite}
-@keyframes ctyWalk{0%{transform:translateX(-20px)}100%{transform:translateX(calc(100vw + 20px))}}
-.cty-river{position:absolute;top:72%;left:0;right:0;height:18px;overflow:hidden}
-.cty-river-water{height:100%;animation:ctyRiverFlow 3s linear infinite;background:repeating-linear-gradient(90deg,transparent,rgba(120,40,40,.12) 30px,transparent 60px)}
-.cty-river.clean .cty-river-water{background:repeating-linear-gradient(90deg,transparent,rgba(80,160,255,.1) 30px,transparent 60px)}
-@keyframes ctyRiverFlow{0%{background-position:0}100%{background-position:60px 0}}
-.cty-info{position:absolute;top:4px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:3}
-.cty-info>div{background:rgba(6,6,16,.85);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,.2);backdrop-filter:blur(4px)}
-.cty-stats{position:absolute;top:78%;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
-.cty-bottom{position:absolute;bottom:65px;left:0;right:0;padding:0 10px;z-index:5}
-</style>
-<div class="pg" id="pg2">
-<!-- Stars -->
-<div class="cty-stars" id="ctyStarsBox"></div>
-<!-- Moon -->
-<div class="cty-moon" id="ctyMoon"></div>
-<!-- Buildings -->
-<div class="cty-buildings" id="ctyBldBox"></div>
-<!-- Ground -->
-<div class="cty-ground"></div>
-<!-- Characters -->
-<div class="cty-chars" id="ctyCharsBox"></div>
-<!-- River -->
-<div class="cty-river" id="ctyRiver"><div class="cty-river-water"></div></div>
-<!-- Info cards -->
-<div class="cty-info">
-<div>
+<!-- GHOST CITY -->
+<div class="pg" id="pg2" style="overflow:hidden;position:relative">
+<canvas id="cityCanvas"></canvas>
+<div style="position:absolute;top:4px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none">
+<div style="background:rgba(6,6,16,0.8);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,0.2)">
 <div style="font-size:12px;font-weight:800;color:var(--v)" id="ctyName"></div>
 <div style="font-size:8px;color:var(--tx2)" id="ctyLevel"></div>
 <div style="font-size:8px;color:#9ca3af;font-style:italic;max-width:150px;line-height:1.3;margin-top:2px" id="ctySci"></div>
 </div>
-<div style="text-align:right">
+<div style="background:rgba(6,6,16,0.8);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,0.2);text-align:right">
 <div style="font-size:9px;font-weight:600" id="ctyPop"></div>
 <div style="font-size:8px" id="ctyMood"></div>
 <div style="font-size:8px;color:var(--v)" id="ctyGhost"></div>
 </div>
 </div>
-<!-- Stats -->
-<div class="cty-stats">
-<div style="font-size:11px;font-weight:700;color:#e0e0e0" id="ctyStatTime"></div>
-<div style="display:flex;justify-content:center;gap:20px;margin-top:4px">
-<span style="font-size:10px;color:#c084fc" id="ctyStatBld"></span>
-<span style="font-size:10px;color:#00e8b4" id="ctyStatPop"></span>
-</div>
-</div>
-<!-- Bottom bar -->
-<div class="cty-bottom">
-<div style="background:rgba(6,6,16,.85);border-radius:12px;padding:6px 10px;border:1px solid rgba(168,85,247,.1);backdrop-filter:blur(4px)">
+<div style="position:absolute;bottom:65px;left:0;right:0;padding:0 10px;pointer-events:all;z-index:5">
+<div style="background:rgba(6,6,16,0.8);border-radius:12px;padding:6px 10px;border:1px solid rgba(168,85,247,0.1)">
 <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--tx3);margin-bottom:2px"><span id="ctyProg"></span><span id="ctyPct"></span></div>
 <div style="height:5px;background:var(--sf2);border-radius:3px;overflow:hidden"><div id="ctyBar" style="height:100%;border-radius:3px;width:0%;transition:width .6s;background:linear-gradient(90deg,var(--v),var(--g))"></div></div>
 <div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:5px" id="ctyAutoMsg">La ciudad evoluciona con tu uso real</div>
@@ -3182,46 +3131,90 @@ const CTY_T={
 function ct(k){return (CTY_T[L]||CTY_T.en)[k]}
 
 const CTY_EVOS=['👶','👦','🛡️','⚔️','🧙','🌟','👼','🔱','♾️','🌌','🌈'];
+let ctyCanvas,ctyCtx,ctyStars=[],ctyDpr=1;
 function initCity(){
   try{
+  ctyCanvas=document.getElementById('cityCanvas');
+  if(!ctyCanvas)return;
   const pg=document.getElementById('pg2');
-  if(pg){pg.style.height=(window.innerHeight-70)+'px'}
-  // Generate stars
-  const box=document.getElementById('ctyStarsBox');
-  if(box&&!box.children.length){for(let i=0;i<40;i++){const s=document.createElement('div');s.className='cty-star';s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+(2+Math.random()*2)+'px;height:'+(2+Math.random()*2)+'px;animation-delay:'+(Math.random()*3)+'s;opacity:'+(0.15+Math.random()*0.4);box.appendChild(s)}}
-  // Generate buildings
-  const bBox=document.getElementById('ctyBldBox');
-  if(bBox&&!bBox.children.length){
-    const bH=[55,40,50,60,45,52,38,48,58,42];
-    const icZ=['📱','🎰','🔔','📡','🛒','😵','📱','🎮','😰','💢'];
-    const icE=['📚','🌳','🧘','🔭','💪','😴','☕','🎭','🎓','☮️'];
-    for(let i=0;i<10;i++){const b=document.createElement('div');b.className='cty-bld '+(ctyLv>i?'evolved':'zombie');b.id='ctyB'+i;b.style.height=bH[i]+'px';
-    let winsHtml='<div class="wins">';for(let w=0;w<6;w++)winsHtml+='<div class="w" style="animation-delay:'+(Math.random()*3)+'s"></div>';winsHtml+='</div>';
-    b.innerHTML=winsHtml+'<div class="ico">'+(ctyLv>i?icE[i]:icZ[i])+'</div>';bBox.appendChild(b)}}
-  // Generate characters
-  const cBox=document.getElementById('ctyCharsBox');
-  if(cBox&&!cBox.children.length){
-    const zombieEmojis=['🧟','🧟‍♂️','🧟‍♀️','😵','📱'];
-    const happyEmojis=['🧑','👩','🏃','🚶','🧘'];
-    for(let i=0;i<8;i++){const c=document.createElement('div');c.className='cty-char';c.style.cssText='left:0;animation-delay:'+(i*1.5)+'s;animation-duration:'+(8+Math.random()*8)+'s;bottom:'+(Math.random()*40)+'%';c.textContent=ctyLv>=3?happyEmojis[i%5]:zombieEmojis[i%5];cBox.appendChild(c)}}
-  // Moon style based on level
-  const moon=document.getElementById('ctyMoon');
-  if(moon){if(ctyLv>=4){moon.style.background='radial-gradient(circle,rgba(220,200,255,0.9) 30%,rgba(192,132,252,0.5) 70%,transparent)';moon.style.boxShadow='0 0 40px 15px rgba(192,132,252,.3)'}else{moon.style.background='';moon.style.boxShadow=''}}
-  // River
-  const river=document.getElementById('ctyRiver');
-  if(river){if(ctyLv>=5)river.classList.add('clean');else river.classList.remove('clean')}
-  // Sky gradient based on level
-  if(pg){const p=ctyLv/CTY_MAX;
-    const r1=15+p*5,g1=8+p*25,b1=30+p*50;
-    const r2=30+p*5,g2=15+p*35,b2=45+p*70;
-    pg.style.background='linear-gradient(180deg,rgb('+r1+','+g1+','+b1+') 0%,rgb('+r2+','+g2+','+b2+') 40%,rgb('+(r2+10)+','+(g2+5)+','+(b2+15)+') 55%,#0e0e18 55.1%,#080810 100%)'}
+  const w=window.innerWidth;
+  const h=window.innerHeight-70;
+  if(pg){pg.style.height=h+'px';pg.style.padding='0';pg.style.overflow='hidden'}
+  ctyCanvas.width=0;ctyCanvas.height=0;
+  ctyDpr=Math.min(window.devicePixelRatio||1,2);
+  ctyCanvas.width=w*ctyDpr;ctyCanvas.height=h*ctyDpr;
+  ctyCanvas.style.cssText='display:block;width:'+w+'px;height:'+h+'px;position:absolute;top:0;left:0';
+  ctyCtx=ctyCanvas.getContext('2d');
+  if(!ctyCtx)return;
+  ctyCtx.setTransform(ctyDpr,0,0,ctyDpr,0,0);
+  ctyStars=[];for(let i=0;i<60;i++)ctyStars.push({x:Math.random()*w,y:Math.random()*h*0.5,s:Math.random()*1.5+0.5,a:Math.random()*0.5+0.2});
   updateCityUI();
   }catch(e){console.error('City init error:',e)}
 }
-
-function startCityRender(){/* CSS animations handle everything */}
-
-function renderCity(){/* No-op: CSS city */}
+function startCityRender(){if(ctyRaf)cancelAnimationFrame(ctyRaf);renderCity()}
+let lastCityFrame=0;
+function renderCity(){
+  ctyRaf=requestAnimationFrame(renderCity);
+  const now=performance.now();if(now-lastCityFrame<1000/PERF.fps)return;lastCityFrame=now;
+  if(!ctyCtx)return;
+  const cv=ctyCanvas,cx=ctyCtx,w=cv.width/ctyDpr,h=cv.height/ctyDpr,lv=ctyLv,p=lv/CTY_MAX,gY=h*0.55;
+  // SKY — visible even at lv0
+  const sky=cx.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,`rgb(${15+p*5},${10+p*25},${35+p*50})`);sky.addColorStop(1,`rgb(${25+p*10},${18+p*35},${50+p*70})`);
+  cx.fillStyle=sky;cx.fillRect(0,0,w,h);
+  // STARS
+  ctyStars.forEach(s=>{const tw=0.4+Math.sin(Date.now()/800+s.x*2)*0.3+p*0.3;cx.fillStyle=`rgba(255,255,255,${s.a*tw})`;cx.beginPath();cx.arc(s.x,s.y,s.s*(0.6+p*0.4),0,Math.PI*2);cx.fill()});
+  // MOON
+  if(lv<=2){const bma=0.7+Math.sin(Date.now()/3000)*0.2;cx.fillStyle=`rgba(200,40,40,${bma})`;cx.shadowColor='#cc3030';cx.shadowBlur=50;cx.beginPath();cx.arc(w*0.8,h*0.12,24,0,Math.PI*2);cx.fill();cx.shadowBlur=0;cx.fillStyle='rgba(120,15,15,0.3)';cx.beginPath();cx.arc(w*0.8-4,h*0.12-3,4,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(w*0.8+5,h*0.12+4,3,0,Math.PI*2);cx.fill()}
+  else if(lv>=4){cx.fillStyle=`rgba(220,200,255,${Math.min((lv-3)/4,0.8)})`;cx.shadowColor='#c084fc';cx.shadowBlur=25;cx.beginPath();cx.arc(w*0.82,h*0.1,14+lv,0,Math.PI*2);cx.fill();cx.shadowBlur=0}
+  // BATS (lv0-3)
+  if(lv<=3){const bt=Date.now()/400;for(let i=0;i<4+Math.floor((3-lv)*2);i++){const bx2=(i*120+bt*30*(i%2?1:-1))%w;const by2=h*0.1+i*15+Math.sin(bt+i*3)*15;const ws=Math.sin(bt*3+i*2)*5;cx.fillStyle='rgba(60,20,20,0.7)';cx.beginPath();cx.moveTo(bx2,by2);cx.lineTo(bx2-8,by2-ws);cx.lineTo(bx2-3,by2-1);cx.lineTo(bx2+3,by2-1);cx.lineTo(bx2+8,by2-ws);cx.closePath();cx.fill()}}
+  // CLOUDS (lv0-4)
+  if(lv<=4){const ca=0.15*(1-p);const ct2=Date.now()/2000;for(let i=0;i<3+Math.floor((4-lv)*1.5);i++){const cx2=((i*180+ct2*20*(i%2?1:-0.7))%((w+200))-100);const cy2=h*0.06+i*18;cx.fillStyle=lv<=1?`rgba(50,15,15,${ca+0.1})`:`rgba(30,30,40,${ca})`;cx.beginPath();cx.arc(cx2,cy2,22+i*4,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(cx2+18,cy2-5,16+i*3,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(cx2-15,cy2-3,14+i*2,0,Math.PI*2);cx.fill()}}
+  // GROUND
+  cx.fillStyle=`rgb(${16+Math.floor(p*4)},${14+Math.floor(p*8)},${20+Math.floor(p*45)})`;cx.fillRect(0,gY,w,h-gY);
+  cx.shadowColor='#a855f7';cx.shadowBlur=8+lv*2;cx.strokeStyle=`rgb(${80+Math.floor(p*44)},${30+Math.floor(p*28)},${100+Math.floor(p*137)})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(0,gY);cx.lineTo(w,gY);cx.stroke();cx.shadowBlur=0;
+  // RIVER
+  const rY=gY+8,rH=25,clean=p;const rr=Math.floor((1-clean)*130),rg=Math.floor(50+clean*180),rb=Math.floor(70+clean*180);
+  const wGr=cx.createLinearGradient(0,rY,0,rY+rH);wGr.addColorStop(0,`rgba(${rr},${rg},${rb},0.45)`);wGr.addColorStop(1,`rgba(${rr},${rg},${rb},0.15)`);cx.fillStyle=wGr;cx.fillRect(0,rY,w,rH);
+  cx.strokeStyle=`rgba(${rr},${rg},${rb},0.2)`;cx.lineWidth=1;for(let row=0;row<3;row++){cx.beginPath();for(let wx=0;wx<w;wx+=4){const wy=rY+4+row*7+Math.sin(Date.now()/500+wx*0.025+row)*2.5;wx?cx.lineTo(wx,wy):cx.moveTo(wx,wy)}cx.stroke()}
+  cx.font='bold 9px sans-serif';cx.textAlign='center';cx.fillStyle=`rgba(${clean>0.5?'180,220,255':'220,70,70'},0.5)`;cx.fillText(clean>0.5?ct('riverE'):ct('riverZ'),w/2,rY+rH/2+3);
+  // STATS
+  const statY=rY+rH+14;cx.font='bold 11px sans-serif';cx.textAlign='center';cx.fillStyle='#e0e0e0';cx.fillText('⏱ '+ctyHours+'h',w*0.5,statY);
+  cx.font='bold 10px sans-serif';cx.fillStyle='#c084fc';cx.fillText('🏢 '+Math.min(lv,10)+'/10',w*0.18,statY);cx.fillStyle='#00e8b4';cx.fillText('👤 '+(lv*200+Math.floor(ctyProg*180)),w*0.82,statY);
+  // TREES
+  for(let i=0;i<8;i++){const tx=(i*w/8+w*0.04);drawCityTree(cx,tx,gY,20+i%3*6,p)}
+  // BUILDINGS
+  const bBaseH=[55,40,50,60,45,52,38,48,58,42],bGrowH=[45,25,35,55,28,42,25,35,48,28];
+  const bIcZ=['📱','🎰','🔔','📡','🛒','😵','📱','🎮','😰','💢'],bIcE=['📚','🌳','🧘','🔭','💪','😴','☕','🎭','🎓','☮️'];
+  const totalB=10,gap=2,bw2=Math.floor((w-gap*(totalB-1))/totalB);
+  for(let i=0;i<totalB;i++){const evolved=lv>i,building=lv===i,gf=Math.min(lv/CTY_MAX,1);let bh=bBaseH[i];if(evolved)bh+=bGrowH[i]*gf;if(building)bh+=bGrowH[i]*ctyProg*0.5;
+  const bx=i*(bw2+gap),bcx=bx+bw2/2,bg=cx.createLinearGradient(bx,gY-bh,bx,gY);
+  if(evolved){bg.addColorStop(0,'#1a2a4a');bg.addColorStop(1,'#0c1530')}else if(building){bg.addColorStop(0,'#1a2030');bg.addColorStop(1,'#0e0e18')}else{bg.addColorStop(0,'#2a1a1a');bg.addColorStop(1,'#120808')}
+  cx.fillStyle=bg;cx.fillRect(bx,gY-bh,bw2,bh);cx.strokeStyle=evolved?'rgba(124,58,237,0.4)':building?'rgba(100,80,150,0.3)':'rgba(120,40,40,0.2)';cx.lineWidth=1;cx.strokeRect(bx,gY-bh,bw2,bh);
+  const rows=Math.floor(bh/16),cols=Math.floor(bw2/14);for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){const wx2=bx+3+c*((bw2-6)/Math.max(cols,1)),wy2=gY-bh+5+r*16;cx.fillStyle=evolved?(Math.sin(wx2*5+wy2*3+Date.now()/2500)>-0.2?`rgba(180,160,255,${0.12+Math.sin(Date.now()/1800+wx2)*0.07})`:'rgba(15,10,35,0.5)'):(Math.sin(Date.now()/150+wx2*7)>0.8?'rgba(255,80,40,0.1)':'rgba(8,4,4,0.5)');cx.fillRect(wx2,wy2,9,10)}}
+  if(evolved){cx.fillStyle='#7c3aed';cx.beginPath();cx.moveTo(bcx,gY-bh-10);cx.lineTo(bcx-8,gY-bh);cx.lineTo(bcx+8,gY-bh);cx.closePath();cx.fill()}
+  cx.font='18px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(evolved?bIcE[i]:bIcZ[i],bcx,gY-bh/2)}
+  // CHARACTERS
+  const charN=8+lv*2;for(let i=0;i<charN;i++){const ccx=((i*w/charN)+Date.now()*0.006*(i%2?1:-1))%w;const isZ=i<charN*(1-p)*0.7;
+  if(isZ){cx.fillStyle='#2a2020';cx.fillRect(ccx-3,gY+5,6,10);cx.fillStyle='#3a3020';cx.beginPath();cx.arc(ccx,gY+4,3.5,0,Math.PI*2);cx.fill();cx.fillStyle='#222';cx.fillRect(ccx+1,gY+7,4,5);cx.fillStyle=`rgba(255,50,50,${0.4+Math.sin(Date.now()/200+ccx)*0.3})`;cx.fillRect(ccx+1.5,gY+7.5,3,4)}
+  else{const cols2=['#4a6a8a','#6a5a7a','#5a8a5a'];cx.fillStyle=cols2[i%3];cx.fillRect(ccx-3,gY+5,6,10);cx.fillStyle='#d4a574';cx.beginPath();cx.arc(ccx,gY+3,2.8,0,Math.PI*2);cx.fill()}}
+  // GHOST MASCOT
+  const gs=18+lv*2.5,gy2=gY-70-lv*3+Math.sin(Date.now()/600)*5;cx.save();cx.translate(w/2,gy2);
+  const gg=cx.createLinearGradient(0,-gs,0,gs);if(lv<2){gg.addColorStop(0,'#6b7280');gg.addColorStop(1,'#374151')}else if(lv<5){gg.addColorStop(0,'#c084fc');gg.addColorStop(1,'#7c3aed')}else{gg.addColorStop(0,'#e0b0ff');gg.addColorStop(1,'#9333ea')}
+  cx.shadowColor=lv>=2?'#c084fc':'#555';cx.shadowBlur=lv>=2?15+lv*2:4;cx.fillStyle=gg;cx.beginPath();cx.arc(0,-gs*0.2,gs*0.55,Math.PI,0);cx.lineTo(gs*0.55,gs*0.3);const tm=Date.now()/220;for(let i=5;i>=0;i--)cx.lineTo(gs*0.55-i*(gs*1.1/5),gs*0.3+Math.sin(tm+i*1.5)*gs*0.1);cx.closePath();cx.fill();cx.shadowBlur=0;
+  cx.fillStyle='#fff';cx.beginPath();cx.ellipse(-gs*0.18,-gs*0.25,gs*0.1,gs*0.12,0,0,Math.PI*2);cx.ellipse(gs*0.18,-gs*0.25,gs*0.1,gs*0.12,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#1e1b4b';cx.beginPath();cx.arc(-gs*0.16,-gs*0.24,gs*0.05,0,Math.PI*2);cx.arc(gs*0.2,-gs*0.24,gs*0.05,0,Math.PI*2);cx.fill();
+  cx.font=`${gs*0.3}px sans-serif`;cx.textAlign='center';cx.fillText(CTY_EVOS[lv],0,gs*0.55);cx.restore();
+  // FOG
+  const fogA=Math.max(0,(1-p)*0.2);if(fogA>0.01){const fGr=cx.createLinearGradient(0,gY-35,0,gY+15);fGr.addColorStop(0,'transparent');fGr.addColorStop(0.5,`rgba(80,25,25,${fogA})`);fGr.addColorStop(1,'transparent');cx.fillStyle=fGr;cx.fillRect(0,gY-35,w,50)}
+}
+function drawCityTree(cx,x,y,s,health){
+  cx.save();cx.translate(x,y);cx.fillStyle=health>0.4?'#5a3a2a':'#2a1a15';cx.fillRect(-2.5,-s*0.5,5,s*0.5);
+  if(health>0.2){const g=Math.floor(80+health*170);cx.fillStyle=`rgb(${40-Math.floor(health*30)},${g},${40+Math.floor(health*20)})`;cx.beginPath();cx.arc(0,-s*0.6,s*0.3*health+5,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(-s*0.12,-s*0.45,s*0.22*health+3,0,Math.PI*2);cx.fill()}
+  else{cx.strokeStyle='#2a1510';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,-s*0.5);cx.lineTo(-s*0.2,-s*0.7);cx.stroke();cx.beginPath();cx.moveTo(0,-s*0.4);cx.lineTo(s*0.15,-s*0.6);cx.stroke()}
+  cx.restore();
+}
 
 function ctyCalcLevel(){
   let nl=0;for(let i=CTY_MAX;i>=0;i--){if(ctyHours>=CTY_HOURS[i]){nl=i;break}}
