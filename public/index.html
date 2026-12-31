@@ -1392,7 +1392,9 @@ function updateSettUI(){
   document.getElementById('settPerfDesc').textContent=lb.desc;
 }
 const detectedLang=(()=>{const nav=(navigator.language||navigator.userLanguage||'es').toLowerCase();if(nav.startsWith('fr'))return'fr';if(nav.startsWith('pt'))return'pt';if(nav.startsWith('ar'))return'ar';if(nav.startsWith('en'))return'en';return'es'})();
-let L=detectedLang,gc=0,xp=340,plan=0,qD={},ghostName='Ghost',dailyGoal=5;
+let L=detectedLang,gc=0,xp=340,plan=0,qD={},ghostName=localStorage.getItem('ghost_name')||'Ghost',dailyGoal=5;
+// Auto-enter if onboarding done
+if(localStorage.getItem('ghost_ob_done')){setTimeout(()=>{enter()},800)}
 // === TRANSLATIONS ===
 const T={
 // Splash
@@ -1858,6 +1860,14 @@ function obFinish(){
   document.getElementById('ghName').textContent=ghostName;
   setTimeout(()=>{go(0);spParts()},300);
   if(typeof confetti==='function')confetti({particleCount:60,spread:70,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
+  // Save onboarding completed
+  try{
+    localStorage.setItem('ghost_ob_done','1');
+    localStorage.setItem('ghost_name',ghostName);
+    localStorage.setItem('ghost_ob_apps',JSON.stringify([...obSel]));
+    localStorage.setItem('ghost_ob_content',JSON.stringify([...obContentSel]));
+    localStorage.setItem('ghost_ob_goal',obGoal);
+  }catch(e){}
 }
 
 function SL(l){L=l;document.querySelectorAll('.sp-lg button').forEach(b=>b.classList.toggle('on',b.textContent.trim().toLowerCase()===l));U();if(document.getElementById('settingsPanel').style.display!=='none')updateSettUI()}
@@ -3076,7 +3086,20 @@ function sPlan(p){
 }
 function sP(p){}
 function toast(m){const e=document.getElementById('tst');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2800)}
-function enter(){startOnboard()}
+function enter(){
+  // Skip onboarding if already completed
+  if(localStorage.getItem('ghost_ob_done')){
+    ghostName=localStorage.getItem('ghost_name')||'Ghost';
+    document.getElementById('sp').classList.add('out');
+    setTimeout(()=>{
+      document.getElementById('app').classList.add('on');
+      document.getElementById('ghName').textContent=ghostName;
+      go(0);spParts();
+    },500);
+    return;
+  }
+  startOnboard();
+}
 // Inject animated ghost SVGs
 document.getElementById('spGhost').innerHTML=ghostSVG(76,'calm');
 document.getElementById('hdGhost').innerHTML=ghostSVG(26,'happy');
