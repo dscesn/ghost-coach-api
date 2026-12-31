@@ -3152,7 +3152,7 @@ function initCity(){
   ctyCtx=ctyCanvas.getContext('2d');
   if(!ctyCtx)return;
   ctyCtx.setTransform(ctyDpr,0,0,ctyDpr,0,0);
-  ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
+  ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*w,y:Math.random()*h*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
   updateCityUI();
   }catch(e){console.error('City init error:',e)}
 }
@@ -3172,23 +3172,23 @@ function renderCity(){
 
   // SKY
   const sky=cx.createLinearGradient(0,0,0,h);
-  const r1=Math.floor(10-p*3),g1=Math.floor(6+p*20),b1=Math.floor(13+p*60);
-  const r2=Math.floor(26-p*10),g2=Math.floor(10+p*38),b2=Math.floor(18+p*90);
+  const r1=Math.floor(15+p*5),g1=Math.floor(8+p*25),b1=Math.floor(30+p*50);
+  const r2=Math.floor(30+p*5),g2=Math.floor(15+p*35),b2=Math.floor(45+p*70);
   sky.addColorStop(0,`rgb(${r1},${g1},${b1})`);sky.addColorStop(1,`rgb(${r2},${g2},${b2})`);
   cx.fillStyle=sky;cx.fillRect(0,0,w,h);
 
   // STARS
   ctyStars.forEach(s=>{
-    const tw=0.1+Math.sin(Date.now()/800+s.x*2)*0.2+p*0.3;
+    const tw=0.3+Math.sin(Date.now()/800+s.x*2)*0.3+p*0.3;
     cx.fillStyle=`rgba(255,255,255,${s.a*tw})`;cx.beginPath();cx.arc(s.x,s.y,s.s*(0.5+p),0,Math.PI*2);cx.fill();
   });
 
   // BLOOD MOON (lv0-2) or MOON (lv4+)
   if(lv<=2){
     // Blood red moon for zombie levels
-    const bma=0.4+Math.sin(Date.now()/3000)*0.15;
-    cx.fillStyle=`rgba(180,30,30,${bma})`;cx.shadowColor='#aa2020';cx.shadowBlur=30;
-    cx.beginPath();cx.arc(w*0.8,h*0.12,18,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
+    const bma=0.7+Math.sin(Date.now()/3000)*0.2;
+    cx.fillStyle=`rgba(200,40,40,${bma})`;cx.shadowColor='#cc3030';cx.shadowBlur=50;
+    cx.beginPath();cx.arc(w*0.8,h*0.12,24,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
     // Craters
     cx.fillStyle='rgba(120,15,15,0.3)';cx.beginPath();cx.arc(w*0.8-4,h*0.12-3,4,0,Math.PI*2);cx.fill();
     cx.beginPath();cx.arc(w*0.8+5,h*0.12+4,3,0,Math.PI*2);cx.fill();
