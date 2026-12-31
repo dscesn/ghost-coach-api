@@ -2097,8 +2097,8 @@ const badgeProgress=JSON.parse(localStorage.getItem('ghost_badges')||'{"ghost":-
 function bBadges(){
   const el=document.getElementById('bdgList');if(!el)return;el.innerHTML='';
   const bdgTEl=document.getElementById('bdgT');if(bdgTEl)bdgTEl.textContent=t('achievLabel');
-  document.getElementById('ldrT').textContent=t('rankLabel');
-  document.getElementById('ldrYou').textContent=t('youLabel');
+  const ldrT=document.getElementById('ldrT');if(ldrT)ldrT.textContent=t('rankLabel');
+  const ldrYou=document.getElementById('ldrYou');if(ldrYou)ldrYou.textContent=t('youLabel');
   BADGE_EVOS.forEach(b=>{
     const prog=badgeProgress[b.id];const lv=Math.max(prog,0);const unlocked=prog>=0;
     const lang=b[L]||b.en;const icon=b.icons[unlocked?lv:0];
@@ -2342,9 +2342,9 @@ function hmTap(hi,di){
   const v=HM_DATA[hi][di];
   const level=v<=1?(L==='es'?'Bajo':L==='fr'?'Faible':L==='pt'?'Baixo':L==='ar'?'منخفض':'Low'):v<=3?(L==='es'?'Medio':L==='fr'?'Moyen':L==='pt'?'Médio':L==='ar'?'متوسط':'Medium'):(L==='es'?'Alto':L==='fr'?'Élevé':L==='pt'?'Alto':L==='ar'?'مرتفع':'High');
   const levelC=v<=1?'var(--g)':v<=3?'var(--a)':'var(--r)';
-  document.getElementById('hmTipTitle').innerHTML=`<span style="color:${levelC}">${daysL[di]} ${HM_HOURS[hi]}h</span> — ${appsData.total} <span style="color:${levelC}">(${level})</span>`;
-  document.getElementById('hmTipApps').textContent=appsData.apps;
-  tip.style.display='block';
+  const hmTitle=document.getElementById('hmTipTitle');if(hmTitle)hmTitle.innerHTML=`<span style="color:${levelC}">${daysL[di]} ${HM_HOURS[hi]}h</span> — ${appsData.total} <span style="color:${levelC}">(${level})</span>`;
+  const hmApps=document.getElementById('hmTipApps');if(hmApps)hmApps.textContent=appsData.apps;
+  if(tip)tip.style.display='block';
   playSound('click');
   // Highlight tapped cell
   document.querySelectorAll('.hm-cell').forEach(c=>c.style.outline='none');
@@ -2355,7 +2355,7 @@ function hmTap(hi,di){
 function bHeatmap(){
   const el=document.getElementById('heatmap');if(!el)return;el.innerHTML='';
   const daysL=T.wkDays[L]||T.wkDays.en;
-  document.getElementById('hmTooltip').style.display='none';
+  const hmTip=document.getElementById('hmTooltip');if(hmTip)hmTip.style.display='none';
   el.insertAdjacentHTML('beforeend','<div></div>');
   daysL.forEach(d=>{el.insertAdjacentHTML('beforeend',`<div style="text-align:center;color:var(--tx3);font-weight:700">${d}</div>`)});
   HM_HOURS.forEach((h,hi)=>{
@@ -2370,10 +2370,10 @@ function bHeatmap(){
 // === Build new features ===
 function bNewFeatures(){
   // Reto ghosts
-  document.getElementById('retoG1').innerHTML=ghostSVG(20,'happy');
-  document.getElementById('retoG2').innerHTML=ghostSVG(20,'angry','#a855f7');
+  const rg1=document.getElementById('retoG1');if(rg1)rg1.innerHTML=ghostSVG(20,'happy');
+  const rg2=document.getElementById('retoG2');if(rg2)rg2.innerHTML=ghostSVG(20,'angry','#a855f7');
   // Daily ghost
-  document.getElementById('dailyGhost').innerHTML=ghostSVG(24,'calm');
+  const dg=document.getElementById('dailyGhost');if(dg)dg.innerHTML=ghostSVG(24,'calm');
   // Heatmap
   bHeatmap();
   // Translations
