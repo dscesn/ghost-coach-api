@@ -891,7 +891,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- GHOST CITY -->
 <div class="pg" id="pg2" style="padding:0;overflow:hidden;position:relative">
-<canvas id="cityCanvas" style="display:block"></canvas>
+<canvas id="cityCanvas" style="display:block;width:100%;height:100%;position:absolute;inset:0"></canvas>
 <!-- City info cards with background -->
 <div style="position:absolute;top:4px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none">
 <div style="background:rgba(6,6,16,0.8);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,0.2)">
@@ -3224,8 +3224,10 @@ function initCity(){
   ctyCtx=ctyCanvas.getContext('2d');
   const r=ctyCanvas.parentElement;
   const dpr=window.devicePixelRatio||1;
-  ctyCanvas.width=r.clientWidth*dpr;ctyCanvas.height=r.clientHeight*dpr;
-  ctyCanvas.style.width=r.clientWidth+'px';ctyCanvas.style.height=r.clientHeight+'px';
+  const w=r.clientWidth||window.innerWidth;
+  const h=r.clientHeight||window.innerHeight-80;
+  ctyCanvas.width=w*dpr;ctyCanvas.height=h*dpr;
+  ctyCanvas.style.width=w+'px';ctyCanvas.style.height=h+'px';
   ctyCtx.scale(dpr,dpr);
   ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
   updateCityUI();
