@@ -555,22 +555,8 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="sec" id="darkPT" style="color:#94a3b8">Dark Patterns Detector</div>
 <div class="c" style="border-color:rgba(255,184,48,.1)">
 <div style="font-size:8px;font-weight:800;color:var(--a);margin-bottom:6px" id="dpTitle">🔍 MANIPULACIONES DETECTADAS HOY</div>
-<div style="display:flex;flex-direction:column;gap:4px">
-<div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;background:var(--sf)">
-<span style="font-size:14px">🎵</span>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</div><div style="font-size:7px;color:var(--tx2)" id="dp1">Autoplay infinito + contenido personalizado</div></div>
-<div style="font-size:8px;font-weight:800;color:var(--r)">3x</div>
-</div>
-<div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;background:var(--sf)">
-<span style="font-size:14px">📸</span>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</div><div style="font-size:7px;color:var(--tx2)" id="dp2">Stories efímeras + notificaciones FOMO</div></div>
-<div style="font-size:8px;font-weight:800;color:var(--a)">2x</div>
-</div>
-<div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;background:var(--sf)">
-<span style="font-size:14px">📺</span>
-<div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</div><div style="font-size:7px;color:var(--tx2)" id="dp3">Autoplay + thumbnails clickbait</div></div>
-<div style="font-size:8px;font-weight:800;color:var(--a)">1x</div>
-</div>
+<div style="display:flex;flex-direction:column;gap:4px" id="dpList">
+<div style="font-size:8px;color:var(--tx3);text-align:center;padding:8px">Se detectan al usar tus apps</div>
 </div>
 </div>
 
@@ -692,7 +678,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- Ghost mood/frase -->
 <div class="c cg" style="display:flex;align-items:center;gap:10px" id="ghostMsg">
 <span style="display:inline-block;width:36px;animation:gHero 3s ease-in-out infinite;filter:drop-shadow(0 0 8px var(--gGlow))" id="msgGhost"></span>
-<div><div style="font-size:10px;font-weight:700;color:var(--g)" id="t_gmsg">Llevás 2h sin abrir Instagram</div><div style="font-size:8px;color:var(--tx2);margin-top:1px" id="t_gmsgs">Tu cerebro te lo agradece 💚</div></div>
+<div><div style="font-size:10px;font-weight:700;color:var(--g)" id="t_gmsg">Registrando tu progreso</div><div style="font-size:8px;color:var(--tx2);margin-top:1px" id="t_gmsgs">Tu Ghost te acompaña 💚</div></div>
 </div>
 
 <!-- Salud + Pantalla -->
@@ -724,7 +710,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <span style="font-size:22px">💚</span>
 <div style="flex:1"><div style="font-size:10px;font-weight:800;color:var(--g)" id="relapseTitle">¿Recaíste? No pasa nada</div>
-<div style="font-size:7px;color:var(--tx2)" id="relapseSub">Usaste Instagram 45 min. Tu racha sigue. Lo importante es volver.</div></div>
+<div style="font-size:7px;color:var(--tx2)" id="relapseSub">Tu racha sigue. Lo importante es volver.</div></div>
 </div>
 <div style="background:var(--sf);border-radius:8px;padding:10px;margin-bottom:6px">
 <div style="font-size:9px;color:var(--tx);font-style:italic;text-align:center" id="relapseQuote">"Un mal día no borra una buena semana. Volviste, eso es lo que importa."</div>
@@ -1035,51 +1021,9 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button style="width:100%;padding:8px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="if(familyCode){toast({es:'📋 Reporte generado',en:'📋 Report generated',fr:'📋 Rapport généré',pt:'📋 Relatório gerado',ar:'📋 تم إنشاء التقرير'}[L])}else{toast({es:'Vinculá tu familia primero (Modo Familia)',en:'Link your family first (Family Mode)',fr:'Lie ta famille d\'abord (Mode Famille)',pt:'Vincule sua família primeiro (Modo Família)',ar:'اربط عائلتك أولاً (وضع العائلة)'}[L])}" id="reportBtn">GENERAR REPORTE</button>
 </div>
 
-<div class="sec" id="wdgT" style="color:#94a3b8">Widget de inicio</div>
-<div class="widget-preview" id="widgetPrev">
-<div style="font-size:7px;color:var(--tx2);font-weight:700;letter-spacing:1px;margin-bottom:8px;text-align:center" id="wdgSub">ASÍ SE VE EN TU PANTALLA DE INICIO</div>
-<div style="display:flex;align-items:center;gap:12px">
-<div style="width:48px;flex-shrink:0" id="wdgGhost"></div>
-<div style="flex:1">
-<div style="font-size:11px;font-weight:900;color:var(--g)" id="wdgName">Ghost</div>
-<div style="display:flex;align-items:center;gap:6px;margin-top:3px">
-<div style="font-size:9px;font-weight:800;color:var(--a)">🔥 7</div>
-<div style="font-size:7px;color:var(--tx3)">|</div>
-<div style="font-size:9px;font-weight:700;color:var(--tx2)" id="wdgGoal">Meta: 0/5</div>
-</div>
-<div style="height:4px;border-radius:2px;background:var(--sf2);margin-top:4px;overflow:hidden"><div style="height:100%;border-radius:2px;background:var(--g);width:40%;transition:width 1s"></div></div>
-<div style="font-size:7px;color:var(--tx2);margin-top:3px" id="wdgMsg">Llevás 2h sin abrir Instagram 💚</div>
-</div>
-</div>
-</div>
+<!-- Widget nativo se agrega en futura actualización -->
 
-<div class="sec" id="ntfT" style="color:#94a3b8">Notificaciones</div>
-<div class="c" style="cursor:pointer" onclick="demoNotif()">
-<div style="display:flex;align-items:center;gap:8px">
-<div style="font-size:18px">🔔</div>
-<div style="flex:1"><div style="font-size:10px;font-weight:700" id="ntfBtn">Probar notificación</div><div style="font-size:8px;color:var(--tx2)" id="ntfDesc">Así te avisa GHOST durante el día</div></div>
-<div style="font-size:14px;color:var(--tx3)">›</div>
-</div>
-</div>
-
-<!-- Retos entre amigos (stays in Desafío tab) -->
-<div class="sec" id="retosT" style="color:#94a3b8">Retos entre amigos</div>
-<div class="c" style="padding:10px">
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-<div style="width:32px;height:32px;border-radius:50%;background:var(--gb);display:flex;align-items:center;justify-content:center;font-size:14px" id="retoG1"></div>
-<div style="font-size:14px;font-weight:900;color:var(--a)">⚡ VS ⚡</div>
-<div style="width:32px;height:32px;border-radius:50%;background:rgba(168,85,247,.1);display:flex;align-items:center;justify-content:center;font-size:14px" id="retoG2"></div>
-</div>
-<div style="font-size:10px;font-weight:800;margin-bottom:4px" id="retoTitle">¿Quién ghostea más en 24h?</div>
-<div style="font-size:8px;color:var(--tx2);margin-bottom:8px" id="retoDesc">Desafiá a un amigo. El ganador se lleva 100 XP del perdedor.</div>
-<div style="display:flex;gap:4px;margin-bottom:6px">
-<div style="flex:1;padding:6px;border-radius:8px;background:var(--gb);text-align:center"><div style="font-size:14px;font-weight:900;color:var(--g)" id="retoYou">12</div><div style="font-size:7px;color:var(--tx2)" id="retoYouL">Vos</div></div>
-<div style="flex:1;padding:6px;border-radius:8px;background:rgba(168,85,247,.06);text-align:center"><div style="font-size:14px;font-weight:900;color:var(--v)" id="retoRival">9</div><div style="font-size:7px;color:var(--tx2)">@ShadowKing</div></div>
-</div>
-<div style="height:4px;border-radius:2px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:57%;border-radius:2px;background:linear-gradient(90deg,var(--g),var(--v))"></div></div>
-<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:4px" id="retoTime">⏱ 14:32:00 restantes</div>
-<button style="width:100%;padding:8px;border-radius:10px;border:none;background:var(--v);color:#fff;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="toast(t('retoSent'))" id="retoBtn">Retar a un amigo</button>
-</div>
+<!-- Notificaciones y Retos se activan con uso real -->
 
 <div class="sec" id="h4" style="color:#94a3b8">Tu camino</div><div class="pw" id="phW"></div>
 </div>
@@ -1418,7 +1362,7 @@ t_wrp:{es:'Tu resumen semanal está listo',en:'Your weekly summary is ready',fr:
 t_money:{es:'CALCULADORA DE DINERO',en:'MONEY CALCULATOR',fr:'CALCULATEUR D\'ARGENT',pt:'CALCULADORA DE DINHEIRO',ar:'حاسبة المال'},
 t_moneyD:{es:'en datos y tiempo perdido este mes',en:'in data and time lost this month',fr:'en données et temps perdu ce mois',pt:'em dados e tempo perdido este mês',ar:'في البيانات والوقت الضائع هذا الشهر'},
 t_moneyS:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
-t_gmsg:{es:'Llevás 2h sin abrir Instagram',en:'2h without opening Instagram',fr:'2h sans ouvrir Instagram',pt:'2h sem abrir Instagram',ar:'ساعتان بدون فتح إنستغرام'},
+t_gmsg:{es:'Usá el celular para registrar tu progreso',en:'Use your phone to track your progress',fr:'Utilise ton tel pour suivre ton progrès',pt:'Use o celular para registrar seu progresso',ar:'استخدم هاتفك لتسجيل تقدمك'},
 t_gmsgs:{es:'Tu cerebro te lo agradece 💚',en:'Your brain thanks you 💚',fr:'Ton cerveau te remercie 💚',pt:'Seu cérebro agradece 💚',ar:'دماغك يشكرك 💚'},
 t_night:{es:'MODO NOCHE',en:'NIGHT MODE',fr:'MODE NUIT',pt:'MODO NOTURNO',ar:'الوضع الليلي'},
 t_nightd:{es:'Bloquear apps después de las 23:00',en:'Block apps after 11:00 PM',fr:'Bloquer les apps après 23h',pt:'Bloquear apps depois das 23h',ar:'حظر التطبيقات بعد 11 مساءً'},
@@ -3191,20 +3135,25 @@ const CTY_EVOS=['👶','👦','🛡️','⚔️','🧙','🌟','👼','🔱','�
 let ctyCanvas,ctyCtx,ctyStars=[],ctyBuildings=[];
 
 function initCity(){
+  try{
   ctyCanvas=document.getElementById('cityCanvas');
   if(!ctyCanvas)return;
   // Force parent to have size
   const pg=document.getElementById('pg2');
-  if(pg){pg.style.height=(window.innerHeight-70)+'px';pg.style.padding='0'}
-  ctyCtx=ctyCanvas.getContext('2d');
-  const dpr=window.devicePixelRatio||1;
   const w=window.innerWidth;
   const h=window.innerHeight-70;
+  if(pg){pg.style.height=h+'px';pg.style.padding='0';pg.style.overflow='hidden'}
+  // Reset canvas completely
+  ctyCanvas.width=0;ctyCanvas.height=0;
+  const dpr=Math.min(window.devicePixelRatio||1,2); // cap at 2x to avoid memory issues
   ctyCanvas.width=w*dpr;ctyCanvas.height=h*dpr;
-  ctyCanvas.style.cssText='display:block;width:'+w+'px;height:'+h+'px';
-  ctyCtx.scale(dpr,dpr);
+  ctyCanvas.style.cssText='display:block;width:'+w+'px;height:'+h+'px;position:absolute;top:0;left:0';
+  ctyCtx=ctyCanvas.getContext('2d');
+  if(!ctyCtx)return;
+  ctyCtx.setTransform(dpr,0,0,dpr,0,0); // reset and set scale (avoids double-scaling)
   ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
   updateCityUI();
+  }catch(e){console.error('City init error:',e)}
 }
 
 function startCityRender(){if(ctyRaf)cancelAnimationFrame(ctyRaf);renderCity()}
