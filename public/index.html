@@ -379,7 +379,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="ghw" id="ghW" style="flex-shrink:0"><span id="heroGhost"></span><div class="ghp" id="ghPa"></div></div>
 <div style="text-align:left">
 <div style="font-size:11px;font-weight:800;color:var(--g)" id="ghName">Ghost</div>
-<div class="ghlv"><span class="ghlb" id="ghLv">Nivel 2</span><span class="ghsc"><b id="ghSc">0</b>/100</span></div>
+<div class="ghlv"><span class="ghlb" id="ghLv">Nivel 1</span><span class="ghsc"><b id="ghSc">0</b>/100</span></div>
 <div class="ghst" id="ghSt">Tu ghost se hace más fuerte</div>
 </div>
 </div>
@@ -410,7 +410,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <div class="c" style="display:flex;align-items:center;justify-content:space-between"><div><div class="lb" style="color:var(--a)" id="stLb">RACHA</div><div style="font-size:13px;font-weight:900;color:var(--a)" id="rdStreak">0 <span style="font-size:9px;color:var(--tx2);font-weight:400" id="stD">días</span></div></div><div class="stw" id="stW"></div></div>
 <div class="r2"><div class="c"><div class="lb" style="color:var(--a)" id="t_scr">Pantalla</div><div class="vl" style="color:var(--a)" id="rdScreen">---</div><div class="sm" style="color:var(--g)" id="t_scrd">---</div></div><div class="c"><div class="lb" style="color:var(--g)" id="t_gh">Ghosteadas</div><div class="vl" style="color:var(--g)" id="gV">0</div><div class="sm" id="z2d">veces que resististe</div></div></div>
-<div class="r2"><div class="c"><div class="lb" style="color:var(--g)" id="t_rec">Recuperaste</div><div class="vl" style="color:var(--g)" id="rdRecov">---</div><div class="sm" id="t_recd">de vida real</div></div><div class="c"><div class="lb" style="color:var(--a)">Scroll</div><div class="vl" style="color:var(--a)" id="rdScroll">---</div><div class="sm" id="t_blk">---</div></div></div>
+<div class="r2"><div class="c"><div class="lb" style="color:var(--g)" id="t_rec">Recuperaste</div><div class="vl" style="color:var(--g)" id="rdRecov">---</div><div class="sm" id="t_recd">de vida real</div></div><div class="c"><div class="lb" style="color:var(--a)" id="t_unlL">Desbloqueos</div><div class="vl" style="color:var(--a)" id="rdScroll">---</div><div class="sm" id="t_blk">---</div></div></div>
 
 <!-- Gráfico semanal -->
 <div class="c" style="padding:12px">
@@ -450,15 +450,15 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;justify-content:space-between;margin-bottom:8px">
 <div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stScrolls">SCROLLS HOY</div><div style="font-size:22px;font-weight:900;color:var(--r)" id="rdScrollCount">---</div></div>
 <div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stDist">DISTANCIA</div><div style="font-size:22px;font-weight:900;color:var(--a)" id="rdScrollDist">---</div></div>
-<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stSpeed">VELOCIDAD</div><div style="font-size:22px;font-weight:900;color:var(--g)">Normal</div></div>
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stSpeed">APERTURAS</div><div style="font-size:22px;font-weight:900;color:var(--g)" id="rdSpeed">---</div></div>
 </div>
 <div style="font-size:8px;color:var(--tx2);text-align:center;padding:6px;border-radius:6px;background:var(--sf)" id="stMsg">📊 Usá el celular para que GHOST registre tus datos reales</div>
 </div>
 
 <!-- Money calculator -->
 <div class="c" style="border-color:rgba(255,184,48,.1)">
-<div class="lb" style="color:#94a3b8" id="t_money">CALCULADORA DE DINERO</div>
-<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="font-size:24px;font-weight:900;color:var(--a)" id="rdMoney">$---</span><span style="font-size:9px;color:var(--tx2)" id="t_moneyD">en datos y tiempo perdido este mes</span></div>
+<div class="lb" style="color:#94a3b8" id="t_money">TIEMPO AL MES</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="font-size:24px;font-weight:900;color:var(--a)" id="rdMoney">---</span><span style="font-size:9px;color:var(--tx2)" id="t_moneyD">en datos y tiempo perdido este mes</span></div>
 <div style="font-size:8px;color:var(--tx2);margin-top:4px;line-height:1.5" id="t_moneyS">---</div>
 </div>
 
@@ -851,11 +851,11 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:8px;color:var(--v)" id="ctyGhost"></div>
 </div>
 </div>
-<div style="position:absolute;bottom:65px;left:0;right:0;padding:0 10px;pointer-events:all;z-index:5">
+<div style="position:absolute;bottom:128px;left:0;right:0;padding:0 10px;pointer-events:all;z-index:5">
 <div style="background:rgba(6,6,16,0.8);border-radius:12px;padding:6px 10px;border:1px solid rgba(168,85,247,0.1)">
 <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--tx3);margin-bottom:2px"><span id="ctyProg"></span><span id="ctyPct"></span></div>
 <div style="height:5px;background:var(--sf2);border-radius:3px;overflow:hidden"><div id="ctyBar" style="height:100%;border-radius:3px;width:0%;transition:width .6s;background:linear-gradient(90deg,var(--v),var(--g))"></div></div>
-<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:5px" id="ctyAutoMsg">La ciudad evoluciona con tu uso real</div>
+<div style="font-size:9px;line-height:1.4;color:var(--tx2);text-align:center;margin-top:6px" id="ctyAutoMsg"></div>
 </div>
 </div>
 </div>
@@ -937,12 +937,12 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="sec" id="cmT" style="color:#94a3b8">Comunidad Ghost</div>
 <div style="position:relative">
 <div class="c" style="text-align:center;padding:16px;filter:blur(2px);opacity:.4;pointer-events:none">
-<div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">0</div>
+<div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">---</div>
 <div style="font-size:10px;color:var(--tx2);margin-top:2px" id="cmFreeL">personas alcanzaron LIBRE</div>
 <div style="display:flex;gap:6px;margin-top:10px">
-<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--tx)" id="cmW">234</div><div style="font-size:7px;color:var(--tx2)" id="cmWL">esta semana</div></div>
-<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--tx)" id="cmA">89,420</div><div style="font-size:7px;color:var(--tx2)" id="cmAL">ghosters activos</div></div>
-<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--a)" id="cmH">2.3M</div><div style="font-size:7px;color:var(--tx2)" id="cmHL">horas recuperadas</div></div>
+<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--tx)" id="cmW">---</div><div style="font-size:7px;color:var(--tx2)" id="cmWL">esta semana</div></div>
+<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--tx)" id="cmA">---</div><div style="font-size:7px;color:var(--tx2)" id="cmAL">ghosters activos</div></div>
+<div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--a)" id="cmH">---</div><div style="font-size:7px;color:var(--tx2)" id="cmHL">horas recuperadas</div></div>
 </div>
 </div>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2">
@@ -1303,7 +1303,7 @@ xTx:{es:'TikTok, Instagram y YouTube hackean tu cerebro con <em>dopamina barata<
 xBt:{es:'Comenzar',en:'Get started',fr:'Commencer',pt:'Começar',ar:'ابدأ'},
 xGhosted:{es:'GHOSTEADAS',en:'GHOSTED',fr:'GHOSTÉES',pt:'GHOSTEADOS',ar:'محظورة'},
 // Header & nav
-ghLv:{es:'Nivel 2',en:'Level 2',fr:'Niveau 2',pt:'Nível 2',ar:'المستوى 2'},
+
 ghSt:{es:'Tu ghost se hace más fuerte',en:'Your ghost is getting stronger',fr:'Ton ghost devient plus fort',pt:'Seu ghost está ficando mais forte',ar:'شبحك يصبح أقوى'},
 stLb:{es:'RACHA',en:'STREAK',fr:'SÉRIE',pt:'SEQUÊNCIA',ar:'سلسلة'},
 stD:{es:'días',en:'days',fr:'jours',pt:'dias',ar:'أيام'},
@@ -1321,7 +1321,7 @@ limNote:{es:'Cuando llegás al límite, GHOST te hace esperar antes de seguir',e
 evT:{es:'Evolución Ghost',en:'Ghost evolution',fr:'Évolution Ghost',pt:'Evolução Ghost',ar:'تطور الشبح'},
 qT:{es:'Misiones de hoy',en:'Today\'s missions',fr:'Missions du jour',pt:'Missões de hoje',ar:'مهام اليوم'},
 h4:{es:'Tu camino',en:'Your path',fr:'Ton chemin',pt:'Seu caminho',ar:'مسارك'},
-xpLv:{es:'Nivel 2 — Aprendiz',en:'Level 2 — Apprentice',fr:'Niveau 2 — Apprenti',pt:'Nível 2 — Aprendiz',ar:'المستوى 2 — مبتدئ'},
+
 fBk:{es:'Ghostear',en:'Ghost it',fr:'Ghoster',pt:'Ghostear',ar:'حظر'},
 t_scr:{es:'Pantalla',en:'Screen',fr:'Écran',pt:'Tela',ar:'الشاشة'},
 t_scrd:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
@@ -1329,7 +1329,8 @@ t_gh:{es:'Ghosteadas',en:'Ghosted',fr:'Ghostées',pt:'Ghosteados',ar:'محظور
 z2d:{es:'veces que resististe',en:'times you resisted',fr:'fois que tu as résisté',pt:'vezes que resistiu',ar:'مرات قاومت'},
 t_rec:{es:'Recuperaste',en:'Recovered',fr:'Récupéré',pt:'Recuperou',ar:'استعدت'},
 t_recd:{es:'de vida real',en:'of real life',fr:'de vraie vie',pt:'de vida real',ar:'من الحياة الحقيقية'},
-t_blk:{es:'≈ 8 cuadras',en:'≈ 8 blocks',fr:'≈ 8 pâtés',pt:'≈ 8 quarteirões',ar:'≈ 8 مربعات'},
+t_blk:{es:'veces hoy',en:'times today',fr:'fois aujourd\'hui',pt:'vezes hoje',ar:'مرات اليوم'},
+t_unlL:{es:'Desbloqueos',en:'Unlocks',fr:'Déverrouillages',pt:'Desbloqueios',ar:'فتح القفل'},
 t_goal:{es:'Meta de hoy',en:'Today\'s goal',fr:'Objectif du jour',pt:'Meta de hoje',ar:'هدف اليوم'},
 t_calc:{es:'Calculadora de vida',en:'Life calculator',fr:'Calculateur de vie',pt:'Calculadora de vida',ar:'حاسبة الحياة'},
 t_calcd:{es:'--- días al año',en:'--- days per year',fr:'--- jours par an',pt:'--- dias por ano',ar:'--- يوم في السنة'},
@@ -1358,8 +1359,8 @@ pCta:{es:'Prueba gratis 7 días',en:'7-day free trial',fr:'Essai gratuit 7 jours
 proSec:{es:'DESBLOQUEAR CON PRO',en:'UNLOCK WITH PRO',fr:'DÉBLOQUER AVEC PRO',pt:'DESBLOQUEAR COM PRO',ar:'فتح مع PRO'},
 // Features
 t_wrp:{es:'Tu resumen semanal está listo',en:'Your weekly summary is ready',fr:'Ton résumé hebdo est prêt',pt:'Seu resumo semanal está pronto',ar:'ملخصك الأسبوعي جاهز'},
-t_money:{es:'CALCULADORA DE DINERO',en:'MONEY CALCULATOR',fr:'CALCULATEUR D\'ARGENT',pt:'CALCULADORA DE DINHEIRO',ar:'حاسبة المال'},
-t_moneyD:{es:'en datos y tiempo perdido este mes',en:'in data and time lost this month',fr:'en données et temps perdu ce mois',pt:'em dados e tempo perdido este mês',ar:'في البيانات والوقت الضائع هذا الشهر'},
+t_money:{es:'TIEMPO AL MES',en:'TIME PER MONTH',fr:'TEMPS PAR MOIS',pt:'TEMPO POR MÊS',ar:'الوقت شهرياً'},
+t_moneyD:{es:'en apps de dopamina barata por mes, según tu promedio real',en:'on cheap-dopamine apps per month, from your real average',fr:'sur les apps de dopamine par mois, selon ta moyenne réelle',pt:'em apps de dopamina barata por mês, pela sua média real',ar:'في تطبيقات الدوبامين شهرياً حسب متوسطك الحقيقي'},
 t_moneyS:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
 t_gmsg:{es:'Usá el celular para registrar tu progreso',en:'Use your phone to track your progress',fr:'Utilise ton tel pour suivre ton progrès',pt:'Use o celular para registrar seu progresso',ar:'استخدم هاتفك لتسجيل تقدمك'},
 t_gmsgs:{es:'Tu cerebro te lo agradece 💚',en:'Your brain thanks you 💚',fr:'Ton cerveau te remercie 💚',pt:'Seu cérebro agradece 💚',ar:'دماغك يشكرك 💚'},
@@ -1502,7 +1503,7 @@ const FEED={es:[
 {type:'challenge',color:'var(--g)',title:'Desafío relámpago',text:'Cerrá los ojos. Contá hasta 10. Preguntate: <strong>¿qué estaba haciendo antes de agarrar el celular?</strong> Si no te acordás, tu cerebro estaba en <em>piloto automático</em>.',cta:'Lo hice'},
 {type:'fact',color:'var(--a)',title:'1,460 horas al año',text:'El usuario promedio pasa <b>4 horas diarias</b> en el celular. Son <em>1,460 horas al año</em>. Con eso podrías aprender un idioma, un instrumento, o leer 73 libros.',num:'1,460',numLabel:'horas al año en tu celular'},
 {type:'quote',color:'var(--v)',title:'"Los únicos que llaman clientes a sus usuarios son los dealers y las redes sociales"',text:'— Edward Tufte, profesor de Yale. No es un accidente. Es <em>ingeniería de adicción</em>.'},
-{type:'fact',color:'var(--r)',title:'847 metros',text:'Hoy scrolleaste <b>847 metros</b> con tu dedo. Eso es 8 cuadras. Pero no fuiste a ningún lado. Tu dedo caminó. <em>Vos no.</em>'},
+{type:'live_unlocks',color:'var(--r)'},
 {type:'fact',color:'var(--r)',title:'Infinite scroll = trampa infinita',text:'En 2006 Aza Raskin inventó el <b>scroll infinito</b>. Hoy dice: <em>"Es como la cocaína en la pantalla."</em> Lo diseñó para ser útil. Las redes lo convirtieron en <b>una trampa sin salida</b>.'},
 {type:'challenge',color:'var(--g)',title:'Respirá 4-7-8',text:'Inhalá <strong>4 segundos</strong>. Mantené <strong>7 segundos</strong>. Exhalá <strong>8 segundos</strong>. Esta técnica activa tu nervio vago y <b>resetea tu sistema nervioso</b> — lo opuesto a lo que hace el scroll.',cta:'Lo hice'},
 {type:'fact',color:'var(--a)',title:'Tu cara es el producto',text:'Instagram analiza <b>cuánto tiempo mirás cada foto</b> usando la cámara frontal. Sabe qué te genera envidia, qué te excita, qué te deprime. <em>Vos no sos el cliente. Sos el producto.</em>'},
@@ -1521,7 +1522,7 @@ en:[
 {type:'challenge',color:'var(--g)',title:'Lightning challenge',text:'Close your eyes. Count to 10. Ask yourself: <strong>what was I doing before I picked up my phone?</strong> If you can\'t remember, your brain was on <em>autopilot</em>.',cta:'I did it'},
 {type:'fact',color:'var(--a)',title:'1,460 hours per year',text:'The average user spends <b>4 hours daily</b> on their phone. That\'s <em>1,460 hours per year</em>. Enough to learn a language, an instrument, or read 73 books.',num:'1,460',numLabel:'hours per year on your phone'},
 {type:'quote',color:'var(--v)',title:'"The only businesses that call their customers users are drug dealers and social media"',text:'— Edward Tufte, Yale professor. It\'s not an accident. It\'s <em>addiction engineering</em>.'},
-{type:'fact',color:'var(--r)',title:'847 meters',text:'Today you scrolled <b>847 meters</b> with your finger. That\'s 8 blocks. But you went nowhere. Your finger walked. <em>You didn\'t.</em>'},
+{type:'live_unlocks',color:'var(--r)'},
 {type:'fact',color:'var(--r)',title:'Infinite scroll = infinite trap',text:'In 2006, Aza Raskin invented <b>infinite scroll</b>. Today he says: <em>"It\'s like cocaine on a screen."</em> He designed it to be useful. Social media turned it into <b>a trap with no exit</b>.'},
 {type:'challenge',color:'var(--g)',title:'Breathe 4-7-8',text:'Inhale <strong>4 seconds</strong>. Hold <strong>7 seconds</strong>. Exhale <strong>8 seconds</strong>. This technique activates your vagus nerve and <b>resets your nervous system</b> — the opposite of scrolling.',cta:'I did it'},
 {type:'fact',color:'var(--a)',title:'Your face is the product',text:'Instagram analyzes <b>how long you look at each photo</b> using the front camera. It knows what makes you envious, excited, or depressed. <em>You\'re not the client. You\'re the product.</em>'},
@@ -1540,7 +1541,7 @@ fr:[
 {type:'challenge',color:'var(--g)',title:'Défi éclair',text:'Ferme les yeux. Compte jusqu\'à 10. Demande-toi : <strong>que faisais-je avant de prendre mon téléphone ?</strong> Si tu ne t\'en souviens pas, ton cerveau était en <em>pilote automatique</em>.',cta:'Je l\'ai fait'},
 {type:'fact',color:'var(--a)',title:'1 460 heures par an',text:'L\'utilisateur moyen passe <b>4 heures par jour</b> sur son téléphone. C\'est <em>1 460 heures par an</em>. Assez pour apprendre une langue, un instrument ou lire 73 livres.'},
 {type:'quote',color:'var(--v)',title:'"Les seuls qui appellent leurs utilisateurs des clients sont les dealers et les réseaux sociaux"',text:'— Edward Tufte, professeur à Yale. Ce n\'est pas un accident. C\'est de l\'<em>ingénierie de l\'addiction</em>.'},
-{type:'fact',color:'var(--r)',title:'847 mètres',text:'Aujourd\'hui tu as scrollé <b>847 mètres</b> avec ton doigt. C\'est 8 pâtés de maisons. Mais tu n\'es allé nulle part. Ton doigt a marché. <em>Pas toi.</em>'},
+{type:'live_unlocks',color:'var(--r)'},
 {type:'fact',color:'var(--r)',title:'Scroll infini = piège infini',text:'En 2006, Aza Raskin a inventé le <b>scroll infini</b>. Aujourd\'hui il dit : <em>"C\'est comme de la cocaïne sur un écran."</em> Il l\'a conçu pour être utile. Les réseaux en ont fait <b>un piège sans sortie</b>.'},
 {type:'challenge',color:'var(--g)',title:'Respire 4-7-8',text:'Inspire <strong>4 secondes</strong>. Retiens <strong>7 secondes</strong>. Expire <strong>8 secondes</strong>. Cette technique active ton nerf vague et <b>réinitialise ton système nerveux</b>.',cta:'Je l\'ai fait'},
 {type:'fact',color:'var(--a)',title:'Ton visage est le produit',text:'Instagram analyse <b>combien de temps tu regardes chaque photo</b> avec la caméra frontale. Il sait ce qui te rend jaloux, excité ou déprimé. <em>Tu n\'es pas le client. Tu es le produit.</em>'},
@@ -1559,7 +1560,7 @@ pt:[
 {type:'challenge',color:'var(--g)',title:'Desafio relâmpago',text:'Feche os olhos. Conte até 10. Pergunte-se: <strong>o que eu estava fazendo antes de pegar o celular?</strong> Se não lembrar, seu cérebro estava no <em>piloto automático</em>.',cta:'Eu fiz'},
 {type:'fact',color:'var(--a)',title:'1.460 horas por ano',text:'O usuário médio passa <b>4 horas por dia</b> no celular. São <em>1.460 horas por ano</em>. Dá pra aprender um idioma, um instrumento ou ler 73 livros.'},
 {type:'quote',color:'var(--v)',title:'"Os únicos que chamam seus usuários de clientes são os traficantes e as redes sociais"',text:'— Edward Tufte, professor de Yale. Não é acidente. É <em>engenharia de vício</em>.'},
-{type:'fact',color:'var(--r)',title:'847 metros',text:'Hoje você scrollou <b>847 metros</b> com seu dedo. São 8 quarteirões. Mas você não foi a lugar nenhum. Seu dedo andou. <em>Você não.</em>'},
+{type:'live_unlocks',color:'var(--r)'},
 {type:'fact',color:'var(--r)',title:'Scroll infinito = armadilha infinita',text:'Em 2006, Aza Raskin inventou o <b>scroll infinito</b>. Hoje ele diz: <em>"É como cocaína na tela."</em> Ele projetou pra ser útil. As redes transformaram em <b>uma armadilha sem saída</b>.'},
 {type:'challenge',color:'var(--g)',title:'Respire 4-7-8',text:'Inspire <strong>4 segundos</strong>. Segure <strong>7 segundos</strong>. Expire <strong>8 segundos</strong>. Essa técnica ativa o nervo vago e <b>reinicia o sistema nervoso</b>.',cta:'Eu fiz'},
 {type:'fact',color:'var(--a)',title:'Seu rosto é o produto',text:'O Instagram analisa <b>quanto tempo você olha cada foto</b> usando a câmera frontal. Sabe o que te dá inveja, excita ou deprime. <em>Você não é o cliente. Você é o produto.</em>'},
@@ -1578,7 +1579,7 @@ ar:[
 {type:'challenge',color:'var(--g)',title:'تحدي خاطف',text:'أغمض عينيك. عد حتى 10. اسأل نفسك: <strong>ماذا كنت أفعل قبل أن أمسك هاتفي؟</strong> إذا لم تتذكر، كان دماغك في <em>وضع آلي</em>.',cta:'فعلتها'},
 {type:'fact',color:'var(--a)',title:'1,460 ساعة في السنة',text:'المستخدم العادي يقضي <b>4 ساعات يومياً</b> على هاتفه. هذه <em>1,460 ساعة في السنة</em>. تكفي لتعلم لغة أو آلة موسيقية أو قراءة 73 كتاباً.'},
 {type:'quote',color:'var(--v)',title:'"الوحيدون الذين يسمون مستخدميهم عملاء هم تجار المخدرات وشركات التواصل الاجتماعي"',text:'— إدوارد تافتي، أستاذ في جامعة ييل. ليس صدفة. إنها <em>هندسة الإدمان</em>.'},
-{type:'fact',color:'var(--r)',title:'847 متراً',text:'اليوم تصفحت <b>847 متراً</b> بإصبعك. هذه 8 مربعات سكنية. لكنك لم تذهب إلى أي مكان. إصبعك مشى. <em>أنت لا.</em>'},
+{type:'live_unlocks',color:'var(--r)'},
 {type:'fact',color:'var(--r)',title:'تمرير لانهائي = فخ لانهائي',text:'في 2006، اخترع آزا راسكين <b>التمرير اللانهائي</b>. اليوم يقول: <em>"إنه مثل الكوكايين على الشاشة."</em> صممه ليكون مفيداً. الشبكات حولته إلى <b>فخ بلا مخرج</b>.'},
 {type:'challenge',color:'var(--g)',title:'تنفس 4-7-8',text:'شهيق <strong>4 ثوانٍ</strong>. احبس <strong>7 ثوانٍ</strong>. زفير <strong>8 ثوانٍ</strong>. هذه التقنية تنشط العصب المبهم و<b>تعيد ضبط جهازك العصبي</b>.',cta:'فعلتها'},
 {type:'fact',color:'var(--a)',title:'وجهك هو المنتج',text:'إنستغرام يحلل <b>كم من الوقت تنظر لكل صورة</b> باستخدام الكاميرا الأمامية. يعرف ما يثير غيرتك وما يحبطك. <em>أنت لست العميل. أنت المنتج.</em>'},
@@ -1781,7 +1782,7 @@ function U(){
   Object.keys(T).forEach(k=>{const el=document.getElementById(k);if(el){const v=t(k);if(v){if(v.includes('<'))el.innerHTML=v;else el.textContent=v;}}});
   // Dynamic values
   const xpVlEl=document.getElementById('xpVl');if(xpVlEl)xpVlEl.textContent=xp+'/500 XP';
-  const xpNEl=document.getElementById('xpN');if(xpNEl)xpNEl.textContent=(500-xp)+' XP '+t('toLevel3');
+  updLevelUI();
   const proSec=document.getElementById('proSec');if(proSec)proSec.innerHTML='🔒 '+t('proSec');
   const wdgGoal=document.getElementById('wdgGoal');if(wdgGoal)wdgGoal.textContent=t('goalLabel')+gc+'/5';
   const wdgMsg=document.getElementById('wdgMsg');if(wdgMsg)wdgMsg.textContent=t('t_gmsg')+' 💚';
@@ -1883,6 +1884,16 @@ async function bFeed(){
     const r=await fetch('https://ghost-coach-api-production.up.railway.app/api/feed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:L,screenTime:screenMin,topApp:topApp,ghostCount:gc})});
     if(r.ok){const data=await r.json();if(data.cards&&data.cards.length>0)items=[...data.cards,...items.slice(data.cards.length)]}
   }catch(e){}
+  // Personal cards only with real data; without it they are not shown
+  const unl=nativeData.unlocks,dopaT=(nativeData.todayUsage||[]).filter(a=>a.category!=='chat').reduce((x,a)=>x+(a.timeMin|0),0);
+  items=items.filter(f=>f.type!=='live_unlocks'||unl!=null).map(f=>f.type!=='live_unlocks'?f:({type:'fact',color:f.color,num:String(unl),
+    numLabel:{es:'desbloqueos hoy',en:'unlocks today',fr:'déverrouillages aujourd\'hui',pt:'desbloqueios hoje',ar:'مرات فتح القفل اليوم'}[L]||'unlocks today',
+    title:{es:'Tu celular, hoy',en:'Your phone, today',fr:'Ton téléphone, aujourd\'hui',pt:'Seu celular, hoje',ar:'هاتفك اليوم'}[L]||'',
+    text:{es:`Desbloqueaste el celular <b>${unl} veces</b> y pasaste <b>${fmtHM(dopaT)}</b> en apps de dopamina barata. Datos reales de tu celular.`,
+          en:`You unlocked your phone <b>${unl} times</b> and spent <b>${fmtHM(dopaT)}</b> on cheap-dopamine apps. Real data from your phone.`,
+          fr:`Tu as déverrouillé ton téléphone <b>${unl} fois</b> et passé <b>${fmtHM(dopaT)}</b> sur les apps de dopamine. Données réelles.`,
+          pt:`Você desbloqueou o celular <b>${unl} vezes</b> e passou <b>${fmtHM(dopaT)}</b> em apps de dopamina barata. Dados reais do seu celular.`,
+          ar:`فتحت هاتفك <b>${unl} مرة</b> وقضيت <b>${fmtHM(dopaT)}</b> في تطبيقات الدوبامين. بيانات حقيقية.`}[L]||''}));
   const items2=items;
   items.forEach((f,i)=>{
     let h=`<div class="feed-card" >`;
@@ -1939,7 +1950,17 @@ function completeQuest(id,xpG){
   addXP(xpG);
   if(typeof confetti==='function')confetti({particleCount:40,spread:60,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
 }
+// Level from real XP (same thresholds everywhere)
+function updLevelUI(){
+  const th=[0,100,250,400,500];const lvl=xp<100?1:xp<250?2:xp<400?3:xp<500?4:5;
+  const nm={es:['Novato','Aprendiz','Guerrero','Maestro','Leyenda'],en:['Rookie','Apprentice','Warrior','Master','Legend'],fr:['Novice','Apprenti','Guerrier','Maître','Légende'],pt:['Novato','Aprendiz','Guerreiro','Mestre','Lenda'],ar:['مبتدئ','متدرب','محارب','خبير','أسطورة']};
+  const lw={es:'Nivel',en:'Level',fr:'Niveau',pt:'Nível',ar:'المستوى'}[L]||'Level';
+  const e1=document.getElementById('xpLv');if(e1)e1.textContent=lw+' '+lvl+' — '+(nm[L]||nm.en)[lvl-1];
+  const e2=document.getElementById('ghLv');if(e2)e2.textContent=lw+' '+lvl;
+  const e3=document.getElementById('xpN');if(e3)e3.textContent=lvl>=5?'MAX':(th[lvl]-xp)+' XP '+({es:'para Nivel ',en:'to Level ',fr:'pour Niveau ',pt:'para Nível ',ar:'للمستوى '}[L]||'')+(lvl+1);
+}
 function addXP(n){
+  try{const xl=JSON.parse(localStorage.getItem('ghost_xp_log')||'{}');const k=dayKey();xl[k]=(xl[k]||0)+n;localStorage.setItem('ghost_xp_log',JSON.stringify(xl))}catch(e){}
   xp=Math.min(xp+n,500);playSound('xp');
   try{localStorage.setItem('ghost_xp',xp.toString())}catch(e){}
   document.getElementById('xpF').style.width=(xp/500*100)+'%';
@@ -1969,7 +1990,9 @@ function bPath(){
 
 // Friction
 let fI;
-function showFr(appIdx){
+function ghostLog(){try{return JSON.parse(localStorage.getItem('ghost_log')||'{}')}catch(e){return {}}}
+function ghostsByApp(){try{return JSON.parse(localStorage.getItem('ghost_by_app')||'{}')}catch(e){return {}}}
+function showFr(appIdx){window._frApp=appIdx;
   if(appIdx===undefined)appIdx=0;
   document.getElementById('fr').classList.add('on');const bo=document.getElementById('fBo');bo.disabled=true;bo.style.opacity='.3';
   let s=5;document.getElementById('fTm').textContent=s;bo.textContent=s+(L==='es'?'s...':'s...');
@@ -1984,7 +2007,7 @@ function showFr(appIdx){
 }
 function CF(g){
   document.getElementById('fr').classList.remove('on');clearInterval(fI);
-  if(g){gc++;try{localStorage.setItem('ghost_gc',gc.toString())}catch(e){}document.getElementById('gV').textContent=gc;playSound('ghost');bGoal();
+  if(g){gc++;try{localStorage.setItem('ghost_gc',gc.toString());const gl=ghostLog();gl[dayKey()]=(gl[dayKey()]||0)+1;localStorage.setItem('ghost_log',JSON.stringify(gl));const a=APPS[window._frApp];if(a){const m=ghostsByApp();const nm=(L==='en'&&a.ne)?a.ne:a.n;m[nm]=(m[nm]||0)+1;localStorage.setItem('ghost_by_app',JSON.stringify(m))}}catch(e){}document.getElementById('gV').textContent=gc;playSound('ghost');bGoal();
     const sc=Math.min(gc*5,100);document.getElementById('ghSc').textContent=sc;
     // Update badges based on real progress
     if(gc>=1)badgeProgress.ghost=0;if(gc>=10)badgeProgress.ghost=1;if(gc>=50)badgeProgress.ghost=2;if(gc>=100)badgeProgress.ghost=3;if(gc>=500)badgeProgress.ghost=4;
@@ -2126,8 +2149,25 @@ function showBadgeDetail(id){
 function showWrapped(){document.getElementById('wrap').classList.add('on');
   const es=L==='es';
   // Ghost reacts to results: good week (ghosteadas > 10) = celebrate, bad = worried
-  const ghosteadas=14; // simulated
-  const wasGoodWeek=ghosteadas>=10;
+  // This week (Monday to today), real
+  const wd=new Date(),dow=wd.getDay()===0?6:wd.getDay()-1,wkKeys=[];
+  for(let i=0;i<=dow;i++)wkKeys.push(dayKey(new Date(wd.getFullYear(),wd.getMonth(),wd.getDate()-dow+i)));
+  const gl=ghostLog();let xl={};try{xl=JSON.parse(localStorage.getItem('ghost_xp_log')||'{}')}catch(e){}
+  const ghosteadas=wkKeys.reduce((a,k)=>a+(gl[k]||0),0);
+  const wkDays=wkKeys.map(k=>dayHist[k]).filter(Boolean),lim=ctyLimit(),tdk=dayKey();
+  const wkUnl=wkDays.reduce((a,d)=>a+(d.unlocks|0),0),wkDopa=wkDays.reduce((a,d)=>a+(d.dopaMin|0),0);
+  const wkRec=wkKeys.filter(k=>k<tdk&&dayHist[k]).reduce((a,k)=>a+Math.max(0,lim-dayHist[k].dopaMin),0);
+  const wkXP=wkKeys.reduce((a,k)=>a+(xl[k]||0),0);
+  document.getElementById('wkGhosts').textContent=ghosteadas;
+  document.getElementById('wkScroll').textContent=wkDays.length?wkUnl:'---';
+  document.getElementById('wkRecov').textContent=wkDays.length?fmtHM(wkRec):'---';
+  document.getElementById('wkMoney').textContent=wkDays.length?fmtHM(wkDopa):'---';
+  document.getElementById('wkXP').textContent='+'+wkXP+' XP';
+  // best real day this week = fewest minutes on cheap-dopamine apps
+  const bestK=wkKeys.filter(k=>dayHist[k]).sort((a,b)=>dayHist[a].dopaMin-dayHist[b].dopaMin)[0];
+  const dn=(T.wkDays&&(T.wkDays[L]||T.wkDays.en))||[];
+  const isoWeek=(d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/86400000+1)/7)})(wd);
+  const wasGoodWeek=wkDays.length>0&&wkKeys.filter(k=>k<tdk&&dayHist[k]).every(k=>dayHist[k].dopaMin<=lim);
   const wg=document.getElementById('wrapGhost');
   if(wasGoodWeek){
     wg.innerHTML=ghostSVG(72,'celebrate');
@@ -2136,13 +2176,13 @@ function showWrapped(){document.getElementById('wrap').classList.add('on');
     wg.innerHTML=ghostSVG(72,'worried');
     wg.style.filter='drop-shadow(0 0 20px rgba(255,56,96,.4))';
   }
-  document.getElementById('wkTitle').textContent={es:'Semana 51',en:'Week 51',fr:'Semaine 51',pt:'Semana 51',ar:'الأسبوع 51'}[L]||'Week 51';
+  document.getElementById('wkTitle').textContent=({es:'Semana ',en:'Week ',fr:'Semaine ',pt:'Semana ',ar:'الأسبوع '}[L]||'Week ')+isoWeek;
   document.getElementById('wk1').textContent=es?'veces que ghosteaste':'times you ghosted';
-  document.getElementById('wk2').textContent=es?'scrolleaste con tu dedo':'scrolled with your finger';
-  document.getElementById('wk3').textContent=es?'de vida real recuperada':'of real life recovered';
-  document.getElementById('wk4').textContent=es?'en tiempo regalado a apps':'in time given to apps';
+  document.getElementById('wk2').textContent=es?'desbloqueos del celular':'phone unlocks';
+  document.getElementById('wk3').textContent=es?'por debajo de tu límite diario':'under your daily limit';
+  document.getElementById('wk4').textContent=es?'en apps de dopamina barata':'on cheap-dopamine apps';
   document.getElementById('wk5').textContent=es?'ganados esta semana':'earned this week';
-  document.getElementById('wk6').textContent=wasGoodWeek?(es?'🏆 Usá la app para registrar datos':'🏆 Best day: Wednesday — 0 min on TikTok'):(es?'😔 Tu ghost necesita más atención':'😔 Your ghost needs more attention');
+  document.getElementById('wk6').textContent=bestK?((es?'🏆 Tu mejor día: ':'🏆 Your best day: ')+new Date(bestK+'T12:00:00').toLocaleDateString(L,{weekday:'long'})+' — '+fmtHM(dayHist[bestK].dopaMin)+(es?' en apps de dopamina':' on dopamine apps')):(es?'🏆 Abrí GHOST en tu Android para registrar tu semana':'🏆 Open GHOST on your Android to record your week');
   document.getElementById('wkShare').textContent=es?'Compartir':'Share';
   playSound('quest');
 }
@@ -2179,20 +2219,7 @@ function showZombie(){
 
 // Ranking system
 let rkTime=1,rkScope=0;
-const RK_DATA={
-  global:{
-    day:[{n:'@phantom_mx',xp:420,f:'🇲🇽'},{n:'@noscreen.sarah',xp:385,f:'🇺🇸'},{n:'@detox_samurai',xp:360,f:'🇯🇵'},{n:'@ghosthunter_ar',xp:340,f:'🇦🇷'},{n:'@zen.mode.on',xp:310,f:'🇧🇷'}],
-    week:[{n:'@ghosthunter_ar',xp:2340,f:'🇦🇷'},{n:'@no.scroll.mia',xp:1890,f:'🇨🇴'},{n:'@detox.master',xp:1650,f:'🇪🇸'},{n:'@phantom_mx',xp:1420,f:'🇲🇽'},{n:'@free.spirit.uk',xp:1380,f:'🇬🇧'}],
-    month:[{n:'@zen.mode.on',xp:8920,f:'🇧🇷'},{n:'@ghosthunter_ar',xp:7650,f:'🇦🇷'},{n:'@detox_samurai',xp:7200,f:'🇯🇵'},{n:'@noscreen.sarah',xp:6800,f:'🇺🇸'},{n:'@phantom_mx',xp:6540,f:'🇲🇽'}]
-  },
-  friends:{
-    day:[{n:'Mati',xp:180,f:'👤'},{n:'Sofi',xp:150,f:'👤'},{n:'Lucas',xp:120,f:'👤'}],
-    week:[{n:'Sofi',xp:890,f:'👤'},{n:'Mati',xp:720,f:'👤'},{n:'Lucas',xp:650,f:'👤'},{n:'Cami',xp:420,f:'👤'}],
-    month:[{n:'Mati',xp:3200,f:'👤'},{n:'Sofi',xp:2900,f:'👤'},{n:'Lucas',xp:2100,f:'👤'},{n:'Cami',xp:1800,f:'👤'}]
-  }
-};
-const RK_POS={global:{day:'#12',week:'#47',month:'#83'},friends:{day:'#2',week:'#3',month:'#2'}};
-const RK_TOTAL={global:'89,420',friends:'4'};
+// Ranking shows only real people. Until the global ranking is connected to real users, only you appear.
 function setRk(t){rkTime=t;bRanking()}
 function setRkScope(s){rkScope=s;bRanking()}
 function bRanking(){
@@ -2212,14 +2239,12 @@ function bRanking(){
   // Data
   const scope=rkScope?'friends':'global';
   const period=['day','week','month'][rkTime];
-  const data=RK_DATA[scope][period];
-  const medals=['🥇','🥈','🥉','4','5'];
-  const el=document.getElementById('rkList');el.innerHTML='';
-  data.forEach((r,i)=>{
-    el.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;${i<data.length-1?'border-bottom:1px solid var(--bd)':''}"><span style="font-size:${i<3?'12':'9'}px;font-weight:900;color:${i<3?'var(--a)':'var(--tx3)'};min-width:20px;text-align:center">${medals[i]||i+1}</span><span style="font-size:11px;min-width:16px">${r.f}</span><span style="font-size:10px;font-weight:700;flex:1">${r.n}</span><span style="font-size:9px;font-weight:800;color:var(--g)">${r.xp>=1000?(r.xp/1000).toFixed(1)+'K':r.xp} XP</span></div>`);
-  });
-  document.getElementById('rkPos').textContent=RK_POS[scope][period];
-  document.getElementById('rkInfo').textContent=(rkScope?RK_TOTAL.friends:RK_TOTAL.global)+' '+(es?'ghosters compitiendo':'ghosters competing');
+  const el=document.getElementById('rkList');
+  const msg=rkScope?{es:'Todavía no agregaste amigos. Invitalos desde Modo Familia o compartí tu código.',en:'You have not added friends yet. Invite them from Family mode or share your code.',fr:"Tu n'as pas encore ajouté d'amis.",pt:'Você ainda não adicionou amigos.',ar:'لم تضف أصدقاء بعد.'}
+                   :{es:'El ranking global muestra solo usuarios reales. Se activa cuando GHOST esté publicado y haya personas compitiendo.',en:'The global ranking only shows real users. It turns on once GHOST is published and people are competing.',fr:'Le classement global ne montre que de vrais utilisateurs.',pt:'O ranking global mostra apenas usuários reais.',ar:'الترتيب العالمي يعرض مستخدمين حقيقيين فقط.'};
+  el.innerHTML=`<div style="font-size:9px;color:var(--tx2);line-height:1.5;padding:8px 2px">${msg[L]||msg.en}</div>`;
+  document.getElementById('rkPos').textContent=xp+' XP';
+  document.getElementById('rkInfo').textContent=rkScope?({es:'0 amigos',en:'0 friends',fr:'0 amis',pt:'0 amigos',ar:'0 أصدقاء'}[L]||'0'):'---';
   document.getElementById('ldrYou').textContent=t('ldrYou');
   document.getElementById('rkYouG').innerHTML=ghostSVG(20,'happy');
 }
@@ -2403,11 +2428,11 @@ function bNewFeatures(){
     dailyPushT:{es:'Resumen diario',en:'Daily summary',fr:'Résumé quotidien',pt:'Resumo diário',ar:'ملخص يومي'},
     dailyTitle:{es:'Resumen del día',en:'Daily summary',fr:'Résumé du jour',pt:'Resumo do dia',ar:'ملخص اليوم'},
     dailySub:{es:'Todos los días a las 22:00',en:'Every day at 10:00 PM',fr:'Tous les jours à 22h',pt:'Todos os dias às 22h',ar:'كل يوم الساعة 22:00'},
-    scrollTrackT:{es:'Scroll Tracking',en:'Scroll Tracking',fr:'Suivi du Scroll',pt:'Rastreamento de Scroll',ar:'تتبع التصفح'},
-    stScrolls:{es:'SCROLLS HOY',en:'SCROLLS TODAY',fr:'SCROLLS AUJOURD\'HUI',pt:'SCROLLS HOJE',ar:'التمرير اليوم'},
-    stDist:{es:'DISTANCIA',en:'DISTANCE',fr:'DISTANCE',pt:'DISTÂNCIA',ar:'المسافة'},
-    stSpeed:{es:'VELOCIDAD',en:'SPEED',fr:'VITESSE',pt:'VELOCIDADE',ar:'السرعة'},
-    stMsg:{es:'📊 847 metros = 8 cuadras caminadas con tu dedo. Vos no fuiste a ningún lado.',en:'📊 847 meters = 8 blocks walked with your finger. You went nowhere.',fr:'📊 847 mètres = 8 pâtés de maisons avec ton doigt. Tu n\'es allé nulle part.',pt:'📊 847 metros = 8 quarteirões com seu dedo. Você não foi a lugar nenhum.',ar:'📊 847 متراً = 8 مربعات سكنية بإصبعك. أنت لم تذهب لأي مكان.'},
+    scrollTrackT:{es:'Uso del celular hoy',en:'Phone use today',fr:'Usage du téléphone',pt:'Uso do celular hoje',ar:'استخدام الهاتف اليوم'},
+    stScrolls:{es:'DESBLOQUEOS',en:'UNLOCKS',fr:'DÉVERROUILLAGES',pt:'DESBLOQUEIOS',ar:'فتح القفل'},
+    stDist:{es:'DOPAMINA HOY',en:'DOPAMINE TODAY',fr:'DOPAMINE AUJ.',pt:'DOPAMINA HOJE',ar:'دوبامين اليوم'},
+    stSpeed:{es:'APERTURAS',en:'APP OPENS',fr:'OUVERTURES',pt:'ABERTURAS',ar:'مرات الفتح'},
+    stMsg:{es:'📊 Datos reales de tu celular, se actualizan cada minuto.',en:'📊 Real data from your phone, updated every minute.',fr:'📊 Données réelles de ton téléphone, mises à jour chaque minute.',pt:'📊 Dados reais do seu celular, atualizados a cada minuto.',ar:'📊 بيانات حقيقية من هاتفك تتحدث كل دقيقة.'},
     ghostScoreT:{es:'Ghost Score',en:'Ghost Score',fr:'Ghost Score',pt:'Ghost Score',ar:'نقاط Ghost'},
     gsLevel:{es:'Nivel: Bueno',en:'Level: Good',fr:'Niveau: Bon',pt:'Nível: Bom',ar:'المستوى: جيد'},
     gsDesc:{es:'Tu puntaje de bienestar digital. Ghosteá más para subirlo.',en:'Your digital wellness score. Ghost more to raise it.',fr:'Ton score de bien-être numérique. Ghoste plus pour le monter.',pt:'Sua pontuação de bem-estar digital. Ghosteie mais para subir.',ar:'نقاط رفاهيتك الرقمية. احظر أكثر لرفعها.'},
@@ -3019,7 +3044,7 @@ function bComm(){
   document.getElementById('cmLvT').textContent=es?'GHOSTERS POR NIVEL':'GHOSTERS BY LEVEL';
   document.getElementById('cmT').textContent=es?'Comunidad Ghost':'Ghost community';
   const levels=es?['Semilla','Aprendiz','Guerrero','Maestro','Libre']:['Seed','Apprentice','Warrior','Master','Free'];
-  const counts=[34200,28500,16800,7070,12847];const max=Math.max(...counts);
+  const counts=[0,0,0,0,0];const max=1; // filled only with real community data
   const colors=['var(--tx3)','var(--g)','#3b82f6','#a855f7','#ffb830'];
   levels.forEach((n,i)=>{
     el.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-size:8px;min-width:52px;color:var(--tx2);font-weight:600">${n}</span><div style="flex:1;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden"><div style="height:100%;border-radius:3px;background:${colors[i]};width:${Math.round(counts[i]/max*100)}%;transition:width 1s"></div></div><span style="font-size:8px;font-weight:800;min-width:36px;text-align:right">${counts[i]>=1000?(counts[i]/1000).toFixed(1)+'K':counts[i]}</span></div>`);
@@ -3119,7 +3144,7 @@ setTimeout(()=>{const b=document.querySelector('#bnI [data-n]');if(b)document.ge
 // ============ GHOST CITY ============
 const CTY_HOURS=[0,5,15,40,72,120,200,350,500,750,1000];
 const CTY_MAX=10;
-var ctyHours=parseInt(localStorage.getItem('ghost_cty_hours')||'0'),ctyLv=0,ctyProg=0,ctyRaf=null;
+var ctyHours=0,ctyLv=0,ctyProg=0,ctyRaf=null,ctyDaysGood=0,ctyDaysBad=0,ctyHasData=false,ctyFw=[],ctyLastFw=0,ctyPrevLv=null;
 const CTY_T={
   es:{levels:['Ciudad Zombie','Pueblo Gris','Despertar','Ciudad Consciente','Refugio Ghost','Metrópolis Focus','Ciudad Legendaria','Utopía Focus','Capital Ghost','Metrópolis Eterna','Paraíso Ghost'],descs:['Distopía Digital','Desolación','Primeras señales','Crecimiento','Comunidad','Prosperidad','Iluminación','Transformación','Liderazgo','Trascendencia','Nirvana Digital'],moods:['💀 Contaminada','😰 Desolada','😐 Inquieta','🙂 Esperanzada','😊 Activa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebé','Espíritu Joven','Ghost Guardián','Ghost Guerrero','Ghost Maestro','Ghost Legendario','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Trascendente'],sci:['','72h = primer reset de dopamina cerebral','Uso excesivo reduce materia gris','6h38m promedio diario de pantalla','Receptores dopamina se recuperan','90 días = cambio neuroplástico real','Máx 2h/día recreativo (OMS)','Cerebros adictos muestran menor volumen','Detox mejora sueño y cognición','Reducir 1h/día = beneficios reales','1000h = transformación cerebral completa'],bldZ:['Torre del Scroll','Casino de Likes','Fábrica Notif','Antena Dopamina','Mall Consumo','Hotel Insomnio','Bar Doom-Scroll','Arcade Adictivo','Clínica FOMO','Server de Odio'],bldE:['Biblioteca Focus','Parque Central','Centro Meditación','Observatorio','Gimnasio Ghost','Residencia Wellness','Café del Presente','Teatro de Arte','Universidad Ghost','Jardín de Paz'],signsZ:['99+ notif','No puedo parar','5 min más...','Qué me perdí?','Un reel más','Necesito likes','Estoy aburrido','Ya es tarde?!','Me siento solo','Odio todo','No duermo','Dame dopamina','Otro scroll...','Nadie me habla','Qué vacío','Otra pelea online','Me comparé de nuevo','3 AM y sigo acá','Debería estudiar','Mañana arranco','Perdí 4 horas','Me duelen los ojos','Qué dijo de mí?','Necesito validación','Todo me da ansiedad'],signsE:['Estoy en paz','Leí 2 capítulos','Qué linda noche','Hoy medité','Llamé a mamá','Cociné algo rico','Dormí 8 horas','Sin celular ✓','Salí a caminar','Me siento bien','Hablé con amigos','Mente clara','Hoy fui libre','Estudié 2 horas','Respiro tranquilo','Terminé el libro','Hoy no toqué el cel','Jugué con mi perro','Me concentré 2h','Escribí en mi diario','Escuché música','Miré las estrellas','Hablé cara a cara','Hoy me elegí','Mi mente está quieta'],riverZ:'Río Dopamina Barata',riverE:'Río Cristalino',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Recaída -3h',prog:'Progreso',max:'¡Máximo!',ghosters:'ghosters'},
   en:{levels:['Zombie City','Grey Town','Awakening','Conscious City','Ghost Refuge','Focus Metropolis','Legendary City','Focus Utopia','Ghost Capital','Eternal Metropolis','Ghost Paradise'],descs:['Digital Dystopia','Desolation','First signs','Growth','Community','Prosperity','Enlightenment','Transformation','Leadership','Transcendence','Digital Nirvana'],moods:['💀 Polluted','😰 Desolate','😐 Restless','🙂 Hopeful','😊 Active','😄 Thriving','🌟 Radiant','✨ Transformed','🏆 Leading','💫 Eternal','🌈 Nirvana'],ghostN:['Baby Ghost','Young Spirit','Guardian Ghost','Warrior Ghost','Master Ghost','Legendary Ghost','Celestial Ghost','Divine Ghost','Eternal Ghost','Cosmic Ghost','Transcendent Ghost'],sci:['','72h = first dopamine brain reset','Excessive use reduces grey matter','6h38m average daily screen time','Dopamine receptors recover','90 days = real neuroplastic change','Max 2h/day recreational (WHO)','Addicted brains show lower volume','Detox improves sleep & cognition','Reducing 1h/day = real benefits','1000h = complete brain transformation'],bldZ:['Scroll Tower','Likes Casino','Notif Factory','Dopamine Antenna','Consumption Mall','Insomnia Hotel','Doom-Scroll Bar','Addictive Arcade','FOMO Clinic','Hate Server'],bldE:['Focus Library','Central Park','Meditation Center','Observatory','Ghost Gym','Wellness Residence','Present Café','Art Theater','Ghost University','Peace Garden'],signsZ:['99+ notif','Can\'t stop','5 more min...','What did I miss?','One more reel','Need likes','So bored','Is it late?!','I feel alone','Hate everything','Can\'t sleep','Give me dopamine','Another scroll...','Nobody texts me','So empty','Another fight online','Compared myself again','3 AM still here','Should be studying','I\'ll start tomorrow','Lost 4 hours','My eyes hurt','What did they say?','Need validation','Everything gives anxiety'],signsE:['I\'m at peace','Read 2 chapters','Beautiful night','Meditated today','Called my mom','Cooked dinner','Slept 8 hours','Phone free ✓','Went for a walk','Feeling great','Talked to friends','Clear mind','I was free today','Studied 2 hours','Breathing easy','Finished the book','Didn\'t touch phone','Played with my dog','Focused for 2h','Wrote in my journal','Listened to music','Watched the stars','Talked face to face','Chose myself today','My mind is quiet'],riverZ:'Cheap Dopamine River',riverE:'Crystal River',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Relapse -3h',prog:'Progress',max:'Max!',ghosters:'ghosters'},
@@ -3147,6 +3172,7 @@ function initCity(){
   if(!ctyCtx)return;
   ctyCtx.setTransform(ctyDpr,0,0,ctyDpr,0,0);
   ctyStars=[];for(let i=0;i<60;i++)ctyStars.push({x:Math.random()*w,y:Math.random()*h*0.5,s:Math.random()*1.5+0.5,a:Math.random()*0.5+0.2});
+  if(IS_NATIVE&&!nativeData.todayUsage)refreshNativeData().then(()=>{ctyCalcLevel();updateCityUI()});
   ctyCalcLevel();updateCityUI();
   console.log('GHOST City: canvas='+w+'x'+h+' dpr='+ctyDpr+' lv='+ctyLv+' hours='+ctyHours);
   }catch(e){console.error('City init error:',e)}
@@ -3171,17 +3197,26 @@ function renderCity(){
   if(lv<=3){const bt=Date.now()/400;for(let i=0;i<4+Math.floor((3-lv)*2);i++){const bx2=(i*120+bt*30*(i%2?1:-1))%w;const by2=h*0.1+i*15+Math.sin(bt+i*3)*15;const ws=Math.sin(bt*3+i*2)*5;cx.fillStyle='rgba(60,20,20,0.7)';cx.beginPath();cx.moveTo(bx2,by2);cx.lineTo(bx2-8,by2-ws);cx.lineTo(bx2-3,by2-1);cx.lineTo(bx2+3,by2-1);cx.lineTo(bx2+8,by2-ws);cx.closePath();cx.fill()}}
   // CLOUDS (lv0-4)
   if(lv<=4){const ca=0.15*(1-p);const ct2=Date.now()/2000;for(let i=0;i<3+Math.floor((4-lv)*1.5);i++){const cx2=((i*180+ct2*20*(i%2?1:-0.7))%((w+200))-100);const cy2=h*0.06+i*18;cx.fillStyle=lv<=1?`rgba(50,15,15,${ca+0.1})`:`rgba(30,30,40,${ca})`;cx.beginPath();cx.arc(cx2,cy2,22+i*4,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(cx2+18,cy2-5,16+i*3,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(cx2-15,cy2-3,14+i*2,0,Math.PI*2);cx.fill()}}
+  // BIRDS (from level 4: life comes back)
+  if(lv>=4){const nb=Math.min(12,(lv-3)*2),bt=Date.now()/1000;cx.strokeStyle='rgba(235,235,255,0.8)';cx.lineWidth=1.5;for(let i=0;i<nb;i++){const sp=16+(i%3)*7;const bx=((i*97+bt*sp)%(w+60))-30;const by=h*0.16+((i*37)%70)+Math.sin(bt*1.3+i)*6;const fl=Math.sin(bt*9+i*1.7)*4;cx.beginPath();cx.moveTo(bx-6,by-fl);cx.quadraticCurveTo(bx-3,by-2,bx,by);cx.quadraticCurveTo(bx+3,by-2,bx+6,by-fl);cx.stroke()}}
   // GROUND
   cx.fillStyle=`rgb(${20+Math.floor(p*4)},${16+Math.floor(p*8)},${28+Math.floor(p*40)})`;cx.fillRect(0,gY,w,h-gY);
   cx.shadowColor='#a855f7';cx.shadowBlur=12+lv*2;cx.strokeStyle=`rgb(${100+Math.floor(p*30)},${40+Math.floor(p*25)},${130+Math.floor(p*110)})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(0,gY);cx.lineTo(w,gY);cx.stroke();cx.shadowBlur=0;
+  // SIDEWALK (in front of the buildings)
+  const swT=gY+3,swB=gY+27;
+  cx.fillStyle='rgba(0,0,0,0.45)';cx.fillRect(0,gY,w,3);
+  cx.fillStyle=`rgb(${54+Math.floor(p*30)},${48+Math.floor(p*30)},${66+Math.floor(p*40)})`;cx.fillRect(0,swT,w,swB-swT);
+  cx.strokeStyle='rgba(0,0,0,0.22)';cx.lineWidth=1;for(let x=0;x<w+10;x+=24){cx.beginPath();cx.moveTo(x,swT);cx.lineTo(x-7,swB);cx.stroke()}
+  cx.fillStyle=`rgb(${92+Math.floor(p*40)},${86+Math.floor(p*40)},${104+Math.floor(p*50)})`;cx.fillRect(0,swB,w,3);
+  cx.fillStyle='rgba(0,0,0,0.4)';cx.fillRect(0,swB+3,w,2);
   // RIVER
-  const rY=gY+8,rH=25,clean=p;const rr=Math.floor((1-clean)*130),rg=Math.floor(50+clean*180),rb=Math.floor(70+clean*180);
+  const rY=gY+32,rH=25,clean=p;const rr=Math.floor((1-clean)*130),rg=Math.floor(50+clean*180),rb=Math.floor(70+clean*180);
   const wGr=cx.createLinearGradient(0,rY,0,rY+rH);wGr.addColorStop(0,`rgba(${rr},${rg},${rb},0.45)`);wGr.addColorStop(1,`rgba(${rr},${rg},${rb},0.15)`);cx.fillStyle=wGr;cx.fillRect(0,rY,w,rH);
   cx.strokeStyle=`rgba(${rr},${rg},${rb},0.2)`;cx.lineWidth=1;for(let row=0;row<3;row++){cx.beginPath();for(let wx=0;wx<w;wx+=4){const wy=rY+4+row*7+Math.sin(Date.now()/500+wx*0.025+row)*2.5;wx?cx.lineTo(wx,wy):cx.moveTo(wx,wy)}cx.stroke()}
   cx.font='bold 9px sans-serif';cx.textAlign='center';cx.fillStyle=`rgba(${clean>0.5?'180,220,255':'220,70,70'},0.5)`;cx.fillText(clean>0.5?ct('riverE'):ct('riverZ'),w/2,rY+rH/2+3);
   // STATS
-  const statY=rY+rH+14;cx.font='bold 11px sans-serif';cx.textAlign='center';cx.fillStyle='#e0e0e0';cx.fillText('⏱ '+ctyHours+'h',w*0.5,statY);
-  cx.font='bold 10px sans-serif';cx.fillStyle='#c084fc';cx.fillText('🏢 '+Math.min(lv,10)+'/10',w*0.18,statY);cx.fillStyle='#00e8b4';cx.fillText('👤 '+(lv*200+Math.floor(ctyProg*180)),w*0.82,statY);
+  const statY=rY+rH+14;cx.font='bold 11px sans-serif';cx.textAlign='center';cx.fillStyle='#e0e0e0';cx.fillText('⏱ '+(ctyHasData?ctyHours+'h':'---'),w*0.5,statY);
+  cx.font='bold 10px sans-serif';cx.fillStyle='#c084fc';cx.fillText('🏢 '+Math.min(lv,10)+'/10',w*0.18,statY);cx.fillStyle='#00e8b4';cx.fillText(ctyHasData?('✅ '+ctyDaysGood+'d'):'---',w*0.82,statY);
   // TREES
   for(let i=0;i<8;i++){const tx=(i*w/8+w*0.04);drawCityTree(cx,tx,gY,20+i%3*6,p)}
   // BUILDINGS
@@ -3196,9 +3231,18 @@ function renderCity(){
   if(evolved){cx.fillStyle='#7c3aed';cx.beginPath();cx.moveTo(bcx,gY-bh-10);cx.lineTo(bcx-8,gY-bh);cx.lineTo(bcx+8,gY-bh);cx.closePath();cx.fill()}
   cx.font='18px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(evolved?bIcE[i]:bIcZ[i],bcx,gY-bh/2)}
   // CHARACTERS
-  const charN=8+lv*2;for(let i=0;i<charN;i++){const ccx=((i*w/charN)+Date.now()*0.006*(i%2?1:-1))%w;const isZ=i<charN*(1-p)*0.7;
-  if(isZ){cx.fillStyle='#3a2828';cx.fillRect(ccx-3,gY+5,6,10);cx.fillStyle='#4a3828';cx.beginPath();cx.arc(ccx,gY+4,3.5,0,Math.PI*2);cx.fill();cx.fillStyle='#2a2020';cx.fillRect(ccx+1,gY+7,4,5);cx.fillStyle=`rgba(255,50,50,${0.5+Math.sin(Date.now()/200+ccx)*0.3})`;cx.fillRect(ccx+1.5,gY+7.5,3,4)}
-  else{const cols2=['#4a6a8a','#6a5a7a','#5a8a5a'];cx.fillStyle=cols2[i%3];cx.fillRect(ccx-3,gY+5,6,10);cx.fillStyle='#d4a574';cx.beginPath();cx.arc(ccx,gY+3,2.8,0,Math.PI*2);cx.fill()}}
+  const charN=8+lv*2,bubbles=[];for(let i=0;i<charN;i++){const ccx=(((i*w/charN)+Date.now()*0.006*(i%2?1:-1))%w+w)%w;const isZ=i<charN*(1-p)*0.7;const fy=gY+22-(i%2)*4;const step=Math.sin(Date.now()/180+i)*1.2;
+  cx.fillStyle='rgba(0,0,0,0.35)';cx.beginPath();cx.ellipse(ccx,fy+1,5,1.6,0,0,Math.PI*2);cx.fill();
+  if(isZ){cx.fillStyle='#2e2424';cx.fillRect(ccx-3+step*0.3,fy-5,2,5);cx.fillRect(ccx+1-step*0.3,fy-5,2,5);cx.fillStyle='#4a3434';cx.fillRect(ccx-4,fy-14,8,10);cx.fillStyle='#6a5444';cx.beginPath();cx.arc(ccx+1,fy-16,3.6,0,Math.PI*2);cx.fill();cx.fillStyle='#1a1414';cx.fillRect(ccx+2,fy-12,4,6);cx.fillStyle=`rgba(255,60,60,${0.55+Math.sin(Date.now()/200+ccx)*0.3})`;cx.fillRect(ccx+2.5,fy-11.5,3,5)}
+  else{const cols2=['#4a7aaa','#8a6aaa','#5aaa6a'];cx.fillStyle='#2a2a3a';cx.fillRect(ccx-3+step,fy-5,2,5);cx.fillRect(ccx+1-step,fy-5,2,5);cx.fillStyle=cols2[i%3];cx.fillRect(ccx-4,fy-14,8,10);cx.fillStyle='#e0b080';cx.beginPath();cx.arc(ccx,fy-17,3.4,0,Math.PI*2);cx.fill()}
+  if(i%3===0){const cyc=(Date.now()/1000+i*1.7)%6;if(cyc<4.2){const pool=ct(isZ?'signsZ':'signsE');const txt=pool[(Math.floor((Date.now()/1000+i*1.7)/6)+i*7)%pool.length];bubbles.push({x:ccx,y:fy-21,txt,isZ,a:Math.min(1,cyc*3,(4.2-cyc)*3)})}}}
+  // THOUGHT BUBBLES (drawn after people so they stay on top)
+  cx.font='bold 9px sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+  const placed=[];bubbles.forEach(b=>{if(placed.length>=3)return;const tw=cx.measureText(b.txt).width+12,bh2=16;let bx=Math.max(4,Math.min(w-tw-4,b.x-tw/2));if(placed.some(q=>bx<q[1]+8&&bx+tw>q[0]-8))return;placed.push([bx,bx+tw]);const by=b.y-28;cx.globalAlpha=b.a;
+  cx.fillStyle=b.isZ?'rgba(60,18,22,0.92)':'rgba(240,245,255,0.95)';cx.strokeStyle=b.isZ?'rgba(255,80,80,0.6)':'rgba(124,58,237,0.6)';cx.lineWidth=1;
+  cx.beginPath();if(cx.roundRect)cx.roundRect(bx,by,tw,bh2,8);else cx.rect(bx,by,tw,bh2);cx.fill();cx.stroke();
+  cx.beginPath();cx.arc(b.x,by+bh2+5,2.5,0,Math.PI*2);cx.fill();cx.stroke();cx.beginPath();cx.arc(b.x+1,by+bh2+10,1.5,0,Math.PI*2);cx.fill();
+  cx.fillStyle=b.isZ?'#ffb0b0':'#2a1a4a';cx.fillText(b.txt,bx+tw/2,by+bh2/2+0.5);cx.globalAlpha=1});
   // GHOST MASCOT
   const gs=18+lv*2.5,gy2=gY-70-lv*3+Math.sin(Date.now()/600)*5;cx.save();cx.translate(w/2,gy2);
   const gg=cx.createLinearGradient(0,-gs,0,gs);if(lv<2){gg.addColorStop(0,'#8b9298');gg.addColorStop(1,'#4a5568')}else if(lv<5){gg.addColorStop(0,'#c084fc');gg.addColorStop(1,'#7c3aed')}else{gg.addColorStop(0,'#e0b0ff');gg.addColorStop(1,'#9333ea')}
@@ -3208,6 +3252,9 @@ function renderCity(){
   cx.font=`${gs*0.3}px sans-serif`;cx.textAlign='center';cx.fillText(CTY_EVOS[lv],0,gs*0.55);cx.restore();
   // FOG
   const fogA=Math.max(0,(1-p)*0.2);if(fogA>0.01){const fGr=cx.createLinearGradient(0,gY-35,0,gY+15);fGr.addColorStop(0,'transparent');fGr.addColorStop(0.5,`rgba(80,25,25,${fogA})`);fGr.addColorStop(1,'transparent');cx.fillStyle=fGr;cx.fillRect(0,gY-35,w,50)}
+  // FIREWORKS (max level only)
+  if(lv>=CTY_MAX){const t=Date.now();if(t-ctyLastFw>420){ctyLastFw=t;const fx=w*(0.12+Math.random()*0.76),fy2=h*(0.08+Math.random()*0.28);const cols=['#ff5ec4','#ffd166','#00e8b4','#7cc4ff','#c084fc','#ff8a5c'];const c=cols[Math.floor(Math.random()*cols.length)];for(let k=0;k<56;k++){const a=k/56*Math.PI*2,v=1.6+Math.random()*2.4;ctyFw.push({x:fx,y:fy2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c})}}
+  const k=60/PERF.fps;ctyFw=ctyFw.filter(f=>f.life>0);ctyFw.forEach(f=>{f.x+=f.vx*k;f.y+=f.vy*k;f.vy+=0.03*k;f.vx*=0.985;f.life-=0.016*k;cx.globalAlpha=Math.max(0,f.life);cx.fillStyle=f.c;cx.beginPath();cx.arc(f.x,f.y,2.3,0,Math.PI*2);cx.fill();cx.globalAlpha=Math.max(0,f.life)*0.35;cx.beginPath();cx.arc(f.x-f.vx*2*k,f.y-f.vy*2*k,1.6,0,Math.PI*2);cx.fill()});cx.globalAlpha=1}else if(ctyFw.length)ctyFw=[];
 }
 function drawCityTree(cx,x,y,s,health){
   cx.save();cx.translate(x,y);cx.fillStyle=health>0.4?'#5a3a2a':'#2a1a15';cx.fillRect(-2.5,-s*0.5,5,s*0.5);
@@ -3216,12 +3263,78 @@ function drawCityTree(cx,x,y,s,health){
   cx.restore();
 }
 
+// ===== REAL DAILY HISTORY (from Android usage events) =====
+var dayHist={};try{dayHist=JSON.parse(localStorage.getItem('ghost_days')||'{}')}catch(e){dayHist={}}
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function saveDays(){try{localStorage.setItem('ghost_days',JSON.stringify(dayHist))}catch(e){}}
+function ghostStartDay(){let s=localStorage.getItem('ghost_start');if(!s){s=dayKey();try{localStorage.setItem('ghost_start',s)}catch(e){}}return s}
+function mergeHistory(arr){if(!Array.isArray(arr))return;arr.forEach(d=>{if(d&&d.date)dayHist[d.date]={dopaMin:d.dopaMin|0,screenMin:d.screenMin|0,unlocks:d.unlocks|0,hours:Array.isArray(d.hours)?d.hours:null}});saveDays()}
+// Fallback for the old APK (no history method): keep today's real numbers; the last value saved each day stays
+function recordTodayFromLive(){
+  if(!nativeData.todayUsage&&!nativeData.screenTime)return;
+  const dopa=(nativeData.todayUsage||[]).filter(a=>a.category!=='chat').reduce((s,a)=>s+(a.timeMin|0),0);
+  const prev=dayHist[dayKey()]||{};
+  dayHist[dayKey()]={dopaMin:dopa,screenMin:nativeData.screenTime?nativeData.screenTime.totalMin|0:0,unlocks:nativeData.unlocks|0,hours:prev.hours||null};
+  saveDays();
+}
+function ctyLimit(){return parseInt(localStorage.getItem('ghost_daily_limit')||'120')}
+// City hours = real hours you stayed under your daily limit on cheap-dopamine apps, minus the hours you went over
+function ctyComputeHours(){
+  const start=ghostStartDay(),today=dayKey(),lim=ctyLimit();
+  const keys=Object.keys(dayHist).filter(k=>k>=start).sort();
+  ctyHasData=keys.length>0;
+  let hrs=0,good=0,bad=0;
+  keys.forEach(k=>{const d=dayHist[k];if(!d)return;
+    if(k<today){const delta=(lim-d.dopaMin)/60;hrs=Math.max(0,hrs+delta);if(d.dopaMin<=lim)good++;else bad++}
+    else if(d.dopaMin>lim){hrs=Math.max(0,hrs-(d.dopaMin-lim)/60)}
+  });
+  ctyHours=Math.round(hrs*10)/10;ctyDaysGood=good;ctyDaysBad=bad;
+}
 function ctyCalcLevel(){
+  ctyComputeHours();
   let nl=0;for(let i=CTY_MAX;i>=0;i--){if(ctyHours>=CTY_HOURS[i]){nl=i;break}}
-  if(nl!==ctyLv&&nl>ctyLv)toast(CTY_EVOS[nl]+' '+ct('levels')[nl]+'!','var(--v)');
-  ctyLv=nl;
+  if(ctyPrevLv!==null&&nl>ctyPrevLv)toast(CTY_EVOS[nl]+' '+ct('levels')[nl]+'!','var(--v)');
+  if(ctyPrevLv!==null&&nl<ctyPrevLv)toast(({es:'⚠️ Tu ciudad retrocedió a ',en:'⚠️ Your city fell back to ',fr:'⚠️ Ta ville a reculé : ',pt:'⚠️ Sua cidade regrediu para ',ar:'⚠️ تراجعت مدينتك إلى '}[L]||'⚠️ ')+ct('levels')[nl],'var(--r)');
+  ctyPrevLv=nl;ctyLv=nl;
   const nH=CTY_HOURS[Math.min(ctyLv+1,CTY_MAX)],pH=CTY_HOURS[ctyLv];
-  ctyProg=ctyLv>=CTY_MAX?1:(ctyHours-pH)/(nH-pH);
+  ctyProg=ctyLv>=CTY_MAX?1:Math.max(0,Math.min(1,(ctyHours-pH)/(nH-pH)));
+}
+function fmtHM(min){min=Math.max(0,Math.round(min));const h=Math.floor(min/60),m=min%60;return h>0?h+'h '+m+'m':m+'m'}
+function ctyTodayMsg(){
+  const tx={
+    es:{nod:'Abrí GHOST en tu Android y activá el permiso de uso: la ciudad crece o se destruye con tus datos reales.',
+        today:(u,l)=>`Hoy: ${u} en apps de dopamina barata (límite ${l}).`,
+        under:x=>` Si terminás el día así, la ciudad suma ${x}.`,
+        over:x=>` Te pasaste ${x}: la ciudad ya está perdiendo.`,
+        days:(g,b)=>` Días bajo el límite: ${g} · sobre el límite: ${b}.`},
+    en:{nod:'Open GHOST on your Android and grant usage access: the city grows or crumbles with your real data.',
+        today:(u,l)=>`Today: ${u} on cheap-dopamine apps (limit ${l}).`,
+        under:x=>` Finish the day like this and the city gains ${x}.`,
+        over:x=>` You went ${x} over: the city is already losing.`,
+        days:(g,b)=>` Days under the limit: ${g} · over: ${b}.`},
+    fr:{nod:"Ouvre GHOST sur ton Android et autorise l'accès à l'utilisation : la ville grandit ou s'effondre avec tes vraies données.",
+        today:(u,l)=>`Aujourd'hui : ${u} sur les apps de dopamine (limite ${l}).`,
+        under:x=>` Finis la journée ainsi et la ville gagne ${x}.`,
+        over:x=>` Tu as dépassé de ${x} : la ville recule déjà.`,
+        days:(g,b)=>` Jours sous la limite : ${g} · au-dessus : ${b}.`},
+    pt:{nod:'Abra o GHOST no seu Android e permita o acesso de uso: a cidade cresce ou desaba com seus dados reais.',
+        today:(u,l)=>`Hoje: ${u} em apps de dopamina barata (limite ${l}).`,
+        under:x=>` Se terminar o dia assim, a cidade ganha ${x}.`,
+        over:x=>` Você passou ${x}: a cidade já está perdendo.`,
+        days:(g,b)=>` Dias abaixo do limite: ${g} · acima: ${b}.`},
+    ar:{nod:'افتح GHOST على أندرويد وامنح إذن الاستخدام: المدينة تنمو أو تنهار مع بياناتك الحقيقية.',
+        today:(u,l)=>`اليوم: ${u} في تطبيقات الدوبامين (الحد ${l}).`,
+        under:x=>` إذا أنهيت اليوم هكذا تكسب المدينة ${x}.`,
+        over:x=>` تجاوزت بـ ${x}: المدينة تخسر الآن.`,
+        days:(g,b)=>` أيام تحت الحد: ${g} · فوقه: ${b}.`}
+  };
+  const T2=tx[L]||tx.en;
+  if(!ctyHasData)return T2.nod;
+  const d=dayHist[dayKey()],lim=ctyLimit();
+  let m='';
+  if(d){m+=T2.today(fmtHM(d.dopaMin),fmtHM(lim));m+=d.dopaMin<=lim?T2.under(fmtHM(lim-d.dopaMin)):T2.over(fmtHM(d.dopaMin-lim))}
+  if(ctyDaysGood+ctyDaysBad>0)m+=T2.days(ctyDaysGood,ctyDaysBad);
+  return m;
 }
 
 function updateCityUI(){
@@ -3230,8 +3343,8 @@ function updateCityUI(){
   e('ctyName').textContent=ct('levels')[ctyLv];
   e('ctyLevel').textContent='Lv '+ctyLv+' · '+ct('descs')[ctyLv];
   e('ctySci').textContent=ct('sci')[ctyLv]||'';
-  const pop=ctyLv*200+Math.floor(ctyProg*180);
-  e('ctyPop').textContent='👤 '+pop+' '+ct('ghosters');
+  e('ctyPop').textContent=ctyHasData?('✅ '+ctyDaysGood+' · ⚠️ '+ctyDaysBad+' '+({es:'días',en:'days',fr:'jours',pt:'dias',ar:'أيام'}[L]||'days')):'';
+  const am=e('ctyAutoMsg');if(am)am.textContent=ctyTodayMsg();
   e('ctyMood').textContent=ct('moods')[ctyLv];
   e('ctyGhost').textContent=CTY_EVOS[ctyLv]+' '+ct('ghostN')[ctyLv];
   const nH=CTY_HOURS[Math.min(ctyLv+1,CTY_MAX)],pH=CTY_HOURS[ctyLv];
@@ -3243,13 +3356,10 @@ function updateCityUI(){
   const st=id=>document.getElementById(id);
   if(st('ctyStatTime'))st('ctyStatTime').textContent='⏱ '+ctyHours+'h';
   if(st('ctyStatBld'))st('ctyStatBld').textContent='🏢 '+Math.min(ctyLv,10)+'/10';
-  if(st('ctyStatPop'))st('ctyStatPop').textContent='👤 '+pop+' '+ct('ghosters');
+
 }
 
-function ctyFocus(h){ctyHours+=h;localStorage.setItem('ghost_cty_hours',ctyHours);ctyCalcLevel();updateCityUI();toast(ct('toastF')(h),'var(--g)')}
-function ctyRelapse(){ctyHours=Math.max(0,ctyHours-3);localStorage.setItem('ghost_cty_hours',ctyHours);ctyCalcLevel();updateCityUI();toast(ct('toastR'),'var(--r)')}
-// Auto-update city based on ghosteo count
-function ctyAutoUpdate(){const g=parseInt(localStorage.getItem('ghost_gc')||'0');const newH=Math.floor(g/2);if(newH>ctyHours){ctyHours=newH;localStorage.setItem('ghost_cty_hours',ctyHours);ctyCalcLevel();updateCityUI()}}
+// city progress comes only from real usage data (ctyComputeHours)
 
 // ===== NATIVE BRIDGE INTEGRATION =====
 // Connects WebView data to real Android native modules
@@ -3289,6 +3399,8 @@ async function refreshNativeData(){
     nativeData.todayUsage=usage;
     nativeData.installedApps=apps;
     nativeData.deviceInfo=dev;
+    // Real per-day history (new APK). Old APK answers null -> keep today's live numbers instead.
+    try{const hist=await window.GhostNative.call('getDailyHistory',{days:10});if(Array.isArray(hist)&&hist.length){mergeHistory(hist);nativeData.history=true}else recordTodayFromLive()}catch(e){recordTodayFromLive()}
     // Update UI with real data
     applyNativeData();
     // Sync to Supabase
@@ -3323,40 +3435,42 @@ function applyNativeData(){
 
   // === APP USAGE DATA ===
   if(nativeData.todayUsage&&nativeData.todayUsage.length>0){
-    const usage=nativeData.todayUsage;
+    const allUsage=nativeData.todayUsage;
+    const usage=allUsage.filter(a=>a.category!=='chat');
     const totalAppMin=usage.reduce((s,a)=>s+a.timeMin,0);
+    // real comparisons from the daily history
+    const tk=dayKey(),td=dayHist[tk],nowD=new Date(),nowH=nowD.getHours(),nowFrac=nowD.getMinutes()/60;
+    const soFar=d=>{if(!d||!d.hours)return null;let x=0;for(let i=0;i<nowH;i++)x+=d.hours[i]||0;return x+(d.hours[nowH]||0)*nowFrac};
+    const prevKeys=Object.keys(dayHist).filter(k=>k<tk).sort().slice(-7);
+    const prevSoFar=prevKeys.map(k=>soFar(dayHist[k])).filter(v=>v!=null);
+    const avgSoFar=prevSoFar.length?prevSoFar.reduce((a,b)=>a+b,0)/prevSoFar.length:null;
+    const todayDopa=totalAppMin;
+    const prevDays=prevKeys.map(k=>dayHist[k].dopaMin);const avgDay=prevDays.length?prevDays.reduce((a,b)=>a+b,0)/prevDays.length:null;
+    const unl=nativeData.unlocks;
+    const totalOpens=usage.reduce((x,a)=>x+(a.opens|0),0);
 
     // Sort by usage
     usage.sort((a,b)=>b.timeMin-a.timeMin);
 
-    // Update screen time comparison
-    const yesterdayMin=totalMin+23; // simulated yesterday
-    const diff=yesterdayMin-totalMin;
-    const diffSign=diff>0?'↓':'↑';
+    // Compare with yesterday at this same hour (real, from the hourly history)
+    const yS=soFar(dayHist[dayKey(new Date(Date.now()-86400000))]);
     const scrDiff=el('t_scrd');
-    if(scrDiff)scrDiff.textContent=diffSign+' '+Math.abs(diff)+'m vs ayer';
+    if(scrDiff){if(yS!=null){const diff=Math.round(yS-todayDopa);scrDiff.textContent=(diff>=0?'↓ ':'↑ ')+fmtHM(Math.abs(diff))+' '+({es:'vs ayer a esta hora',en:'vs yesterday at this time',fr:'vs hier à cette heure',pt:'vs ontem a esta hora',ar:'مقارنة بالأمس'}[L]||'');scrDiff.style.color=diff>=0?'var(--g)':'var(--r)'}else scrDiff.textContent='---'}
 
-    // Recovered time (inverse of scroll time)
-    const recoverMin=Math.max(0,180-totalMin); // 3h baseline minus actual
-    const recoverFmt=fmtTime(recoverMin*60000);
+    // Recovered = how much less than your own average at this hour (real history, no fixed baseline)
+    const recoverMin=avgSoFar!=null?Math.max(0,Math.round(avgSoFar-todayDopa)):null;
+    const recd=el('t_recd');if(recd&&recoverMin!=null)recd.textContent={es:'menos que tu promedio a esta hora',en:'less than your average at this time',fr:'de moins que ta moyenne à cette heure',pt:'a menos que sua média a esta hora',ar:'أقل من متوسطك في هذا الوقت'}[L]||'';
 
     // Life calculator - days per year
     const daysPerYear=Math.round(totalMin*365/1440);
     const calcD=el('t_calcd');
     if(calcD)calcD.textContent=daysPerYear+' '+({es:'días al año',en:'days per year',fr:'jours par an',pt:'dias por ano',ar:'يوماً في السنة'}[L]||'days per year');
 
-    // Money calculation
+    // Time per month on cheap-dopamine apps, projected from your real daily average
     const moneyEl=el('t_moneyS');
-    if(moneyEl){
-      const h=Math.floor(totalMin/60),m=totalMin%60;
-      moneyEl.textContent=h+'h '+m+'m/día × $5/hora = $'+Math.round(totalMin/60*5)+'/día';
-    }
-
-    // Scroll meters (approx 7m per minute of scrolling)
-    const scrollMeters=Math.round(totalMin*7);
-    const scrollBlocks=Math.round(scrollMeters/100);
+    if(moneyEl)moneyEl.textContent=avgDay!=null?(({es:'Tu promedio real: ',en:'Your real average: ',fr:'Ta moyenne réelle : ',pt:'Sua média real: ',ar:'متوسطك الحقيقي: '}[L]||'')+fmtHM(avgDay)+({es:'/día en los últimos ',en:'/day over the last ',fr:'/jour sur les ',pt:'/dia nos últimos ',ar:'/يوم خلال '}[L]||'')+prevDays.length+({es:' días',en:' days',fr:' derniers jours',pt:' dias',ar:' أيام'}[L]||'')):'---';
     const stMsg=el('stMsg');
-    if(stMsg)stMsg.textContent='📊 '+scrollMeters+' metros = '+scrollBlocks+' cuadras con tu dedo';
+    if(stMsg&&unl!=null)stMsg.textContent=({es:`🔓 Desbloqueaste el celular ${unl} veces hoy`,en:`🔓 You unlocked your phone ${unl} times today`,fr:`🔓 Tu as déverrouillé ton téléphone ${unl} fois aujourd'hui`,pt:`🔓 Você desbloqueou o celular ${unl} vezes hoje`,ar:`🔓 فتحت هاتفك ${unl} مرة اليوم`}[L]||'');
 
     // === DOPAMINE LEVELS ===
     const socialMin=usage.filter(a=>a.category==='social').reduce((s,a)=>s+a.timeMin,0);
@@ -3372,9 +3486,8 @@ function applyNativeData(){
     // Peak hour
     const peakTime=el('hmPeakTime');
     if(peakTime){
-      const hour=new Date().getHours();
-      const peakH=hour>12?hour-2:hour;
-      peakTime.textContent=peakH+'-'+(peakH+2)+'h';
+      if(td&&td.hours){let mh=0;td.hours.forEach((v,hh)=>{if(v>td.hours[mh])mh=hh});peakTime.textContent=td.hours[mh]>0?mh+'-'+(mh+1)+'h':'---'}
+      else peakTime.textContent='---';
     }
     // Most used app
     const topApp=el('hmTopApp');
@@ -3403,7 +3516,7 @@ function applyNativeData(){
 
     // === CALLS vs SCROLL ===
     const chatApps=['whatsapp','telegram','messenger'];
-    const chatMin=usage.filter(a=>chatApps.some(c=>a.name.toLowerCase().includes(c))).reduce((s,a)=>s+a.timeMin,0);
+    const chatMin=allUsage.filter(a=>a.category==='chat'||chatApps.some(c=>a.name.toLowerCase().includes(c))).reduce((s,a)=>s+a.timeMin,0);
     const callTimeEl=el('callTime');
     const scrollTimeEl=el('scrollTime');
     if(callTimeEl)callTimeEl.textContent=fmtTime(chatMin*60000);
@@ -3486,12 +3599,14 @@ function applyNativeData(){
     // Update app top time and open count
     const appTopTimeEl=el('appTopTime');
     if(appTopTimeEl&&usage[0])appTopTimeEl.textContent=usage[0].timeMin+'m hoy';
+    // Most addictive = the app you opened the most times today (real count)
+    const byOpens=usage.filter(a=>a.opens>0).slice().sort((a,b)=>b.opens-a.opens);
     const appMostEl=el('appMostOpenCount');
-    if(appMostEl&&usage[0])appMostEl.textContent=usage[0].timeMin+'m hoy';
+    if(appMostEl)appMostEl.textContent=byOpens[0]?byOpens[0].opens+' '+({es:'aperturas hoy',en:'opens today',fr:'ouvertures auj.',pt:'aberturas hoje',ar:'مرات فتح اليوم'}[L]||''):'---';
 
     // Update TUS APPS ranking cards with real data
     const appTopName=el('appTopName');if(appTopName&&usage[0])appTopName.textContent=usage[0].name;
-    const appMostOpenName=el('appMostOpenName');if(appMostOpenName&&usage.length>1)appMostOpenName.textContent=usage[1].name;
+    const appMostOpenName=el('appMostOpenName');if(appMostOpenName)appMostOpenName.textContent=byOpens[0]?byOpens[0].name:'---';
     const appBestName=el('appBestName');
     if(appBestName){
       // Find app with least usage (best control)
@@ -3499,8 +3614,9 @@ function applyNativeData(){
       if(least)appBestName.textContent=least.name;
       const appBestDelta=el('appBestDelta');if(appBestDelta&&least)appBestDelta.textContent=least.timeMin+'m hoy';
     }
-    const appGhostName=el('appGhostName');if(appGhostName)appGhostName.textContent=gc>0?(usage[0]?usage[0].name:'---'):'---';
-    const appGhostCount=el('appGhostCount');if(appGhostCount)appGhostCount.textContent=gc+' ghosteos';
+    const gba=ghostsByApp();const gbaTop=Object.entries(gba).sort((a,b)=>b[1]-a[1])[0];
+    const appGhostName=el('appGhostName');if(appGhostName)appGhostName.textContent=gbaTop?gbaTop[0]:'---';
+    const appGhostCount=el('appGhostCount');if(appGhostCount)appGhostCount.textContent=gbaTop?gbaTop[1]+' ghosteos':'---';
 
     // Generate LIMITS dynamically from real usage
     const limList=el('limList');
@@ -3520,13 +3636,13 @@ function applyNativeData(){
     // Generate HISTORY dynamically
     const ghHistList=el('ghHistList');
     if(ghHistList){
-      if(gc>0&&usage.length>0){
+      const ents=Object.entries(ghostsByApp()).sort((a,b)=>b[1]-a[1]).slice(0,5);
+      if(ents.length){
         ghHistList.innerHTML='';
-        usage.slice(0,5).forEach(app=>{
-          const ghostsForApp=Math.floor(gc/usage.length); // distribute evenly for now
+        ents.forEach(([name,n])=>{
           ghHistList.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
-            <div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📱</span><span style="font-size:9px;font-weight:700;color:var(--tx)">${app.name}</span></div>
-            <div style="font-size:9px;font-weight:800;color:var(--g)">${ghostsForApp} ghosteos</div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📱</span><span style="font-size:9px;font-weight:700;color:var(--tx)">${name}</span></div>
+            <div style="font-size:9px;font-weight:800;color:var(--g)">${n} ghosteos</div>
           </div>`);
         });
       }
@@ -3534,14 +3650,14 @@ function applyNativeData(){
 
     // Update screen time in money section
     const rdScreen=el('rdScreen');if(rdScreen)rdScreen.textContent=totalFmt;
-    const rdRecov=el('rdRecov');if(rdRecov)rdRecov.textContent=fmtTime(Math.max(0,180-totalMin)*60000);
-    const rdScroll=el('rdScroll');if(rdScroll)rdScroll.textContent=scrollMeters+'m';
-    const rdScrollCount=el('rdScrollCount');if(rdScrollCount)rdScrollCount.textContent=nativeData.unlocks||0;
-    const rdScrollDist=el('rdScrollDist');if(rdScrollDist)rdScrollDist.textContent=scrollMeters+'m';
-    const rdMoney=el('rdMoney');if(rdMoney)rdMoney.textContent='$'+Math.round(totalMin/60*5*30);
+    const rdRecov=el('rdRecov');if(rdRecov)rdRecov.textContent=recoverMin!=null?fmtHM(recoverMin):'---';
+    const rdScroll=el('rdScroll');if(rdScroll)rdScroll.textContent=unl!=null?unl:'---';
+    const rdScrollCount=el('rdScrollCount');if(rdScrollCount)rdScrollCount.textContent=unl!=null?unl:'---';
+    const rdSpeed=el('rdSpeed');if(rdSpeed)rdSpeed.textContent=totalOpens>0?totalOpens:'---';
+    const rdScrollDist=el('rdScrollDist');if(rdScrollDist)rdScrollDist.textContent=fmtHM(todayDopa);
+    const rdMoney=el('rdMoney');if(rdMoney)rdMoney.textContent=avgDay!=null?Math.round(avgDay*30/60)+'h':'---';
     const rdCheapPct=el('rdCheapPct');if(rdCheapPct)rdCheapPct.textContent=cheapPct+'%';
     const rdRealPct=el('rdRealPct');if(rdRealPct)rdRealPct.textContent=realPct+'%';
-    const tBlk=el('t_blk');if(tBlk)tBlk.textContent='≈ '+scrollBlocks+' cuadras';
 
     // === GHOST SCORE (real) ===
     const gsScore=Math.min(100,gc*5+Math.max(0,100-totalMin));
@@ -3591,9 +3707,9 @@ function applyNativeData(){
     // === WEEKLY CHART with real data ===
     // Store today's data for the weekly chart
     try{
-      const today=new Date().getDay();
-      let weekData=JSON.parse(localStorage.getItem('ghost_week')||'[0,0,0,0,0,0,0]');
-      weekData[today===0?6:today-1]=totalMin;
+      const wd=new Date();const dow=wd.getDay()===0?6:wd.getDay()-1;let weekData=[0,0,0,0,0,0,0];
+      for(let i=0;i<=dow;i++){const dd=new Date(wd.getFullYear(),wd.getMonth(),wd.getDate()-dow+i);const h2=dayHist[dayKey(dd)];if(h2)weekData[i]=h2.screenMin}
+      weekData[dow]=totalMin;
       localStorage.setItem('ghost_week',JSON.stringify(weekData));
     }catch(e){}
 
@@ -3606,13 +3722,15 @@ function applyNativeData(){
       const thisWeekDays=weekData.slice(0,todayIdx+1).filter(d=>d>0);
       const thisWeekAvg=thisWeekDays.length>0?Math.round(thisWeekDays.reduce((s,d)=>s+d,0)/thisWeekDays.length):totalMin;
       const thisWeekH=(thisWeekAvg/60).toFixed(1);
-      // Last week (simulated as 15% more)
-      const lastWeekAvg=Math.round(thisWeekAvg*1.15);
-      const lastWeekH=(lastWeekAvg/60).toFixed(1);
-      const pctDiff=lastWeekAvg>0?Math.round((thisWeekAvg-lastWeekAvg)/lastWeekAvg*100):0;
-      const rdLastWeek=el('rdLastWeek');if(rdLastWeek)rdLastWeek.textContent=lastWeekH+'h';
+      // Last week: real days from the history (Monday to Sunday of the previous week)
+      const wd2=new Date();const dow2=wd2.getDay()===0?6:wd2.getDay()-1;const lw=[];
+      for(let i=1;i<=7;i++){const dd=new Date(wd2.getFullYear(),wd2.getMonth(),wd2.getDate()-dow2-i);const h2=dayHist[dayKey(dd)];if(h2&&h2.screenMin>0)lw.push(h2.screenMin)}
+      const lastWeekAvg=lw.length?Math.round(lw.reduce((a,b)=>a+b,0)/lw.length):null;
+      const lastWeekH=lastWeekAvg!=null?(lastWeekAvg/60).toFixed(1):null;
+      const pctDiff=lastWeekAvg?Math.round((thisWeekAvg-lastWeekAvg)/lastWeekAvg*100):null;
+      const rdLastWeek=el('rdLastWeek');if(rdLastWeek)rdLastWeek.textContent=lastWeekH!=null?lastWeekH+'h':'---';
       const rdThisWeek=el('rdThisWeek');if(rdThisWeek)rdThisWeek.textContent=thisWeekH+'h';
-      const rdWeekPct=el('rdWeekPct');if(rdWeekPct)rdWeekPct.textContent=(pctDiff<=0?pctDiff:'+'+pctDiff)+'% '+(pctDiff<=0?'🔥':'⚠️');
+      const rdWeekPct=el('rdWeekPct');if(rdWeekPct)rdWeekPct.textContent=pctDiff==null?'---':(pctDiff<=0?pctDiff:'+'+pctDiff)+'% '+(pctDiff<=0?'🔥':'⚠️');
     }catch(e){}
 
     // === RANKING: Update user entry ===
@@ -3623,12 +3741,7 @@ function applyNativeData(){
     bWeekChart();
 
     // === CITY: auto-update with ghosteo progress ===
-    ctyAutoUpdate();
-    const ctyMsg=el('ctyAutoMsg');
-    if(ctyMsg){
-      const msgs={es:'La ciudad evoluciona con tu uso real',en:'The city evolves with your real usage',fr:'La ville évolue avec ton usage réel',pt:'A cidade evolui com seu uso real',ar:'المدينة تتطور مع استخدامك الحقيقي'};
-      ctyMsg.textContent=msgs[L]||msgs.en;
-    }
+    ctyCalcLevel();updateCityUI();
 
     // === FEED: rebuild with real data context ===
     bFeed();
@@ -3675,14 +3788,15 @@ async function initSupabase(){
 
 async function syncToSupabase(){
   if(!supaUser||!nativeData.screenTime)return;
-  const today=new Date().toISOString().split('T')[0];
+  if(Date.now()-(window._lastSync||0)<15*60000)return;window._lastSync=Date.now();
+  const today=dayKey();
   // Log usage
   await sbFetch('usage_logs',{method:'POST',body:{
     user_id:supaUser.id,
     date:today,
     screen_time_min:nativeData.screenTime.totalMin||0,
     unlock_count:nativeData.unlocks||0,
-    ghost_count:parseInt(document.getElementById('gc')?.textContent)||0,
+    ghost_count:gc,
     top_apps:nativeData.todayUsage?nativeData.todayUsage.slice(0,5).map(a=>({name:a.name,min:a.timeMin,cat:a.category})):[]
   }});
 }
