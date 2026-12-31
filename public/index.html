@@ -1780,12 +1780,12 @@ function U(){
   // Apply all translations from T object
   Object.keys(T).forEach(k=>{const el=document.getElementById(k);if(el){const v=t(k);if(v){if(v.includes('<'))el.innerHTML=v;else el.textContent=v;}}});
   // Dynamic values
-  document.getElementById('xpVl').textContent=xp+'/500 XP';
-  document.getElementById('xpN').textContent=(500-xp)+' XP '+t('toLevel3');
+  const xpVlEl=document.getElementById('xpVl');if(xpVlEl)xpVlEl.textContent=xp+'/500 XP';
+  const xpNEl=document.getElementById('xpN');if(xpNEl)xpNEl.textContent=(500-xp)+' XP '+t('toLevel3');
   const proSec=document.getElementById('proSec');if(proSec)proSec.innerHTML='🔒 '+t('proSec');
-  document.getElementById('wdgGoal').textContent=t('goalLabel')+gc+'/5';
-  document.getElementById('wdgMsg').textContent=t('t_gmsg')+' 💚';
-  document.getElementById('wdgName').textContent=ghostName;
+  const wdgGoal=document.getElementById('wdgGoal');if(wdgGoal)wdgGoal.textContent=t('goalLabel')+gc+'/5';
+  const wdgMsg=document.getElementById('wdgMsg');if(wdgMsg)wdgMsg.textContent=t('t_gmsg')+' 💚';
+  const wdgName=document.getElementById('wdgName');if(wdgName)wdgName.textContent=ghostName;
   // Translate hardcoded buttons
   const selfieBtn=document.getElementById('selfieBtn');if(selfieBtn)selfieBtn.textContent={es:'TOMAR SELFIE',en:'TAKE SELFIE',fr:'PRENDRE SELFIE',pt:'TIRAR SELFIE',ar:'التقط سيلفي'}[L]||'TAKE SELFIE';
   const reportBtn=document.getElementById('reportBtn');if(reportBtn)reportBtn.textContent={es:'GENERAR REPORTE',en:'GENERATE REPORT',fr:'GÉNÉRER RAPPORT',pt:'GERAR RELATÓRIO',ar:'إنشاء تقرير'}[L]||'GENERATE REPORT';
