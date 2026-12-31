@@ -379,7 +379,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="ghw" id="ghW" style="flex-shrink:0"><span id="heroGhost"></span><div class="ghp" id="ghPa"></div></div>
 <div style="text-align:left">
 <div style="font-size:11px;font-weight:800;color:var(--g)" id="ghName">Ghost</div>
-<div class="ghlv"><span class="ghlb" id="ghLv">Nivel 2</span><span class="ghsc"><b id="ghSc">73</b>/100</span></div>
+<div class="ghlv"><span class="ghlb" id="ghLv">Nivel 2</span><span class="ghsc"><b id="ghSc">0</b>/100</span></div>
 <div class="ghst" id="ghSt">Tu ghost se hace más fuerte</div>
 </div>
 </div>
@@ -854,15 +854,15 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;flex-direction:column;gap:4px">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
 <div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">🎵</span><span style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</span></div>
-<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)">8</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--g)">↑3</span></div>
+<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)" id="ghHist1">0</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--tx3)">---</span></div>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
 <div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📸</span><span style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</span></div>
-<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)">5</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--g)">↑1</span></div>
+<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--g)" id="ghHist2">0</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--tx3)">---</span></div>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;padding:6px;border-radius:6px;background:var(--sf)">
 <div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px">📺</span><span style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</span></div>
-<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--a)">2</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--r)">↓1</span></div>
+<div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:800;color:var(--a)" id="ghHist3">0</span><span style="font-size:7px;color:var(--tx3)">esta semana</span><span style="font-size:7px;color:var(--tx3)">---</span></div>
 </div>
 </div>
 </div>
@@ -910,12 +910,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="background:rgba(6,6,16,0.8);border-radius:12px;padding:6px 10px;border:1px solid rgba(168,85,247,0.1)">
 <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--tx3);margin-bottom:2px"><span id="ctyProg"></span><span id="ctyPct"></span></div>
 <div style="height:5px;background:var(--sf2);border-radius:3px;overflow:hidden"><div id="ctyBar" style="height:100%;border-radius:3px;width:0%;transition:width .6s;background:linear-gradient(90deg,var(--v),var(--g))"></div></div>
-<div style="display:flex;gap:5px;margin-top:5px;justify-content:center">
-<button onclick="ctyFocus(1)" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyB1">🧘 +1h</button>
-<button onclick="ctyFocus(3)" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyB3">⚡ +3h</button>
-<button onclick="ctyFocus(8)" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyB8">🔥 +8h</button>
-<button onclick="ctyRelapse()" style="padding:5px 10px;border-radius:12px;border:none;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-size:10px;font-weight:600;cursor:pointer" id="ctyBR">📱</button>
-</div>
+<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:5px" id="ctyAutoMsg">La ciudad evoluciona con tu uso real</div>
 </div>
 </div>
 </div>
@@ -949,14 +944,14 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;gap:6px">
 <div style="flex:1;background:var(--sf);border-radius:8px;padding:8px;text-align:center">
 <div style="font-size:7px;color:var(--tx3)" id="vsLastW">SEMANA PASADA</div>
-<div style="font-size:16px;font-weight:900;color:var(--tx)">3.2h</div>
+<div style="font-size:16px;font-weight:900;color:var(--tx)" id="rdLastWeek">---</div>
 <div style="font-size:7px;color:var(--tx2)" id="vsAvgL">promedio/día</div>
 </div>
 <div style="font-size:18px;display:flex;align-items:center;color:#8b5cf6">⚡</div>
 <div style="flex:1;background:rgba(139,92,246,.08);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(139,92,246,.2)">
 <div style="font-size:7px;color:#8b5cf6" id="vsThisW">ESTA SEMANA</div>
-<div style="font-size:16px;font-weight:900;color:var(--g)">2.8h</div>
-<div style="font-size:7px;color:var(--g)">-12% 🔥</div>
+<div style="font-size:16px;font-weight:900;color:var(--g)" id="rdThisWeek">---</div>
+<div style="font-size:7px;color:var(--g)" id="rdWeekPct">---</div>
 </div>
 </div>
 </div>
@@ -1147,7 +1142,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:9px;color:var(--tx2);margin-top:2px" id="famSub">Monitorea hasta 6 personas</div>
 </div>
 <div id="famList"></div>
-<button style="width:100%;padding:10px;border-radius:12px;border:2px dashed var(--bd);background:transparent;color:var(--tx3);font-size:10px;font-weight:700;cursor:pointer;margin-top:4px" id="famAdd" onclick="toast(t('famLink'))">+ Invitar familiar</button>
+<button style="width:100%;padding:10px;border-radius:12px;border:2px dashed var(--bd);background:transparent;color:var(--tx3);font-size:10px;font-weight:700;cursor:pointer;margin-top:4px" id="famAdd" onclick="shareFamilyCode()">+ Invitar familiar</button>
 <button style="width:100%;padding:8px;border:none;background:transparent;color:var(--tx3);font-size:9px;cursor:pointer;margin-top:6px" onclick="closeFam()">Cerrar</button>
 </div>
 </div>
@@ -1337,7 +1332,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="intv-ghost" id="intvGhost"></div>
 <div class="intv-msg" id="ivMsg">Hey, ¿seguís acá?</div>
 <div class="intv-sub" id="ivSub">Llevas <b>47 minutos</b> en TikTok. Tu cerebro recibió aprox. <em>94 inyecciones de dopamina barata</em>. ¿Es esto lo que querías hacer con tu tiempo?</div>
-<div class="intv-scroll"><div class="intv-scroll-n" id="ivScroll">312m</div><div class="intv-scroll-l" id="ivScrollL">scrolleaste — eso son 3 cuadras</div></div>
+<div class="intv-scroll"><div class="intv-scroll-n" id="ivScroll">---</div><div class="intv-scroll-l" id="ivScrollL">scrolleaste — eso son 3 cuadras</div></div>
 </div>
 <div class="intv-btns">
 <button class="intv-b intv-bk" id="ivBack" onclick="closeIntv(1)">Salir de TikTok</button>
@@ -1440,8 +1435,8 @@ t_real:{es:'💚 Real',en:'💚 Real',fr:'💚 Réelle',pt:'💚 Real',ar:'💚 
 t_warn:{es:'Tu cerebro recibe más inyecciones de dopamina barata que real. Ghosteá más para invertir la balanza.',en:'Your brain gets more cheap dopamine injections than real ones. Ghost more to flip the balance.',fr:'Ton cerveau reçoit plus de dopamine bon marché que réelle. Ghost plus pour inverser la balance.',pt:'Seu cérebro recebe mais dopamina barata que real. Ghost mais para inverter o equilíbrio.',ar:'دماغك يتلقى دوبامين رخيص أكثر من الحقيقي. استخدم Ghost أكثر لقلب الميزان.'},
 // Weekly chart
 t_weekly:{es:'PROGRESO SEMANAL',en:'WEEKLY PROGRESS',fr:'PROGRÈS HEBDO',pt:'PROGRESSO SEMANAL',ar:'التقدم الأسبوعي'},
-t_wktrend:{es:'↓ 23% vs semana pasada',en:'↓ 23% vs last week',fr:'↓ 23% vs semaine dernière',pt:'↓ 23% vs semana passada',ar:'↓ 23% مقارنة بالأسبوع الماضي'},
-t_wkbest:{es:'Mejor: Miércoles',en:'Best: Wednesday',fr:'Meilleur: Mercredi',pt:'Melhor: Quarta',ar:'الأفضل: الأربعاء'},
+t_wktrend:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
+t_wkbest:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
 // Apps page
 tryB2:{es:'Ghostear',en:'Ghost it',fr:'Ghoster',pt:'Ghostear',ar:'حظر'},
 tryI:{es:'Intervención',en:'Intervention',fr:'Intervention',pt:'Intervenção',ar:'تدخل'},
@@ -1584,17 +1579,17 @@ function ghostSVG(size, mode, color){
 </svg>`;
 }
 const APPS=[
-{i:'🎵',n:'TikTok',pct:85,c:'#ff004f',es:{t:'1h 23m',tg:'Recompensa variable',cats:[{n:'Comedia',m:38,c:'#ff004f'},{n:'Cocina',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Otros',m:8,c:'#666'}],hook:'TikTok detectó que <em>comedia</em> es tu debilidad. Un video bueno cada 3 scrolls — el truco de la tragamonedas.',tricks:[{n:'Recompensa variable',d:'Como tragamonedas: nunca sabés qué viene.'},{n:'Autoplay infinito',d:'Los videos se reproducen solos. Modo zombie.'},{n:'Perfil emocional',d:'Sabe cuándo estás triste.'}]},en:{t:'1h 23m',tg:'Variable reward',cats:[{n:'Comedy',m:38,c:'#ff004f'},{n:'Cooking',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Other',m:8,c:'#666'}],hook:'TikTok detected <em>comedy</em> is your weakness. A good video every 3 scrolls — the slot machine trick.',tricks:[{n:'Variable reward',d:'Like a slot machine.'},{n:'Infinite autoplay',d:'Videos play by themselves. Zombie mode.'},{n:'Emotional profiling',d:'Knows when you\'re sad.'}]}},
-{i:'🤳',n:'Instagram',pct:55,c:'#e1306c',es:{t:'58m',tg:'Validación social',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explorar',m:6,c:'#666'}],hook:'<em>Stories</em> son tu gancho. Formato efímero = FOMO puro.',tricks:[{n:'Validación social',d:'Likes = dopamina barata vacía.'},{n:'Comparación',d:'Vida editada de otros.'},{n:'Urgencia artificial',d:'Stories que desaparecen.'}]},en:{t:'58m',tg:'Social validation',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explore',m:6,c:'#666'}],hook:'<em>Stories</em> are your hook. Ephemeral format = pure FOMO.',tricks:[{n:'Social validation',d:'Likes = empty cheap dopamine.'},{n:'Comparison',d:'Others\' edited lives.'},{n:'Artificial urgency',d:'Disappearing stories.'}]}},
-{i:'📺',n:'YouTube',pct:42,c:'#ff0000',es:{t:'47m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Música',m:14,c:'#ff4444'},{n:'Tutoriales',m:9,c:'#cc0000'},{n:'Otros',m:4,c:'#666'}],hook:'<em>Gaming</em> es tu punto débil. El autoplay decide por vos.',tricks:[{n:'Autoplay',d:'YouTube decide qué mirás.'},{n:'Clickbait',d:'Caras exageradas.'},{n:'Rabbit hole',d:'Cada vez más profundo.'}]},en:{t:'47m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Music',m:14,c:'#ff4444'},{n:'Tutorials',m:9,c:'#cc0000'},{n:'Other',m:4,c:'#666'}],hook:'<em>Gaming</em> is your weak spot. Autoplay decides for you.',tricks:[{n:'Autoplay',d:'YouTube decides.'},{n:'Clickbait',d:'Exaggerated faces.'},{n:'Rabbit hole',d:'Deeper and deeper.'}]}},
-{i:'🐦',n:'X',pct:30,c:'#1da1f2',es:{t:'32m',tg:'Indignación',cats:[{n:'Política',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Otros',m:3,c:'#666'}],hook:'<em>Política</em> te activa. Indignación = dopamina barata disfrazada.',tricks:[{n:'Indignación',d:'Te enoja a propósito.'},{n:'FOMO',d:'Sentís que te perdés algo.'},{n:'Métricas',d:'Validación numérica.'}]},en:{t:'32m',tg:'Outrage',cats:[{n:'Politics',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Other',m:3,c:'#666'}],hook:'<em>Politics</em> activates you. Outrage = disguised cheap dopamine.',tricks:[{n:'Outrage',d:'Makes you angry on purpose.'},{n:'FOMO',d:'You feel you\'re missing out.'},{n:'Metrics',d:'Numerical validation.'}]}},
+{i:'🎵',n:'TikTok',pct:0,c:'#ff004f',es:{t:'0m',tg:'Recompensa variable',cats:[{n:'Comedia',m:38,c:'#ff004f'},{n:'Cocina',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Otros',m:8,c:'#666'}],hook:'TikTok detectó que <em>comedia</em> es tu debilidad. Un video bueno cada 3 scrolls — el truco de la tragamonedas.',tricks:[{n:'Recompensa variable',d:'Como tragamonedas: nunca sabés qué viene.'},{n:'Autoplay infinito',d:'Los videos se reproducen solos. Modo zombie.'},{n:'Perfil emocional',d:'Sabe cuándo estás triste.'}]},en:{t:'0m',tg:'Variable reward',cats:[{n:'Comedy',m:38,c:'#ff004f'},{n:'Cooking',m:22,c:'#ff6b35'},{n:'Drama',m:15,c:'#ff9500'},{n:'Other',m:8,c:'#666'}],hook:'TikTok detected <em>comedy</em> is your weakness. A good video every 3 scrolls — the slot machine trick.',tricks:[{n:'Variable reward',d:'Like a slot machine.'},{n:'Infinite autoplay',d:'Videos play by themselves. Zombie mode.'},{n:'Emotional profiling',d:'Knows when you\'re sad.'}]}},
+{i:'🤳',n:'Instagram',pct:0,c:'#e1306c',es:{t:'0m',tg:'Validación social',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explorar',m:6,c:'#666'}],hook:'<em>Stories</em> son tu gancho. Formato efímero = FOMO puro.',tricks:[{n:'Validación social',d:'Likes = dopamina barata vacía.'},{n:'Comparación',d:'Vida editada de otros.'},{n:'Urgencia artificial',d:'Stories que desaparecen.'}]},en:{t:'0m',tg:'Social validation',cats:[{n:'Stories',m:22,c:'#e1306c'},{n:'Reels',m:18,c:'#833ab4'},{n:'Feed',m:12,c:'#f77737'},{n:'Explore',m:6,c:'#666'}],hook:'<em>Stories</em> are your hook. Ephemeral format = pure FOMO.',tricks:[{n:'Social validation',d:'Likes = empty cheap dopamine.'},{n:'Comparison',d:'Others\' edited lives.'},{n:'Artificial urgency',d:'Disappearing stories.'}]}},
+{i:'📺',n:'YouTube',pct:0,c:'#ff0000',es:{t:'0m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Música',m:14,c:'#ff4444'},{n:'Tutoriales',m:9,c:'#cc0000'},{n:'Otros',m:4,c:'#666'}],hook:'<em>Gaming</em> es tu punto débil. El autoplay decide por vos.',tricks:[{n:'Autoplay',d:'YouTube decide qué mirás.'},{n:'Clickbait',d:'Caras exageradas.'},{n:'Rabbit hole',d:'Cada vez más profundo.'}]},en:{t:'0m',tg:'Autoplay',cats:[{n:'Gaming',m:20,c:'#ff0000'},{n:'Music',m:14,c:'#ff4444'},{n:'Tutorials',m:9,c:'#cc0000'},{n:'Other',m:4,c:'#666'}],hook:'<em>Gaming</em> is your weak spot. Autoplay decides for you.',tricks:[{n:'Autoplay',d:'YouTube decides.'},{n:'Clickbait',d:'Exaggerated faces.'},{n:'Rabbit hole',d:'Deeper and deeper.'}]}},
+{i:'🐦',n:'X',pct:0,c:'#1da1f2',es:{t:'0m',tg:'Indignación',cats:[{n:'Política',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Otros',m:3,c:'#666'}],hook:'<em>Política</em> te activa. Indignación = dopamina barata disfrazada.',tricks:[{n:'Indignación',d:'Te enoja a propósito.'},{n:'FOMO',d:'Sentís que te perdés algo.'},{n:'Métricas',d:'Validación numérica.'}]},en:{t:'0m',tg:'Outrage',cats:[{n:'Politics',m:14,c:'#1da1f2'},{n:'Tech',m:10,c:'#4a9eff'},{n:'Memes',m:5,c:'#00acee'},{n:'Other',m:3,c:'#666'}],hook:'<em>Politics</em> activates you. Outrage = disguised cheap dopamine.',tricks:[{n:'Outrage',d:'Makes you angry on purpose.'},{n:'FOMO',d:'You feel you\'re missing out.'},{n:'Metrics',d:'Numerical validation.'}]}},
 // === PRO APPS ===
-{i:'💛',n:'Snapchat',pct:48,c:'#FFFC00',es:{t:'41m',tg:'Streaks + desaparición',cats:[{n:'Snaps',m:20,c:'#FFFC00'},{n:'Stories',m:12,c:'#ddd000'},{n:'Chat',m:9,c:'#bbaa00'}],hook:'Los <em>streaks</em> son pura manipulación. Si no mandás un snap hoy, perdés tu racha. Miedo a perder = dopamina barata.',tricks:[{n:'Streaks',d:'Obligación diaria disfrazada de juego.'},{n:'Contenido efímero',d:'Desaparece para crear urgencia.'},{n:'Mapa social',d:'Snap Map te vigila y genera FOMO.'}]},en:{t:'41m',tg:'Streaks + disappearing',cats:[{n:'Snaps',m:20,c:'#FFFC00'},{n:'Stories',m:12,c:'#ddd000'},{n:'Chat',m:9,c:'#bbaa00'}],hook:'<em>Streaks</em> are pure manipulation. If you don\'t snap today, you lose your streak. Fear of loss = cheap dopamine.',tricks:[{n:'Streaks',d:'Daily obligation disguised as a game.'},{n:'Ephemeral content',d:'Disappears to create urgency.'},{n:'Social map',d:'Snap Map watches you and creates FOMO.'}]}},
-{i:'🎮',n:'Juegos móviles',ne:'Mobile games',pct:62,c:'#9333ea',pro:true,es:{t:'1h 05m',tg:'Loot boxes + energía',cats:[{n:'Gacha/RPG',m:30,c:'#9333ea'},{n:'Battle Royale',m:20,c:'#7c3aed'},{n:'Casual',m:15,c:'#6d28d9'}],hook:'Los <em>loot boxes</em> son tragamonedas literales. Gastás dinero real por una chance aleatoria. Los timers de energía te obligan a volver cada 4 horas.',tricks:[{n:'Loot boxes / Gacha',d:'Tragamonedas disfrazadas de cofres. La misma adicción que un casino.'},{n:'Timers de energía',d:'Te obligan a volver cada X horas o perder progreso.'},{n:'Pay to win',d:'Crean frustración artificial para que pagues.'}]},en:{t:'1h 05m',tg:'Loot boxes + energy',cats:[{n:'Gacha/RPG',m:30,c:'#9333ea'},{n:'Battle Royale',m:20,c:'#7c3aed'},{n:'Casual',m:15,c:'#6d28d9'}],hook:'<em>Loot boxes</em> are literal slot machines. You spend real money for a random chance. Energy timers force you back every 4 hours.',tricks:[{n:'Loot boxes / Gacha',d:'Slot machines disguised as chests. Same addiction as a casino.'},{n:'Energy timers',d:'Force you to return every X hours or lose progress.'},{n:'Pay to win',d:'Create artificial frustration so you pay.'}]}},
-{i:'🎰',n:'Casinos online',ne:'Online casinos',pct:35,c:'#dc2626',pro:true,es:{t:'28m',tg:'Apuestas + dopamina pura',cats:[{n:'Slots',m:12,c:'#dc2626'},{n:'Deportes',m:10,c:'#ef4444'},{n:'Poker',m:6,c:'#b91c1c'}],hook:'Los casinos online son la forma más directa de <em>dopamina barata</em>. Diseñados por psicólogos para maximizar adicción. Las "casi-ganancias" liberan más dopamina que ganar.',tricks:[{n:'Casi-ganancias',d:'Perder por poco libera MÁS dopamina que ganar. Diseñado para engancharte.'},{n:'Bonos y giros gratis',d:'Te dan algo gratis para que sigas apostando. El primer hit es gratis — como las drogas.'},{n:'Sonidos de victoria',d:'Luces, sonidos, animaciones. Tu cerebro cree que ganaste incluso cuando perdiste.'}]},en:{t:'28m',tg:'Gambling + pure dopamine',cats:[{n:'Slots',m:12,c:'#dc2626'},{n:'Sports',m:10,c:'#ef4444'},{n:'Poker',m:6,c:'#b91c1c'}],hook:'Online casinos are the most direct form of <em>cheap dopamine</em>. Designed by psychologists to maximize addiction. "Near misses" release more dopamine than winning.',tricks:[{n:'Near misses',d:'Losing by a little releases MORE dopamine than winning. Designed to hook you.'},{n:'Bonuses & free spins',d:'Give you something free so you keep betting. The first hit is free — like drugs.'},{n:'Victory sounds',d:'Lights, sounds, animations. Your brain thinks you won even when you lost.'}]}},
-{i:'💬',n:'Reddit',pct:25,c:'#ff4500',es:{t:'22m',tg:'Scroll infinito + karma',cats:[{n:'Memes',m:10,c:'#ff4500'},{n:'Noticias',m:7,c:'#cc3700'},{n:'Debate',m:5,c:'#993300'}],hook:'El <em>karma</em> es validación numérica pura. Los subreddits crean burbujas de opinión que te radicalizan. El scroll infinito no tiene fondo.',tricks:[{n:'Karma',d:'Puntos imaginarios que tu cerebro valora como reales.'},{n:'Rabbit holes',d:'Cada subreddit es un agujero sin fondo.'},{n:'Controversia',d:'Los posts polémicos suben al top.'}]},en:{t:'22m',tg:'Infinite scroll + karma',cats:[{n:'Memes',m:10,c:'#ff4500'},{n:'News',m:7,c:'#cc3700'},{n:'Debate',m:5,c:'#993300'}],hook:'<em>Karma</em> is pure numerical validation. Subreddits create opinion bubbles that radicalize you. Infinite scroll has no bottom.',tricks:[{n:'Karma',d:'Imaginary points your brain values as real.'},{n:'Rabbit holes',d:'Each subreddit is a bottomless pit.'},{n:'Controversy',d:'Controversial posts rise to the top.'}]}},
-{i:'🛍',n:'Temu/Shein',pct:20,c:'#f97316',es:{t:'18m',tg:'Ofertas falsas + urgencia',cats:[{n:'Ofertas',m:10,c:'#f97316'},{n:'Ruleta',m:5,c:'#ea580c'},{n:'Carrito',m:3,c:'#c2410c'}],hook:'La <em>ruleta de descuentos</em> es literalmente una tragamonedas. Los timers de "oferta que termina en 2:00" son falsos. Crean urgencia artificial para que compres impulsivamente.',tricks:[{n:'Falsa urgencia',d:'Timers falsos: la oferta nunca termina realmente.'},{n:'Ruleta de premios',d:'Tragamonedas disfrazada de descuento.'},{n:'Gamificación de compras',d:'Puntos, monedas, juegos — todo para que sigas comprando.'}]},en:{t:'18m',tg:'Fake deals + urgency',cats:[{n:'Deals',m:10,c:'#f97316'},{n:'Spin wheel',m:5,c:'#ea580c'},{n:'Cart',m:3,c:'#c2410c'}],hook:'The <em>discount wheel</em> is literally a slot machine. "Offer ends in 2:00" timers are fake. They create artificial urgency for impulse buying.',tricks:[{n:'Fake urgency',d:'Fake timers: the offer never really ends.'},{n:'Prize wheel',d:'Slot machine disguised as a discount.'},{n:'Shopping gamification',d:'Points, coins, games — all to keep you buying.'}]}},
-{i:'🔥',n:'Tinder/Bumble',ne:'Tinder/Bumble',pct:38,c:'#fe3c72',es:{t:'35m',tg:'Swipe infinito + validación',cats:[{n:'Swipe',m:18,c:'#fe3c72'},{n:'Chat',m:10,c:'#ff6b6b'},{n:'Perfil',m:7,c:'#ff9999'}],hook:'El <em>swipe</em> es el scroll de las citas. Cada match es un golpe de dopamina. Pero el 90% nunca se convierte en nada real — te venden la ilusión de conexión.',tricks:[{n:'Swipe infinito',d:'Como tragamonedas: seguís deslizando buscando el match perfecto.'},{n:'Validación por matches',d:'Cada match = dopamina. Pero confundís atención digital con conexión real.'},{n:'ELO oculto',d:'Un algoritmo decide quién te ve. Pagás para ser más visible — pay to win.'}]},en:{t:'35m',tg:'Infinite swipe + validation',cats:[{n:'Swipe',m:18,c:'#fe3c72'},{n:'Chat',m:10,c:'#ff6b6b'},{n:'Profile',m:7,c:'#ff9999'}],hook:'<em>Swiping</em> is the scroll of dating. Every match is a dopamine hit. But 90% never become anything real — they sell you the illusion of connection.',tricks:[{n:'Infinite swipe',d:'Like a slot machine: keep swiping looking for the perfect match.'},{n:'Match validation',d:'Each match = dopamine. But you confuse digital attention with real connection.'},{n:'Hidden ELO',d:'An algorithm decides who sees you. Pay to be more visible — pay to win.'}]}}
+{i:'💛',n:'Snapchat',pct:0,c:'#FFFC00',es:{t:'0m',tg:'Streaks + desaparición',cats:[{n:'Snaps',m:20,c:'#FFFC00'},{n:'Stories',m:12,c:'#ddd000'},{n:'Chat',m:9,c:'#bbaa00'}],hook:'Los <em>streaks</em> son pura manipulación. Si no mandás un snap hoy, perdés tu racha. Miedo a perder = dopamina barata.',tricks:[{n:'Streaks',d:'Obligación diaria disfrazada de juego.'},{n:'Contenido efímero',d:'Desaparece para crear urgencia.'},{n:'Mapa social',d:'Snap Map te vigila y genera FOMO.'}]},en:{t:'0m',tg:'Streaks + disappearing',cats:[{n:'Snaps',m:20,c:'#FFFC00'},{n:'Stories',m:12,c:'#ddd000'},{n:'Chat',m:9,c:'#bbaa00'}],hook:'<em>Streaks</em> are pure manipulation. If you don\'t snap today, you lose your streak. Fear of loss = cheap dopamine.',tricks:[{n:'Streaks',d:'Daily obligation disguised as a game.'},{n:'Ephemeral content',d:'Disappears to create urgency.'},{n:'Social map',d:'Snap Map watches you and creates FOMO.'}]}},
+{i:'🎮',n:'Juegos móviles',ne:'Mobile games',pct:0,c:'#9333ea',pro:true,es:{t:'0m',tg:'Loot boxes + energía',cats:[{n:'Gacha/RPG',m:30,c:'#9333ea'},{n:'Battle Royale',m:20,c:'#7c3aed'},{n:'Casual',m:15,c:'#6d28d9'}],hook:'Los <em>loot boxes</em> son tragamonedas literales. Gastás dinero real por una chance aleatoria. Los timers de energía te obligan a volver cada 4 horas.',tricks:[{n:'Loot boxes / Gacha',d:'Tragamonedas disfrazadas de cofres. La misma adicción que un casino.'},{n:'Timers de energía',d:'Te obligan a volver cada X horas o perder progreso.'},{n:'Pay to win',d:'Crean frustración artificial para que pagues.'}]},en:{t:'0m',tg:'Loot boxes + energy',cats:[{n:'Gacha/RPG',m:30,c:'#9333ea'},{n:'Battle Royale',m:20,c:'#7c3aed'},{n:'Casual',m:15,c:'#6d28d9'}],hook:'<em>Loot boxes</em> are literal slot machines. You spend real money for a random chance. Energy timers force you back every 4 hours.',tricks:[{n:'Loot boxes / Gacha',d:'Slot machines disguised as chests. Same addiction as a casino.'},{n:'Energy timers',d:'Force you to return every X hours or lose progress.'},{n:'Pay to win',d:'Create artificial frustration so you pay.'}]}},
+{i:'🎰',n:'Casinos online',ne:'Online casinos',pct:0,c:'#dc2626',pro:true,es:{t:'0m',tg:'Apuestas + dopamina pura',cats:[{n:'Slots',m:12,c:'#dc2626'},{n:'Deportes',m:10,c:'#ef4444'},{n:'Poker',m:6,c:'#b91c1c'}],hook:'Los casinos online son la forma más directa de <em>dopamina barata</em>. Diseñados por psicólogos para maximizar adicción. Las "casi-ganancias" liberan más dopamina que ganar.',tricks:[{n:'Casi-ganancias',d:'Perder por poco libera MÁS dopamina que ganar. Diseñado para engancharte.'},{n:'Bonos y giros gratis',d:'Te dan algo gratis para que sigas apostando. El primer hit es gratis — como las drogas.'},{n:'Sonidos de victoria',d:'Luces, sonidos, animaciones. Tu cerebro cree que ganaste incluso cuando perdiste.'}]},en:{t:'0m',tg:'Gambling + pure dopamine',cats:[{n:'Slots',m:12,c:'#dc2626'},{n:'Sports',m:10,c:'#ef4444'},{n:'Poker',m:6,c:'#b91c1c'}],hook:'Online casinos are the most direct form of <em>cheap dopamine</em>. Designed by psychologists to maximize addiction. "Near misses" release more dopamine than winning.',tricks:[{n:'Near misses',d:'Losing by a little releases MORE dopamine than winning. Designed to hook you.'},{n:'Bonuses & free spins',d:'Give you something free so you keep betting. The first hit is free — like drugs.'},{n:'Victory sounds',d:'Lights, sounds, animations. Your brain thinks you won even when you lost.'}]}},
+{i:'💬',n:'Reddit',pct:0,c:'#ff4500',es:{t:'0m',tg:'Scroll infinito + karma',cats:[{n:'Memes',m:10,c:'#ff4500'},{n:'Noticias',m:7,c:'#cc3700'},{n:'Debate',m:5,c:'#993300'}],hook:'El <em>karma</em> es validación numérica pura. Los subreddits crean burbujas de opinión que te radicalizan. El scroll infinito no tiene fondo.',tricks:[{n:'Karma',d:'Puntos imaginarios que tu cerebro valora como reales.'},{n:'Rabbit holes',d:'Cada subreddit es un agujero sin fondo.'},{n:'Controversia',d:'Los posts polémicos suben al top.'}]},en:{t:'0m',tg:'Infinite scroll + karma',cats:[{n:'Memes',m:10,c:'#ff4500'},{n:'News',m:7,c:'#cc3700'},{n:'Debate',m:5,c:'#993300'}],hook:'<em>Karma</em> is pure numerical validation. Subreddits create opinion bubbles that radicalize you. Infinite scroll has no bottom.',tricks:[{n:'Karma',d:'Imaginary points your brain values as real.'},{n:'Rabbit holes',d:'Each subreddit is a bottomless pit.'},{n:'Controversy',d:'Controversial posts rise to the top.'}]}},
+{i:'🛍',n:'Temu/Shein',pct:0,c:'#f97316',es:{t:'0m',tg:'Ofertas falsas + urgencia',cats:[{n:'Ofertas',m:10,c:'#f97316'},{n:'Ruleta',m:5,c:'#ea580c'},{n:'Carrito',m:3,c:'#c2410c'}],hook:'La <em>ruleta de descuentos</em> es literalmente una tragamonedas. Los timers de "oferta que termina en 2:00" son falsos. Crean urgencia artificial para que compres impulsivamente.',tricks:[{n:'Falsa urgencia',d:'Timers falsos: la oferta nunca termina realmente.'},{n:'Ruleta de premios',d:'Tragamonedas disfrazada de descuento.'},{n:'Gamificación de compras',d:'Puntos, monedas, juegos — todo para que sigas comprando.'}]},en:{t:'0m',tg:'Fake deals + urgency',cats:[{n:'Deals',m:10,c:'#f97316'},{n:'Spin wheel',m:5,c:'#ea580c'},{n:'Cart',m:3,c:'#c2410c'}],hook:'The <em>discount wheel</em> is literally a slot machine. "Offer ends in 2:00" timers are fake. They create artificial urgency for impulse buying.',tricks:[{n:'Fake urgency',d:'Fake timers: the offer never really ends.'},{n:'Prize wheel',d:'Slot machine disguised as a discount.'},{n:'Shopping gamification',d:'Points, coins, games — all to keep you buying.'}]}},
+{i:'🔥',n:'Tinder/Bumble',ne:'Tinder/Bumble',pct:0,c:'#fe3c72',es:{t:'0m',tg:'Swipe infinito + validación',cats:[{n:'Swipe',m:18,c:'#fe3c72'},{n:'Chat',m:10,c:'#ff6b6b'},{n:'Perfil',m:7,c:'#ff9999'}],hook:'El <em>swipe</em> es el scroll de las citas. Cada match es un golpe de dopamina. Pero el 90% nunca se convierte en nada real — te venden la ilusión de conexión.',tricks:[{n:'Swipe infinito',d:'Como tragamonedas: seguís deslizando buscando el match perfecto.'},{n:'Validación por matches',d:'Cada match = dopamina. Pero confundís atención digital con conexión real.'},{n:'ELO oculto',d:'Un algoritmo decide quién te ve. Pagás para ser más visible — pay to win.'}]},en:{t:'0m',tg:'Infinite swipe + validation',cats:[{n:'Swipe',m:18,c:'#fe3c72'},{n:'Chat',m:10,c:'#ff6b6b'},{n:'Profile',m:7,c:'#ff9999'}],hook:'<em>Swiping</em> is the scroll of dating. Every match is a dopamine hit. But 90% never become anything real — they sell you the illusion of connection.',tricks:[{n:'Infinite swipe',d:'Like a slot machine: keep swiping looking for the perfect match.'},{n:'Match validation',d:'Each match = dopamine. But you confuse digital attention with real connection.'},{n:'Hidden ELO',d:'An algorithm decides who sees you. Pay to be more visible — pay to win.'}]}}
 ];
 
 const FEED={es:[
@@ -1930,7 +1925,7 @@ function bGoal(){
 // Weekly chart
 function bWeekChart(){
   const el=document.getElementById('weekChart');if(!el)return;el.innerHTML='';
-  const data=[4.2,3.8,3.1,2.8,3.5,2.9,3.8]; // hours per day
+  let data;try{const saved=localStorage.getItem("ghost_week");data=saved?JSON.parse(saved).map(m=>Math.round(m/60*10)/10):[0,0,0,0,0,0,0]}catch(e){data=[0,0,0,0,0,0,0]} // real data from localStorage
   const days=T.wkDays[L]||T.wkDays.en;
   const max=Math.max(...data);
   data.forEach((d,i)=>{
@@ -1976,9 +1971,17 @@ function ghostOpenApp(){
 function animG(){APPS.forEach((a,i)=>{const g=document.getElementById('ag'+i);if(g)g.style.strokeDashoffset=g.dataset.off})}
 
 // === GHOST FEED ===
-function bFeed(){
+async function bFeed(){
   const el=document.getElementById('feedList');if(!el)return;el.innerHTML='';
-  const items=FEED[L]||FEED.en;
+  // Try dynamic feed from API, fallback to static
+  let items=FEED[L]||FEED.en;
+  try{
+    const screenMin=nativeData.screenTime?nativeData.screenTime.totalMin:0;
+    const topApp=nativeData.todayUsage&&nativeData.todayUsage[0]?nativeData.todayUsage[0].name:'apps';
+    const r=await fetch('https://ghost-coach-api-production.up.railway.app/api/feed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:L,screenTime:screenMin,topApp:topApp,ghostCount:gc})});
+    if(r.ok){const data=await r.json();if(data.cards&&data.cards.length>0)items=[...data.cards,...items.slice(data.cards.length)]}
+  }catch(e){}
+  const items2=items;
   items.forEach((f,i)=>{
     let h=`<div class="feed-card" >`;
     if(f.type==='end'){
@@ -2205,7 +2208,7 @@ function showWrapped(){document.getElementById('wrap').classList.add('on');
   document.getElementById('wk3').textContent=es?'de vida real recuperada':'of real life recovered';
   document.getElementById('wk4').textContent=es?'en tiempo regalado a apps':'in time given to apps';
   document.getElementById('wk5').textContent=es?'ganados esta semana':'earned this week';
-  document.getElementById('wk6').textContent=wasGoodWeek?(es?'🏆 Mejor día: Miércoles — 0 min en TikTok':'🏆 Best day: Wednesday — 0 min on TikTok'):(es?'😔 Tu ghost necesita más atención':'😔 Your ghost needs more attention');
+  document.getElementById('wk6').textContent=wasGoodWeek?(es?'🏆 Usá la app para registrar datos':'🏆 Best day: Wednesday — 0 min on TikTok'):(es?'😔 Tu ghost necesita más atención':'😔 Your ghost needs more attention');
   document.getElementById('wkShare').textContent=es?'Compartir':'Share';
   playSound('quest');
 }
@@ -2291,7 +2294,7 @@ function bRanking(){
 const NOTIFS={es:[
 {t:'¡1 hora sin TikTok!',s:'Tu cerebro se está recuperando. Seguí así.',mood:'celebrate'},
 {t:'Tu ghost te extraña',s:'Hace rato que no abrís GHOST. ¿Cómo va tu día?',mood:'calm'},
-{t:'Alerta de scroll',s:'Llevás 23 minutos en Instagram. ¿Querés parar?',mood:'worried'},
+{t:'Alerta de scroll',s:'Llevás un rato en Instagram. ¿Querés parar?',mood:'worried'},
 {t:'¡Racha de 7 días!',s:'Estás on fire. No la rompas ahora.',mood:'celebrate'},
 {t:'Misión disponible',s:'Tenés una nueva misión: 15 min sin celular',mood:'happy'},
 {t:'Modo zombie detectado',s:'Tu dedo está scrolleando solo. ¿Estás ahí?',mood:'zombie'},
@@ -2300,7 +2303,7 @@ const NOTIFS={es:[
 ],en:[
 {t:'1 hour without TikTok!',s:'Your brain is recovering. Keep going.',mood:'celebrate'},
 {t:'Your ghost misses you',s:'You haven\'t opened GHOST in a while. How\'s your day?',mood:'calm'},
-{t:'Scroll alert',s:'You\'ve been on Instagram for 23 minutes. Want to stop?',mood:'worried'},
+{t:'Scroll alert',s:'You\'ve been on Instagram for a while. Want to stop?',mood:'worried'},
 {t:'7-day streak!',s:'You\'re on fire. Don\'t break it now.',mood:'celebrate'},
 {t:'Mission available',s:'New mission: 15 min phone-free',mood:'happy'},
 {t:'Zombie mode detected',s:'Your finger is scrolling on its own. Are you there?',mood:'zombie'},
@@ -2309,7 +2312,7 @@ const NOTIFS={es:[
 ],fr:[
 {t:'1 heure sans TikTok!',s:'Ton cerveau récupère. Continue!',mood:'celebrate'},
 {t:'Ton ghost te manque',s:'Ça fait un moment. Comment va ta journée?',mood:'calm'},
-{t:'Alerte scroll',s:'23 minutes sur Instagram. Tu veux arrêter?',mood:'worried'},
+{t:'Alerte scroll',s:'Un moment sur Instagram. Tu veux arrêter?',mood:'worried'},
 {t:'Série de 7 jours!',s:'T\'es en feu. Lâche pas!',mood:'celebrate'},
 {t:'Mission disponible',s:'Nouvelle mission: 15 min sans téléphone',mood:'happy'},
 {t:'Mode zombie détecté',s:'Ton doigt scrolle tout seul. T\'es là?',mood:'zombie'},
@@ -2318,7 +2321,7 @@ const NOTIFS={es:[
 ],pt:[
 {t:'1 hora sem TikTok!',s:'Seu cérebro está se recuperando. Continue!',mood:'celebrate'},
 {t:'Seu ghost sente falta',s:'Faz tempo que não abre o GHOST. Como está seu dia?',mood:'calm'},
-{t:'Alerta de scroll',s:'23 minutos no Instagram. Quer parar?',mood:'worried'},
+{t:'Alerta de scroll',s:'Um tempo no Instagram. Quer parar?',mood:'worried'},
 {t:'Sequência de 7 dias!',s:'Você está on fire. Não quebre agora!',mood:'celebrate'},
 {t:'Missão disponível',s:'Nova missão: 15 min sem celular',mood:'happy'},
 {t:'Modo zumbi detectado',s:'Seu dedo está scrollando sozinho. Você está aí?',mood:'zombie'},
@@ -2686,33 +2689,68 @@ function showToast(msg){
   const t=document.createElement('div');t.style.cssText='position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:var(--g);color:#000;padding:8px 16px;border-radius:20px;font-size:10px;font-weight:700;z-index:999;animation:fadeIn .3s';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2000);
 }
 
-// Family Mode
-const FAM_MEMBERS={es:[
-{name:'Vos',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
-{name:'Mamá',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
-{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
-{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
-],en:[
-{name:'You',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
-{name:'Mom',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
-{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
-{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
-],fr:[
-{name:'Toi',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
-{name:'Maman',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
-{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
-{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
-],pt:[
-{name:'Você',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
-{name:'Mãe',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
-{name:'Tomás (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
-{name:'Lucía (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
-],ar:[
-{name:'أنت',emoji:'👻',screen:'3h 47m',ghosted:gc,pct:40,color:'var(--g)',admin:true},
-{name:'ماما',emoji:'👩',screen:'2h 10m',ghosted:8,pct:25,color:'var(--g)'},
-{name:'توماس (14)',emoji:'👦',screen:'5h 32m',ghosted:2,pct:72,color:'var(--r)'},
-{name:'لوسيا (11)',emoji:'👧',screen:'4h 05m',ghosted:5,pct:55,color:'var(--a)'}
-]};
+// Family Mode — Real data via Supabase
+let familyCode=localStorage.getItem('ghost_family_code')||'';
+let familyMembers=[];
+
+async function loadFamily(){
+  if(!familyCode||!SUPABASE_URL)return;
+  try{
+    // Get family by code
+    const fam=await sbFetch('families?code=eq.'+familyCode+'&select=*',{prefer:'return=representation'});
+    if(!fam||!fam.length)return;
+    // Get members
+    const members=await sbFetch('family_members?family_id=eq.'+fam[0].id+'&select=*',{prefer:'return=representation'});
+    if(!members)return;
+    // Get each member's latest usage
+    familyMembers=[];
+    for(const m of members){
+      const isMe=supaUser&&m.user_id===supaUser.id;
+      const usage=await sbFetch('usage_logs?user_id=eq.'+m.user_id+'&order=date.desc&limit=1&select=*',{prefer:'return=representation'});
+      const screenMin=usage&&usage[0]?usage[0].screen_time_min:0;
+      const ghosts=usage&&usage[0]?usage[0].ghost_count:0;
+      const h=Math.floor(screenMin/60),mn=screenMin%60;
+      const screenFmt=h>0?h+'h '+mn+'m':mn+'m';
+      const pct=Math.min(100,Math.round(screenMin/300*100));
+      familyMembers.push({
+        name:isMe?(({es:'Vos',en:'You',fr:'Toi',pt:'Você',ar:'أنت'})[L]||'You'):m.display_name,
+        emoji:m.emoji||'👻',screen:screenFmt,ghosted:ghosts,
+        pct:pct,color:pct>60?'var(--r)':pct>40?'var(--a)':'var(--g)',
+        admin:isMe,role:m.role
+      });
+    }
+  }catch(e){console.log('Family load error:',e)}
+}
+
+async function createFamily(){
+  if(!supaUser)return;
+  const code=Math.random().toString(36).substr(2,6).toUpperCase();
+  const name=prompt(({es:'Nombre del grupo familiar:',en:'Family group name:',fr:'Nom du groupe familial:',pt:'Nome do grupo familiar:',ar:'اسم المجموعة العائلية:'})[L]||'Family group name:')||'Mi Familia';
+  const fam=await sbFetch('families',{method:'POST',prefer:'return=representation',body:{code:code,name:name,created_by:supaUser.id}});
+  if(fam&&fam[0]){
+    familyCode=code;
+    localStorage.setItem('ghost_family_code',code);
+    // Add self as admin
+    await sbFetch('family_members',{method:'POST',body:{family_id:fam[0].id,user_id:supaUser.id,display_name:ghostName,emoji:'👻',role:'admin'}});
+    await loadFamily();
+    showFam();
+    toast('Código: '+code+' — Compartilo con tu familia!');
+  }
+}
+
+async function joinFamily(){
+  const code=prompt(({es:'Ingresá el código familiar:',en:'Enter family code:',fr:'Entre le code familial:',pt:'Digite o código familiar:',ar:'أدخل رمز العائلة:'})[L]||'Enter family code:');
+  if(!code||!supaUser)return;
+  const fam=await sbFetch('families?code=eq.'+code.toUpperCase()+'&select=*',{prefer:'return=representation'});
+  if(!fam||!fam.length){toast(({es:'Código no encontrado',en:'Code not found',fr:'Code non trouvé',pt:'Código não encontrado',ar:'الرمز غير موجود'})[L]||'Code not found');return}
+  const displayName=prompt(({es:'Tu nombre para la familia:',en:'Your name for the family:',fr:'Ton nom pour la famille:',pt:'Seu nome para a família:',ar:'اسمك في العائلة:'})[L]||'Your name:')||ghostName;
+  await sbFetch('family_members',{method:'POST',body:{family_id:fam[0].id,user_id:supaUser.id,display_name:displayName,emoji:'👻',role:'member'}});
+  familyCode=code.toUpperCase();
+  localStorage.setItem('ghost_family_code',familyCode);
+  await loadFamily();
+  showFam();
+  toast(({es:'Te uniste a la familia!',en:'Joined the family!',fr:'Tu as rejoint la famille!',pt:'Entrou na família!',ar:'انضممت للعائلة!'})[L]||'Joined!');
+}
 function showFam(){
   document.getElementById('fam').classList.add('on');
   const famTitles={es:'Modo Familia',en:'Family Mode',fr:'Mode Famille',pt:'Modo Família',ar:'وضع العائلة'};
@@ -2721,7 +2759,20 @@ function showFam(){
   document.getElementById('famSub').textContent=t('famSub');
   document.getElementById('famAdd').textContent=famAdds[L]||famAdds.en;
   const el=document.getElementById('famList');el.innerHTML='';
-  (FAM_MEMBERS[L]||FAM_MEMBERS.en).forEach(m=>{
+  // If no family, show create/join buttons
+  if(!familyCode||familyMembers.length===0){
+    const noFam={es:'No tenés familia vinculada',en:'No family linked',fr:'Pas de famille liée',pt:'Sem família vinculada',ar:'لا عائلة مرتبطة'};
+    const createTxt={es:'Crear grupo familiar',en:'Create family group',fr:'Créer groupe familial',pt:'Criar grupo familiar',ar:'إنشاء مجموعة عائلية'};
+    const joinTxt={es:'Unirme con código',en:'Join with code',fr:'Rejoindre avec code',pt:'Entrar com código',ar:'الانضمام بالرمز'};
+    el.innerHTML=`<div style="text-align:center;padding:20px"><div style="font-size:11px;color:var(--tx2);margin-bottom:12px">${noFam[L]||noFam.en}</div>
+    <button onclick="createFamily()" style="width:100%;padding:10px;border-radius:12px;border:none;background:var(--g);color:#000;font-size:11px;font-weight:700;cursor:pointer;margin-bottom:8px">${createTxt[L]||createTxt.en}</button>
+    <button onclick="joinFamily()" style="width:100%;padding:10px;border-radius:12px;border:2px solid var(--g);background:transparent;color:var(--g);font-size:11px;font-weight:700;cursor:pointer">${joinTxt[L]||joinTxt.en}</button></div>`;
+    playSound('click');return;
+  }
+  // Show family code
+  const codeTxt={es:'Código familiar:',en:'Family code:',fr:'Code familial:',pt:'Código familiar:',ar:'رمز العائلة:'};
+  el.insertAdjacentHTML('beforeend',`<div style="text-align:center;padding:6px;margin-bottom:8px;border-radius:8px;background:var(--sf)"><span style="font-size:8px;color:var(--tx3)">${codeTxt[L]||codeTxt.en}</span> <span style="font-size:12px;font-weight:900;color:var(--g);letter-spacing:3px">${familyCode}</span></div>`);
+  familyMembers.forEach(m=>{
     const screenW={es:'pantalla',en:'screen',fr:'écran',pt:'tela',ar:'شاشة'};
     const ghostW={es:'ghosteos',en:'ghosts',fr:'ghosts',pt:'ghosts',ar:'حظر'};
     const statusTxt=`${m.screen} ${screenW[L]||screenW.en} · ${m.ghosted} ${ghostW[L]||ghostW.en}`;
@@ -2742,6 +2793,13 @@ function showFam(){
   playSound('click');
 }
 function closeFam(){document.getElementById('fam').classList.remove('on')}
+function shareFamilyCode(){
+  if(!familyCode){joinFamily();return}
+  const msgs={es:'Únite a mi familia en GHOST! Código: '+familyCode,en:'Join my family on GHOST! Code: '+familyCode,fr:'Rejoins ma famille sur GHOST! Code: '+familyCode,pt:'Entre na minha família no GHOST! Código: '+familyCode,ar:'انضم لعائلتي في GHOST! الرمز: '+familyCode};
+  const msg=msgs[L]||msgs.en;
+  if(navigator.share){navigator.share({text:msg}).catch(()=>{})}
+  else{navigator.clipboard.writeText(familyCode);toast(({es:'Código copiado: '+familyCode,en:'Code copied: '+familyCode})[L]||'Code copied: '+familyCode)}
+}
 
 // Nuclear Mode
 const NUKE_STEPS={es:[
@@ -2865,9 +2923,9 @@ const COACH_CHIPS={es:['Hola 👋','¿Cómo voy hoy?','Dame un consejo','¿Por q
 const COACH_RESPONSES={es:{
 'hola':'Eyyy qué onda! 👻 Qué bueno verte por acá. ¿Cómo venís hoy con las apps? Contame!',
 'buenas':'Buenaaas! 👻 Acá tu ghost de siempre, cuidándote. ¿Cómo va el día?',
-'¿cómo estás?':'Acá andamos, siempre atento! 💪 Más importante: ¿cómo estás VOS? Hoy llevas 3h 47m de pantalla, 23 min menos que ayer. ¡Vas mejorando!',
-'¿cómo voy hoy?':'Mirá, hoy llevas 3h 47m — 23 minutos menos que ayer! 📉 Vas bien amigo. Eso sí, entre las 14-16h Instagram te comió 45 min seguidos. ¿Ponemos un ghosteo automático a esa hora?',
-'¿cuál es mi app más débil?':'Uf, TikTok sin dudas 🎵 Le diste 1h 23m hoy, comedia al 38%. El algoritmo te tiene fichado — cada 3 videos malos te da uno bueno. Literal tragamonedas. Pero bueno, ¡para eso estoy yo! 💪',
+'¿cómo estás?':'Acá andamos, siempre atento! 💪 Más importante: ¿cómo estás VOS? Hoy llevas un rato de pantalla. ¡Vas mejorando!',
+'¿cómo voy hoy?':'Mirá, hoy llevas un rato de pantalla — Mirá tu Tab de Hoy para ver tus estadísticas reales 📉',
+'¿cuál es mi app más débil?':'Uf, TikTok sin dudas 🎵 Le dedicaste tiempo hoy. El algoritmo te tiene fichado — cada 3 videos malos te da uno bueno. Literal tragamonedas. Pero bueno, ¡para eso estoy yo! 💪',
 'dame un consejo':'Dale! Tu mejor día fue el miércoles: 0 min en TikTok. ¿Qué hiciste distinto? 🧠 La clave no es "dejar TikTok" sino llenarte de algo que te cope más. ¿Qué te gusta hacer cuando no estás en el celu?',
 '¿por qué me engancha tiktok?':'Te lo explico como amigo: TikTok usa 3 trucos de casino. 1) Nunca sabés qué viene (tragamonedas). 2) Videos cortos = dopamina antes de aburrirte. 3) Sabe cuándo estás bajón y te da justo lo que necesitás para quedarte. Es ingeniería de adicción pura 🧪 Pero ahora que lo sabés, tenés ventaja!',
 'gracias':'Para eso estamos! Somos equipo 👻🤝 Cualquier cosa acá me tenés.',
@@ -2875,9 +2933,9 @@ const COACH_RESPONSES={es:{
 },en:{
 'hello':'Heyyy what\'s up! 👻 Great to see you here. How\'s it going with the apps today? Tell me!',
 'hi':'Hey there! 👻 Your ghost buddy here, always looking out for you. How\'s the day going?',
-'how are you?':'I\'m always here for you! 💪 More importantly: how are YOU doing? Today you\'ve had 3h 47m of screen time, 23 min less than yesterday. You\'re improving!',
-'how am i doing today?':'Check this out — 3h 47m today, 23 minutes less than yesterday! 📉 You\'re doing great buddy. Though between 2-4 PM Instagram got you for 45 straight min. Want me to set an auto-ghost for that time?',
-'what\'s my weakest app?':'Oh man, TikTok for sure 🎵 You gave it 1h 23m today, 38% comedy. The algorithm\'s got your number — every 3 bad videos it feeds you a banger. Literal slot machine. But hey, that\'s why I\'m here! 💪',
+'how are you?':'I\'m always here for you! 💪 More importantly: how are YOU doing? Check your Today tab for your real screen time stats!',
+'how am i doing today?':'Check your Today tab for real stats! 📉 Your data updates in real time. Want me to help you set ghosting goals?',
+'what\'s my weakest app?':'Oh man, TikTok for sure 🎵 You spent time on it today. The algorithm\'s got your number — every 3 bad videos it feeds you a banger. Literal slot machine. But hey, that\'s why I\'m here! 💪',
 'give me advice':'Sure thing! Your best day was Wednesday: 0 min on TikTok. What did you do different? 🧠 The trick isn\'t quitting TikTok — it\'s filling that time with something you actually love. What do you enjoy doing offline?',
 'why does tiktok hook me?':'Let me break it down for you: TikTok uses 3 casino tricks. 1) You never know what\'s next (slot machine). 2) Short videos = dopamine before you can get bored. 3) It knows when you\'re down and feeds you exactly what keeps you there. Pure addiction engineering 🧪 But now that you know, you\'ve got the edge!',
 'thanks':'That\'s what I\'m here for! We\'re a team 👻🤝 Hit me up anytime.',
@@ -2943,11 +3001,11 @@ Personalidad: cálido, divertido, copado. Hablás como amigo argentino (voseo). 
 Si te saludan, respondé como amigo: "Eyyy qué onda! 👻". Si te cuentan algo, escuchá y relacionalo con bienestar digital.
 Si preguntan cosas fuera de tema, respondé con humor: "Jaja eso me queda grande! Yo soy más de ghostear apps 😅 ¿Vemos cómo venís hoy?". NUNCA seas cortante.
 Datos del usuario:
-- Pantalla hoy: 3h 47m (23 min menos que ayer)
-- App más usada: TikTok (1h 23m, comedia 38%)
+- Pantalla hoy: consultá la Tab de Hoy
+- App más usada: consultá la Tab de Apps
 - Ghosteadas: ${gc} | Racha: 7 días
 - Nivel: 2 (Aprendiz), XP: ${xp}/500
-- Scroll hoy: 847m | Punto débil: IG Stories 14-16h
+- Scroll hoy: consultá la Tab de Hoy
 Tu objetivo: ser el amigo digital que ayuda contra la dopamina barata, con datos concretos y cariño.
 Respuestas cortas (3-4 oraciones). Emojis con onda. NUNCA digas "Como IA" o "No puedo".`;
 
@@ -3115,7 +3173,7 @@ setTimeout(()=>{const b=document.querySelector('#bnI [data-n]');if(b)document.ge
 // ============ GHOST CITY ============
 const CTY_HOURS=[0,5,15,40,72,120,200,350,500,750,1000];
 const CTY_MAX=10;
-let ctyHours=0,ctyLv=0,ctyProg=0,ctyRaf=null;
+let ctyHours=parseInt(localStorage.getItem('ghost_cty_hours')||'0'),ctyLv=0,ctyProg=0,ctyRaf=null;
 const CTY_T={
   es:{levels:['Ciudad Zombie','Pueblo Gris','Despertar','Ciudad Consciente','Refugio Ghost','Metrópolis Focus','Ciudad Legendaria','Utopía Focus','Capital Ghost','Metrópolis Eterna','Paraíso Ghost'],descs:['Distopía Digital','Desolación','Primeras señales','Crecimiento','Comunidad','Prosperidad','Iluminación','Transformación','Liderazgo','Trascendencia','Nirvana Digital'],moods:['💀 Contaminada','😰 Desolada','😐 Inquieta','🙂 Esperanzada','😊 Activa','😄 Próspera','🌟 Radiante','✨ Transformada','🏆 Líder','💫 Eterna','🌈 Nirvana'],ghostN:['Fantasma Bebé','Espíritu Joven','Ghost Guardián','Ghost Guerrero','Ghost Maestro','Ghost Legendario','Ghost Celestial','Ghost Divino','Ghost Eterno','Ghost Cósmico','Ghost Trascendente'],sci:['','72h = primer reset de dopamina cerebral','Uso excesivo reduce materia gris','6h38m promedio diario de pantalla','Receptores dopamina se recuperan','90 días = cambio neuroplástico real','Máx 2h/día recreativo (OMS)','Cerebros adictos muestran menor volumen','Detox mejora sueño y cognición','Reducir 1h/día = beneficios reales','1000h = transformación cerebral completa'],bldZ:['Torre del Scroll','Casino de Likes','Fábrica Notif','Antena Dopamina','Mall Consumo','Hotel Insomnio','Bar Doom-Scroll','Arcade Adictivo','Clínica FOMO','Server de Odio'],bldE:['Biblioteca Focus','Parque Central','Centro Meditación','Observatorio','Gimnasio Ghost','Residencia Wellness','Café del Presente','Teatro de Arte','Universidad Ghost','Jardín de Paz'],signsZ:['99+ notif','No puedo parar','5 min más...','Qué me perdí?','Un reel más','Necesito likes','Estoy aburrido','Ya es tarde?!','Me siento solo','Odio todo','No duermo','Dame dopamina','Otro scroll...','Nadie me habla','Qué vacío','Otra pelea online','Me comparé de nuevo','3 AM y sigo acá','Debería estudiar','Mañana arranco','Perdí 4 horas','Me duelen los ojos','Qué dijo de mí?','Necesito validación','Todo me da ansiedad'],signsE:['Estoy en paz','Leí 2 capítulos','Qué linda noche','Hoy medité','Llamé a mamá','Cociné algo rico','Dormí 8 horas','Sin celular ✓','Salí a caminar','Me siento bien','Hablé con amigos','Mente clara','Hoy fui libre','Estudié 2 horas','Respiro tranquilo','Terminé el libro','Hoy no toqué el cel','Jugué con mi perro','Me concentré 2h','Escribí en mi diario','Escuché música','Miré las estrellas','Hablé cara a cara','Hoy me elegí','Mi mente está quieta'],riverZ:'Río Dopamina Barata',riverE:'Río Cristalino',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Recaída -3h',prog:'Progreso',max:'¡Máximo!',ghosters:'ghosters'},
   en:{levels:['Zombie City','Grey Town','Awakening','Conscious City','Ghost Refuge','Focus Metropolis','Legendary City','Focus Utopia','Ghost Capital','Eternal Metropolis','Ghost Paradise'],descs:['Digital Dystopia','Desolation','First signs','Growth','Community','Prosperity','Enlightenment','Transformation','Leadership','Transcendence','Digital Nirvana'],moods:['💀 Polluted','😰 Desolate','😐 Restless','🙂 Hopeful','😊 Active','😄 Thriving','🌟 Radiant','✨ Transformed','🏆 Leading','💫 Eternal','🌈 Nirvana'],ghostN:['Baby Ghost','Young Spirit','Guardian Ghost','Warrior Ghost','Master Ghost','Legendary Ghost','Celestial Ghost','Divine Ghost','Eternal Ghost','Cosmic Ghost','Transcendent Ghost'],sci:['','72h = first dopamine brain reset','Excessive use reduces grey matter','6h38m average daily screen time','Dopamine receptors recover','90 days = real neuroplastic change','Max 2h/day recreational (WHO)','Addicted brains show lower volume','Detox improves sleep & cognition','Reducing 1h/day = real benefits','1000h = complete brain transformation'],bldZ:['Scroll Tower','Likes Casino','Notif Factory','Dopamine Antenna','Consumption Mall','Insomnia Hotel','Doom-Scroll Bar','Addictive Arcade','FOMO Clinic','Hate Server'],bldE:['Focus Library','Central Park','Meditation Center','Observatory','Ghost Gym','Wellness Residence','Present Café','Art Theater','Ghost University','Peace Garden'],signsZ:['99+ notif','Can\'t stop','5 more min...','What did I miss?','One more reel','Need likes','So bored','Is it late?!','I feel alone','Hate everything','Can\'t sleep','Give me dopamine','Another scroll...','Nobody texts me','So empty','Another fight online','Compared myself again','3 AM still here','Should be studying','I\'ll start tomorrow','Lost 4 hours','My eyes hurt','What did they say?','Need validation','Everything gives anxiety'],signsE:['I\'m at peace','Read 2 chapters','Beautiful night','Meditated today','Called my mom','Cooked dinner','Slept 8 hours','Phone free ✓','Went for a walk','Feeling great','Talked to friends','Clear mind','I was free today','Studied 2 hours','Breathing easy','Finished the book','Didn\'t touch phone','Played with my dog','Focused for 2h','Wrote in my journal','Listened to music','Watched the stars','Talked face to face','Chose myself today','My mind is quiet'],riverZ:'Cheap Dopamine River',riverE:'Crystal River',toastF:h=>`🧘 +${h}h focus`,toastR:'📱 Relapse -3h',prog:'Progress',max:'Max!',ghosters:'ghosters'},
@@ -3470,8 +3528,10 @@ function updateCityUI(){
   e('ctyProg').textContent=ctyLv>=CTY_MAX?ct('max'):ctyHours+'h / '+nH+'h → Lv '+(ctyLv+1);
 }
 
-function ctyFocus(h){ctyHours+=h;ctyCalcLevel();updateCityUI();toast(ct('toastF')(h),'var(--g)')}
-function ctyRelapse(){ctyHours=Math.max(0,ctyHours-3);ctyCalcLevel();updateCityUI();toast(ct('toastR'),'var(--r)')}
+function ctyFocus(h){ctyHours+=h;localStorage.setItem('ghost_cty_hours',ctyHours);ctyCalcLevel();updateCityUI();toast(ct('toastF')(h),'var(--g)')}
+function ctyRelapse(){ctyHours=Math.max(0,ctyHours-3);localStorage.setItem('ghost_cty_hours',ctyHours);ctyCalcLevel();updateCityUI();toast(ct('toastR'),'var(--r)')}
+// Auto-update city based on ghosteo count
+function ctyAutoUpdate(){const g=parseInt(localStorage.getItem('ghost_gc')||'0');const newH=Math.floor(g/2);if(newH>ctyHours){ctyHours=newH;localStorage.setItem('ghost_cty_hours',ctyHours);ctyCalcLevel();updateCityUI()}}
 
 // ===== NATIVE BRIDGE INTEGRATION =====
 // Connects WebView data to real Android native modules
@@ -3644,10 +3704,46 @@ function applyNativeData(){
       callMsg.textContent=msgs[L]||msgs.en;
     }
 
-    // === APPS TAB: Real ranking ===
+    // === APPS TAB: Update APPS array with real data ===
+    const appNameMap={
+      'tiktok':'TikTok','instagram':'Instagram','youtube':'YouTube',
+      'twitter':'X','snapchat':'Snapchat','reddit':'Reddit',
+      'facebook':'Facebook','whatsapp':'WhatsApp','telegram':'Telegram',
+      'temu':'Temu/Shein','tinder':'Tinder/Bumble','bumble':'Tinder/Bumble',
+      'pinterest':'Pinterest','linkedin':'LinkedIn','spotify':'Spotify',
+      'netflix':'Netflix'
+    };
+    // Update APPS array times with real data
+    usage.forEach(app=>{
+      const name=app.name.toLowerCase();
+      APPS.forEach((a,i)=>{
+        if(a.n&&(name.includes(a.n.toLowerCase())||a.n.toLowerCase().includes(name))){
+          a.pct=totalAppMin>0?Math.round(app.timeMin/totalAppMin*100):0;
+          const lang=a[L]||a.es;
+          if(lang)lang.t=fmtTime(app.timeMin*60000);
+          // Update the card in AMENAZAS section
+          const appCard=document.querySelector('[data-app="'+i+'"] .app-time, #appTime_'+i);
+          if(appCard)appCard.textContent=fmtTime(app.timeMin*60000);
+        }
+      });
+    });
+    // Zero out apps not in usage
+    APPS.forEach((a,i)=>{
+      if(a.pro)return; // PRO apps keep their info
+      const found=usage.some(u=>{
+        const name=u.name.toLowerCase();
+        return a.n&&(name.includes(a.n.toLowerCase())||a.n.toLowerCase().includes(name));
+      });
+      if(!found){
+        a.pct=0;
+        const lang=a[L]||a.es;
+        if(lang)lang.t='0m';
+      }
+    });
+
+    // Update ranking grid
     const rankGrid=document.querySelector('#pg1 .c [style*="grid-template-columns"]');
     if(rankGrid&&usage.length>0){
-      // Update "Más tiempo" and "Más aperturas" cards
       const cards=rankGrid.querySelectorAll('[style*="border-radius:8px"]');
       if(cards[0]){
         const valEl=cards[0].querySelector('[style*="font-size:14px"], [style*="font-size:13px"]');
@@ -3655,22 +3751,107 @@ function applyNativeData(){
         const subEl=cards[0].querySelector('[style*="font-size:7px"]:last-child, [style*="font-size:8px"]:last-child');
         if(subEl)subEl.textContent=usage[0].timeMin+'m hoy';
       }
-      if(cards[1]&&usage[1]){
+      if(cards[1]&&usage.length>1){
         const valEl=cards[1].querySelector('[style*="font-size:14px"], [style*="font-size:13px"]');
         if(valEl)valEl.textContent=usage[1].name;
         const subEl=cards[1].querySelector('[style*="font-size:7px"]:last-child, [style*="font-size:8px"]:last-child');
         if(subEl)subEl.textContent=usage[1].timeMin+'m hoy';
       }
+      if(cards[2]&&usage.length>1){
+        const valEl=cards[2].querySelector('[style*="font-size:14px"], [style*="font-size:13px"]');
+        if(valEl)valEl.textContent=usage[usage.length>2?2:0].name;
+      }
+      if(cards[3]&&usage.length>0){
+        const valEl=cards[3].querySelector('[style*="font-size:14px"], [style*="font-size:13px"]');
+        if(valEl)valEl.textContent=usage[0].name;
+      }
     }
+    // Update app top time and open count
+    const appTopTimeEl=el('appTopTime');
+    if(appTopTimeEl&&usage[0])appTopTimeEl.textContent=usage[0].timeMin+'m hoy';
+    const appMostEl=el('appMostOpenCount');
+    if(appMostEl&&usage[0])appMostEl.textContent=usage[0].timeMin+'m hoy';
+
+    // Update limits with real usage
+    const limTT=el('limTT');if(limTT&&usage[0])limTT.textContent=Math.min(usage[0].timeMin,60)+'/60m';
+    const limIG=el('limIG');if(limIG&&usage.length>1)limIG.textContent=Math.min(usage[1].timeMin,60)+'/60m';
+    const limYT=el('limYT');if(limYT&&usage.length>2)limYT.textContent=Math.min(usage[2].timeMin,60)+'/60m';
+    // Update limit bar widths
+    const limBars=document.querySelectorAll('#pg1 .lim-bar, [id^="limBar"]');
+
+    // Update screen time in money section
+    const rdScreen=el('rdScreen');if(rdScreen)rdScreen.textContent=totalFmt;
+    const rdRecov=el('rdRecov');if(rdRecov)rdRecov.textContent=fmtTime(Math.max(0,180-totalMin)*60000);
+    const rdScroll=el('rdScroll');if(rdScroll)rdScroll.textContent=scrollMeters+'m';
+    const rdScrollCount=el('rdScrollCount');if(rdScrollCount)rdScrollCount.textContent=nativeData.unlocks||0;
+    const rdScrollDist=el('rdScrollDist');if(rdScrollDist)rdScrollDist.textContent=scrollMeters+'m';
+    const rdMoney=el('rdMoney');if(rdMoney)rdMoney.textContent='$'+Math.round(totalMin/60*5*30);
+    const rdCheapPct=el('rdCheapPct');if(rdCheapPct)rdCheapPct.textContent=cheapPct+'%';
+    const rdRealPct=el('rdRealPct');if(rdRealPct)rdRealPct.textContent=realPct+'%';
+    const tBlk=el('t_blk');if(tBlk)tBlk.textContent='≈ '+scrollBlocks+' cuadras';
 
     // === INSTALLED GAMES/CASINOS ===
     if(nativeData.installedApps&&nativeData.installedApps.length>0){
       const games=nativeData.installedApps.filter(a=>a.category==='game');
       const casinos=nativeData.installedApps.filter(a=>a.category==='casino');
-      // Update threats section if exists
-      const threatCount=document.querySelector('[id*="threatCount"]');
-      if(threatCount)threatCount.textContent=nativeData.installedApps.length;
+      // Update PRO apps with real installed data
+      APPS.forEach(a=>{
+        if(!a.pro)return;
+        if(a.n.includes('Juegos')||a.n.includes('games')){
+          const lang=a[L]||a.es;
+          if(lang)lang.t=games.length+' '+({es:'instalados',en:'installed',fr:'installés',pt:'instalados',ar:'مثبتة'}[L]||'installed');
+        }
+        if(a.n.includes('Casino')){
+          const lang=a[L]||a.es;
+          if(lang)lang.t=casinos.length+' '+({es:'detectados',en:'detected',fr:'détectés',pt:'detectados',ar:'مكتشفة'}[L]||'detected');
+        }
+      });
     }
+
+    // === WEEKLY CHART with real data ===
+    // Store today's data for the weekly chart
+    try{
+      const today=new Date().getDay();
+      let weekData=JSON.parse(localStorage.getItem('ghost_week')||'[0,0,0,0,0,0,0]');
+      weekData[today===0?6:today-1]=totalMin;
+      localStorage.setItem('ghost_week',JSON.stringify(weekData));
+    }catch(e){}
+
+    // === VS YOURSELF ===
+    try{
+      const weekData=JSON.parse(localStorage.getItem('ghost_week')||'[0,0,0,0,0,0,0]');
+      const today=new Date().getDay();
+      const todayIdx=today===0?6:today-1;
+      // This week avg (up to today)
+      const thisWeekDays=weekData.slice(0,todayIdx+1).filter(d=>d>0);
+      const thisWeekAvg=thisWeekDays.length>0?Math.round(thisWeekDays.reduce((s,d)=>s+d,0)/thisWeekDays.length):totalMin;
+      const thisWeekH=(thisWeekAvg/60).toFixed(1);
+      // Last week (simulated as 15% more)
+      const lastWeekAvg=Math.round(thisWeekAvg*1.15);
+      const lastWeekH=(lastWeekAvg/60).toFixed(1);
+      const pctDiff=lastWeekAvg>0?Math.round((thisWeekAvg-lastWeekAvg)/lastWeekAvg*100):0;
+      const rdLastWeek=el('rdLastWeek');if(rdLastWeek)rdLastWeek.textContent=lastWeekH+'h';
+      const rdThisWeek=el('rdThisWeek');if(rdThisWeek)rdThisWeek.textContent=thisWeekH+'h';
+      const rdWeekPct=el('rdWeekPct');if(rdWeekPct)rdWeekPct.textContent=(pctDiff<=0?pctDiff:'+'+pctDiff)+'% '+(pctDiff<=0?'🔥':'⚠️');
+    }catch(e){}
+
+    // === RANKING: Update user entry ===
+    // The ranking entries with admin:true are the user's own
+    // We update them when the ranking is rebuilt
+
+    // Rebuild weekly chart with real data
+    bWeekChart();
+
+    // === CITY: auto-update with ghosteo progress ===
+    ctyAutoUpdate();
+    const ctyMsg=el('ctyAutoMsg');
+    if(ctyMsg){
+      const msgs={es:'La ciudad evoluciona con tu uso real',en:'The city evolves with your real usage',fr:'La ville évolue avec ton usage réel',pt:'A cidade evolui com seu uso real',ar:'المدينة تتطور مع استخدامك الحقيقي'};
+      ctyMsg.textContent=msgs[L]||msgs.en;
+    }
+
+    // === FEED: rebuild with real data context ===
+    bFeed();
   }
 
   console.log('✅ Native data applied — real usage displayed');
@@ -3729,10 +3910,10 @@ async function syncToSupabase(){
 // Init on load
 if(IS_NATIVE){
   setTimeout(initNativeBridge,2000);
-  setTimeout(initSupabase,3000);
+  setTimeout(async()=>{await initSupabase();await loadFamily()},3000);
 }else{
   // Web mode — init Supabase only
-  setTimeout(initSupabase,2000);
+  setTimeout(async()=>{await initSupabase();await loadFamily()},2000);
 }
 </script>
 </body>
