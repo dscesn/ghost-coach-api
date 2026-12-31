@@ -6,16 +6,16 @@
 <title>GHOST — Privacy Policy</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:#060610;color:#e2e8f0;padding:20px;line-height:1.8;font-size:14px}
-h1{color:#00e8b4;font-size:20px;margin-bottom:4px}
-h2{color:#94a3b8;font-size:14px;margin:20px 0 8px;letter-spacing:1px;text-transform:uppercase}
+body{font-family:system-ui,-apple-system,sans-serif;background:#060610;color:#e2e8f0;padding:20px;line-height:1.8;font-size:15px;max-width:720px;margin:0 auto}
+h1{color:#00e8b4;font-size:24px;margin-bottom:4px}
+h2{color:#f0f0f4;font-size:16px;margin:26px 0 8px;line-height:1.4}
 p{margin-bottom:12px;color:#cbd5e1}
-.date{font-size:11px;color:#64748b;margin-bottom:20px}
-ul{padding-left:20px;margin-bottom:12px}
+.date{font-size:13px;color:#94a3b8;margin-bottom:20px}
+ul{padding-inline-start:20px;margin-bottom:12px}
 li{margin-bottom:4px;color:#cbd5e1}
 a{color:#00e8b4}
 .lang{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.lang button{padding:4px 10px;border-radius:6px;border:1px solid #1e293b;background:transparent;color:#94a3b8;font-size:11px;cursor:pointer}
+.lang button{padding:9px 14px;border-radius:8px;border:1px solid #334155;background:transparent;color:#cbd5e1;font-size:13px;cursor:pointer}
 .lang button.on{background:#00e8b4;color:#000;border-color:#00e8b4;font-weight:700}
 </style>
 </head>
@@ -29,46 +29,517 @@ a{color:#00e8b4}
 
 <script>
 const PP={
-es:{
-title:'Política de Privacidad',
-date:'Última actualización: 31 de diciembre de 2026',
-sections:[
-{t:'Introducción',p:'GHOST ("la App") es una aplicación de bienestar digital diseñada para ayudar a los usuarios a reducir el consumo de dopamina barata proveniente de redes sociales, juegos móviles y casinos online. Esta política describe cómo recopilamos, usamos y protegemos su información.'},
-{t:'Información que recopilamos',p:'',list:['Datos de uso de apps (tiempo de pantalla, aperturas, apps utilizadas) mediante UsageStats API de Android','Nombre del Ghost elegido por el usuario','Preferencias de idioma y configuración','Registro de humor (journaling) ingresado voluntariamente','Acciones de ghosteo y progreso de logros','Identificador anónimo del dispositivo (no vinculado a identidad personal)']},
-{t:'Información que NO recopilamos',p:'',list:['Nombre real, email o datos de identidad personal','Contenido de mensajes, fotos o archivos','Contraseñas o credenciales de otras apps','Ubicación GPS','Contactos o historial de llamadas','Datos financieros o bancarios']},
-{t:'Cómo usamos la información',p:'',list:['Para mostrar estadísticas de uso de pantalla al usuario','Para personalizar la experiencia anti-dopamina barata','Para generar el Ghost Score y progreso de logros','Para enviar notificaciones de intervención y resumen diario','Para mejorar el servicio de forma anónima y agregada']},
-{t:'Almacenamiento de datos',p:'Los datos se almacenan de forma segura en Supabase (servidores en São Paulo, Brasil). Los datos de uso se asocian a un identificador anónimo del dispositivo, no a información personal identificable.'},
-{t:'Ghost Coach IA',p:'El Ghost Coach utiliza inteligencia artificial (Claude de Anthropic) para proporcionar consejos de bienestar digital. Las conversaciones con el Ghost Coach no se almacenan permanentemente y no se utilizan para entrenar modelos de IA. El Ghost Coach no es un profesional de salud mental y no reemplaza asesoramiento médico.'},
-{t:'Compartir datos',p:'No vendemos, alquilamos ni compartimos datos personales con terceros. Los datos agregados y anónimos pueden usarse para mejorar la app.'},
-{t:'Permisos de Android',p:'',list:['USAGE_STATS: Para medir tiempo de pantalla real','POST_NOTIFICATIONS: Para enviar alertas y resumen diario','VIBRATE: Para feedback háptico durante intervenciones','SYSTEM_ALERT_WINDOW: Para mostrar overlays de ghosteo sobre otras apps','ACCESS_NOTIFICATION_POLICY: Para el modo Do Not Disturb']},
-{t:'Derechos del usuario',p:'Podés solicitar la eliminación completa de tus datos en cualquier momento enviando un email a ghost.antidopamina@gmail.com. También podés desinstalar la app, lo que detiene toda recopilación de datos.'},
-{t:'Menores de edad',p:'GHOST puede ser utilizada por menores de 13 años solo bajo supervisión parental a través del Modo Familia. No recopilamos intencionalmente datos de menores de 13 años sin consentimiento parental.'},
-{t:'Cambios a esta política',p:'Nos reservamos el derecho de actualizar esta política. Los cambios se notificarán a través de la app.'},
-{t:'Contacto',p:'Para consultas sobre privacidad: ghost.antidopamina@gmail.com'}
-]},
-en:{
-title:'Privacy Policy',
-date:'Last updated: December 31, 2026',
-sections:[
-{t:'Introduction',p:'GHOST ("the App") is a digital wellness application designed to help users reduce cheap dopamine consumption from social media, mobile games, and online casinos. This policy describes how we collect, use, and protect your information.'},
-{t:'Information We Collect',p:'',list:['App usage data (screen time, opens, apps used) via Android UsageStats API','User-chosen Ghost name','Language and settings preferences','Mood logs (journaling) entered voluntarily','Ghosting actions and achievement progress','Anonymous device identifier (not linked to personal identity)']},
-{t:'Information We Do NOT Collect',p:'',list:['Real name, email, or personal identity data','Message content, photos, or files','Passwords or credentials from other apps','GPS location','Contacts or call history','Financial or banking data']},
-{t:'How We Use Information',p:'',list:['To display screen time statistics to the user','To personalize the anti-cheap-dopamine experience','To generate Ghost Score and achievement progress','To send intervention notifications and daily summary','To improve the service anonymously and in aggregate']},
-{t:'Data Storage',p:'Data is securely stored on Supabase (servers in São Paulo, Brazil). Usage data is associated with an anonymous device identifier, not personally identifiable information.'},
-{t:'Ghost Coach AI',p:'Ghost Coach uses artificial intelligence (Claude by Anthropic) to provide digital wellness advice. Conversations with Ghost Coach are not permanently stored and are not used to train AI models. Ghost Coach is not a mental health professional and does not replace medical advice.'},
-{t:'Data Sharing',p:'We do not sell, rent, or share personal data with third parties. Anonymous aggregate data may be used to improve the app.'},
-{t:'Android Permissions',p:'',list:['USAGE_STATS: To measure real screen time','POST_NOTIFICATIONS: To send alerts and daily summary','VIBRATE: For haptic feedback during interventions','SYSTEM_ALERT_WINDOW: To show ghosting overlays over other apps','ACCESS_NOTIFICATION_POLICY: For Do Not Disturb mode']},
-{t:'User Rights',p:'You can request complete deletion of your data at any time by emailing ghost.antidopamina@gmail.com. You can also uninstall the app, which stops all data collection.'},
-{t:'Children',p:'GHOST may be used by children under 13 only under parental supervision through Family Mode. We do not intentionally collect data from children under 13 without parental consent.'},
-{t:'Changes to This Policy',p:'We reserve the right to update this policy. Changes will be notified through the app.'},
-{t:'Contact',p:'For privacy inquiries: ghost.antidopamina@gmail.com'}
-]}
+ "es": {
+  "title": "Política de Privacidad",
+  "date": "Última actualización: 31 de diciembre de 2026",
+  "sections": [
+   {
+    "t": "En pocas palabras",
+    "p": "Tus datos de uso quedan en tu celular. Solo salen en dos casos, y los dos los elegís vos: si aceptás pasarle tus números a la inteligencia artificial, o si te sumás a un grupo de Modo Familia. No vendemos tus datos, no mostramos publicidad y no hace falta crear una cuenta."
+   },
+   {
+    "t": "Qué queda solo en tu celular",
+    "p": "",
+    "list": [
+     "Qué apps abrís, cuándo y cuántos minutos las usás, el tiempo total de pantalla y los desbloqueos. GHOST lo mide también cuando está cerrada, porque así puede mostrar las pausas y las alertas",
+     "Qué juegos y casinos tenés instalados, para poder incluirlos en los bloqueos",
+     "Tu historial, racha, nivel, logros, límites, horarios y mensajes propios",
+     "Tu registro de ánimo y tus respuestas a \"¿para qué entrás?\"",
+     "Las selfies de racha",
+     "Los pasos y si vas en un vehículo, si activás ese permiso",
+     "El nombre que le pusiste a tu Ghost"
+    ]
+   },
+   {
+    "t": "Chat con IA y tarjetas del Feed",
+    "p": "El chat funciona con Claude, un modelo de inteligencia artificial de la empresa Anthropic. Cuando escribís, tu mensaje y los últimos mensajes de esa charla pasan por nuestro servidor y llegan a Anthropic, que genera la respuesta. Nosotros no guardamos las conversaciones.<br><br>La primera vez que abrís el chat te preguntamos si querés sumar tus números. Si aceptás, también se envían tus datos de hoy y de los últimos días: minutos y aperturas por app, tiempo total, desbloqueos, racha, nivel, pasos, límites, qué protecciones tenés activas y el nombre de tu Ghost. Con ese mismo permiso, el Feed usa parte de esos datos para armar tarjetas. Podés cambiarlo cuando quieras en Ajustes › Privacidad. Nunca se envían tus selfies ni tu registro de ánimo.<br><br>Según Anthropic, lo que se envía por su API no se usa para entrenar modelos y se borra dentro de los 30 días, salvo que la ley lo exija o haga falta para investigar un uso indebido. No escribas en el chat contraseñas, datos bancarios ni información que no quieras compartir. El chat no reemplaza a un profesional de la salud."
+   },
+   {
+    "t": "Modo Familia",
+    "p": "Es opcional. Si creás un grupo o te sumás a uno, se guardan en nuestro servidor (Supabase): el nombre que escribís, el nombre del grupo y, por día, tus minutos en apps de dopamina, tiempo total de pantalla, desbloqueos, ghosteos, límite, apps usadas y horarios.",
+    "list": [
+     "Todos los integrantes ven los totales de cada uno",
+     "Quien administra el grupo ve además las apps y los horarios de cada integrante",
+     "Se guardan los últimos 35 días",
+     "Al salir del grupo se borran tus datos del servidor. Si lo administrás, se cierra y se borran los de todos"
+    ]
+   },
+   {
+    "t": "Otros servicios que intervienen",
+    "p": "",
+    "list": [
+     "Railway aloja la app y el servidor. Como en cualquier sitio web, recibe tu dirección IP. Nuestro servidor la usa en memoria, alrededor de una hora, para evitar abusos del chat",
+     "Google Fonts y jsDelivr entregan la tipografía y una animación, y también reciben tu IP",
+     "Si conectaste un reloj, el sistema de tu celular le muestra las alertas de GHOST",
+     "Si tenés activada la copia de seguridad de Android, Google puede guardar una copia de los datos de la app en tu cuenta",
+     "Cuando compartís una imagen, un reporte o un archivo, llega a quien vos elijas"
+    ]
+   },
+   {
+    "t": "Datos fuera de tu país",
+    "p": "Anthropic, Railway, Supabase, Google y jsDelivr pueden procesar datos en otros países, incluido Estados Unidos, con reglas distintas a las de tu país."
+   },
+   {
+    "t": "Lo que GHOST no lee",
+    "p": "",
+    "list": [
+     "El contenido de tus mensajes, fotos o archivos",
+     "Contraseñas",
+     "Tu ubicación",
+     "Tus contactos ni tu historial de llamadas",
+     "Qué mirás dentro de otras apps: solo sabe cuál está abierta"
+    ]
+   },
+   {
+    "t": "Para qué pide cada permiso",
+    "p": "",
+    "list": [
+     "Acceso de uso: medir tiempos reales y saber qué app está abierta",
+     "Mostrarse sobre otras apps: las pausas, alertas y bloqueos",
+     "Notificaciones: el resumen diario, los avisos y el reloj",
+     "Actividad física: contar pasos y activar el Modo Auto",
+     "Ver apps instaladas: reconocer redes, juegos y casinos",
+     "Servicio en segundo plano e inicio con el celular: que las protecciones sigan funcionando",
+     "Pedir desinstalar: abrir el desinstalador de Android al final del Modo Nuclear; siempre confirmás vos",
+     "Vibración e Internet"
+    ]
+   },
+   {
+    "t": "Cómo borrar tus datos",
+    "p": "En la app: Ajustes › Privacidad › \"Borrar todos mis datos\". Borra lo guardado en el celular y, si estás en un grupo de Modo Familia, también tus datos del servidor. Desinstalar la app borra solo lo del celular, así que salí antes del grupo.<br><br>Si ya no tenés la app, escribinos a <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> con el nombre del grupo y el que usabas en él."
+   },
+   {
+    "t": "Tus derechos",
+    "p": "Podés pedir ver, corregir o borrar tus datos escribiendo a <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>. Respondemos los pedidos de acceso dentro de los 10 días corridos y los de corrección o borrado dentro de los 5 días hábiles. En Argentina, la <a href=\"https://www.argentina.gob.ar/aaip/datospersonales\" target=\"_blank\" rel=\"noopener\">Agencia de Acceso a la Información Pública</a>, como órgano de control de la Ley 25.326, atiende las denuncias y reclamos por incumplimiento de las normas de protección de datos personales."
+   },
+   {
+    "t": "Menores de edad",
+    "p": "GHOST no está dirigida a menores de 13 años. Si un chico la usa, tiene que ser con permiso y acompañamiento de su madre, padre o tutor, que decide si se suma a un grupo de Modo Familia y si se usa el chat. Si creés que un menor nos envió datos sin ese permiso, escribinos y los borramos."
+   },
+   {
+    "t": "Seguridad",
+    "p": "Todo viaja cifrado (HTTPS). Los datos de Modo Familia solo se pueden leer con una clave secreta guardada en el celular de cada integrante. Ningún sistema es infalible: si ocurriera un problema que te afecte, te avisaremos en la app."
+   },
+   {
+    "t": "Cambios",
+    "p": "Si cambiamos algo importante, lo avisamos en la app antes de que empiece a regir."
+   },
+   {
+    "t": "Contacto",
+    "p": "Consultas sobre privacidad: <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>"
+   }
+  ]
+ },
+ "en": {
+  "title": "Privacy Policy",
+  "date": "Last updated: December 31, 2026",
+  "sections": [
+   {
+    "t": "In short",
+    "p": "Your usage data stays on your phone. It only leaves in two cases, and both are your choice: if you agree to share your numbers with the artificial intelligence, or if you join a Family mode group. We do not sell your data, we show no ads, and you do not need an account."
+   },
+   {
+    "t": "What stays only on your phone",
+    "p": "",
+    "list": [
+     "Which apps you open, when and for how many minutes, total screen time and unlocks. GHOST also measures this while it is closed, because that is how it can show pauses and alerts",
+     "Which games and casinos you have installed, so they can be included in blocks",
+     "Your history, streak, level, badges, limits, schedules and own messages",
+     "Your mood diary and your answers to \"what are you here for?\"",
+     "Streak selfies",
+     "Steps and whether you are in a vehicle, if you grant that permission",
+     "The name you gave your Ghost"
+    ]
+   },
+   {
+    "t": "AI chat and Feed cards",
+    "p": "The chat runs on Claude, an artificial intelligence model by the company Anthropic. When you write, your message and the latest messages of that chat go through our server to Anthropic, which generates the reply. We do not store the conversations.<br><br>The first time you open the chat we ask whether you want to add your numbers. If you accept, these are also sent, for today and the last few days: minutes and opens per app, total time, unlocks, streak, level, steps, limits, which protections are on and your Ghost's name. With that same permission, the Feed uses part of that data to build cards. You can change it anytime in Settings › Privacy. Your selfies and mood diary are never sent.<br><br>According to Anthropic, what is sent through its API is not used to train models and is deleted within 30 days, unless the law requires otherwise or it is needed to investigate misuse. Do not write passwords, banking details or anything you do not want to share in the chat. The chat does not replace a health professional."
+   },
+   {
+    "t": "Family mode",
+    "p": "It is optional. If you create or join a group, our server (Supabase) stores: the name you type, the group name and, per day, your minutes on dopamine apps, total screen time, unlocks, ghosts, limit, apps used and hours.",
+    "list": [
+     "All members see each other's totals",
+     "The group admin also sees each member's apps and hours",
+     "The last 35 days are kept",
+     "When you leave the group your data is deleted from the server. If you are the admin, the group closes and everyone's data is deleted"
+    ]
+   },
+   {
+    "t": "Other services involved",
+    "p": "",
+    "list": [
+     "Railway hosts the app and the server. Like any website, it receives your IP address. Our server uses it in memory, for about an hour, to prevent abuse of the chat",
+     "Google Fonts and jsDelivr deliver the typeface and an animation, and also receive your IP",
+     "If you paired a watch, your phone's system shows GHOST alerts on it",
+     "If Android backup is on, Google may keep a copy of the app data in your account",
+     "When you share a picture, report or file, it goes to whoever you choose"
+    ]
+   },
+   {
+    "t": "Data outside your country",
+    "p": "Anthropic, Railway, Supabase, Google and jsDelivr may process data in other countries, including the United States, with rules different from those in your country."
+   },
+   {
+    "t": "What GHOST does not read",
+    "p": "",
+    "list": [
+     "The content of your messages, photos or files",
+     "Passwords",
+     "Your location",
+     "Your contacts or call history",
+     "What you look at inside other apps: it only knows which one is open"
+    ]
+   },
+   {
+    "t": "Why each permission is requested",
+    "p": "",
+    "list": [
+     "Usage access: measure real times and know which app is open",
+     "Display over other apps: pauses, alerts and blocks",
+     "Notifications: daily summary, alerts and the watch",
+     "Physical activity: count steps and turn on Drive mode",
+     "See installed apps: recognise social apps, games and casinos",
+     "Background service and start with the phone: keep protections working",
+     "Request uninstall: open Android's uninstaller at the end of Nuclear mode; you always confirm",
+     "Vibration and Internet"
+    ]
+   },
+   {
+    "t": "How to delete your data",
+    "p": "In the app: Settings › Privacy › \"Delete all my data\". It deletes what is stored on the phone and, if you are in a Family mode group, your data on the server too. Uninstalling the app only deletes what is on the phone, so leave the group first.<br><br>If you no longer have the app, write to <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> with the group name and the name you used in it."
+   },
+   {
+    "t": "Your rights",
+    "p": "You can ask to see, correct or delete your data by writing to <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>. We answer access requests within 10 calendar days and correction or deletion requests within 5 business days. In Argentina, the <a href=\"https://www.argentina.gob.ar/aaip/datospersonales\" target=\"_blank\" rel=\"noopener\">Agency for Access to Public Information</a> is the supervisory authority for Law 25,326 and handles complaints about personal data protection. You may also contact the authority in your country."
+   },
+   {
+    "t": "Children",
+    "p": "GHOST is not directed to children under 13. If a child uses it, it must be with the permission and guidance of a parent or guardian, who decides whether they join a Family mode group and use the chat. If you believe a child sent us data without that permission, write to us and we will delete it."
+   },
+   {
+    "t": "Security",
+    "p": "Everything travels encrypted (HTTPS). Family mode data can only be read with a secret key stored on each member's phone. No system is perfect: if a problem affects you, we will tell you in the app."
+   },
+   {
+    "t": "Changes",
+    "p": "If we change something important, we will tell you in the app before it takes effect."
+   },
+   {
+    "t": "Contact",
+    "p": "Privacy questions: <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>"
+   }
+  ]
+ },
+ "fr": {
+  "title": "Politique de confidentialité",
+  "date": "Dernière mise à jour : 31 décembre 2026",
+  "sections": [
+   {
+    "t": "En bref",
+    "p": "Tes données d'utilisation restent sur ton téléphone. Elles n'en sortent que dans deux cas, toujours par ton choix : si tu acceptes de partager tes chiffres avec l'intelligence artificielle, ou si tu rejoins un groupe du Mode Famille. Nous ne vendons pas tes données, il n'y a pas de publicité et aucun compte n'est nécessaire."
+   },
+   {
+    "t": "Ce qui reste seulement sur ton téléphone",
+    "p": "",
+    "list": [
+     "Les apps que tu ouvres, quand et combien de minutes, le temps d'écran total et les déverrouillages. GHOST le mesure aussi quand il est fermé, car c'est ainsi qu'il peut afficher les pauses et les alertes",
+     "Les jeux et casinos installés, pour pouvoir les inclure dans les blocages",
+     "Ton historique, série, niveau, badges, limites, horaires et messages",
+     "Ton journal d'humeur et tes réponses à « tu viens pour quoi ? »",
+     "Les selfies de série",
+     "Les pas et le fait d'être en véhicule, si tu donnes cette autorisation",
+     "Le nom de ton Ghost"
+    ]
+   },
+   {
+    "t": "Chat IA et cartes du Feed",
+    "p": "Le chat fonctionne avec Claude, un modèle d'intelligence artificielle de la société Anthropic. Quand tu écris, ton message et les derniers messages de la conversation passent par notre serveur et arrivent chez Anthropic, qui génère la réponse. Nous ne conservons pas les conversations.<br><br>À la première ouverture du chat, nous te demandons si tu veux ajouter tes chiffres. Si tu acceptes, sont aussi envoyés, pour aujourd'hui et les derniers jours : minutes et ouvertures par app, temps total, déverrouillages, série, niveau, pas, limites, protections actives et nom de ton Ghost. Avec cette même autorisation, le Feed utilise une partie de ces données pour créer des cartes. Tu peux changer d'avis dans Paramètres › Confidentialité. Tes selfies et ton journal d'humeur ne sont jamais envoyés.<br><br>Selon Anthropic, ce qui passe par son API ne sert pas à entraîner des modèles et est supprimé sous 30 jours, sauf si la loi l'exige ou pour enquêter sur un abus. N'écris pas dans le chat de mots de passe, de données bancaires ni d'informations que tu ne veux pas partager. Le chat ne remplace pas un professionnel de santé."
+   },
+   {
+    "t": "Mode Famille",
+    "p": "C'est facultatif. Si tu crées ou rejoins un groupe, notre serveur (Supabase) conserve : le nom que tu écris, le nom du groupe et, par jour, tes minutes sur les apps de dopamine, le temps d'écran total, les déverrouillages, les ghosts, la limite, les apps utilisées et les horaires.",
+    "list": [
+     "Tous les membres voient les totaux de chacun",
+     "L'administrateur voit en plus les apps et les horaires de chaque membre",
+     "Les 35 derniers jours sont conservés",
+     "Si tu quittes le groupe, tes données sont supprimées du serveur. Si tu l'administres, il se ferme et les données de tous sont supprimées"
+    ]
+   },
+   {
+    "t": "Autres services concernés",
+    "p": "",
+    "list": [
+     "Railway héberge l'app et le serveur. Comme tout site web, il reçoit ton adresse IP. Notre serveur l'utilise en mémoire, environ une heure, pour éviter les abus du chat",
+     "Google Fonts et jsDelivr fournissent la police et une animation, et reçoivent aussi ton IP",
+     "Si une montre est associée, le système du téléphone y affiche les alertes de GHOST",
+     "Si la sauvegarde Android est active, Google peut garder une copie des données de l'app dans ton compte",
+     "Quand tu partages une image, un rapport ou un fichier, il arrive à la personne que tu choisis"
+    ]
+   },
+   {
+    "t": "Données hors de ton pays",
+    "p": "Anthropic, Railway, Supabase, Google et jsDelivr peuvent traiter des données dans d'autres pays, dont les États-Unis, avec des règles différentes de celles de ton pays."
+   },
+   {
+    "t": "Ce que GHOST ne lit pas",
+    "p": "",
+    "list": [
+     "Le contenu de tes messages, photos ou fichiers",
+     "Les mots de passe",
+     "Ta position",
+     "Tes contacts ni ton historique d'appels",
+     "Ce que tu regardes dans les autres apps : il sait seulement laquelle est ouverte"
+    ]
+   },
+   {
+    "t": "Pourquoi chaque autorisation",
+    "p": "",
+    "list": [
+     "Accès aux données d'utilisation : mesurer les temps réels et savoir quelle app est ouverte",
+     "Superposition aux autres apps : pauses, alertes et blocages",
+     "Notifications : résumé du jour, alertes et montre",
+     "Activité physique : compter les pas et activer le Mode Auto",
+     "Voir les apps installées : reconnaître réseaux, jeux et casinos",
+     "Service en arrière-plan et démarrage avec le téléphone : garder les protections actives",
+     "Demander la désinstallation : ouvrir le désinstalleur Android à la fin du Mode Nucléaire ; tu confirmes toujours",
+     "Vibration et Internet"
+    ]
+   },
+   {
+    "t": "Supprimer tes données",
+    "p": "Dans l'app : Paramètres › Confidentialité › « Supprimer toutes mes données ». Cela supprime ce qui est sur le téléphone et, si tu es dans un groupe du Mode Famille, tes données sur le serveur. Désinstaller l'app ne supprime que ce qui est sur le téléphone : quitte d'abord le groupe.<br><br>Si tu n'as plus l'app, écris à <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> avec le nom du groupe et celui que tu y utilisais."
+   },
+   {
+    "t": "Tes droits",
+    "p": "Tu peux demander à voir, corriger ou supprimer tes données en écrivant à <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>. Nous répondons aux demandes d'accès sous 10 jours calendaires et aux demandes de correction ou de suppression sous 5 jours ouvrés. En Argentine, l'<a href=\"https://www.argentina.gob.ar/aaip/datospersonales\" target=\"_blank\" rel=\"noopener\">Agence d'accès à l'information publique</a> est l'autorité de contrôle de la loi 25.326. Tu peux aussi t'adresser à l'autorité de ton pays."
+   },
+   {
+    "t": "Mineurs",
+    "p": "GHOST ne s'adresse pas aux moins de 13 ans. Si un enfant l'utilise, c'est avec l'accord et l'accompagnement d'un parent ou tuteur, qui décide s'il rejoint un groupe du Mode Famille et utilise le chat. Si tu penses qu'un mineur nous a envoyé des données sans cet accord, écris-nous et nous les supprimerons."
+   },
+   {
+    "t": "Sécurité",
+    "p": "Tout circule chiffré (HTTPS). Les données du Mode Famille ne sont lisibles qu'avec une clé secrète conservée sur le téléphone de chaque membre. Aucun système n'est infaillible : si un problème te concerne, nous te préviendrons dans l'app."
+   },
+   {
+    "t": "Modifications",
+    "p": "En cas de changement important, nous te préviendrons dans l'app avant son entrée en vigueur."
+   },
+   {
+    "t": "Contact",
+    "p": "Questions sur la confidentialité : <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>"
+   }
+  ]
+ },
+ "pt": {
+  "title": "Política de Privacidade",
+  "date": "Última atualização: 31 de dezembro de 2026",
+  "sections": [
+   {
+    "t": "Em poucas palavras",
+    "p": "Seus dados de uso ficam no seu celular. Só saem em dois casos, e os dois são escolha sua: se você aceitar passar seus números para a inteligência artificial, ou se entrar em um grupo do Modo Família. Não vendemos seus dados, não mostramos anúncios e não é preciso criar conta."
+   },
+   {
+    "t": "O que fica só no seu celular",
+    "p": "",
+    "list": [
+     "Quais apps você abre, quando e por quantos minutos, o tempo total de tela e os desbloqueios. O GHOST mede isso também quando está fechado, porque assim pode mostrar as pausas e os alertas",
+     "Quais jogos e cassinos você tem instalados, para incluí-los nos bloqueios",
+     "Seu histórico, sequência, nível, conquistas, limites, horários e mensagens próprias",
+     "Seu registro de humor e suas respostas a \"você veio fazer o quê?\"",
+     "As selfies de sequência",
+     "Os passos e se você está em um veículo, se der essa permissão",
+     "O nome do seu Ghost"
+    ]
+   },
+   {
+    "t": "Chat com IA e cartões do Feed",
+    "p": "O chat funciona com Claude, um modelo de inteligência artificial da empresa Anthropic. Quando você escreve, sua mensagem e as últimas mensagens da conversa passam pelo nosso servidor e chegam à Anthropic, que gera a resposta. Nós não guardamos as conversas.<br><br>Na primeira vez que você abre o chat, perguntamos se quer incluir seus números. Se aceitar, também são enviados, de hoje e dos últimos dias: minutos e aberturas por app, tempo total, desbloqueios, sequência, nível, passos, limites, proteções ativas e o nome do seu Ghost. Com essa mesma permissão, o Feed usa parte desses dados para montar cartões. Você pode mudar isso em Configurações › Privacidade. Suas selfies e seu registro de humor nunca são enviados.<br><br>Segundo a Anthropic, o que é enviado pela sua API não é usado para treinar modelos e é apagado em até 30 dias, salvo exigência legal ou investigação de uso indevido. Não escreva no chat senhas, dados bancários nem informações que não queira compartilhar. O chat não substitui um profissional de saúde."
+   },
+   {
+    "t": "Modo Família",
+    "p": "É opcional. Se você criar ou entrar em um grupo, nosso servidor (Supabase) guarda: o nome que você escreve, o nome do grupo e, por dia, seus minutos em apps de dopamina, tempo total de tela, desbloqueios, ghosteadas, limite, apps usados e horários.",
+    "list": [
+     "Todos os integrantes veem os totais de cada um",
+     "Quem administra o grupo vê também os apps e horários de cada integrante",
+     "São guardados os últimos 35 dias",
+     "Ao sair do grupo, seus dados são apagados do servidor. Se você administra, o grupo fecha e os dados de todos são apagados"
+    ]
+   },
+   {
+    "t": "Outros serviços envolvidos",
+    "p": "",
+    "list": [
+     "A Railway hospeda o app e o servidor. Como em qualquer site, recebe seu endereço IP. Nosso servidor o usa em memória, por cerca de uma hora, para evitar abusos do chat",
+     "Google Fonts e jsDelivr entregam a fonte e uma animação, e também recebem seu IP",
+     "Se você conectou um relógio, o sistema do celular mostra nele os alertas do GHOST",
+     "Se o backup do Android está ativo, o Google pode guardar uma cópia dos dados do app na sua conta",
+     "Quando você compartilha uma imagem, relatório ou arquivo, ele vai para quem você escolher"
+    ]
+   },
+   {
+    "t": "Dados fora do seu país",
+    "p": "Anthropic, Railway, Supabase, Google e jsDelivr podem processar dados em outros países, incluindo os Estados Unidos, com regras diferentes das do seu país."
+   },
+   {
+    "t": "O que o GHOST não lê",
+    "p": "",
+    "list": [
+     "O conteúdo das suas mensagens, fotos ou arquivos",
+     "Senhas",
+     "Sua localização",
+     "Seus contatos nem seu histórico de chamadas",
+     "O que você vê dentro de outros apps: só sabe qual está aberto"
+    ]
+   },
+   {
+    "t": "Para que serve cada permissão",
+    "p": "",
+    "list": [
+     "Acesso ao uso: medir tempos reais e saber qual app está aberto",
+     "Aparecer sobre outros apps: as pausas, alertas e bloqueios",
+     "Notificações: resumo diário, avisos e relógio",
+     "Atividade física: contar passos e ativar o Modo Carro",
+     "Ver apps instalados: reconhecer redes, jogos e cassinos",
+     "Serviço em segundo plano e início com o celular: manter as proteções funcionando",
+     "Pedir desinstalação: abrir o desinstalador do Android ao final do Modo Nuclear; você sempre confirma",
+     "Vibração e Internet"
+    ]
+   },
+   {
+    "t": "Como apagar seus dados",
+    "p": "No app: Configurações › Privacidade › \"Apagar todos os meus dados\". Apaga o que está no celular e, se você está em um grupo do Modo Família, também seus dados do servidor. Desinstalar o app apaga só o que está no celular, então saia antes do grupo.<br><br>Se você não tem mais o app, escreva para <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> com o nome do grupo e o que você usava nele."
+   },
+   {
+    "t": "Seus direitos",
+    "p": "Você pode pedir para ver, corrigir ou apagar seus dados escrevendo para <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>. Respondemos pedidos de acesso em até 10 dias corridos e os de correção ou exclusão em até 5 dias úteis. Na Argentina, a <a href=\"https://www.argentina.gob.ar/aaip/datospersonales\" target=\"_blank\" rel=\"noopener\">Agência de Acesso à Informação Pública</a> é o órgão de controle da Lei 25.326. Você também pode procurar a autoridade do seu país."
+   },
+   {
+    "t": "Menores de idade",
+    "p": "O GHOST não é dirigido a menores de 13 anos. Se uma criança o usar, deve ser com permissão e acompanhamento da mãe, pai ou responsável, que decide se ela entra em um grupo do Modo Família e se usa o chat. Se você acha que um menor nos enviou dados sem essa permissão, escreva e nós os apagamos."
+   },
+   {
+    "t": "Segurança",
+    "p": "Tudo trafega criptografado (HTTPS). Os dados do Modo Família só podem ser lidos com uma chave secreta guardada no celular de cada integrante. Nenhum sistema é infalível: se houver um problema que afete você, avisaremos no app."
+   },
+   {
+    "t": "Mudanças",
+    "p": "Se mudarmos algo importante, avisaremos no app antes de entrar em vigor."
+   },
+   {
+    "t": "Contato",
+    "p": "Dúvidas sobre privacidade: <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>"
+   }
+  ]
+ },
+ "ar": {
+  "title": "سياسة الخصوصية",
+  "date": "آخر تحديث: 31 ديسمبر 2026",
+  "sections": [
+   {
+    "t": "باختصار",
+    "p": "تبقى بيانات استخدامك على هاتفك. ولا تخرج إلا في حالتين وباختيارك: إذا وافقت على مشاركة أرقامك مع الذكاء الاصطناعي، أو إذا انضممت إلى مجموعة وضع العائلة. لا نبيع بياناتك ولا نعرض إعلانات ولا تحتاج إلى إنشاء حساب."
+   },
+   {
+    "t": "ما يبقى على هاتفك فقط",
+    "p": "",
+    "list": [
+     "التطبيقات التي تفتحها ومتى وكم دقيقة، ووقت الشاشة الكلي ومرات الفتح. يقيس GHOST ذلك أيضاً وهو مغلق، لأنه بذلك يستطيع عرض التوقفات والتنبيهات",
+     "الألعاب وتطبيقات الكازينو المثبتة، لإدراجها في الحظر",
+     "سجلك وسلسلتك ومستواك وإنجازاتك وحدودك ومواعيدك ورسائلك",
+     "سجل المزاج وإجاباتك عن سؤال \"لماذا تفتحه؟\"",
+     "صور السلسلة",
+     "الخطوات وما إذا كنت في مركبة، إذا منحت الإذن",
+     "الاسم الذي اخترته لـ Ghost"
+    ]
+   },
+   {
+    "t": "محادثة الذكاء الاصطناعي وبطاقات Feed",
+    "p": "تعمل المحادثة بنموذج Claude من شركة Anthropic. عندما تكتب، تمر رسالتك وآخر رسائل المحادثة عبر خادمنا إلى Anthropic التي تولّد الرد. لا نحفظ المحادثات.<br><br>في أول مرة تفتح المحادثة نسألك إن كنت تريد إضافة أرقامك. إذا وافقت تُرسل أيضاً بيانات اليوم والأيام الأخيرة: الدقائق ومرات الفتح لكل تطبيق، والوقت الكلي، ومرات فتح القفل، والسلسلة، والمستوى، والخطوات، والحدود، والحمايات المفعّلة، واسم Ghost. وبالإذن نفسه تستخدم صفحة Feed جزءاً من هذه البيانات لإعداد البطاقات. يمكنك تغيير ذلك في الإعدادات › الخصوصية. لا تُرسل صورك ولا سجل مزاجك أبداً.<br><br>وفقاً لـ Anthropic، لا يُستخدم ما يُرسل عبر واجهتها البرمجية لتدريب النماذج ويُحذف خلال 30 يوماً، إلا إذا تطلب القانون ذلك أو للتحقيق في إساءة استخدام. لا تكتب كلمات مرور أو بيانات بنكية أو ما لا تريد مشاركته. المحادثة لا تغني عن مختص صحي."
+   },
+   {
+    "t": "وضع العائلة",
+    "p": "اختياري. إذا أنشأت مجموعة أو انضممت إليها يحفظ خادمنا (Supabase): الاسم الذي تكتبه واسم المجموعة، ولكل يوم دقائقك في تطبيقات الدوبامين ووقت الشاشة الكلي ومرات الفتح ومرات التجاهل والحد والتطبيقات المستخدمة والساعات.",
+    "list": [
+     "يرى جميع الأعضاء مجاميع كل عضو",
+     "يرى مدير المجموعة أيضاً تطبيقات كل عضو وساعاته",
+     "تُحفظ آخر 35 يوماً",
+     "عند مغادرة المجموعة تُحذف بياناتك من الخادم. وإذا كنت تديرها تُغلق وتُحذف بيانات الجميع"
+    ]
+   },
+   {
+    "t": "خدمات أخرى",
+    "p": "",
+    "list": [
+     "تستضيف Railway التطبيق والخادم. وكأي موقع، تتلقى عنوان IP الخاص بك. يستخدمه خادمنا في الذاكرة لنحو ساعة لمنع إساءة استخدام المحادثة",
+     "توفر Google Fonts وjsDelivr الخط ورسوماً متحركة، وتتلقيان عنوان IP أيضاً",
+     "إذا ربطت ساعة، يعرض نظام هاتفك تنبيهات GHOST عليها",
+     "إذا كان النسخ الاحتياطي في أندرويد مفعّلاً، قد تحتفظ Google بنسخة من بيانات التطبيق في حسابك",
+     "عندما تشارك صورة أو تقريراً أو ملفاً يصل إلى من تختاره"
+    ]
+   },
+   {
+    "t": "البيانات خارج بلدك",
+    "p": "قد تعالج Anthropic وRailway وSupabase وGoogle وjsDelivr البيانات في بلدان أخرى، منها الولايات المتحدة، بقواعد مختلفة عن قواعد بلدك."
+   },
+   {
+    "t": "ما لا يقرؤه GHOST",
+    "p": "",
+    "list": [
+     "محتوى رسائلك أو صورك أو ملفاتك",
+     "كلمات المرور",
+     "موقعك",
+     "جهات اتصالك أو سجل مكالماتك",
+     "ما تشاهده داخل التطبيقات الأخرى: يعرف فقط أيها مفتوح"
+    ]
+   },
+   {
+    "t": "سبب كل إذن",
+    "p": "",
+    "list": [
+     "الوصول إلى الاستخدام: قياس الأوقات الحقيقية ومعرفة التطبيق المفتوح",
+     "الظهور فوق التطبيقات: التوقفات والتنبيهات والحظر",
+     "الإشعارات: الملخص اليومي والتنبيهات والساعة",
+     "النشاط البدني: عدّ الخطوات وتفعيل وضع القيادة",
+     "رؤية التطبيقات المثبتة: التعرف على الشبكات والألعاب والكازينو",
+     "الخدمة في الخلفية والبدء مع الهاتف: استمرار الحمايات",
+     "طلب إلغاء التثبيت: فتح أداة الإزالة في نهاية الوضع النووي، وأنت من يؤكد دائماً",
+     "الاهتزاز والإنترنت"
+    ]
+   },
+   {
+    "t": "كيف تحذف بياناتك",
+    "p": "في التطبيق: الإعدادات › الخصوصية › \"حذف كل بياناتي\". يحذف ما على الهاتف، وإذا كنت في مجموعة عائلية يحذف بياناتك من الخادم أيضاً. إلغاء تثبيت التطبيق يحذف ما على الهاتف فقط، لذا غادر المجموعة أولاً.<br><br>إذا لم يعد لديك التطبيق فراسلنا على <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> مع اسم المجموعة والاسم الذي استخدمته فيها."
+   },
+   {
+    "t": "حقوقك",
+    "p": "يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>. نرد على طلبات الاطلاع خلال 10 أيام، وعلى التصحيح أو الحذف خلال 5 أيام عمل. في الأرجنتين، <a href=\"https://www.argentina.gob.ar/aaip/datospersonales\" target=\"_blank\" rel=\"noopener\">وكالة الوصول إلى المعلومات العامة</a> هي جهة الرقابة على القانون 25.326. ويمكنك أيضاً مراجعة الجهة المختصة في بلدك."
+   },
+   {
+    "t": "القاصرون",
+    "p": "GHOST غير موجه لمن هم دون 13 عاماً. إذا استخدمه طفل فيجب أن يكون بإذن ومرافقة أحد الوالدين أو الوصي، الذي يقرر الانضمام إلى مجموعة عائلية واستخدام المحادثة. إذا كنت تعتقد أن قاصراً أرسل إلينا بيانات دون إذن فراسلنا وسنحذفها."
+   },
+   {
+    "t": "الأمان",
+    "p": "تنتقل كل البيانات مشفرة (HTTPS). ولا يمكن قراءة بيانات وضع العائلة إلا بمفتاح سري محفوظ على هاتف كل عضو. لا يوجد نظام كامل: إذا حدثت مشكلة تخصك فسنخبرك في التطبيق."
+   },
+   {
+    "t": "التغييرات",
+    "p": "إذا غيّرنا شيئاً مهماً فسنخبرك في التطبيق قبل سريانه."
+   },
+   {
+    "t": "التواصل",
+    "p": "أسئلة الخصوصية: <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a>"
+   }
+  ]
+ }
 };
 
-const langs=['es','en'];
-let cL='es';
+const langs=['es','en','fr','pt','ar'];
+let cL=(new URLSearchParams(location.search).get('l')||(navigator.language||'es').slice(0,2)).toLowerCase();if(!langs.includes(cL))cL='es';
 function render(){
-  const d=PP[cL];
+  const d=PP[cL];document.documentElement.lang=cL;document.body.dir=cL==='ar'?'rtl':'ltr';document.title='GHOST — '+d.title;
   document.getElementById('title').textContent=d.title;
   document.getElementById('date').textContent=d.date;
   let h='';

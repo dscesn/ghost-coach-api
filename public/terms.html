@@ -68,7 +68,8 @@ sections:[
 };
 
 const langs=['es','en'];
-let cL='es';
+const pl=(new URLSearchParams(location.search).get('l')||'es').toLowerCase();
+let cL=langs.includes(pl)?pl:(pl==='pt'?'es':'en');
 function render(){
   const d=TC[cL];
   document.getElementById('title').textContent=d.title;
