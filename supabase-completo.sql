@@ -208,7 +208,8 @@ notify pgrst, 'reload schema';
 
 
 -- GHOST · Modo Amigos
--- Nadie administra: todos ven lo mismo. Nunca se guarda que apps usa cada uno, cuanto tiempo ni en que horarios.
+-- Nadie administra: todos ven lo mismo. No se guarda que apps usa cada uno, cuanto tiempo ni en que horarios.
+-- Unica excepcion: la app del desafio Sobreviviente, solo si la persona lo activa. Al apagarlo se borra.
 -- Las tablas estan cerradas: solo se llega por las funciones fr_*, con la clave secreta de cada celular.
 
 create table if not exists public.fr_groups (
@@ -234,6 +235,7 @@ create table if not exists public.fr_members (
   joined_at timestamptz not null default now(),
   last_sync timestamptz
 );
+alter table public.fr_members add column if not exists sv_app text, add column if not exists sv_days int;
 create index if not exists fr_members_group on public.fr_members(group_id);
 
 create table if not exists public.fr_challenges (
@@ -307,6 +309,8 @@ begin
     week_ok  = least(greatest(coalesce((p_data->>'weekOk')::int,0),0),7),
     progress = case when c is null then progress else least(greatest(coalesce((p_data->>'progress')::int,0),0),10000) end,
     progress_of = coalesce(c, progress_of),
+    sv_app   = nullif(btrim(left(regexp_replace(coalesce(p_data->>'svApp',''),'[[:cntrl:]]','','g'),40)),''),
+    sv_days  = case when coalesce(p_data->>'svApp','') = '' then null else least(greatest(coalesce((p_data->>'svDays')::int,0),0),3650) end,
     last_sync = now()
   where id = me.id;
   return jsonb_build_object('ok', true);
@@ -322,7 +326,7 @@ begin
   select * into c from fr_challenges where group_id = me.group_id and ends >= current_date - 7 order by ends desc, created_at desc limit 1;
   select jsonb_agg(jsonb_build_object(
       'id', m.id, 'name', m.display_name, 'me', m.id = me.id, 'level', m.level, 'streak', m.streak, 'best', m.best,
-      'weekStart', m.week_start, 'weekOk', m.week_ok, 'lastSync', m.last_sync,
+      'weekStart', m.week_start, 'weekOk', m.week_ok, 'lastSync', m.last_sync, 'svApp', m.sv_app, 'svDays', m.sv_days,
       'progress', case when c.id is not null and m.progress_of = c.id then m.progress else 0 end) order by m.joined_at) into ms
     from fr_members m where m.group_id = me.group_id;
   return jsonb_build_object('ok', true, 'group', g.name, 'code', case when g.code_expires > now() then g.code end, 'members', ms,
