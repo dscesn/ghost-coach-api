@@ -113,7 +113,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </style>
 <div class="ob" id="ob">
 <div class="ob-step on" id="obs1">
-<div class="ob-dots"><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+<div class="ob-dots"><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
 <div class="ob-ghost" id="obGhost1"></div>
 <div class="ob-title" id="ob1t">¿Qué apps te controlan?</div>
 <div class="ob-sub" id="ob1s">Elegí las que sentís que te roban tiempo</div>
@@ -121,20 +121,28 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <button class="ob-next" id="ob1b" onclick="obNext(1)">Siguiente</button>
 </div>
 <div class="ob-step" id="obs2">
-<div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot on"></div><div class="ob-dot"></div></div>
+<div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
 <div class="ob-ghost" id="obGhost2"></div>
-<div class="ob-title" id="ob2t">Ponele nombre a tu Ghost</div>
-<div class="ob-sub" id="ob2s">Tu compañero anti-dopamina necesita un nombre</div>
-<input class="ob-input" id="obName" placeholder="Ej: Fantasmito, Shadow, Kai..." maxlength="12" oninput="document.getElementById('ob2b').classList.toggle('rdy',this.value.length>0)">
+<div class="ob-title" id="ob2t">¿Qué contenido consumís?</div>
+<div class="ob-sub" id="ob2s">Así personalizamos tu experiencia anti-dopamina barata</div>
+<div class="ob-apps" id="obContent" style="margin-bottom:16px"></div>
 <button class="ob-next" id="ob2b" onclick="obNext(2)">Siguiente</button>
 </div>
 <div class="ob-step" id="obs3">
-<div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot on"></div></div>
+<div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot on"></div><div class="ob-dot"></div></div>
 <div class="ob-ghost" id="obGhost3"></div>
-<div class="ob-title" id="ob3t">¿Cuál es tu objetivo?</div>
-<div class="ob-sub" id="ob3s">Elegí lo que más te identifica</div>
+<div class="ob-title" id="ob3t">Ponele nombre a tu Ghost</div>
+<div class="ob-sub" id="ob3s">Tu compañero anti-dopamina barata necesita un nombre</div>
+<input class="ob-input" id="obName" placeholder="Ej: Fantasmito, Shadow, Kai..." maxlength="12" oninput="document.getElementById('ob3b').classList.toggle('rdy',this.value.length>0)">
+<button class="ob-next" id="ob3b" onclick="obNext(3)">Siguiente</button>
+</div>
+<div class="ob-step" id="obs4">
+<div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot on"></div></div>
+<div class="ob-ghost" id="obGhost4"></div>
+<div class="ob-title" id="ob4t">¿Cuál es tu objetivo?</div>
+<div class="ob-sub" id="ob4s">Elegí lo que más te identifica</div>
 <div class="ob-goals" id="obGoals"></div>
-<button class="ob-next rdy" id="ob3b" onclick="obFinish()">Empezar</button>
+<button class="ob-next rdy" id="ob4b" onclick="obFinish()">Empezar</button>
 </div>
 </div>
 
@@ -630,6 +638,45 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="width:36px;height:20px;border-radius:10px;background:var(--v);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--v)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="1"><div style="position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
 </div>
 
+<!-- Modo Examen -->
+<div class="sec" id="examModeT" style="color:#94a3b8">Modo Examen</div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(59,130,246,.1)">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="examTitle">Bloqueo total para estudiar</div><div style="font-size:8px;color:var(--tx2)" id="examDesc">Bloquea TODAS las apps de dopamina barata por el tiempo que elijas</div></div>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#3b82f6':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+</div>
+
+<!-- Bloqueo por horario -->
+<div class="sec" id="scheduleT" style="color:#94a3b8">Bloqueo por horario</div>
+<div class="c" style="border-color:rgba(168,85,247,.1);padding:10px">
+<div style="display:flex;justify-content:space-between;margin-bottom:8px">
+<div style="font-size:9px;font-weight:700;color:var(--tx)" id="schedTitle">Horarios de bloqueo</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:6px;background:var(--sf)">
+<span style="font-size:8px;color:var(--tx)" id="schedWork">Trabajo/Estudio</span>
+<span style="font-size:8px;font-weight:800;color:var(--v)">08:00 - 17:00</span>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:6px;background:var(--sf)">
+<span style="font-size:8px;color:var(--tx)" id="schedSleep">Dormir</span>
+<span style="font-size:8px;font-weight:800;color:var(--v)">23:00 - 07:00</span>
+</div>
+</div>
+</div>
+
+<!-- Modo Grayscale -->
+<div class="sec" id="grayscaleT" style="color:#94a3b8">Modo Grayscale</div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(148,163,184,.1)">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div><div style="font-size:8px;color:var(--tx2)" id="grayDesc">Quita el color para hacer las apps menos atractivas</div></div>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#94a3b8':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+</div>
+
+<!-- Alerta de postura -->
+<div class="sec" id="postureT" style="color:#94a3b8">Alerta de postura</div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(6,182,212,.1)">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="postureTitle">Detector de posición</div><div style="font-size:8px;color:var(--tx2)" id="postureDesc">Te avisa si estás acostado scrolleando por mucho tiempo</div></div>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#06b6d4':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+</div>
+
 <!-- ═══ BLOQUE 4: BIENESTAR ═══ -->
 <div class="block-sep"></div>
 <div class="block-title" id="sec4Title">BIENESTAR</div>
@@ -693,6 +740,40 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:7px;color:var(--tx3)">22:00</div>
 </div>
 <div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--sf);font-size:9px;color:var(--tx2);line-height:1.6" id="dailyMsg"></div>
+</div>
+
+<!-- Detección carga nocturna -->
+<div class="sec" id="nightChargeT" style="color:#94a3b8">Carga nocturna</div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(255,184,48,.1)">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="nightChargeTitle">Alerta de carga nocturna</div><div style="font-size:8px;color:var(--tx2)" id="nightChargeDesc">Te avisa si cargás el celu en la mesa de luz (tentación nocturna)</div></div>
+<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--a)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+</div>
+
+<!-- Exportar datos -->
+<div class="sec" id="exportT" style="color:#94a3b8">Exportar datos</div>
+<div class="c" style="padding:10px">
+<div style="display:flex;gap:6px">
+<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" onclick="showToast({es:'📄 CSV generado',en:'📄 CSV generated',fr:'📄 CSV généré',pt:'📄 CSV gerado',ar:'📄 تم إنشاء CSV'}[L])" id="exportCSV">CSV</button>
+<button style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:9px;font-weight:700;cursor:pointer" onclick="showToast({es:'📄 PDF generado',en:'📄 PDF generated',fr:'📄 PDF généré',pt:'📄 PDF gerado',ar:'📄 تم إنشاء PDF'}[L])" id="exportPDF">PDF</button>
+</div>
+<div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:4px" id="exportDesc">Exportá tu historial de uso y ghosteos</div>
+</div>
+
+<!-- Screen time llamadas vs scroll -->
+<div class="sec" id="callVsScrollT" style="color:#94a3b8">Llamadas vs Scroll</div>
+<div class="c" style="padding:10px">
+<div style="display:flex;gap:6px">
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:rgba(0,232,180,.06)">
+<div style="font-size:13px;font-weight:900;color:var(--g)" id="callTime">45m</div>
+<div style="font-size:7px;color:var(--tx3)" id="callLabel">Llamadas reales</div>
+</div>
+<div style="font-size:14px;display:flex;align-items:center;color:var(--tx3)">vs</div>
+<div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:rgba(255,56,96,.06)">
+<div style="font-size:13px;font-weight:900;color:var(--r)" id="scrollTime">3h 02m</div>
+<div style="font-size:7px;color:var(--tx3)" id="scrollLabel">Scroll sin sentido</div>
+</div>
+</div>
+<div style="font-size:7px;color:var(--r);text-align:center;margin-top:6px;font-weight:700" id="callVsMsg">Scrolleás 4x más de lo que hablás con personas reales</div>
 </div>
 
 </div>
@@ -956,10 +1037,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:48px;font-weight:900;color:var(--g)">🔥 7</div>
 <div style="font-size:10px;font-weight:800;color:var(--g)" id="ssTitle">días de racha</div>
 <div style="font-size:8px;color:var(--tx2);margin-top:4px" id="ssDesc">Tu mejor racha: 12 días</div>
-<div style="display:flex;gap:6px;justify-content:center;margin-top:10px">
-<button style="padding:6px 14px;border-radius:8px;border:none;background:var(--gb);color:var(--g);font-size:8px;font-weight:800;cursor:pointer;border:1px solid rgba(0,232,180,.15)" onclick="toast({es:'📤 Streak compartido en historias!',en:'📤 Streak shared to stories!',fr:'📤 Série partagée!',pt:'📤 Sequência compartilhada!',ar:'📤 تمت المشاركة!'}[L])">📤 WhatsApp</button>
-<button style="padding:6px 14px;border-radius:8px;border:none;background:rgba(225,48,108,.08);color:#e1306c;font-size:8px;font-weight:800;cursor:pointer;border:1px solid rgba(225,48,108,.15)" onclick="toast({es:'📤 Streak compartido!',en:'📤 Streak shared!',fr:'📤 Série partagée!',pt:'📤 Compartilhado!',ar:'📤 تمت المشاركة!'}[L])">📸 Instagram</button>
-</div>
+<button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--g);color:#000;font-size:10px;font-weight:800;cursor:pointer;margin-top:10px" onclick="shareStreak()" id="shareStreakBtn">📤 COMPARTIR MI RACHA</button>
 </div>
 
 <!-- Selfie de Streak -->
@@ -1731,12 +1809,15 @@ function bObApps(){
     ob1t:{es:'¿Qué apps te controlan?',en:'Which apps control you?',fr:'Quelles apps te contrôlent?',pt:'Quais apps te controlam?',ar:'أي تطبيقات تتحكم بك؟'},
     ob1s:{es:'Elegí las que sentís que te roban tiempo',en:'Pick the ones that steal your time',fr:'Choisis celles qui te volent du temps',pt:'Escolha as que roubam seu tempo',ar:'اختر التي تسرق وقتك'},
     ob1b:{es:'Siguiente',en:'Next',fr:'Suivant',pt:'Próximo',ar:'التالي'},
-    ob2t:{es:'Ponele nombre a tu Ghost',en:'Name your Ghost',fr:'Donne un nom à ton Ghost',pt:'Dê um nome ao seu Ghost',ar:'سمّ شبحك'},
-    ob2s:{es:'Tu compañero anti-dopamina barata necesita un nombre',en:'Your anti-cheap-dopamine companion needs a name',fr:'Ton compagnon anti-dopamine bon marché a besoin d\'un nom',pt:'Seu companheiro anti-dopamina barata precisa de um nome',ar:'رفيقك ضد الدوبامين الرخيص يحتاج اسم'},
+    ob2t:{es:'¿Qué contenido consumís?',en:'What content do you consume?',fr:'Quel contenu consommes-tu?',pt:'Que conteúdo você consome?',ar:'ما المحتوى الذي تستهلكه؟'},
+    ob2s:{es:'Así personalizamos tu experiencia anti-dopamina barata',en:'So we personalize your anti-cheap-dopamine experience',fr:'Pour personnaliser ton expérience anti-dopamine',pt:'Para personalizar sua experiência anti-dopamina barata',ar:'لتخصيص تجربتك ضد الدوبامين الرخيص'},
     ob2b:{es:'Siguiente',en:'Next',fr:'Suivant',pt:'Próximo',ar:'التالي'},
-    ob3t:{es:'¿Cuál es tu objetivo?',en:'What\'s your goal?',fr:'Quel est ton objectif?',pt:'Qual é seu objetivo?',ar:'ما هدفك؟'},
-    ob3s:{es:'Elegí lo que más te identifica',en:'Pick what fits you best',fr:'Choisis ce qui te correspond le mieux',pt:'Escolha o que mais combina com você',ar:'اختر ما يناسبك'},
-    ob3b:{es:'Empezar',en:'Start',fr:'Commencer',pt:'Começar',ar:'ابدأ'}
+    ob3t:{es:'Ponele nombre a tu Ghost',en:'Name your Ghost',fr:'Donne un nom à ton Ghost',pt:'Dê um nome ao seu Ghost',ar:'سمّ شبحك'},
+    ob3s:{es:'Tu compañero anti-dopamina barata necesita un nombre',en:'Your anti-cheap-dopamine companion needs a name',fr:'Ton compagnon anti-dopamine bon marché a besoin d\'un nom',pt:'Seu companheiro anti-dopamina barata precisa de um nome',ar:'رفيقك ضد الدوبامين الرخيص يحتاج اسم'},
+    ob3b:{es:'Siguiente',en:'Next',fr:'Suivant',pt:'Próximo',ar:'التالي'},
+    ob4t:{es:'¿Cuál es tu objetivo?',en:'What\'s your goal?',fr:'Quel est ton objectif?',pt:'Qual é seu objetivo?',ar:'ما هدفك؟'},
+    ob4s:{es:'Elegí lo que más te identifica',en:'Pick what fits you best',fr:'Choisis ce qui te correspond le mieux',pt:'Escolha o que mais combina com você',ar:'اختر ما يناسبك'},
+    ob4b:{es:'Empezar',en:'Start',fr:'Commencer',pt:'Começar',ar:'ابدأ'}
   };
   Object.keys(OBT).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=OBT[k][L]||OBT[k].en});
 }
@@ -1744,13 +1825,22 @@ function bObGoals(){
   const el=document.getElementById('obGoals');el.innerHTML='';
   (OB_GOALS[L]||OB_GOALS.en).forEach((g,i)=>{el.insertAdjacentHTML('beforeend',`<div class="ob-goal${i===obGoal?' sel':''}" onclick="selGoal(${i})"><span style="font-size:18px">${g.i}</span><div><div style="font-weight:800;font-size:11px">${g.t}</div><div style="font-size:8px;color:var(--tx2);margin-top:1px">${g.d}</div></div></div>`)});
 }
+const OB_CONTENT={es:['😂 Comedia','💪 Fitness','🍳 Cocina','👗 Moda','🎮 Gaming','📰 Noticias','🎵 Música','💄 Belleza','📚 Educación','🏈 Deportes','🧠 Ciencia','💰 Finanzas','🎬 Cine/Series','🐱 Animales','✈️ Viajes'],en:['😂 Comedy','💪 Fitness','🍳 Cooking','👗 Fashion','🎮 Gaming','📰 News','🎵 Music','💄 Beauty','📚 Education','🏈 Sports','🧠 Science','💰 Finance','🎬 Movies/TV','🐱 Animals','✈️ Travel'],fr:['😂 Comédie','💪 Fitness','🍳 Cuisine','👗 Mode','🎮 Gaming','📰 Actu','🎵 Musique','💄 Beauté','📚 Éducation','🏈 Sport','🧠 Science','💰 Finance','🎬 Ciné/Séries','🐱 Animaux','✈️ Voyages'],pt:['😂 Comédia','💪 Fitness','🍳 Culinária','👗 Moda','🎮 Gaming','📰 Notícias','🎵 Música','💄 Beleza','📚 Educação','🏈 Esportes','🧠 Ciência','💰 Finanças','🎬 Filmes/Séries','🐱 Animais','✈️ Viagens'],ar:['😂 كوميديا','💪 لياقة','🍳 طبخ','👗 موضة','🎮 ألعاب','📰 أخبار','🎵 موسيقى','💄 جمال','📚 تعليم','🏈 رياضة','🧠 علوم','💰 مالية','🎬 أفلام','🐱 حيوانات','✈️ سفر']};
+let obContentSel=new Set();
+function bObContent(){
+  const el=document.getElementById('obContent');if(!el)return;el.innerHTML='';
+  (OB_CONTENT[L]||OB_CONTENT.en).forEach((c,i)=>{el.insertAdjacentHTML('beforeend',`<div class="ob-app${obContentSel.has(i)?' sel':''}" onclick="togOBContent(this,${i})">${c}</div>`)});
+}
+function togOBContent(el,i){el.classList.toggle('sel');if(el.classList.contains('sel'))obContentSel.add(i);else obContentSel.delete(i);document.getElementById('ob2b').classList.toggle('rdy',obContentSel.size>0);playSound('click')}
 function togOB(el,i){el.classList.toggle('sel');if(el.classList.contains('sel'))obSel.add(i);else obSel.delete(i);document.getElementById('ob1b').classList.toggle('rdy',obSel.size>0);playSound('click')}
 function selGoal(i){obGoal=i;document.querySelectorAll('.ob-goal').forEach((g,j)=>g.classList.toggle('sel',j===i));playSound('click')}
 function obNext(step){
   playSound('click');
   document.getElementById('obs'+step).classList.remove('on');
   document.getElementById('obs'+(step+1)).classList.add('on');
-  if(step===1){const n=document.getElementById('obName');if(!n.value)n.value='Ghost';ghostName=n.value}
+  if(step===1)bObContent();
+  if(step===2){const n=document.getElementById('obName');if(!n.value)n.value='Ghost'}
+  if(step===3){ghostName=document.getElementById('obName').value||'Ghost'}
 }
 function obFinish(){
   ghostName=document.getElementById('obName').value||'Ghost';
@@ -2412,6 +2502,28 @@ function bNewFeatures(){
     sec2Title:{es:'CONSCIENCIA',en:'AWARENESS',fr:'CONSCIENCE',pt:'CONSCIÊNCIA',ar:'الوعي'},
     sec3Title:{es:'HERRAMIENTAS',en:'TOOLS',fr:'OUTILS',pt:'FERRAMENTAS',ar:'الأدوات'},
     sec4Title:{es:'BIENESTAR',en:'WELLBEING',fr:'BIEN-ÊTRE',pt:'BEM-ESTAR',ar:'الرفاهية'},
+    nightChargeT:{es:'Carga nocturna',en:'Night Charging',fr:'Charge nocturne',pt:'Carga noturna',ar:'الشحن الليلي'},
+    nightChargeTitle:{es:'Alerta de carga nocturna',en:'Night charge alert',fr:'Alerte de charge nocturne',pt:'Alerta de carga noturna',ar:'تنبيه الشحن الليلي'},
+    nightChargeDesc:{es:'Te avisa si cargás el celu en la mesa de luz (tentación nocturna)',en:'Alerts you if charging on nightstand (night temptation)',fr:'T\'alerte si tu charges sur la table de nuit',pt:'Te avisa se carrega na mesa de cabeceira',ar:'ينبهك إذا كنت تشحن على المنضدة ليلاً'},
+    exportT:{es:'Exportar datos',en:'Export Data',fr:'Exporter données',pt:'Exportar dados',ar:'تصدير البيانات'},
+    exportDesc:{es:'Exportá tu historial de uso y ghosteos',en:'Export your usage and ghost history',fr:'Exporte ton historique d\'utilisation',pt:'Exporte seu histórico de uso e ghosts',ar:'صدّر سجل استخدامك'},
+    callVsScrollT:{es:'Llamadas vs Scroll',en:'Calls vs Scroll',fr:'Appels vs Scroll',pt:'Ligações vs Scroll',ar:'مكالمات vs تصفح'},
+    callLabel:{es:'Llamadas reales',en:'Real calls',fr:'Appels réels',pt:'Ligações reais',ar:'مكالمات حقيقية'},
+    scrollLabel:{es:'Scroll sin sentido',en:'Mindless scroll',fr:'Scroll sans but',pt:'Scroll sem sentido',ar:'تصفح بلا هدف'},
+    callVsMsg:{es:'Scrolleás 4x más de lo que hablás con personas reales',en:'You scroll 4x more than you talk to real people',fr:'Tu scrolles 4x plus que tu parles à de vraies personnes',pt:'Você scrolla 4x mais do que fala com pessoas reais',ar:'تتصفح 4 أضعاف ما تتحدث مع أشخاص حقيقيين'},
+    examModeT:{es:'Modo Examen',en:'Exam Mode',fr:'Mode Examen',pt:'Modo Prova',ar:'وضع الامتحان'},
+    examTitle:{es:'Bloqueo total para estudiar',en:'Total block for studying',fr:'Blocage total pour étudier',pt:'Bloqueio total para estudar',ar:'حظر كامل للدراسة'},
+    examDesc:{es:'Bloquea TODAS las apps de dopamina barata por el tiempo que elijas',en:'Blocks ALL cheap dopamine apps for the time you choose',fr:'Bloque TOUTES les apps de dopamine bon marché',pt:'Bloqueia TODOS os apps de dopamina barata pelo tempo que escolher',ar:'يحظر جميع تطبيقات الدوبامين الرخيص للوقت الذي تختاره'},
+    scheduleT:{es:'Bloqueo por horario',en:'Schedule Block',fr:'Blocage programmé',pt:'Bloqueio por horário',ar:'حظر مجدول'},
+    schedTitle:{es:'Horarios de bloqueo',en:'Block schedules',fr:'Horaires de blocage',pt:'Horários de bloqueio',ar:'جداول الحظر'},
+    schedWork:{es:'Trabajo/Estudio',en:'Work/Study',fr:'Travail/Études',pt:'Trabalho/Estudo',ar:'عمل/دراسة'},
+    schedSleep:{es:'Dormir',en:'Sleep',fr:'Dormir',pt:'Dormir',ar:'نوم'},
+    grayscaleT:{es:'Modo Grayscale',en:'Grayscale Mode',fr:'Mode Niveaux de gris',pt:'Modo Escala de cinza',ar:'وضع الرمادي'},
+    grayTitle:{es:'Pantalla en blanco y negro',en:'Black and white screen',fr:'Écran en noir et blanc',pt:'Tela em preto e branco',ar:'شاشة أبيض وأسود'},
+    grayDesc:{es:'Quita el color para hacer las apps menos atractivas',en:'Removes color to make apps less attractive',fr:'Retire la couleur pour rendre les apps moins attrayantes',pt:'Remove a cor para tornar os apps menos atraentes',ar:'يزيل اللون لجعل التطبيقات أقل جاذبية'},
+    postureT:{es:'Alerta de postura',en:'Posture Alert',fr:'Alerte de posture',pt:'Alerta de postura',ar:'تنبيه الوضعية'},
+    postureTitle:{es:'Detector de posición',en:'Position detector',fr:'Détecteur de position',pt:'Detector de posição',ar:'كاشف الوضعية'},
+    postureDesc:{es:'Te avisa si estás acostado scrolleando por mucho tiempo',en:'Alerts you if you\'re lying down scrolling for too long',fr:'T\'alerte si tu es allongé à scroller trop longtemps',pt:'Te avisa se está deitado scrollando por muito tempo',ar:'ينبهك إذا كنت مستلقياً تتصفح لفترة طويلة'},
     ch1Title:{es:'TU NIVEL',en:'YOUR LEVEL',fr:'TON NIVEAU',pt:'SEU NÍVEL',ar:'مستواك'},
     ch2Title:{es:'LOGROS',en:'ACHIEVEMENTS',fr:'SUCCÈS',pt:'CONQUISTAS',ar:'الإنجازات'},
     ch3Title:{es:'SOCIAL',en:'SOCIAL',fr:'SOCIAL',pt:'SOCIAL',ar:'اجتماعي'},
@@ -2424,6 +2536,7 @@ function bNewFeatures(){
     streakShareT:{es:'Streaks Compartibles',en:'Shareable Streaks',fr:'Séries Partageables',pt:'Sequências Compartilháveis',ar:'سلاسل قابلة للمشاركة'},
     ssTitle:{es:'días de racha',en:'day streak',fr:'jours de série',pt:'dias de sequência',ar:'أيام متتالية'},
     ssDesc:{es:'Tu mejor racha: 12 días',en:'Your best streak: 12 days',fr:'Ta meilleure série: 12 jours',pt:'Sua melhor sequência: 12 dias',ar:'أفضل سلسلة: 12 يوماً'},
+    shareStreakBtn:{es:'📤 COMPARTIR MI RACHA',en:'📤 SHARE MY STREAK',fr:'📤 PARTAGER MA SÉRIE',pt:'📤 COMPARTILHAR SEQUÊNCIA',ar:'📤 شارك سلسلتك'},
     selfieT:{es:'Selfie de Streak',en:'Streak Selfie',fr:'Selfie de Série',pt:'Selfie de Sequência',ar:'سيلفي السلسلة'},
     selfTitle:{es:'Foto del día',en:'Photo of the day',fr:'Photo du jour',pt:'Foto do dia',ar:'صورة اليوم'},
     selfDesc:{es:'Sacate una selfie para registrar tu día sin scroll',en:'Take a selfie to log your scroll-free day',fr:'Prends un selfie pour enregistrer ta journée sans scroll',pt:'Tire uma selfie para registrar seu dia sem scroll',ar:'التقط سيلفي لتسجيل يومك بدون تصفح'},
@@ -2510,6 +2623,45 @@ function nextImpactFact(){
   document.getElementById('impactSrc').textContent=f.src;
   impactIdx++;
   const card=document.getElementById('impactCard');card.style.transform='scale(0.97)';setTimeout(()=>card.style.transform='',200);
+}
+
+// Share streak as image
+async function shareStreak(){
+  const canvas=document.createElement('canvas');canvas.width=600;canvas.height=600;
+  const ctx=canvas.getContext('2d');
+  // Background
+  const grad=ctx.createLinearGradient(0,0,600,600);
+  grad.addColorStop(0,'#060610');grad.addColorStop(1,'#0a0a20');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,600,600);
+  // Ghost glow
+  ctx.beginPath();ctx.arc(300,200,80,0,Math.PI*2);
+  const glow=ctx.createRadialGradient(300,200,30,300,200,120);
+  glow.addColorStop(0,'rgba(0,232,180,.2)');glow.addColorStop(1,'transparent');
+  ctx.fillStyle=glow;ctx.fill();
+  // Ghost emoji
+  ctx.font='80px sans-serif';ctx.textAlign='center';ctx.fillText('👻',300,220);
+  // Streak number
+  ctx.font='900 120px system-ui';ctx.fillStyle='#00e8b4';ctx.fillText('🔥 7',300,370);
+  // Label
+  const labels={es:'días de racha',en:'day streak',fr:'jours de série',pt:'dias de sequência',ar:'أيام متتالية'};
+  ctx.font='800 24px system-ui';ctx.fillStyle='rgba(255,255,255,.7)';
+  ctx.fillText(labels[L]||labels.en,300,410);
+  // App name
+  ctx.font='900 18px system-ui';ctx.fillStyle='#00e8b4';ctx.letterSpacing='4px';
+  ctx.fillText('GHOST',300,480);
+  ctx.font='12px system-ui';ctx.fillStyle='rgba(255,255,255,.4)';
+  ctx.fillText('Anti-dopamina barata',300,505);
+  // Share
+  try{
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    const file=new File([blob],'ghost-streak.png',{type:'image/png'});
+    if(navigator.share){
+      await navigator.share({title:'GHOST Streak',text:(L==='es'?'Llevo 7 días sin dopamina barata 👻🔥':'7 days without cheap dopamine 👻🔥'),files:[file]});
+    } else {
+      const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ghost-streak.png';a.click();URL.revokeObjectURL(url);
+      showToast({es:'📤 Imagen descargada',en:'📤 Image downloaded',fr:'📤 Image téléchargée',pt:'📤 Imagem baixada',ar:'📤 تم تحميل الصورة'}[L]);
+    }
+  }catch(e){showToast({es:'📤 Streak listo para compartir',en:'📤 Streak ready to share',fr:'📤 Série prête',pt:'📤 Pronto para compartilhar',ar:'📤 جاهز للمشاركة'}[L])}
 }
 
 function showToast(msg){
