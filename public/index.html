@@ -701,21 +701,21 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;gap:8px">
 <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
 <div style="font-size:14px">😴</div>
-<div style="font-size:14px;font-weight:900;color:#06b6d4" id="hSleep">6h 20m</div>
+<div style="font-size:14px;font-weight:900;color:#06b6d4" id="hSleep">---</div>
 <div style="font-size:7px;color:var(--tx3)" id="hSleepL">Sueño</div>
 </div>
 <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
 <div style="font-size:14px">📱</div>
-<div style="font-size:14px;font-weight:900;color:var(--r)" id="hNight">1h 42m</div>
+<div style="font-size:14px;font-weight:900;color:var(--r)" id="hNight">---</div>
 <div style="font-size:7px;color:var(--tx3)" id="hNightL">Scroll nocturno</div>
 </div>
 <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:var(--sf)">
 <div style="font-size:14px">🏃</div>
-<div style="font-size:14px;font-weight:900;color:var(--g)" id="hSteps">4,230</div>
+<div style="font-size:14px;font-weight:900;color:var(--g)" id="hSteps">---</div>
 <div style="font-size:7px;color:var(--tx3)" id="hStepsL">Pasos</div>
 </div>
 </div>
-<div style="font-size:8px;color:var(--a);margin-top:8px;padding:6px;border-radius:6px;background:rgba(255,184,48,.06)" id="hMsg">⚠️ Dormiste 1h 42m menos por scroll nocturno. Tu cerebro necesita 7-8h.</div>
+<div style="font-size:8px;color:var(--tx3);margin-top:8px;padding:6px;border-radius:6px;background:var(--sf)" id="hMsg">Los datos de salud se actualizan con tu uso real</div>
 </div>
 
 <!-- Recaída sin culpa -->
@@ -842,20 +842,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
-<!-- ═══ ACCIONES ═══ -->
-<div class="block-sep"></div>
-<div class="block-title" id="appActionsTitle">ACCIONES</div>
-
-<div style="display:flex;gap:5px">
-<div class="c cg" style="flex:1;text-align:center;cursor:pointer;margin:0" onclick="ghostOpenApp()"><div style="font-size:9px;font-weight:800;color:var(--g)" id="tryB2">Ghostear</div></div>
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:var(--rb)" onclick="showIntv()"><div style="font-size:9px;font-weight:800;color:var(--r)" id="tryI">Intervención</div></div>
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,184,48,.12);background:rgba(255,184,48,.04)" onclick="showZombie()"><div style="font-size:9px;font-weight:800;color:var(--a)" id="tryZ">Zombie</div></div>
-</div>
-<div style="display:flex;gap:5px;margin-top:5px">
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(59,130,246,.12);background:rgba(59,130,246,.04)" onclick="showFam()"><div style="font-size:9px;font-weight:800;color:#3b82f6" id="tryFam">Familia</div></div>
-<div class="c" style="flex:1;text-align:center;cursor:pointer;margin:0;border-color:rgba(255,56,96,.12);background:rgba(255,56,96,.04)" onclick="showNuke()"><div style="font-size:9px;font-weight:800;color:var(--r)" id="tryNuke">Nuclear</div></div>
-</div>
-<div class="sm" style="text-align:center;margin-top:4px" id="tryDesc">Acciones manuales de GHOST</div>
+<!-- Acciones se activan automáticamente cuando usás apps de dopamina -->
 
 <!-- ═══ PRO ═══ -->
 <div class="block-sep"></div>
@@ -866,7 +853,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- GHOST CITY -->
 <div class="pg" id="pg2" style="overflow:hidden;position:relative">
-<canvas id="cityCanvas" style="display:block;width:100%;height:100%"></canvas>
+<canvas id="cityCanvas"></canvas>
 <!-- City info cards with background -->
 <div style="position:absolute;top:4px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none">
 <div style="background:rgba(6,6,16,0.8);padding:6px 10px;border-radius:10px;border:1px solid rgba(168,85,247,0.2)">
@@ -1045,7 +1032,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="flex:1;text-align:center;padding:6px;border-radius:6px;background:var(--sf)"><div style="font-size:7px;color:var(--tx3)">Incluye</div><div style="font-size:8px;font-weight:700;color:var(--tx)">Horarios pico</div></div>
 <div style="flex:1;text-align:center;padding:6px;border-radius:6px;background:var(--sf)"><div style="font-size:7px;color:var(--tx3)">Incluye</div><div style="font-size:8px;font-weight:700;color:var(--tx)">Alertas zombie</div></div>
 </div>
-<button style="width:100%;padding:8px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="toast({es:'📋 Reporte generado y enviado por email',en:'📋 Report generated and sent by email',fr:'📋 Rapport généré et envoyé par email',pt:'📋 Relatório gerado e enviado por email',ar:'📋 تم إنشاء التقرير وإرساله بالبريد'}[L])" id="reportBtn">GENERAR REPORTE</button>
+<button style="width:100%;padding:8px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:9px;font-weight:800;cursor:pointer;margin-top:8px" onclick="if(familyCode){toast({es:'📋 Reporte generado',en:'📋 Report generated',fr:'📋 Rapport généré',pt:'📋 Relatório gerado',ar:'📋 تم إنشاء التقرير'}[L])}else{toast({es:'Vinculá tu familia primero (Modo Familia)',en:'Link your family first (Family Mode)',fr:'Lie ta famille d\'abord (Mode Famille)',pt:'Vincule sua família primeiro (Modo Família)',ar:'اربط عائلتك أولاً (وضع العائلة)'}[L])}" id="reportBtn">GENERAR REPORTE</button>
 </div>
 
 <div class="sec" id="wdgT" style="color:#94a3b8">Widget de inicio</div>
@@ -1247,11 +1234,11 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="width:72px;animation:gCeleb 2s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(168,85,247,.4))" id="wrapGhost"></div>
 <div class="wrap-t">GHOST WRAPPED</div>
 <div class="wrap-week" id="wkTitle">Semana 51</div>
-<div class="wrap-stat"><div class="wrap-sn" style="color:var(--g)">14</div><div class="wrap-sl" id="wk1">veces que ghosteaste</div></div>
-<div class="wrap-stat"><div class="wrap-sn" style="color:var(--a)">5.9 km</div><div class="wrap-sl" id="wk2">scrolleaste con tu dedo</div></div>
-<div class="wrap-stat"><div class="wrap-sn" style="color:var(--g)">4h 20m</div><div class="wrap-sl" id="wk3">de vida real recuperada</div></div>
-<div class="wrap-stat"><div class="wrap-sn" style="color:var(--r)">$5,880</div><div class="wrap-sl" id="wk4">en tiempo regalado a apps</div></div>
-<div class="wrap-stat"><div class="wrap-sn" style="color:var(--v)">+180 XP</div><div class="wrap-sl" id="wk5">ganados esta semana</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--g)" id="wkGhosts">0</div><div class="wrap-sl" id="wk1">veces que ghosteaste</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--a)" id="wkScroll">---</div><div class="wrap-sl" id="wk2">scrolleaste con tu dedo</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--g)" id="wkRecov">---</div><div class="wrap-sl" id="wk3">de vida real recuperada</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--r)" id="wkMoney">$---</div><div class="wrap-sl" id="wk4">en tiempo regalado a apps</div></div>
+<div class="wrap-stat"><div class="wrap-sn" style="color:var(--v)" id="wkXP">+0 XP</div><div class="wrap-sl" id="wk5">ganados esta semana</div></div>
 <div class="wrap-stat" style="background:var(--gb);border-color:rgba(0,232,180,.12)"><div style="font-size:11px;font-weight:800;color:var(--g)" id="wk6">🏆 Mejor día: Miércoles — 0 minutos en TikTok</div></div>
 <button class="wrap-share" id="wkShare" onclick="closeWrap();toast(t('wrapShare'))">Compartir</button>
 </div></div>
@@ -2522,7 +2509,7 @@ function bNewFeatures(){
     whyNote:{es:'Si elegís "sin pensar", GHOST te sugiere una actividad alternativa',en:'If you choose "without thinking", GHOST suggests an alternative activity',fr:'Si tu choisis "sans réfléchir", GHOST suggère une activité alternative',pt:'Se escolher "sem pensar", GHOST sugere uma atividade alternativa',ar:'إذا اخترت "بدون تفكير"، GHOST يقترح نشاطاً بديلاً'},
     relapseT:{es:'RECAÍDA SIN CULPA',en:'GUILT-FREE RELAPSE',fr:'RECHUTE SANS CULPABILITÉ',pt:'RECAÍDA SEM CULPA',ar:'انتكاسة بدون ذنب'},
     relapseTitle:{es:'¿Recaíste? No pasa nada',en:'Relapsed? It\'s okay',fr:'Tu as rechuté? Pas grave',pt:'Recaiu? Tudo bem',ar:'انتكست؟ لا بأس'},
-    relapseSub:{es:'Usaste Instagram 45 min. Tu racha sigue. Lo importante es volver.',en:'Used Instagram 45 min. Your streak continues. What matters is coming back.',fr:'Tu as utilisé Instagram 45 min. Ta série continue. L\'important c\'est de revenir.',pt:'Usou Instagram 45 min. Sua sequência continua. O importante é voltar.',ar:'استخدمت Instagram 45 دقيقة. سلسلتك مستمرة. المهم أنك عدت.'},
+    relapseSub:{es:'Tu racha sigue. Lo importante es volver.',en:'Your streak continues. What matters is coming back.',fr:'Ta série continue. L\'important c\'est de revenir.',pt:'Sua sequência continua. O importante é voltar.',ar:'سلسلتك مستمرة. المهم أنك عدت.'},
     relapseQuote:{es:'"Un mal día no borra una buena semana. Volviste, eso es lo que importa."',en:'"A bad day doesn\'t erase a good week. You came back, that\'s what matters."',fr:'"Un mauvais jour n\'efface pas une bonne semaine. Tu es revenu, c\'est ça qui compte."',pt:'"Um dia ruim não apaga uma boa semana. Você voltou, é isso que importa."',ar:'"يوم سيء لا يمحو أسبوعاً جيداً. عدت، هذا ما يهم."'},
     relapseBtn1:{es:'SEGUIR INTENTANDO',en:'KEEP TRYING',fr:'CONTINUER',pt:'CONTINUAR TENTANDO',ar:'استمر بالمحاولة'},
     relapseBtn2:{es:'HABLAR CON GHOST',en:'TALK TO GHOST',fr:'PARLER À GHOST',pt:'FALAR COM GHOST',ar:'تحدث مع GHOST'},
@@ -3206,16 +3193,16 @@ let ctyCanvas,ctyCtx,ctyStars=[],ctyBuildings=[];
 function initCity(){
   ctyCanvas=document.getElementById('cityCanvas');
   if(!ctyCanvas)return;
+  // Force parent to have size
+  const pg=document.getElementById('pg2');
+  if(pg){pg.style.height=(window.innerHeight-70)+'px';pg.style.padding='0'}
   ctyCtx=ctyCanvas.getContext('2d');
   const dpr=window.devicePixelRatio||1;
-  // Force canvas to fill the visible area
   const w=window.innerWidth;
-  const h=window.innerHeight-70; // minus nav bar
+  const h=window.innerHeight-70;
   ctyCanvas.width=w*dpr;ctyCanvas.height=h*dpr;
-  ctyCanvas.style.width=w+'px';ctyCanvas.style.height=h+'px';
-  ctyCanvas.style.display='block';
+  ctyCanvas.style.cssText='display:block;width:'+w+'px;height:'+h+'px';
   ctyCtx.scale(dpr,dpr);
-  console.log('City canvas init:',w,'x',h);
   ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
   updateCityUI();
 }
