@@ -890,7 +890,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 
 <!-- GHOST CITY -->
-<div class="pg" id="pg2" style="padding:0;overflow:hidden;position:relative">
+<div class="pg" id="pg2" style="padding:0;overflow:hidden;position:relative;height:100vh">
 <canvas id="cityCanvas" style="display:block;width:100%;height:100%;position:absolute;inset:0"></canvas>
 <!-- City info cards with background -->
 <div style="position:absolute;top:4px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none">
@@ -1907,7 +1907,7 @@ function go(i){
   const bs=document.querySelectorAll('#bnI [data-n]');bs.forEach((b,j)=>b.classList.toggle('on',j===i));
   const p=document.getElementById('bnP');if(bs[i])p.style.left=bs[i].offsetLeft+'px',p.style.width=bs[i].offsetWidth+'px';
   if(!i){spParts();bGoal();bWeekChart();setTimeout(()=>{const bf=document.getElementById('dmBadF');const gf=document.getElementById('dmGoodF');if(bf)bf.style.width='0%';if(gf)gf.style.width='0%';document.getElementById('goalRing').style.strokeDashoffset=175.9*(1-Math.min(gc/dailyGoal,1))},300)}
-  if(i===1)setTimeout(animG,200);if(i===2){initCity();startCityRender()}else{if(ctyRaf){cancelAnimationFrame(ctyRaf);ctyRaf=null}}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
+  if(i===1)setTimeout(animG,200);if(i===2){setTimeout(()=>{initCity();startCityRender()},100)}else{if(ctyRaf){cancelAnimationFrame(ctyRaf);ctyRaf=null}}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
 }
 
 function spParts(){const c=document.getElementById('ghPa');c.innerHTML='';for(let i=0;i<8;i++){const p=document.createElement('div');p.className='ghd';p.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*60}%;width:${3+Math.random()*3}px;height:${3+Math.random()*3}px;animation:pF ${1+Math.random()}s ease-out ${i*.15}s forwards`;c.appendChild(p)}}
