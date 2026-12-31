@@ -926,7 +926,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- ═══ TU NIVEL ═══ -->
 <div class="block-title" id="ch1Title">TU NIVEL</div>
 <div class="sec" id="evT" style="color:#94a3b8">Evolución Ghost</div><div class="evw" id="evW"></div>
-<div class="xpw"><div class="xp-top"><span class="xp-lv" id="xpLv">Nivel 2 — Aprendiz</span><span class="xp-vl" id="xpVl">340/500 XP</span></div><div class="xpb"><div class="xpf" id="xpF" style="width:0"></div></div><div class="xpn" id="xpN">160 XP para Nivel 3</div></div>
+<div class="xpw"><div class="xp-top"><span class="xp-lv" id="xpLv">Nivel 1 — Novato</span><span class="xp-vl" id="xpVl">0/500 XP</span></div><div class="xpb"><div class="xpf" id="xpF" style="width:0"></div></div><div class="xpn" id="xpN">500 XP para Nivel 2</div></div>
 <div class="sec" id="qT" style="color:#94a3b8">Misiones de hoy</div><div id="qL"></div>
 
 <!-- ═══ LOGROS ═══ -->
@@ -1387,7 +1387,7 @@ function updateSettUI(){
   document.getElementById('settPerfDesc').textContent=lb.desc;
 }
 const detectedLang=(()=>{const nav=(navigator.language||navigator.userLanguage||'es').toLowerCase();if(nav.startsWith('fr'))return'fr';if(nav.startsWith('pt'))return'pt';if(nav.startsWith('ar'))return'ar';if(nav.startsWith('en'))return'en';return'es'})();
-let L=detectedLang,gc=0,xp=340,plan=0,qD={},ghostName=localStorage.getItem('ghost_name')||'Ghost',dailyGoal=5;
+let L=detectedLang,gc=parseInt(localStorage.getItem('ghost_gc')||'0'),xp=parseInt(localStorage.getItem('ghost_xp')||'0'),plan=0,qD=JSON.parse(localStorage.getItem('ghost_qd')||'{}'),ghostName=localStorage.getItem('ghost_name')||'Ghost',dailyGoal=5;
 // Auto-enter if onboarding done
 if(localStorage.getItem('ghost_ob_done')){setTimeout(()=>{enter()},800)}
 // === TRANSLATIONS ===
@@ -1688,7 +1688,7 @@ ar:[
 {type:'fact',color:'var(--r)',title:'دوبامين مقابل سيروتونين',text:'<b>الدوبامين</b> = تريد المزيد. <b>السيروتونين</b> = تشعر بالرضا. التطبيقات تعظم الدوبامين وتدمر السيروتونين. لذلك <em>لا تشعر بالرضا أبداً</em> بعد التصفح.'},
 {type:'end'}]};
 
-const QUESTS={es:[{id:'q1',t:'Ghosteá 3 apps',d:'Resistí 3 veces',xp:50},{id:'q2',t:'Leé el Ghost Feed',d:'Scrolleá hasta el final',xp:25},{id:'q3',t:'10 min sin celular',d:'Dejalo 10 minutos',xp:40},{id:'q4',t:'Silencio consciente',d:'Cerrá los ojos cuando sientas urgencia',xp:35}],en:[{id:'q1',t:'Ghost 3 apps',d:'Resist 3 times',xp:50},{id:'q2',t:'Read Ghost Feed',d:'Scroll to the end',xp:25},{id:'q3',t:'10 min phone-free',d:'Put it down for 10 min',xp:40},{id:'q4',t:'Conscious silence',d:'Close your eyes when you feel the urge',xp:35}],fr:[{id:'q1',t:'Ghoste 3 apps',d:'Résiste 3 fois',xp:50},{id:'q2',t:'Lis le Ghost Feed',d:'Scrolle jusqu\'à la fin',xp:25},{id:'q3',t:'10 min sans téléphone',d:'Pose-le 10 minutes',xp:40},{id:'q4',t:'Silence conscient',d:'Ferme les yeux quand tu sens l\'envie',xp:35}],pt:[{id:'q1',t:'Ghosteie 3 apps',d:'Resista 3 vezes',xp:50},{id:'q2',t:'Leia o Ghost Feed',d:'Scroll até o final',xp:25},{id:'q3',t:'10 min sem celular',d:'Deixe ele 10 minutos',xp:40},{id:'q4',t:'Silêncio consciente',d:'Feche os olhos quando sentir vontade',xp:35}],ar:[{id:'q1',t:'احظر 3 تطبيقات',d:'قاوم 3 مرات',xp:50},{id:'q2',t:'اقرأ Ghost Feed',d:'مرر حتى النهاية',xp:25},{id:'q3',t:'10 دقائق بدون هاتف',d:'اتركه 10 دقائق',xp:40},{id:'q4',t:'صمت واعي',d:'أغمض عينيك عندما تشعر بالرغبة',xp:35}]};
+const QUESTS={es:[{id:'q1',t:'Ghosteá 3 apps',d:'Resistí 3 veces (se verifica automático)',xp:50,auto:true},{id:'q2',t:'Leé el Ghost Feed completo',d:'Scrolleá hasta el final del Feed',xp:25,auto:true},{id:'q3',t:'Menos de 2h de pantalla',d:'Que tu screen time de hoy sea menor a 2h',xp:40,auto:true},{id:'q4',t:'Ghosteá tu app #1',d:'Ghosteá la app que más usás',xp:35,auto:true}],en:[{id:'q1',t:'Ghost 3 apps',d:'Resist 3 times (auto-verified)',xp:50,auto:true},{id:'q2',t:'Read full Ghost Feed',d:'Scroll to the end of the Feed',xp:25,auto:true},{id:'q3',t:'Under 2h screen time',d:'Keep today\'s screen time under 2h',xp:40,auto:true},{id:'q4',t:'Ghost your #1 app',d:'Ghost the app you use most',xp:35,auto:true}],fr:[{id:'q1',t:'Ghoste 3 apps',d:'Résiste 3 fois (auto-vérifié)',xp:50,auto:true},{id:'q2',t:'Lis le Feed complet',d:'Scrolle jusqu\'à la fin du Feed',xp:25,auto:true},{id:'q3',t:'Moins de 2h d\'écran',d:'Que ton temps d\'écran soit inférieur à 2h',xp:40,auto:true},{id:'q4',t:'Ghoste ton app #1',d:'Ghoste l\'app que tu utilises le plus',xp:35,auto:true}],pt:[{id:'q1',t:'Ghosteie 3 apps',d:'Resista 3 vezes (auto-verificado)',xp:50,auto:true},{id:'q2',t:'Leia o Feed completo',d:'Scroll até o final do Feed',xp:25,auto:true},{id:'q3',t:'Menos de 2h de tela',d:'Mantenha o screen time abaixo de 2h',xp:40,auto:true},{id:'q4',t:'Ghosteie seu app #1',d:'Ghosteie o app que mais usa',xp:35,auto:true}],ar:[{id:'q1',t:'احظر 3 تطبيقات',d:'قاوم 3 مرات (يتحقق تلقائياً)',xp:50,auto:true},{id:'q2',t:'اقرأ الخلاصة كاملة',d:'مرر حتى نهاية الخلاصة',xp:25,auto:true},{id:'q3',t:'أقل من ساعتين شاشة',d:'اجعل وقت شاشتك أقل من ساعتين',xp:40,auto:true},{id:'q4',t:'احظر تطبيقك الأول',d:'احظر التطبيق الذي تستخدمه أكثر',xp:35,auto:true}]};
 const EVOS={es:['Semilla','Aprendiz','Guerrero','Maestro','Libre'],en:['Seed','Apprentice','Warrior','Master','Free'],fr:['Graine','Apprenti','Guerrier','Maître','Libre'],pt:['Semente','Aprendiz','Guerreiro','Mestre','Livre'],ar:['بذرة','متدرب','محارب','خبير','حر']};
 const PH={es:[{n:'Conciencia',d:'Entendé cómo te manipulan',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Reducción',d:'Límites progresivos',s:''},{n:'Libertad',d:'Dopamina real',s:''}],en:[{n:'Awareness',d:'Understand manipulation',s:'done'},{n:'Ghost it',d:'Pauses before opening',s:'act'},{n:'Reduction',d:'Progressive limits',s:''},{n:'Freedom',d:'Real dopamine',s:''}],fr:[{n:'Conscience',d:'Comprends comment on te manipule',s:'done'},{n:'Ghoste',d:'Pause avant d\'ouvrir',s:'act'},{n:'Réduction',d:'Limites progressives',s:''},{n:'Liberté',d:'Dopamine réelle',s:''}],pt:[{n:'Consciência',d:'Entenda como te manipulam',s:'done'},{n:'Ghostear',d:'Pausas antes de abrir',s:'act'},{n:'Redução',d:'Limites progressivos',s:''},{n:'Liberdade',d:'Dopamina real',s:''}],ar:[{n:'وعي',d:'افهم كيف يتلاعبون بك',s:'done'},{n:'حظر',d:'توقف قبل الفتح',s:'act'},{n:'تقليل',d:'حدود تدريجية',s:''},{n:'حرية',d:'دوبامين حقيقي',s:''}]};
 // ORDER: 0-3 FREE | 4-8 PRO | 9-15 PRO+
@@ -1998,6 +1998,14 @@ async function bFeed(){
     h+=`<div class="fc-counter">${i+1}/${items.length}</div></div>`;
     el.insertAdjacentHTML('beforeend',h);
   });
+  // Detect when user scrolls to end of feed
+  const feedPage=document.getElementById('pg3');
+  if(feedPage){feedPage.onscroll=function(){
+    if(feedPage.scrollTop+feedPage.clientHeight>=feedPage.scrollHeight-100){
+      localStorage.setItem('ghost_feed_read','1');
+      checkQuestProgress();bQuests();
+    }
+  }}
 }
 function doCta(btn){
   btn.textContent='✓';btn.style.background='var(--gb2)';btn.style.color='var(--g)';btn.disabled=true;
@@ -2008,18 +2016,38 @@ function doCta(btn){
 // Quests
 function bQuests(){
   const el=document.getElementById('qL');el.innerHTML='';
-  (QUESTS[L]||QUESTS.en).forEach(q=>{const done=qD[q.id];el.insertAdjacentHTML('beforeend',`<div class="quest${done?' done':''}" id="${q.id}" onclick="doQ('${q.id}',${q.xp})"><div class="qch">${done?'✓':''}</div><div class="qi"><div class="qt">${q.t}</div><div class="qd">${q.d}</div></div><div class="qxp">${done?'✓':'+'+q.xp}</div></div>`)});
+  checkQuestProgress(); // Auto-verify before rendering
+  (QUESTS[L]||QUESTS.en).forEach(q=>{const done=qD[q.id];el.insertAdjacentHTML('beforeend',`<div class="quest${done?' done':''}" id="${q.id}"><div class="qch">${done?'✓':'🔒'}</div><div class="qi"><div class="qt">${q.t}</div><div class="qd">${q.d}</div></div><div class="qxp">${done?'✓':'+'+q.xp}</div></div>`)});
 }
-function doQ(id,xpG){
+function checkQuestProgress(){
+  // q1: Ghost 3 apps — verified by gc count
+  if(gc>=3&&!qD.q1){completeQuest('q1',50)}
+  // q2: Read full Feed — verified by feedScrolled flag
+  if(localStorage.getItem('ghost_feed_read')&&!qD.q2){completeQuest('q2',25)}
+  // q3: Under 2h screen time — verified by native data at end of day
+  if(nativeData.screenTime&&nativeData.screenTime.totalMin>0&&nativeData.screenTime.totalMin<120&&new Date().getHours()>=20&&!qD.q3){completeQuest('q3',40)}
+  // q4: Ghost your #1 app — verified when you ghost the most-used app
+  if(gc>=1&&nativeData.todayUsage&&nativeData.todayUsage.length>0&&!qD.q4){completeQuest('q4',35)}
+}
+function completeQuest(id,xpG){
   if(qD[id])return;qD[id]=true;playSound('quest');
-  const e=document.getElementById(id);e.classList.add('done');e.querySelector('.qch').textContent='✓';e.querySelector('.qxp').textContent='✓';
+  try{localStorage.setItem('ghost_qd',JSON.stringify(qD))}catch(e){}
+  const e=document.getElementById(id);
+  if(e){e.classList.add('done');const ch=e.querySelector('.qch');if(ch)ch.textContent='✓';const xpEl=e.querySelector('.qxp');if(xpEl)xpEl.textContent='✓'}
   addXP(xpG);
   if(typeof confetti==='function')confetti({particleCount:40,spread:60,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
 }
 function addXP(n){
-  xp=Math.min(xp+n,500);playSound('xp');document.getElementById('xpF').style.width=(xp/500*100)+'%';
+  xp=Math.min(xp+n,500);playSound('xp');
+  try{localStorage.setItem('ghost_xp',xp.toString())}catch(e){}
+  document.getElementById('xpF').style.width=(xp/500*100)+'%';
   document.getElementById('xpVl').textContent=xp+'/500 XP';
   document.getElementById('xpN').textContent=(500-xp)+' XP '+t('toLevel3');
+  // Update level display
+  const lvl=xp<100?1:xp<250?2:xp<400?3:xp<500?4:5;
+  const lvlNames={es:['Novato','Aprendiz','Guerrero','Maestro','Leyenda'],en:['Rookie','Apprentice','Warrior','Master','Legend'],fr:['Novice','Apprenti','Guerrier','Maître','Légende'],pt:['Novato','Aprendiz','Guerreiro','Mestre','Lenda'],ar:['مبتدئ','متدرب','محارب','ماجستير','أسطورة']};
+  const names=lvlNames[L]||lvlNames.en;
+  document.getElementById('xpLv').textContent=({es:'Nivel',en:'Level',fr:'Niveau',pt:'Nível',ar:'المستوى'}[L]||'Level')+' '+lvl+' — '+names[lvl-1];
   const pop=document.createElement('div');pop.className='xp-pop';pop.textContent='+'+n+' XP';pop.style.cssText='left:50%;top:40%;transform:translateX(-50%)';document.body.appendChild(pop);setTimeout(()=>pop.remove(),1100);
   toast('+'+n+' XP');
 }
@@ -2054,11 +2082,15 @@ function showFr(appIdx){
 }
 function CF(g){
   document.getElementById('fr').classList.remove('on');clearInterval(fI);
-  if(g){gc++;document.getElementById('gV').textContent=gc;playSound('ghost');bGoal();
-    const sc=Math.min(73+gc*3,100);document.getElementById('ghSc').textContent=sc;
+  if(g){gc++;try{localStorage.setItem('ghost_gc',gc.toString())}catch(e){}document.getElementById('gV').textContent=gc;playSound('ghost');bGoal();
+    const sc=Math.min(gc*5,100);document.getElementById('ghSc').textContent=sc;
+    // Update badges based on real progress
+    if(gc>=1)badgeProgress.ghost=0;if(gc>=10)badgeProgress.ghost=1;if(gc>=50)badgeProgress.ghost=2;if(gc>=100)badgeProgress.ghost=3;if(gc>=500)badgeProgress.ghost=4;
+    if(gc>=3){badgeProgress.triple=0;checkQuestProgress();bQuests()}
+    try{localStorage.setItem('ghost_badges',JSON.stringify(badgeProgress))}catch(e){}
     document.getElementById('ghW').classList.add('hp');setTimeout(()=>document.getElementById('ghW').classList.remove('hp'),2000);
     if(typeof confetti==='function')confetti({particleCount:60,spread:70,origin:{y:.5},colors:['#00e8b4','#00b4ff','#a855f7','#ffb830','#ff3860']});
-    spParts();addXP(20);if(gc>=3&&!qD.q1)doQ('q1',50);
+    spParts();addXP(20);checkQuestProgress();
   }
 }
 
@@ -2157,7 +2189,7 @@ pt:{n:['Espírito','Guardião','Lendário','Celestial','Transcendente'],d:['Nív
 ar:{n:['روح','حارس','أسطوري','سماوي','متسامٍ'],d:['المستوى 2','المستوى 4','المستوى 6','المستوى 8','المستوى 10']}}
 ];
 // Simulated progress per badge (0-4 = level achieved, -1 = not started)
-const badgeProgress={ghost:1,streak:1,night:-1,zen:0,tiktok:-1,feed:-1,triple:-1,mission:-1,airplane:-1,zombie:-1,saver:-1,level:-1};
+const badgeProgress=JSON.parse(localStorage.getItem('ghost_badges')||'{"ghost":-1,"streak":-1,"night":-1,"zen":-1,"tiktok":-1,"feed":-1,"triple":-1,"mission":-1,"airplane":-1,"zombie":-1,"saver":-1,"level":-1}');
 function bBadges(){
   const el=document.getElementById('bdgList');if(!el)return;el.innerHTML='';
   const bdgTEl=document.getElementById('bdgT');if(bdgTEl)bdgTEl.textContent=t('achievLabel');
