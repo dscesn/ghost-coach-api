@@ -1289,6 +1289,8 @@ function updateSettUI(){
   document.getElementById('settPerfLabel').textContent=lb.perf;
   document.getElementById('settPerfDesc').textContent=lb.desc;
 }
+var IS_NATIVE=!!window.ReactNativeWebView;
+var nativeData={screenTime:null,unlocks:null,todayUsage:null,installedApps:null,deviceInfo:null,monitorRunning:false};
 const detectedLang=(()=>{const nav=(navigator.language||navigator.userLanguage||'es').toLowerCase();if(nav.startsWith('fr'))return'fr';if(nav.startsWith('pt'))return'pt';if(nav.startsWith('ar'))return'ar';if(nav.startsWith('en'))return'en';return'es'})();
 let L=detectedLang,gc=parseInt(localStorage.getItem('ghost_gc')||'0'),xp=parseInt(localStorage.getItem('ghost_xp')||'0'),plan=0,qD=JSON.parse(localStorage.getItem('ghost_qd')||'{}'),ghostName=localStorage.getItem('ghost_name')||'Ghost',dailyGoal=5;
 // Auto-enter if onboarding done
@@ -1855,12 +1857,8 @@ function bApps(){
     const isPro=a.pro||false;
     let h=`<div class="ac${isPro?' locked':''}" id="ac${i}"><div class="ac-top" onclick="${isPro?'showPro()':'togA('+i+')'}"><div class="ag"><svg viewBox="0 0 52 52"><circle class="ag-bg" cx="26" cy="26" r="20"/><circle class="ag-fg" cx="26" cy="26" r="20" stroke="${a.c}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" data-off="${Math.round(circ*(1-a.pct/100))}" id="ag${i}"/></svg><div class="ag-v">${a.i}</div></div><div class="ac-i"><div class="ac-nm">${(L==='en'&&a.ne)?a.ne:a.n}${isPro?'<span class="ac-pro">🔒 PRO</span>':''}</div><div class="ac-tm" style="color:${a.c}">${d.t}</div><div class="ac-tg">${d.tg}</div></div><div class="ac-arr">${isPro?'🔒':'›'}</div></div>`;
     h+=`<div class="ac-det"><div class="ac-det-in">`;
-    let dn='',off=0;d.cats.forEach(c=>{const p=c.m/totalM;const dash=p*circ;dn+=`<circle cx="26" cy="26" r="20" fill="none" stroke="${c.c}" stroke-width="6" stroke-dasharray="${Math.round(dash*100)/100} ${Math.round((circ-dash)*100)/100}" stroke-dashoffset="${Math.round(-off*100)/100}"/>`;off+=dash});
-    h+=`<div class="dn-w"><div class="dn"><svg viewBox="0 0 52 52">${dn}</svg><div class="dn-c">${t('yourTime')}</div></div><div class="dl">`;
-    d.cats.forEach(c=>{h+=`<div class="dl-r"><div class="dl-d" style="background:${c.c}"></div><span class="dl-n">${c.n}</span><span class="dl-t">${c.m}m</span></div>`});
-    h+=`</div></div>`;
+    {const lbl={es:'Tiempo hoy',en:'Time today',fr:"Temps aujourd'hui",pt:'Tempo hoje',ar:'الوقت اليوم'}[L]||'Time today';const src={es:'Dato real del uso de tu celular',en:'Real data from your phone usage',fr:'Données réelles de ton téléphone',pt:'Dado real do uso do seu celular',ar:'بيانات حقيقية من هاتفك'}[L]||'Real data from your phone usage';h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:var(--sf2);margin-bottom:8px"><span style="font-size:10px;color:var(--tx2)">${lbl}</span><span style="font-size:16px;font-weight:800;color:${a.c}">${d.t}</span></div><div style="font-size:8px;color:var(--tx3);margin:-4px 0 8px">${src}</div>`;}
     d.tricks.forEach(x=>{h+=`<div class="trk"><strong>⚠ ${x.n}</strong><p>${x.d}</p></div>`});
-    h+=`<div class="hk"><b>${t('yourHook')}</b><p>${d.hook}</p></div>`;
     h+=`<button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--g);color:#000;font-size:10px;font-weight:800;cursor:pointer;margin-top:6px" onclick="event.stopPropagation();showFr(${i})">${t('tryGhost')}</button>`;
     h+=`</div></div></div>`;
     (isPro&&elPro?elPro:el).insertAdjacentHTML('beforeend',h);
@@ -1978,7 +1976,7 @@ function showFr(appIdx){
   const app=APPS[appIdx];const d=app[L]||app.en;const appName=(L==='en'&&app.ne)?app.ne:app.n;
   const qTexts={es:`¿Realmente querés abrir ${appName}?`,en:`Do you really want to open ${appName}?`,fr:`Tu veux vraiment ouvrir ${appName}?`,pt:`Você realmente quer abrir ${appName}?`,ar:`هل تريد حقاً فتح ${appName}؟`};
   document.getElementById('fQ').textContent=qTexts[L]||qTexts.en;
-  const sTexts={es:`Hoy le diste <b>${d.t}</b>. Sabe que <em>${d.cats[0].n.toLowerCase()}</em> te engancha. Cada scroll = <b>dopamina barata</b>.`,en:`You gave it <b>${d.t}</b> today. Knows <em>${d.cats[0].n.toLowerCase()}</em> hooks you. Every scroll = <b>cheap dopamine</b>.`,fr:`Tu lui as donné <b>${d.t}</b> aujourd'hui. Sait que <em>${d.cats[0].n.toLowerCase()}</em> t'accroche. Chaque scroll = <b>dopamine bon marché</b>.`,pt:`Você deu <b>${d.t}</b> hoje. Sabe que <em>${d.cats[0].n.toLowerCase()}</em> te prende. Cada scroll = <b>dopamina barata</b>.`,ar:`أعطيته <b>${d.t}</b> اليوم. يعرف أن <em>${d.cats[0].n.toLowerCase()}</em> يدمنك. كل تمرير = <b>دوبامين رخيص</b>.`};
+  const sTexts={es:`Hoy le diste <b>${d.t}</b>. Cada scroll = <b>dopamina barata</b>.`,en:`You gave it <b>${d.t}</b> today. Every scroll = <b>cheap dopamine</b>.`,fr:`Tu lui as donné <b>${d.t}</b> aujourd'hui. Chaque scroll = <b>dopamine bon marché</b>.`,pt:`Você deu <b>${d.t}</b> hoje. Cada scroll = <b>dopamina barata</b>.`,ar:`أعطيته <b>${d.t}</b> اليوم. كل تمرير = <b>دوبامين رخيص</b>.`};
   document.getElementById('fS').innerHTML=sTexts[L]||sTexts.en;
   clearInterval(fI);fI=setInterval(()=>{s--;document.getElementById('fTm').textContent=s;bo.textContent=s?s+(L==='es'?'s...':'s...'):(L==='es'?'Abrir igual':'Open anyway');if(!s){clearInterval(fI);bo.disabled=false;bo.style.opacity='1'}},1000);
   const w=[t('inhale'),t('exhale')];let wi=0;
@@ -2294,7 +2292,7 @@ function demoNotif(){
 }
 function closeNotif(){document.getElementById('notif').classList.remove('on')}
 // Auto-show notification 8s after entering app
-setTimeout(()=>demoNotif(),8000);
+// demo auto-notification removed: only real events trigger notifications
 
 // === Focus Mode (Pomodoro) ===
 let focusDur=25,focusOn=false,focusInt=null,focusLeft=0;
@@ -3255,8 +3253,7 @@ function ctyAutoUpdate(){const g=parseInt(localStorage.getItem('ghost_gc')||'0')
 
 // ===== NATIVE BRIDGE INTEGRATION =====
 // Connects WebView data to real Android native modules
-const IS_NATIVE=!!window.ReactNativeWebView;
-let nativeData={screenTime:null,unlocks:null,todayUsage:null,installedApps:null,deviceInfo:null,monitorRunning:false};
+// IS_NATIVE / nativeData declared at top of script
 
 async function initNativeBridge(){
   if(!IS_NATIVE||!window.GhostNative)return;
