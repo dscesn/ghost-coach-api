@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GHOST — Terms & Conditions</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#060610;color:#e2e8f0;padding:20px;line-height:1.8;font-size:14px}
+h1{color:#00e8b4;font-size:20px;margin-bottom:4px}
+h2{color:#94a3b8;font-size:14px;margin:20px 0 8px;letter-spacing:1px;text-transform:uppercase}
+p{margin-bottom:12px;color:#cbd5e1}
+.date{font-size:11px;color:#64748b;margin-bottom:20px}
+ul{padding-left:20px;margin-bottom:12px}
+li{margin-bottom:4px;color:#cbd5e1}
+a{color:#00e8b4}
+.lang{display:flex;gap:8px;margin-bottom:16px}
+.lang button{padding:4px 10px;border-radius:6px;border:1px solid #1e293b;background:transparent;color:#94a3b8;font-size:11px;cursor:pointer}
+.lang button.on{background:#00e8b4;color:#000;border-color:#00e8b4;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="lang" id="langBar"></div>
+<h1 id="title">Términos y Condiciones</h1>
+<div class="date" id="date">Última actualización: 31 de diciembre de 2026</div>
+
+<div id="content"></div>
+
+<script>
+const TC={
+es:{
+title:'Términos y Condiciones',
+date:'Última actualización: 31 de diciembre de 2026',
+sections:[
+{t:'Aceptación de los términos',p:'Al descargar, instalar o usar GHOST ("la App"), aceptás estos Términos y Condiciones. Si no estás de acuerdo, no uses la App.'},
+{t:'Descripción del servicio',p:'GHOST es una herramienta de bienestar digital que ayuda a reducir el consumo de dopamina barata proveniente de apps adictivas. La App monitorea el uso de pantalla, ofrece intervenciones y consejos mediante inteligencia artificial, y gamifica el proceso de desconexión digital.'},
+{t:'Uso aceptable',p:'Te comprometés a:',list:['Usar la App solo para fines de bienestar digital personal','No intentar vulnerar la seguridad de la App ni de sus servidores','No usar la App para acosar, monitorear o controlar a otras personas sin su consentimiento','No realizar ingeniería inversa ni modificar la App']},
+{t:'Ghost Coach IA',p:'El Ghost Coach es un asistente de inteligencia artificial que ofrece consejos de bienestar digital. IMPORTANTE: El Ghost Coach NO es un profesional de salud mental, NO reemplaza asesoramiento médico o psicológico, y NO debe ser usado como sustituto de tratamiento profesional. Si tenés problemas de salud mental, consultá a un profesional.'},
+{t:'Modo Familia',p:'El Modo Familia permite a un adulto supervisar el uso digital de menores a su cargo. El adulto es responsable de obtener el consentimiento necesario y de usar esta función de manera ética y legal.'},
+{t:'Planes y suscripciones',p:'GHOST ofrece un plan gratuito y planes de pago (PRO y PRO+). Los planes de pago se facturan a través de Google Play. Podés cancelar en cualquier momento desde la configuración de Google Play.'},
+{t:'Propiedad intelectual',p:'GHOST, su diseño, código, Ghost Coach y todos los contenidos son propiedad de sus desarrolladores. Los nombres de apps de terceros (TikTok, Instagram, YouTube, Twitter, etc.) son marcas registradas de sus respectivos propietarios y se mencionan únicamente con fines descriptivos e informativos.'},
+{t:'Disclaimer de marcas',p:'GHOST no está afiliada, asociada, autorizada, patrocinada ni conectada de ninguna manera con TikTok (ByteDance), Instagram/Facebook (Meta), YouTube (Google), Twitter/X (X Corp), Snapchat (Snap Inc.), Reddit, Tinder (Match Group), ni ninguna otra app mencionada. Todos los nombres de productos y compañías son marcas registradas de sus respectivos dueños.'},
+{t:'Limitación de responsabilidad',p:'GHOST se proporciona "tal cual" sin garantías. No somos responsables de daños directos o indirectos derivados del uso de la App. Los datos de uso de pantalla son aproximaciones basadas en las APIs de Android y pueden no ser 100% precisos.'},
+{t:'Datos y privacidad',p:'El uso de datos se rige por nuestra Política de Privacidad, disponible en la App y en ghost-coach-api-production.up.railway.app/privacy.html'},
+{t:'Modificaciones',p:'Nos reservamos el derecho de modificar estos términos. Los cambios se notificarán a través de la App. El uso continuado implica aceptación.'},
+{t:'Ley aplicable',p:'Estos términos se rigen por las leyes de la República Argentina.'},
+{t:'Contacto',p:'Para consultas: ghost.antidopamina@gmail.com'}
+]},
+en:{
+title:'Terms & Conditions',
+date:'Last updated: December 31, 2026',
+sections:[
+{t:'Acceptance of Terms',p:'By downloading, installing, or using GHOST ("the App"), you accept these Terms and Conditions. If you disagree, do not use the App.'},
+{t:'Service Description',p:'GHOST is a digital wellness tool that helps reduce cheap dopamine consumption from addictive apps. The App monitors screen time, offers AI-powered interventions and advice, and gamifies the digital disconnection process.'},
+{t:'Acceptable Use',p:'You agree to:',list:['Use the App only for personal digital wellness purposes','Not attempt to breach the App or server security','Not use the App to harass, monitor, or control others without consent','Not reverse-engineer or modify the App']},
+{t:'Ghost Coach AI',p:'Ghost Coach is an AI assistant offering digital wellness advice. IMPORTANT: Ghost Coach is NOT a mental health professional, does NOT replace medical or psychological advice, and should NOT be used as a substitute for professional treatment. If you have mental health concerns, consult a professional.'},
+{t:'Family Mode',p:'Family Mode allows an adult to supervise minors\' digital usage. The adult is responsible for obtaining necessary consent and using this feature ethically and legally.'},
+{t:'Plans and Subscriptions',p:'GHOST offers a free plan and paid plans (PRO and PRO+). Paid plans are billed through Google Play. You can cancel at any time from Google Play settings.'},
+{t:'Intellectual Property',p:'GHOST, its design, code, Ghost Coach, and all content are owned by its developers. Third-party app names (TikTok, Instagram, YouTube, Twitter, etc.) are registered trademarks of their respective owners and are mentioned solely for descriptive and informational purposes.'},
+{t:'Trademark Disclaimer',p:'GHOST is not affiliated, associated, authorized, endorsed, or connected in any way with TikTok (ByteDance), Instagram/Facebook (Meta), YouTube (Google), Twitter/X (X Corp), Snapchat (Snap Inc.), Reddit, Tinder (Match Group), or any other mentioned app. All product and company names are trademarks of their respective owners.'},
+{t:'Limitation of Liability',p:'GHOST is provided "as is" without warranties. We are not liable for direct or indirect damages from using the App. Screen time data are approximations based on Android APIs and may not be 100% accurate.'},
+{t:'Data and Privacy',p:'Data usage is governed by our Privacy Policy, available in the App and at ghost-coach-api-production.up.railway.app/privacy.html'},
+{t:'Modifications',p:'We reserve the right to modify these terms. Changes will be notified through the App. Continued use implies acceptance.'},
+{t:'Governing Law',p:'These terms are governed by the laws of the Argentine Republic.'},
+{t:'Contact',p:'For inquiries: ghost.antidopamina@gmail.com'}
+]}
+};
+
+const langs=['es','en'];
+let cL='es';
+function render(){
+  const d=TC[cL];
+  document.getElementById('title').textContent=d.title;
+  document.getElementById('date').textContent=d.date;
+  let h='';
+  d.sections.forEach(s=>{
+    h+='<h2>'+s.t+'</h2>';
+    if(s.p)h+='<p>'+s.p+'</p>';
+    if(s.list){h+='<ul>';s.list.forEach(l=>h+='<li>'+l+'</li>');h+='</ul>';}
+  });
+  document.getElementById('content').innerHTML=h;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===cL));
+}
+const bar=document.getElementById('langBar');
+langs.forEach(l=>{const b=document.createElement('button');b.textContent=l.toUpperCase();b.dataset.l=l;b.onclick=()=>{cL=l;render()};bar.appendChild(b)});
+render();
+</script>
+</body>
+</html>
