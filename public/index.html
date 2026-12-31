@@ -393,7 +393,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <span style="font-size:10px;color:var(--tx3)">·</span>
 <a href="privacy.html" target="_blank" style="font-size:13px;color:var(--tx2);text-decoration:underline;padding:6px" id="settPrivacy">Privacidad</a>
 </div>
-<div style="font-size:10px;color:var(--tx3);text-align:center;margin-top:8px">© 2026 GHOST Anti-Dopamina Barata. All rights reserved.</div>
+<div style="font-size:10px;color:var(--tx3);text-align:center;margin-top:8px">GHOST™ · © 2026 GHOST Anti-Dopamina Barata</div>
 <div style="font-size:9px;color:var(--tx3);text-align:center;margin-top:2px;opacity:.5">v1.0.0</div>
 <button style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--sf);color:var(--tx2);font-size:12.5px;font-weight:700;cursor:pointer;margin-top:10px" onclick="closeSettings()">OK</button>
 </div></div>
@@ -1877,7 +1877,7 @@ function completeQuest(id,xpG){
 }
 function addXP(n){
   try{const xl=JSON.parse(localStorage.getItem('ghost_xp_log')||'{}');const k=dayKey();xl[k]=(xl[k]||0)+n;localStorage.setItem('ghost_xp_log',JSON.stringify(xl))}catch(e){}
-  const s0=stageNow();xp+=n;playSound('xp');if(READY&&stageNow()>s0)setTimeout(()=>showEvolved(s0,stageNow()),900);try{localStorage.setItem('ghost_xp',xp.toString())}catch(e){}
+  xp+=n;playSound('xp');checkEvolve();try{localStorage.setItem('ghost_xp',xp.toString())}catch(e){}
   updLevelUI();bEvo();
   const pop=document.createElement('div');pop.className='xp-pop';pop.textContent='+'+n+' XP';pop.style.cssText='left:50%;top:40%;transform:translateX(-50%)';document.body.appendChild(pop);setTimeout(()=>pop.remove(),1100);
   toast('+'+n+' XP');
@@ -3251,7 +3251,7 @@ function registerGhost(name,fromNative,ts){
     if(name){const m=gLog('ghost_by_app');m[name]=(m[name]||0)+1;localStorage.setItem('ghost_by_app',JSON.stringify(m))}
   }catch(e){}
   const gv=document.getElementById('gV');if(gv)gv.textContent=gc;
-  addXP(20);bGoal();updScore();checkQuestProgress();
+  if((gLog('ghost_log')[k]||0)<=10)addXP(20);bGoal();updScore();checkQuestProgress();
 }
 async function consumeNativeEvents(){
   const raw=await ctl('consumeEvents');if(!raw)return;
@@ -3664,7 +3664,7 @@ function coachData(){
   const hs=[today,...prev].map(k=>H[k]&&H[k].hours).filter(Boolean);if(hs.length){const t2=Array(24).fill(0);hs.forEach(h=>h.forEach((v,i)=>{t2[i]+=v}));const m=Math.max(...t2);if(m>0)o.peakHourOfDay=`${t2.indexOf(m)}-${t2.indexOf(m)+1}h`}
   o.streak={current:s.cur,best:s.best,unit:'days in a row finished under the limit'};
   o.ghostCity={level:`${ctyLv} of ${CTY_MAX}`,name:ct('levels')[ctyLv],hoursEarned:ctyHours,hoursForNextLevel:ctyLv<CTY_MAX?CTY_HOURS[ctyLv+1]:undefined};
-  o.totalGhostedEver=gc;o.xp=xp;o.level=`${levelOf(xp)} of 10`;{const v=svOn();if(v){const r=svRun(v);o.survivorChallenge={app:v.n,daysWithoutIt:r.cur,best:Math.max(r.best,v.best||0)}}}o.ghostStage=`${stageNow()+1} of 5 (${(EVOS[L]||EVOS.en)[stageNow()]})`;o.todaysMissions=todayQ().map((q,i)=>`${qText(q)[0]}: ${qD['q'+(i+1)]?'done':'pending'}`);
+  o.totalGhostedEver=gc;o.xp=xp;o.level=`${levelOf(xp)} of 10`;o.totalDaysUnderLimit=daysOk();{const v=svOn();if(v){const r=svRun(v);o.survivorChallenge={app:v.n,daysWithoutIt:r.cur,best:Math.max(r.best,v.best||0)}}}o.ghostStage=`${stageNow()+1} of 5 (${(EVOS[L]||EVOS.en)[stageNow()]})`;o.todaysMissions=todayQ().map((q,i)=>`${qText(q)[0]}: ${qD['q'+(i+1)]?'done':'pending'}`);
   if(document.getElementById('hSleep')&&/\d/.test(document.getElementById('hSleep').textContent))o.longestTimeScreenOffLastNight=document.getElementById('hSleep').textContent;
   if(gState&&gState.steps>=0)o.stepsToday=Math.round(gState.steps);
   o.protectionsOn=[gcfg.pause.on&&'smart pause',gcfg.intervention.on&&`long-session alert at ${gcfg.intervention.minutes} min`,gcfg.night.on&&`night mode ${gcfg.night.start}-${gcfg.night.end}`,gcfg.schedules.some(x=>x.on)&&'schedule block',(gcfg.nuclear||[]).filter(n=>n.until>Date.now()).map(n=>'nuclear on '+n.name).join(', ')].filter(Boolean);
@@ -3830,7 +3830,7 @@ async function askUsage(){
 // ---------- Texts: stages, missions, friends, app picker ----------
 var X6={
 es:{svT:'Mostrar mi app del desafío',svOff:'Apagado: nadie ve qué app es',svOnT:a=>`Tus amigos ven que tu desafío es ${a}`,svQ:'¿Mostrar tu app al grupo?',svB:l=>`Todos los del grupo van a ver esto:<div style="background:var(--sf);border-radius:12px;padding:12px;margin:10px 0;font-weight:800;color:var(--tx);text-align:center">${l}</div>No ven cuánto la usás ni tus otras apps. Si tu desafío cambia de app, se deja de mostrar hasta que aceptes de nuevo. Podés apagarlo cuando quieras y se borra del servidor.`,svY:'Mostrar',svN:'No, gracias',svX:'Las apps de citas y los casinos no se comparten con el grupo',svW:'Todavía no tenés un desafío Sobreviviente. Aparece cuando GHOST conoce 7 días de uso.',svL:(n,a)=>n>0?`${n} ${n===1?'día':'días'} sin ${a}`:`Desafío: dejar ${a}`,
- st:(n,t)=>`Etapa ${n} de ${t}`,nx:(n,x)=>`Próxima: ${n}, en ${x} XP`,mx:'Llegaste a la última etapa',evoT:'¡Tu Ghost evolucionó!',evoB:n=>`Ahora es ${n}. Las misiones cambian desde mañana: son más difíciles y dan más XP.`,go:'¡Vamos!',
+ st:(n,t)=>`Etapa ${n} de ${t}`,lvD:d=>`Te ${d===1?'falta 1 día':'faltan '+d+' días'} bajo tu límite para subir`,nx:(n,x,d)=>`Próxima: ${n}. Falta: ${[x&&x+' XP',d&&d+(d===1?' día':' días')+' bajo tu límite'].filter(Boolean).join(' y ')}`,mx:'Llegaste a la última etapa',evoT:'¡Tu Ghost evolucionó!',evoB:n=>`Ahora es ${n}. Las misiones cambian desde mañana: son más difíciles y dan más XP.`,go:'¡Vamos!',
  sd:['Recién nace. Empezá de a poco.','Ya te saluda. Ahora se trata de usar un poco menos.','Entrena todos los días. Vos también.','Tranquilo y atento. Mañanas y noches son tuyas.','No depende de ninguna app. Ayudalo a seguir así.'],
  m:{g3:['Ghosteá 3 veces hoy','Resistí 3 veces en el día'],feed:['Leé el Ghost Feed completo','Llegá hasta el final del Feed'],top:['Ghosteá tu app #1','Resistí la app que más usaste hoy'],
   under:p=>p?[`Ayer, ${p}% por debajo de tu límite`,`Haber terminado ayer con ${p}% menos que tu límite`]:['Ayer, bajo tu límite','Haber terminado el día de ayer bajo tu límite diario'],
@@ -3842,7 +3842,7 @@ es:{svT:'Mostrar mi app del desafío',svOff:'Apagado: nadie ve qué app es',svOn
  chT:'Desafío del grupo',chP:'Propongan uno. Dura 7 días y arranca hoy.',ch:{under:['Bajo el límite','Terminar 5 días bajo tu límite'],night:['Noches libres','5 noches sin apps entre las 23 y las 6'],focus:['Maratón Focus','150 minutos de Focus en total']},chGo:'Empezar',chBy:n=>`Lo propuso ${n}`,chL:n=>n===0?'Termina hoy':n===1?'Queda 1 día':`Quedan ${n} días`,chE:'Terminó',chD:'¡Cumplido!',chW:'🏆 Cumpliste el desafío del grupo',
  frM:(c,g)=>`Sumate a "${g}" en GHOST 👻\n1. Abrí GHOST > Desafío > Modo Amigos\n2. Poné este código: ${c}\n(vence en 48 horas)`,frJ:'Te sumaste al grupo',frO:'Grupo creado. Invitá con el código.',frX:'Salir del grupo',busy:'Ya hay un desafío en marcha',full20:'El grupo ya tiene 20 personas',srv:'No se pudo conectar con el Modo Amigos. Probá de nuevo en un rato.'},
 en:{svT:'Show my challenge app',svOff:'Off: nobody sees which app it is',svOnT:a=>`Your friends see your challenge is ${a}`,svQ:'Show your app to the group?',svB:l=>`Everyone in the group will see this:<div style="background:var(--sf);border-radius:12px;padding:12px;margin:10px 0;font-weight:800;color:var(--tx);text-align:center">${l}</div>They do not see how much you use it or your other apps. If your challenge moves to another app, it stops showing until you accept again. Turn it off anytime and it is deleted from the server.`,svY:'Show it',svN:'No, thanks',svX:'Dating apps and casinos are not shared with the group',svW:'You have no Survivor challenge yet. It appears once GHOST knows 7 days of use.',svL:(n,a)=>n>0?`${n} ${n===1?'day':'days'} without ${a}`:`Challenge: quit ${a}`,
- st:(n,t)=>`Stage ${n} of ${t}`,nx:(n,x)=>`Next: ${n}, in ${x} XP`,mx:'You reached the last stage',evoT:'Your Ghost evolved!',evoB:n=>`Now it is ${n}. Missions change from tomorrow: they are harder and give more XP.`,go:'Let\'s go!',
+ st:(n,t)=>`Stage ${n} of ${t}`,lvD:d=>`${d} more ${d===1?'day':'days'} under your limit to level up`,nx:(n,x,d)=>`Next: ${n}. You need ${[x&&x+' XP',d&&d+(d===1?' day':' days')+' under your limit'].filter(Boolean).join(' and ')}`,mx:'You reached the last stage',evoT:'Your Ghost evolved!',evoB:n=>`Now it is ${n}. Missions change from tomorrow: they are harder and give more XP.`,go:'Let\'s go!',
  sd:['Just born. Start small.','It waves at you now. Time to use a little less.','It trains every day. So do you.','Calm and alert. Mornings and nights are yours.','It depends on no app. Help it stay that way.'],
  m:{g3:['Ghost 3 times today','Resist 3 times in one day'],feed:['Read the full Ghost Feed','Reach the end of the Feed'],top:['Ghost your #1 app','Resist the app you used most today'],
   under:p=>p?[`Yesterday, ${p}% under your limit`,`Finish yesterday ${p}% below your limit`]:['Yesterday, under your limit','Finish yesterday under your daily limit'],
@@ -3854,7 +3854,7 @@ en:{svT:'Show my challenge app',svOff:'Off: nobody sees which app it is',svOnT:a
  chT:'Group challenge',chP:'Propose one. It lasts 7 days and starts today.',ch:{under:['Under the limit','Finish 5 days under your limit'],night:['Free nights','5 nights without apps from 11 PM to 6 AM'],focus:['Focus marathon','150 minutes of Focus in total']},chGo:'Start',chBy:n=>`Proposed by ${n}`,chL:n=>n===0?'Ends today':n===1?'1 day left':`${n} days left`,chE:'Finished',chD:'Done!',chW:'🏆 You completed the group challenge',
  frM:(c,g)=>`Join "${g}" on GHOST 👻\n1. Open GHOST > Challenge > Friends mode\n2. Enter this code: ${c}\n(expires in 48 hours)`,frJ:'You joined the group',frO:'Group created. Invite with the code.',frX:'Leave group',busy:'There is already a challenge running',full20:'The group already has 20 people',srv:'Could not connect to Friends mode. Try again in a while.'},
 fr:{svT:'Montrer l\'app de mon défi',svOff:'Désactivé : personne ne voit de quelle app il s\'agit',svOnT:a=>`Tes amis voient que ton défi est ${a}`,svQ:'Montrer ton app au groupe ?',svB:l=>`Tout le groupe verra ceci :<div style="background:var(--sf);border-radius:12px;padding:12px;margin:10px 0;font-weight:800;color:var(--tx);text-align:center">${l}</div>Ils ne voient ni combien tu l'utilises ni tes autres apps. Si ton défi change d'app, elle n'est plus affichée jusqu'à ce que tu acceptes de nouveau. Tu peux désactiver quand tu veux et c'est supprimé du serveur.`,svY:'Montrer',svN:'Non, merci',svX:'Les apps de rencontre et les casinos ne sont pas partagés avec le groupe',svW:'Tu n\'as pas encore de défi Survivant. Il apparaît quand GHOST connaît 7 jours d\'utilisation.',svL:(n,a)=>n>0?`${n} ${n>1?'jours':'jour'} sans ${a}`:`Défi : arrêter ${a}`,
- st:(n,t)=>`Étape ${n} sur ${t}`,nx:(n,x)=>`Prochaine : ${n}, dans ${x} XP`,mx:'Tu as atteint la dernière étape',evoT:'Ton Ghost a évolué !',evoB:n=>`C'est maintenant : ${n}. Les missions changent dès demain : plus difficiles, avec plus d'XP.`,go:'C\'est parti !',
+ st:(n,t)=>`Étape ${n} sur ${t}`,lvD:d=>`Encore ${d} ${d>1?'jours':'jour'} sous ta limite pour monter`,nx:(n,x,d)=>`Prochaine : ${n}. Il te manque ${[x&&x+' XP',d&&d+(d>1?' jours':' jour')+' sous ta limite'].filter(Boolean).join(' et ')}`,mx:'Tu as atteint la dernière étape',evoT:'Ton Ghost a évolué !',evoB:n=>`C'est maintenant : ${n}. Les missions changent dès demain : plus difficiles, avec plus d'XP.`,go:'C\'est parti !',
  sd:['Il vient de naître. Commence doucement.','Il te salue déjà. Il s\'agit d\'utiliser un peu moins.','Il s\'entraîne tous les jours. Toi aussi.','Calme et attentif. Les matins et les nuits sont à toi.','Il ne dépend d\'aucune app. Aide-le à continuer.'],
  m:{g3:['Ghoste 3 fois aujourd\'hui','Résiste 3 fois dans la journée'],feed:['Lis tout le Ghost Feed','Va jusqu\'à la fin du Feed'],top:['Ghoste ton app n°1','Résiste à l\'app la plus utilisée du jour'],
   under:p=>p?[`Hier, ${p} % sous ta limite`,`Avoir fini hier ${p} % en dessous de ta limite`]:['Hier, sous ta limite','Avoir fini hier sous ta limite quotidienne'],
@@ -3866,7 +3866,7 @@ fr:{svT:'Montrer l\'app de mon défi',svOff:'Désactivé : personne ne voit de q
  chT:'Défi du groupe',chP:'Proposez-en un. Il dure 7 jours et commence aujourd\'hui.',ch:{under:['Sous la limite','Finir 5 jours sous ta limite'],night:['Nuits libres','5 nuits sans apps de 23 h à 6 h'],focus:['Marathon Focus','150 minutes de Focus au total']},chGo:'Commencer',chBy:n=>`Proposé par ${n}`,chL:n=>n===0?'Se termine aujourd\'hui':n===1?'1 jour restant':`${n} jours restants`,chE:'Terminé',chD:'Réussi !',chW:'🏆 Tu as réussi le défi du groupe',
  frM:(c,g)=>`Rejoins « ${g} » sur GHOST 👻\n1. Ouvre GHOST > Défi > Mode Amis\n2. Entre ce code : ${c}\n(expire dans 48 heures)`,frJ:'Tu as rejoint le groupe',frO:'Groupe créé. Invite avec le code.',frX:'Quitter le groupe',busy:'Un défi est déjà en cours',full20:'Le groupe a déjà 20 personnes',srv:'Connexion au Mode Amis impossible. Réessaie plus tard.'},
 pt:{svT:'Mostrar o app do meu desafio',svOff:'Desligado: ninguém vê qual app é',svOnT:a=>`Seus amigos veem que seu desafio é ${a}`,svQ:'Mostrar seu app ao grupo?',svB:l=>`Todos do grupo vão ver isto:<div style="background:var(--sf);border-radius:12px;padding:12px;margin:10px 0;font-weight:800;color:var(--tx);text-align:center">${l}</div>Não veem quanto você usa nem seus outros apps. Se o desafio mudar de app, deixa de aparecer até você aceitar de novo. Você pode desligar quando quiser e é apagado do servidor.`,svY:'Mostrar',svN:'Não, obrigado',svX:'Apps de namoro e cassinos não são compartilhados com o grupo',svW:'Você ainda não tem um desafio Sobrevivente. Ele aparece quando o GHOST conhece 7 dias de uso.',svL:(n,a)=>n>0?`${n} ${n===1?'dia':'dias'} sem ${a}`:`Desafio: largar ${a}`,
- st:(n,t)=>`Etapa ${n} de ${t}`,nx:(n,x)=>`Próxima: ${n}, em ${x} XP`,mx:'Você chegou à última etapa',evoT:'Seu Ghost evoluiu!',evoB:n=>`Agora é ${n}. As missões mudam a partir de amanhã: são mais difíceis e dão mais XP.`,go:'Vamos!',
+ st:(n,t)=>`Etapa ${n} de ${t}`,lvD:d=>`${d===1?'Falta 1 dia':'Faltam '+d+' dias'} abaixo do limite para subir`,nx:(n,x,d)=>`Próxima: ${n}. Falta: ${[x&&x+' XP',d&&d+(d===1?' dia':' dias')+' abaixo do limite'].filter(Boolean).join(' e ')}`,mx:'Você chegou à última etapa',evoT:'Seu Ghost evoluiu!',evoB:n=>`Agora é ${n}. As missões mudam a partir de amanhã: são mais difíceis e dão mais XP.`,go:'Vamos!',
  sd:['Acabou de nascer. Comece aos poucos.','Ele já acena para você. Agora é usar um pouco menos.','Treina todos os dias. Você também.','Calmo e atento. Manhãs e noites são suas.','Não depende de nenhum app. Ajude-o a continuar assim.'],
  m:{g3:['Ghosteie 3 vezes hoje','Resista 3 vezes no dia'],feed:['Leia o Ghost Feed completo','Chegue ao final do Feed'],top:['Ghosteie seu app nº 1','Resista ao app que mais usou hoje'],
   under:p=>p?[`Ontem, ${p}% abaixo do limite`,`Ter terminado ontem ${p}% abaixo do seu limite`]:['Ontem, abaixo do limite','Ter terminado ontem abaixo do seu limite diário'],
@@ -3878,7 +3878,7 @@ pt:{svT:'Mostrar o app do meu desafio',svOff:'Desligado: ninguém vê qual app �
  chT:'Desafio do grupo',chP:'Proponham um. Dura 7 dias e começa hoje.',ch:{under:['Abaixo do limite','Terminar 5 dias abaixo do seu limite'],night:['Noites livres','5 noites sem apps das 23h às 6h'],focus:['Maratona de Foco','150 minutos de Foco no total']},chGo:'Começar',chBy:n=>`Proposto por ${n}`,chL:n=>n===0?'Termina hoje':n===1?'Falta 1 dia':`Faltam ${n} dias`,chE:'Terminou',chD:'Cumprido!',chW:'🏆 Você cumpriu o desafio do grupo',
  frM:(c,g)=>`Entre em "${g}" no GHOST 👻\n1. Abra GHOST > Desafio > Modo Amigos\n2. Digite este código: ${c}\n(vence em 48 horas)`,frJ:'Você entrou no grupo',frO:'Grupo criado. Convide com o código.',frX:'Sair do grupo',busy:'Já há um desafio em andamento',full20:'O grupo já tem 20 pessoas',srv:'Não foi possível conectar ao Modo Amigos. Tente de novo mais tarde.'},
 ar:{svT:'إظهار تطبيق تحديّ',svOff:'متوقف: لا أحد يرى أي تطبيق هو',svOnT:a=>`يرى أصدقاؤك أن تحديك هو ${a}`,svQ:'إظهار تطبيقك للمجموعة؟',svB:l=>`سيرى جميع أعضاء المجموعة هذا:<div style="background:var(--sf);border-radius:12px;padding:12px;margin:10px 0;font-weight:800;color:var(--tx);text-align:center">${l}</div>لا يرون مدة استخدامك ولا تطبيقاتك الأخرى. إذا انتقل تحديك إلى تطبيق آخر يتوقف الإظهار حتى توافق من جديد. يمكنك إيقافه متى شئت ويُحذف من الخادم.`,svY:'إظهار',svN:'لا، شكراً',svX:'تطبيقات المواعدة والكازينو لا تُشارك مع المجموعة',svW:'ليس لديك تحدي الناجي بعد. يظهر عندما يعرف GHOST 7 أيام من استخدامك.',svL:(n,a)=>n>0?`${n} أيام بلا ${a}`:`التحدي: ترك ${a}`,
- st:(n,t)=>`المرحلة ${n} من ${t}`,nx:(n,x)=>`التالية: ${n} بعد ${x} XP`,mx:'وصلت إلى المرحلة الأخيرة',evoT:'تطوّر Ghost الخاص بك!',evoB:n=>`أصبح الآن ${n}. تتغير المهام من الغد: أصعب وتمنح XP أكثر.`,go:'هيا!',
+ st:(n,t)=>`المرحلة ${n} من ${t}`,lvD:d=>`يتبقى ${d} أيام تحت حدك للارتقاء`,nx:(n,x,d)=>`التالية: ${n}. يتبقى ${[x&&x+' XP',d&&d+' أيام تحت حدك'].filter(Boolean).join(' و')}`,mx:'وصلت إلى المرحلة الأخيرة',evoT:'تطوّر Ghost الخاص بك!',evoB:n=>`أصبح الآن ${n}. تتغير المهام من الغد: أصعب وتمنح XP أكثر.`,go:'هيا!',
  sd:['وُلد للتو. ابدأ بخطوات صغيرة.','صار يحييك. حان وقت الاستخدام الأقل.','يتدرب كل يوم. وأنت أيضاً.','هادئ ومنتبه. الصباح والليل لك.','لا يعتمد على أي تطبيق. ساعده ليبقى كذلك.'],
  m:{g3:['تجاهل 3 مرات اليوم','قاوم 3 مرات في اليوم'],feed:['اقرأ Ghost Feed كاملاً','صل إلى نهاية الصفحة'],top:['تجاهل تطبيقك الأول','قاوم أكثر تطبيق استخدمته اليوم'],
   under:p=>p?[`أمس، أقل من حدك بـ ${p}%`,`أن تنهي أمس بأقل من حدك بنسبة ${p}%`]:['أمس، تحت حدك','أن تنهي يوم أمس تحت حدك اليومي'],
@@ -3893,7 +3893,12 @@ function x6(k){return (X6[L]||X6.en)[k]}
 
 // ---------- The ghost of each stage ----------
 var SGC=[['#A9B4C6','#6B7688'],['#00E8B4','#00B4FF'],['#4F8DFF','#1D4ED8'],['#B57BFF','#6D28D9'],['#FFD65A','#FF9D1F']],SGN=0;
+// Stages need XP and also real finished days under the limit: XP alone can be rushed, days cannot
+var STAGE_DAYS=[0,7,21,45,90];
+function daysOk(){return Object.keys(dayHist).filter(k=>{const h=finishedDay(k);return h&&h.dopaMin<=dayLim(k)}).length}
+function stageCap(){const d=daysOk();let s=0;STAGE_DAYS.forEach((n,i)=>{if(d>=n)s=i});return s}
 function stageNow(){return Math.min(4,Math.floor((levelOf(xp)-1)/2))}
+function checkEvolve(){if(!READY)return;const s=stageNow(),o=lsGet('ghost_stage',null);if(o===s)return;lsSet('ghost_stage',s);if(o!=null&&s>o)setTimeout(()=>showEvolved(o,s),900)}
 function stageGhost(size,s){
   const u='sg'+(SGN++),c=SGC[s],ink='#060610',B='M30 4C15 4 3 16 3 31L3 58C3 62 7 62 9 58C11 54 15 54 17 58C19 62 23 62 25 58C27 54 33 54 35 58C37 62 41 62 43 58C45 54 49 54 51 58C53 62 57 62 57 58L57 31C57 16 45 4 30 4Z';
   const eyes=`<g class="sg-bl"><ellipse cx="20" cy="26" rx="6" ry="6.5" fill="${ink}"/><ellipse cx="40" cy="26" rx="6" ry="6.5" fill="${ink}"/><g class="sg-lk"><circle cx="22" cy="24" r="2.6" fill="#fff"/><circle cx="42" cy="24" r="2.6" fill="#fff"/></g></g>`,smile=`<path d="M24 38Q30 44 36 38Q30 41 24 38Z" fill="${ink}"/>`;
@@ -3917,7 +3922,7 @@ function bEvo(){
   if(h){const next=LV_TH[(s+1)*2];
     if(h.dataset.s!=='s'+s){h.dataset.s='s'+s;document.getElementById('evBig').innerHTML=stageGhost(190,s)}
     document.getElementById('evName').textContent=nm[s];document.getElementById('evName').style.color=SGC[s][0];document.getElementById('evStage').textContent=x6('st')(s+1,5);document.getElementById('evSub').textContent=x6('sd')[s];
-    document.getElementById('evNext').textContent=s<4?x6('nx')(nm[s+1],Math.max(0,next-xp)):x6('mx');h.style.setProperty('--sgc',SGC[s][0]+'26')}
+    document.getElementById('evNext').textContent=s<4?x6('nx')(nm[s+1],Math.max(0,next-xp),Math.max(0,STAGE_DAYS[s+1]-daysOk())):x6('mx');h.style.setProperty('--sgc',SGC[s][0]+'26')}
   if(el&&el.dataset.s!==s+L){el.dataset.s=s+L;el.innerHTML=nm.map((n,i)=>`${i?`<div class="evl${i<=s?' done':''}"></div>`:''}<div class="evs ${i<s?'done':i===s?'act':''}"><div class="evg">${stageGhost(42,i)}</div><div class="evn"${i===s?` style="color:${SGC[i][0]}"`:''}>${n}</div></div>`).join('')}
 }
 function showEvolved(a,b){
@@ -4149,7 +4154,7 @@ es:{gm:['Vas bien, seguí así 💚','Mañana arrancás de cero. Tu Ghost sigue 
  moodW:'Tus últimos 7 días',moodI:(a,b)=>`Días buenos: ${a} en apps de dopamina. Días malos: ${b}.`,moodBad:'Venís varios días bajoneado. Hablarlo con alguien de confianza o con un profesional ayuda.',
  hT:'Vibración y reloj',hP:'Vibrar con las alertas',hPd:'Suave en la pausa, fuerte en el Modo Zombie.',hW:'Avisar también en el reloj',hWd:'Te vibra en la muñeca con la sesión larga y el Modo Zombie, y podés tocar "Despertar" desde el reloj.',hB:'Probar ahora',hN:'Sirve cualquier reloj o pulsera que ya reciba las notificaciones de tu celular. Si no vibra: en la app del reloj permití GHOST y elegí recibir avisos aunque estés usando el celular.',hOk:'Enviado. ¿Vibró el celular? ¿Y el reloj?',hPerm:'Vibró el celular. Para el reloj, activá las notificaciones de GHOST.',
  q:[['Ghosteá 3 veces hoy','Resistí 3 veces en el día'],['Leé el Ghost Feed completo','Llegá hasta el final del Feed'],['Ayer, bajo tu límite','Haber terminado el día de ayer bajo tu límite diario'],['Ghosteá tu app #1','Resistí la app que más usaste hoy']],
- lv:['Novato','Aprendiz','Explorador','Guerrero','Guardián','Maestro','Sabio','Leyenda','Celestial','Libre'],lvW:'Nivel',lvTo:'para Nivel',badge:n=>`🏅 Logro: ${n}`,
+ lv:['Novato','Curioso','Explorador','Valiente','Guardián','Estratega','Sabio','Leyenda','Celestial','Libre'],lvW:'Nivel',lvTo:'para Nivel',badge:n=>`🏅 Logro: ${n}`,
  soon:'PRO todavía no está a la venta. Se activa cuando GHOST esté en Google Play.',cta:'Próximamente',best:'Mejor día',ad:'/día',today:'hoy',ref:['Los trucos funcionan mejor cuando no los ves','Ahora que sabés cómo están hechas estas apps, fijate cuál te engancha más <b>a vos</b>.'],
  daily:(s,g,a)=>`"Hoy: ${s} de pantalla. Ghosteaste ${g} ${g===1?'vez':'veces'}.${a?` Tu app más usada: ${a}.`:''}"`,dailyNo:'Acá vas a ver tu resumen con los datos de hoy.'},
 en:{gm:['You are doing well, keep it up 💚','Tomorrow starts from zero. Your Ghost is still with you 💚'],over:m=>`You are ${m} over your limit today`,left:m=>`${m} left of your limit today`,cty:h=>`Reached with ${h} h earned under your limit`,score:'Up to 60 points for today\'s time against your limit, 20 for today\'s ghosts and 20 for your streak.',share:'📤 Share',scoreTxt:n=>`My Ghost Score today: ${n}/100 👻 #GHOST`,avg:x=>`average ${x}`,few:'More days of data needed',safeD:x=>`your calmest hours: ${x}`,
@@ -4159,7 +4164,7 @@ en:{gm:['You are doing well, keep it up 💚','Tomorrow starts from zero. Your G
  moodW:'Your last 7 days',moodI:(a,b)=>`Good days: ${a} on dopamine apps. Bad days: ${b}.`,moodBad:'You have felt low for several days. Talking to someone you trust or a professional helps.',
  hT:'Vibration and watch',hP:'Vibrate with alerts',hPd:'Gentle on the pause, strong in Zombie mode.',hW:'Alert my watch too',hWd:'It buzzes on your wrist for long sessions and Zombie mode, and you can tap "Wake up" from the watch.',hB:'Try it now',hN:'Works with any watch or band that already gets your phone notifications. If it does not buzz: in the watch app allow GHOST and choose to get alerts while using your phone.',hOk:'Sent. Did the phone buzz? And the watch?',hPerm:'The phone buzzed. For the watch, turn on GHOST notifications.',
  q:[['Ghost 3 times today','Resist 3 times in one day'],['Read the full Ghost Feed','Reach the end of the Feed'],['Yesterday, under your limit','Finish yesterday under your daily limit'],['Ghost your #1 app','Resist the app you used most today']],
- lv:['Rookie','Apprentice','Explorer','Warrior','Guardian','Master','Sage','Legend','Celestial','Free'],lvW:'Level',lvTo:'to Level',badge:n=>`🏅 Badge: ${n}`,
+ lv:['Rookie','Curious','Explorer','Brave','Guardian','Strategist','Sage','Legend','Celestial','Free'],lvW:'Level',lvTo:'to Level',badge:n=>`🏅 Badge: ${n}`,
  soon:'PRO is not on sale yet. It turns on when GHOST is on Google Play.',cta:'Coming soon',best:'Best day',ad:'/day',today:'today',ref:['Tricks work best when you can\'t see them','Now that you know how these apps are built, notice which one hooks <b>you</b> the most.'],
  daily:(s,g,a)=>`"Today: ${s} of screen time. You ghosted ${g} ${g===1?'time':'times'}.${a?` Most used app: ${a}.`:''}"`,dailyNo:'Your summary with today\'s data will show here.'},
 fr:{gm:['Tu t\'en sors bien, continue 💚','Demain on repart de zéro. Ton Ghost reste avec toi 💚'],over:m=>`Tu as dépassé ta limite de ${m} aujourd'hui`,left:m=>`Il te reste ${m} sur ta limite aujourd'hui`,cty:h=>`Atteint avec ${h} h gagnées sous ta limite`,score:'Jusqu\'à 60 points pour ton temps du jour face à ta limite, 20 pour les ghosts du jour et 20 pour ta série.',share:'📤 Partager',scoreTxt:n=>`Mon Ghost Score du jour : ${n}/100 👻 #GHOST`,avg:x=>`moyenne ${x}`,few:'Il manque des jours de données',safeD:x=>`tes heures les plus calmes : ${x}`,
@@ -4169,7 +4174,7 @@ fr:{gm:['Tu t\'en sors bien, continue 💚','Demain on repart de zéro. Ton Ghos
  moodW:'Tes 7 derniers jours',moodI:(a,b)=>`Bons jours : ${a} sur les apps de dopamine. Mauvais jours : ${b}.`,moodBad:'Tu ne vas pas bien depuis plusieurs jours. En parler à un proche ou à un professionnel aide.',
  hT:'Vibration et montre',hP:'Vibrer avec les alertes',hPd:'Doux pendant la pause, fort en Mode Zombie.',hW:'Prévenir aussi ma montre',hWd:'Ça vibre au poignet pour les longues sessions et le Mode Zombie, et tu peux toucher « Me réveiller » depuis la montre.',hB:'Essayer maintenant',hN:'Fonctionne avec toute montre ou bracelet qui reçoit déjà les notifications du téléphone. Sinon : autorise GHOST dans l\'app de la montre, même quand tu utilises le téléphone.',hOk:'Envoyé. Le téléphone a vibré ? Et la montre ?',hPerm:'Le téléphone a vibré. Pour la montre, active les notifications de GHOST.',
  q:[['Ghoste 3 fois aujourd\'hui','Résiste 3 fois dans la journée'],['Lis tout le Ghost Feed','Va jusqu\'à la fin du Feed'],['Hier, sous ta limite','Avoir fini hier sous ta limite quotidienne'],['Ghoste ton app n°1','Résiste à l\'app la plus utilisée du jour']],
- lv:['Novice','Apprenti','Explorateur','Guerrier','Gardien','Maître','Sage','Légende','Céleste','Libre'],lvW:'Niveau',lvTo:'pour Niveau',badge:n=>`🏅 Badge : ${n}`,
+ lv:['Novice','Curieux','Explorateur','Courageux','Gardien','Stratège','Sage','Légende','Céleste','Libre'],lvW:'Niveau',lvTo:'pour Niveau',badge:n=>`🏅 Badge : ${n}`,
  soon:'PRO n\'est pas encore en vente. Il arrive avec GHOST sur Google Play.',cta:'Bientôt',best:'Meilleur jour',ad:'/jour',today:'aujourd\'hui',ref:['Les astuces marchent mieux quand on ne les voit pas','Maintenant que tu sais comment ces apps sont faites, repère celle qui t\'accroche le plus, <b>toi</b>.'],
  daily:(s,g,a)=>`« Aujourd'hui : ${s} d'écran. Tu as ghosté ${g} fois.${a?` App la plus utilisée : ${a}.`:''} »`,dailyNo:'Ton résumé du jour s\'affichera ici.'},
 pt:{gm:['Você está indo bem, continue 💚','Amanhã começa do zero. Seu Ghost segue com você 💚'],over:m=>`Hoje você passou ${m} do limite`,left:m=>`Hoje restam ${m} do seu limite`,cty:h=>`Chega-se com ${h} h ganhas abaixo do limite`,score:'Até 60 pontos pelo seu tempo de hoje contra o limite, 20 pelas ghosteadas de hoje e 20 pela sequência.',share:'📤 Compartilhar',scoreTxt:n=>`Meu Ghost Score de hoje: ${n}/100 👻 #GHOST`,avg:x=>`média ${x}`,few:'Faltam dias de dados',safeD:x=>`seu horário mais tranquilo: ${x}`,
@@ -4179,7 +4184,7 @@ pt:{gm:['Você está indo bem, continue 💚','Amanhã começa do zero. Seu Ghos
  moodW:'Seus últimos 7 dias',moodI:(a,b)=>`Dias bons: ${a} em apps de dopamina. Dias ruins: ${b}.`,moodBad:'Você está há vários dias para baixo. Conversar com alguém de confiança ou um profissional ajuda.',
  hT:'Vibração e relógio',hP:'Vibrar com os alertas',hPd:'Suave na pausa, forte no Modo Zumbi.',hW:'Avisar também no relógio',hWd:'Vibra no pulso na sessão longa e no Modo Zumbi, e você pode tocar em "Acordar" pelo relógio.',hB:'Testar agora',hN:'Serve qualquer relógio ou pulseira que já receba as notificações do celular. Se não vibrar: no app do relógio permita o GHOST e escolha receber avisos mesmo usando o celular.',hOk:'Enviado. O celular vibrou? E o relógio?',hPerm:'O celular vibrou. Para o relógio, ative as notificações do GHOST.',
  q:[['Ghosteie 3 vezes hoje','Resista 3 vezes no dia'],['Leia o Ghost Feed completo','Chegue ao final do Feed'],['Ontem, abaixo do limite','Ter terminado ontem abaixo do seu limite diário'],['Ghosteie seu app nº 1','Resista ao app que mais usou hoje']],
- lv:['Novato','Aprendiz','Explorador','Guerreiro','Guardião','Mestre','Sábio','Lenda','Celestial','Livre'],lvW:'Nível',lvTo:'para Nível',badge:n=>`🏅 Conquista: ${n}`,
+ lv:['Novato','Curioso','Explorador','Valente','Guardião','Estrategista','Sábio','Lenda','Celestial','Livre'],lvW:'Nível',lvTo:'para Nível',badge:n=>`🏅 Conquista: ${n}`,
  soon:'O PRO ainda não está à venda. Chega quando o GHOST estiver no Google Play.',cta:'Em breve',best:'Melhor dia',ad:'/dia',today:'hoje',ref:['Os truques funcionam melhor quando você não os vê','Agora que você sabe como esses apps são feitos, repare qual prende mais <b>você</b>.'],
  daily:(s,g,a)=>`"Hoje: ${s} de tela. Você ghosteou ${g} ${g===1?'vez':'vezes'}.${a?` App mais usado: ${a}.`:''}"`,dailyNo:'Aqui você verá seu resumo com os dados de hoje.'},
 ar:{gm:['أداؤك جيد، واصل 💚','غداً تبدأ من جديد. Ghost معك 💚'],over:m=>`تجاوزت حدك اليوم بـ ${m}`,left:m=>`بقي لك ${m} من حدك اليوم`,cty:h=>`تصل إليها بـ ${h} ساعة تحت حدك`,score:'حتى 60 نقطة لوقتك اليوم مقابل حدك، و20 لمرات التجاهل اليوم، و20 لسلسلتك.',share:'📤 مشاركة',scoreTxt:n=>`نتيجتي في GHOST اليوم: ${n}/100 👻`,avg:x=>`المتوسط ${x}`,few:'نحتاج أياماً أكثر من البيانات',safeD:x=>`أهدأ أوقاتك: ${x}`,
@@ -4189,7 +4194,7 @@ ar:{gm:['أداؤك جيد، واصل 💚','غداً تبدأ من جديد. Gh
  moodW:'آخر 7 أيام',moodI:(a,b)=>`الأيام الجيدة: ${a} في تطبيقات الدوبامين. الأيام السيئة: ${b}.`,moodBad:'تشعر بالضيق منذ عدة أيام. الحديث مع شخص تثق به أو مختص يساعد.',
  hT:'الاهتزاز والساعة',hP:'الاهتزاز مع التنبيهات',hPd:'خفيف عند التوقف وقوي في وضع الزومبي.',hW:'تنبيه ساعتي أيضاً',hWd:'تهتز ساعتك عند الجلسة الطويلة ووضع الزومبي، ويمكنك الضغط على "استيقظ" منها.',hB:'جرّب الآن',hN:'يعمل مع أي ساعة تستقبل إشعارات هاتفك. إن لم تهتز: اسمح لـ GHOST في تطبيق الساعة حتى أثناء استخدام الهاتف.',hOk:'تم الإرسال. هل اهتز الهاتف؟ والساعة؟',hPerm:'اهتز الهاتف. للساعة، فعّل إشعارات GHOST.',
  q:[['تجاهل 3 مرات اليوم','قاوم 3 مرات في اليوم'],['اقرأ Ghost Feed كاملاً','صل إلى نهاية الصفحة'],['أمس، تحت حدك','أن تنهي يوم أمس تحت حدك اليومي'],['تجاهل تطبيقك الأول','قاوم أكثر تطبيق استخدمته اليوم']],
- lv:['مبتدئ','متدرب','مستكشف','محارب','حارس','خبير','حكيم','أسطورة','سماوي','حر'],lvW:'المستوى',lvTo:'للمستوى',badge:n=>`🏅 إنجاز: ${n}`,
+ lv:['مبتدئ','فضولي','مستكشف','شجاع','حارس','مخطط','حكيم','أسطورة','سماوي','حر'],lvW:'المستوى',lvTo:'للمستوى',badge:n=>`🏅 إنجاز: ${n}`,
  soon:'PRO غير متاح للبيع بعد. يتوفر عند نشر GHOST على Google Play.',cta:'قريباً',best:'أفضل يوم',ad:'/يوم',today:'اليوم',ref:['الحيل تنجح أكثر عندما لا تراها','الآن بعد أن عرفت كيف صُممت هذه التطبيقات، لاحظ أيها يشدك <b>أنت</b> أكثر.'],
  daily:(s,g,a)=>`"اليوم: ${s} شاشة. تجاهلت ${g} مرة.${a?` أكثر تطبيق استخداماً: ${a}.`:''}"`,dailyNo:'سيظهر هنا ملخصك ببيانات اليوم.'}};
 function x4(k){return (X4[L]||X4.en)[k]}
@@ -4297,14 +4302,15 @@ async function testWatch(){
 function proSoon(){CPro();showToast(x4('soon'))}
 
 // ---------- Levels (10) ----------
-var LV_TH=[0,100,250,500,900,1500,2400,3600,5200,7500];
-function levelOf(x){if(!READY)return 1;let l=1;LV_TH.forEach((v,i)=>{if(x>=v)l=i+1});return l}
+var LV_TH=[0,300,1000,2200,3800,6500,9800,15500,22000,30000];
+function levelOf(x){if(!READY)return 1;let l=1;LV_TH.forEach((v,i)=>{if(x>=v)l=i+1});return Math.min(l,stageCap()*2+2)}
 function updLevelUI(){
   if(!READY)return;
   const l=levelOf(xp),a=LV_TH[l-1],b=LV_TH[l],$=id=>document.getElementById(id);
   if($('xpLv'))$('xpLv').textContent=`${x4('lvW')} ${l} — ${x4('lv')[l-1]}`;if($('ghLv'))$('ghLv').textContent=`${x4('lvW')} ${l}`;
   if($('xpVl'))$('xpVl').textContent=b?`${xp}/${b} XP`:`${xp} XP`;if($('xpN'))$('xpN').textContent=b?`${b-xp} XP ${x4('lvTo')} ${l+1}`:'MAX';
-  if($('xpF'))$('xpF').style.width=(b?Math.max(2,(xp-a)/(b-a)*100):100)+'%';
+  if(b&&xp>=b&&$('xpN'))$('xpN').textContent=x6('lvD')(Math.max(1,STAGE_DAYS[stageCap()+1]-daysOk()));
+  if($('xpF'))$('xpF').style.width=(b?Math.min(100,Math.max(2,(xp-a)/(b-a)*100)):100)+'%';
 }
 
 // ---------- Missions: start again every day ----------
@@ -4356,7 +4362,7 @@ function feedBase(){
 // Everything above, refreshed together
 function renderReal(){
   if(!READY)return;
-  drawDopa();updScore();patterns();bMood();bWhy();bDaily();bHaptics();updLevelUI();bEvo();bApps6();bFriends();bWeekChart();bQuests();bPath();calcBadges(true);
+  drawDopa();updScore();patterns();bMood();bWhy();bDaily();bHaptics();checkEvolve();updLevelUI();bEvo();bApps6();bFriends();bWeekChart();bQuests();bPath();calcBadges(true);
   const r=document.getElementById('relapseSub');if(r)r.textContent=x4('relS');
   const d=dayHist[dayKey()],g1=document.getElementById('t_gmsg'),g2=document.getElementById('t_gmsgs');
   if(d&&g1&&g2){const df=ctyLimit()-d.dopaMin;g1.textContent=df>=0?x4('left')(fmtHM(df)):x4('over')(fmtHM(-df));g2.textContent=x4('gm')[df>=0?0:1]}
