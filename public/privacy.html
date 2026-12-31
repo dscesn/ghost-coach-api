@@ -35,14 +35,14 @@ const PP={
   "sections": [
    {
     "t": "En pocas palabras",
-    "p": "Tus datos de uso quedan en tu celular. Solo salen en dos casos, y los dos los elegís vos: si aceptás pasarle tus números a la inteligencia artificial, o si te sumás a un grupo de Modo Familia. No vendemos tus datos, no mostramos publicidad y no hace falta crear una cuenta."
+    "p": "Tus datos de uso quedan en tu celular. Solo salen en dos casos, y los dos los elegís vos: si aceptás pasarle tus números a la inteligencia artificial, o si te sumás a un grupo de Modo Familia o de Modo Amigos. No vendemos tus datos, no mostramos publicidad y no hace falta crear una cuenta."
    },
    {
     "t": "Qué queda solo en tu celular",
     "p": "",
     "list": [
      "Qué apps abrís, cuándo y cuántos minutos las usás, el tiempo total de pantalla y los desbloqueos. GHOST lo mide también cuando está cerrada, porque así puede mostrar las pausas y las alertas",
-     "Qué juegos y casinos tenés instalados, para poder incluirlos en los bloqueos",
+     "Qué apps tenés instaladas, para reconocer juegos y casinos y para que elijas cuáles cuentan",
      "Tu historial, racha, nivel, logros, límites, horarios y mensajes propios",
      "Tu registro de ánimo y tus respuestas a \"¿para qué entrás?\"",
      "Las selfies de racha",
@@ -62,6 +62,16 @@ const PP={
      "Quien administra el grupo ve además las apps y los horarios de cada integrante",
      "Se guardan los últimos 35 días",
      "Al salir del grupo se borran tus datos del servidor. Si lo administrás, se cierra y se borran los de todos"
+    ]
+   },
+   {
+    "t": "Modo Amigos",
+    "p": "También es opcional y todos los integrantes son iguales: nadie administra. En nuestro servidor (Supabase) se guardan el nombre que escribís, el nombre del grupo, tu nivel, tu racha y tu mejor racha, cuántos días de la semana terminaste bajo tu límite y, si hay un desafío, tu avance.",
+    "list": [
+     "No se guardan qué apps usás, cuántos minutos ni en qué horarios",
+     "Todos los integrantes ven lo mismo de cada uno",
+     "Se guarda solo el último valor, no un historial",
+     "Al salir se borran tus datos; cuando sale el último, se borra el grupo"
     ]
    },
    {
@@ -106,7 +116,7 @@ const PP={
    },
    {
     "t": "Cómo borrar tus datos",
-    "p": "En la app: Ajustes › Privacidad › \"Borrar todos mis datos\". Borra lo guardado en el celular y, si estás en un grupo de Modo Familia, también tus datos del servidor. Desinstalar la app borra solo lo del celular, así que salí antes del grupo.<br><br>Si ya no tenés la app, escribinos a <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> con el nombre del grupo y el que usabas en él."
+    "p": "En la app: Ajustes › Privacidad › \"Borrar todos mis datos\". Borra lo guardado en el celular y, si estás en un grupo de Modo Familia o de Modo Amigos, también tus datos del servidor. Desinstalar la app borra solo lo del celular, así que salí antes del grupo.<br><br>Si ya no tenés la app, escribinos a <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> con el nombre del grupo y el que usabas en él."
    },
    {
     "t": "Tus derechos",
@@ -114,11 +124,11 @@ const PP={
    },
    {
     "t": "Menores de edad",
-    "p": "GHOST no está dirigida a menores de 13 años. Si un chico la usa, tiene que ser con permiso y acompañamiento de su madre, padre o tutor, que decide si se suma a un grupo de Modo Familia y si se usa el chat. Si creés que un menor nos envió datos sin ese permiso, escribinos y los borramos."
+    "p": "GHOST no está dirigida a menores de 13 años. Si un chico la usa, tiene que ser con permiso y acompañamiento de su madre, padre o tutor, que decide si se suma a un grupo de Modo Familia o de Modo Amigos y si se usa el chat. Si creés que un menor nos envió datos sin ese permiso, escribinos y los borramos."
    },
    {
     "t": "Seguridad",
-    "p": "Todo viaja cifrado (HTTPS). Los datos de Modo Familia solo se pueden leer con una clave secreta guardada en el celular de cada integrante. Ningún sistema es infalible: si ocurriera un problema que te afecte, te avisaremos en la app."
+    "p": "Todo viaja cifrado (HTTPS). Los datos de Modo Familia y de Modo Amigos solo se pueden leer con una clave secreta guardada en el celular de cada integrante. Ningún sistema es infalible: si ocurriera un problema que te afecte, te avisaremos en la app."
    },
    {
     "t": "Cambios",
@@ -136,14 +146,14 @@ const PP={
   "sections": [
    {
     "t": "In short",
-    "p": "Your usage data stays on your phone. It only leaves in two cases, and both are your choice: if you agree to share your numbers with the artificial intelligence, or if you join a Family mode group. We do not sell your data, we show no ads, and you do not need an account."
+    "p": "Your usage data stays on your phone. It only leaves in two cases, and both are your choice: if you agree to share your numbers with the artificial intelligence, or if you join a Family or Friends mode group. We do not sell your data, we show no ads, and you do not need an account."
    },
    {
     "t": "What stays only on your phone",
     "p": "",
     "list": [
      "Which apps you open, when and for how many minutes, total screen time and unlocks. GHOST also measures this while it is closed, because that is how it can show pauses and alerts",
-     "Which games and casinos you have installed, so they can be included in blocks",
+     "Which apps you have installed, to recognise games and casinos and let you choose which ones count",
      "Your history, streak, level, badges, limits, schedules and own messages",
      "Your mood diary and your answers to \"what are you here for?\"",
      "Streak selfies",
@@ -163,6 +173,16 @@ const PP={
      "The group admin also sees each member's apps and hours",
      "The last 35 days are kept",
      "When you leave the group your data is deleted from the server. If you are the admin, the group closes and everyone's data is deleted"
+    ]
+   },
+   {
+    "t": "Friends mode",
+    "p": "It is also optional and all members are equal: nobody is in charge. Our server (Supabase) stores the name you type, the group name, your level, your streak and best streak, how many days this week you finished under your limit and, if there is a challenge, your progress.",
+    "list": [
+     "Which apps you use, for how many minutes and at what time are not stored",
+     "All members see the same about each other",
+     "Only the latest value is kept, not a history",
+     "When you leave, your data is deleted; when the last member leaves, the group is deleted"
     ]
    },
    {
@@ -207,7 +227,7 @@ const PP={
    },
    {
     "t": "How to delete your data",
-    "p": "In the app: Settings › Privacy › \"Delete all my data\". It deletes what is stored on the phone and, if you are in a Family mode group, your data on the server too. Uninstalling the app only deletes what is on the phone, so leave the group first.<br><br>If you no longer have the app, write to <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> with the group name and the name you used in it."
+    "p": "In the app: Settings › Privacy › \"Delete all my data\". It deletes what is stored on the phone and, if you are in a Family or Friends mode group, your data on the server too. Uninstalling the app only deletes what is on the phone, so leave the group first.<br><br>If you no longer have the app, write to <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> with the group name and the name you used in it."
    },
    {
     "t": "Your rights",
@@ -215,11 +235,11 @@ const PP={
    },
    {
     "t": "Children",
-    "p": "GHOST is not directed to children under 13. If a child uses it, it must be with the permission and guidance of a parent or guardian, who decides whether they join a Family mode group and use the chat. If you believe a child sent us data without that permission, write to us and we will delete it."
+    "p": "GHOST is not directed to children under 13. If a child uses it, it must be with the permission and guidance of a parent or guardian, who decides whether they join a Family or Friends mode group and use the chat. If you believe a child sent us data without that permission, write to us and we will delete it."
    },
    {
     "t": "Security",
-    "p": "Everything travels encrypted (HTTPS). Family mode data can only be read with a secret key stored on each member's phone. No system is perfect: if a problem affects you, we will tell you in the app."
+    "p": "Everything travels encrypted (HTTPS). Family and Friends mode data can only be read with a secret key stored on each member's phone. No system is perfect: if a problem affects you, we will tell you in the app."
    },
    {
     "t": "Changes",
@@ -237,14 +257,14 @@ const PP={
   "sections": [
    {
     "t": "En bref",
-    "p": "Tes données d'utilisation restent sur ton téléphone. Elles n'en sortent que dans deux cas, toujours par ton choix : si tu acceptes de partager tes chiffres avec l'intelligence artificielle, ou si tu rejoins un groupe du Mode Famille. Nous ne vendons pas tes données, il n'y a pas de publicité et aucun compte n'est nécessaire."
+    "p": "Tes données d'utilisation restent sur ton téléphone. Elles n'en sortent que dans deux cas, toujours par ton choix : si tu acceptes de partager tes chiffres avec l'intelligence artificielle, ou si tu rejoins un groupe du Mode Famille ou du Mode Amis. Nous ne vendons pas tes données, il n'y a pas de publicité et aucun compte n'est nécessaire."
    },
    {
     "t": "Ce qui reste seulement sur ton téléphone",
     "p": "",
     "list": [
      "Les apps que tu ouvres, quand et combien de minutes, le temps d'écran total et les déverrouillages. GHOST le mesure aussi quand il est fermé, car c'est ainsi qu'il peut afficher les pauses et les alertes",
-     "Les jeux et casinos installés, pour pouvoir les inclure dans les blocages",
+     "Les apps installées, pour reconnaître jeux et casinos et te laisser choisir lesquelles comptent",
      "Ton historique, série, niveau, badges, limites, horaires et messages",
      "Ton journal d'humeur et tes réponses à « tu viens pour quoi ? »",
      "Les selfies de série",
@@ -264,6 +284,16 @@ const PP={
      "L'administrateur voit en plus les apps et les horaires de chaque membre",
      "Les 35 derniers jours sont conservés",
      "Si tu quittes le groupe, tes données sont supprimées du serveur. Si tu l'administres, il se ferme et les données de tous sont supprimées"
+    ]
+   },
+   {
+    "t": "Mode Amis",
+    "p": "C'est aussi facultatif et tous les membres sont égaux : personne n'administre. Notre serveur (Supabase) conserve le nom que tu écris, le nom du groupe, ton niveau, ta série et ta meilleure série, le nombre de jours de la semaine finis sous ta limite et, s'il y a un défi, ta progression.",
+    "list": [
+     "Les apps utilisées, les minutes et les horaires ne sont pas conservés",
+     "Tous les membres voient la même chose de chacun",
+     "Seule la dernière valeur est conservée, pas un historique",
+     "Si tu pars, tes données sont supprimées ; quand le dernier part, le groupe est supprimé"
     ]
    },
    {
@@ -308,7 +338,7 @@ const PP={
    },
    {
     "t": "Supprimer tes données",
-    "p": "Dans l'app : Paramètres › Confidentialité › « Supprimer toutes mes données ». Cela supprime ce qui est sur le téléphone et, si tu es dans un groupe du Mode Famille, tes données sur le serveur. Désinstaller l'app ne supprime que ce qui est sur le téléphone : quitte d'abord le groupe.<br><br>Si tu n'as plus l'app, écris à <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> avec le nom du groupe et celui que tu y utilisais."
+    "p": "Dans l'app : Paramètres › Confidentialité › « Supprimer toutes mes données ». Cela supprime ce qui est sur le téléphone et, si tu es dans un groupe du Mode Famille ou du Mode Amis, tes données sur le serveur. Désinstaller l'app ne supprime que ce qui est sur le téléphone : quitte d'abord le groupe.<br><br>Si tu n'as plus l'app, écris à <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> avec le nom du groupe et celui que tu y utilisais."
    },
    {
     "t": "Tes droits",
@@ -316,11 +346,11 @@ const PP={
    },
    {
     "t": "Mineurs",
-    "p": "GHOST ne s'adresse pas aux moins de 13 ans. Si un enfant l'utilise, c'est avec l'accord et l'accompagnement d'un parent ou tuteur, qui décide s'il rejoint un groupe du Mode Famille et utilise le chat. Si tu penses qu'un mineur nous a envoyé des données sans cet accord, écris-nous et nous les supprimerons."
+    "p": "GHOST ne s'adresse pas aux moins de 13 ans. Si un enfant l'utilise, c'est avec l'accord et l'accompagnement d'un parent ou tuteur, qui décide s'il rejoint un groupe du Mode Famille ou du Mode Amis et utilise le chat. Si tu penses qu'un mineur nous a envoyé des données sans cet accord, écris-nous et nous les supprimerons."
    },
    {
     "t": "Sécurité",
-    "p": "Tout circule chiffré (HTTPS). Les données du Mode Famille ne sont lisibles qu'avec une clé secrète conservée sur le téléphone de chaque membre. Aucun système n'est infaillible : si un problème te concerne, nous te préviendrons dans l'app."
+    "p": "Tout circule chiffré (HTTPS). Les données du Mode Famille et du Mode Amis ne sont lisibles qu'avec une clé secrète conservée sur le téléphone de chaque membre. Aucun système n'est infaillible : si un problème te concerne, nous te préviendrons dans l'app."
    },
    {
     "t": "Modifications",
@@ -338,14 +368,14 @@ const PP={
   "sections": [
    {
     "t": "Em poucas palavras",
-    "p": "Seus dados de uso ficam no seu celular. Só saem em dois casos, e os dois são escolha sua: se você aceitar passar seus números para a inteligência artificial, ou se entrar em um grupo do Modo Família. Não vendemos seus dados, não mostramos anúncios e não é preciso criar conta."
+    "p": "Seus dados de uso ficam no seu celular. Só saem em dois casos, e os dois são escolha sua: se você aceitar passar seus números para a inteligência artificial, ou se entrar em um grupo do Modo Família ou do Modo Amigos. Não vendemos seus dados, não mostramos anúncios e não é preciso criar conta."
    },
    {
     "t": "O que fica só no seu celular",
     "p": "",
     "list": [
      "Quais apps você abre, quando e por quantos minutos, o tempo total de tela e os desbloqueios. O GHOST mede isso também quando está fechado, porque assim pode mostrar as pausas e os alertas",
-     "Quais jogos e cassinos você tem instalados, para incluí-los nos bloqueios",
+     "Quais apps você tem instalados, para reconhecer jogos e cassinos e você escolher quais contam",
      "Seu histórico, sequência, nível, conquistas, limites, horários e mensagens próprias",
      "Seu registro de humor e suas respostas a \"você veio fazer o quê?\"",
      "As selfies de sequência",
@@ -365,6 +395,16 @@ const PP={
      "Quem administra o grupo vê também os apps e horários de cada integrante",
      "São guardados os últimos 35 dias",
      "Ao sair do grupo, seus dados são apagados do servidor. Se você administra, o grupo fecha e os dados de todos são apagados"
+    ]
+   },
+   {
+    "t": "Modo Amigos",
+    "p": "Também é opcional e todos os integrantes são iguais: ninguém administra. Nosso servidor (Supabase) guarda o nome que você escreve, o nome do grupo, seu nível, sua sequência e melhor sequência, quantos dias da semana terminou abaixo do limite e, se houver um desafio, seu avanço.",
+    "list": [
+     "Não são guardados quais apps você usa, por quantos minutos nem em que horários",
+     "Todos os integrantes veem o mesmo de cada um",
+     "Só o último valor é guardado, não um histórico",
+     "Ao sair, seus dados são apagados; quando o último sai, o grupo é apagado"
     ]
    },
    {
@@ -409,7 +449,7 @@ const PP={
    },
    {
     "t": "Como apagar seus dados",
-    "p": "No app: Configurações › Privacidade › \"Apagar todos os meus dados\". Apaga o que está no celular e, se você está em um grupo do Modo Família, também seus dados do servidor. Desinstalar o app apaga só o que está no celular, então saia antes do grupo.<br><br>Se você não tem mais o app, escreva para <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> com o nome do grupo e o que você usava nele."
+    "p": "No app: Configurações › Privacidade › \"Apagar todos os meus dados\". Apaga o que está no celular e, se você está em um grupo do Modo Família ou do Modo Amigos, também seus dados do servidor. Desinstalar o app apaga só o que está no celular, então saia antes do grupo.<br><br>Se você não tem mais o app, escreva para <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> com o nome do grupo e o que você usava nele."
    },
    {
     "t": "Seus direitos",
@@ -417,11 +457,11 @@ const PP={
    },
    {
     "t": "Menores de idade",
-    "p": "O GHOST não é dirigido a menores de 13 anos. Se uma criança o usar, deve ser com permissão e acompanhamento da mãe, pai ou responsável, que decide se ela entra em um grupo do Modo Família e se usa o chat. Se você acha que um menor nos enviou dados sem essa permissão, escreva e nós os apagamos."
+    "p": "O GHOST não é dirigido a menores de 13 anos. Se uma criança o usar, deve ser com permissão e acompanhamento da mãe, pai ou responsável, que decide se ela entra em um grupo do Modo Família ou do Modo Amigos e se usa o chat. Se você acha que um menor nos enviou dados sem essa permissão, escreva e nós os apagamos."
    },
    {
     "t": "Segurança",
-    "p": "Tudo trafega criptografado (HTTPS). Os dados do Modo Família só podem ser lidos com uma chave secreta guardada no celular de cada integrante. Nenhum sistema é infalível: se houver um problema que afete você, avisaremos no app."
+    "p": "Tudo trafega criptografado (HTTPS). Os dados do Modo Família e do Modo Amigos só podem ser lidos com uma chave secreta guardada no celular de cada integrante. Nenhum sistema é infalível: se houver um problema que afete você, avisaremos no app."
    },
    {
     "t": "Mudanças",
@@ -439,14 +479,14 @@ const PP={
   "sections": [
    {
     "t": "باختصار",
-    "p": "تبقى بيانات استخدامك على هاتفك. ولا تخرج إلا في حالتين وباختيارك: إذا وافقت على مشاركة أرقامك مع الذكاء الاصطناعي، أو إذا انضممت إلى مجموعة وضع العائلة. لا نبيع بياناتك ولا نعرض إعلانات ولا تحتاج إلى إنشاء حساب."
+    "p": "تبقى بيانات استخدامك على هاتفك. ولا تخرج إلا في حالتين وباختيارك: إذا وافقت على مشاركة أرقامك مع الذكاء الاصطناعي، أو إذا انضممت إلى مجموعة وضع العائلة أو وضع الأصدقاء. لا نبيع بياناتك ولا نعرض إعلانات ولا تحتاج إلى إنشاء حساب."
    },
    {
     "t": "ما يبقى على هاتفك فقط",
     "p": "",
     "list": [
      "التطبيقات التي تفتحها ومتى وكم دقيقة، ووقت الشاشة الكلي ومرات الفتح. يقيس GHOST ذلك أيضاً وهو مغلق، لأنه بذلك يستطيع عرض التوقفات والتنبيهات",
-     "الألعاب وتطبيقات الكازينو المثبتة، لإدراجها في الحظر",
+     "التطبيقات المثبتة، للتعرف على الألعاب والكازينو ولتختار ما يُحسب منها",
      "سجلك وسلسلتك ومستواك وإنجازاتك وحدودك ومواعيدك ورسائلك",
      "سجل المزاج وإجاباتك عن سؤال \"لماذا تفتحه؟\"",
      "صور السلسلة",
@@ -466,6 +506,16 @@ const PP={
      "يرى مدير المجموعة أيضاً تطبيقات كل عضو وساعاته",
      "تُحفظ آخر 35 يوماً",
      "عند مغادرة المجموعة تُحذف بياناتك من الخادم. وإذا كنت تديرها تُغلق وتُحذف بيانات الجميع"
+    ]
+   },
+   {
+    "t": "وضع الأصدقاء",
+    "p": "اختياري أيضاً وجميع الأعضاء متساوون: لا أحد يدير المجموعة. يحفظ خادمنا (Supabase) الاسم الذي تكتبه واسم المجموعة ومستواك وسلسلتك وأفضل سلسلة وعدد أيام الأسبوع التي أنهيتها تحت حدك، وتقدمك إذا وُجد تحدٍّ.",
+    "list": [
+     "لا نحفظ التطبيقات التي تستخدمها ولا الدقائق ولا الساعات",
+     "يرى جميع الأعضاء الشيء نفسه عن كل عضو",
+     "نحفظ آخر قيمة فقط وليس سجلاً",
+     "عند مغادرتك تُحذف بياناتك، وعندما يغادر آخر عضو تُحذف المجموعة"
     ]
    },
    {
@@ -510,7 +560,7 @@ const PP={
    },
    {
     "t": "كيف تحذف بياناتك",
-    "p": "في التطبيق: الإعدادات › الخصوصية › \"حذف كل بياناتي\". يحذف ما على الهاتف، وإذا كنت في مجموعة عائلية يحذف بياناتك من الخادم أيضاً. إلغاء تثبيت التطبيق يحذف ما على الهاتف فقط، لذا غادر المجموعة أولاً.<br><br>إذا لم يعد لديك التطبيق فراسلنا على <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> مع اسم المجموعة والاسم الذي استخدمته فيها."
+    "p": "في التطبيق: الإعدادات › الخصوصية › \"حذف كل بياناتي\". يحذف ما على الهاتف، وإذا كنت في مجموعة عائلية أو مجموعة أصدقاء يحذف بياناتك من الخادم أيضاً. إلغاء تثبيت التطبيق يحذف ما على الهاتف فقط، لذا غادر المجموعة أولاً.<br><br>إذا لم يعد لديك التطبيق فراسلنا على <a href=\"mailto:ghost.antidopamina@gmail.com\">ghost.antidopamina@gmail.com</a> مع اسم المجموعة والاسم الذي استخدمته فيها."
    },
    {
     "t": "حقوقك",
@@ -518,11 +568,11 @@ const PP={
    },
    {
     "t": "القاصرون",
-    "p": "GHOST غير موجه لمن هم دون 13 عاماً. إذا استخدمه طفل فيجب أن يكون بإذن ومرافقة أحد الوالدين أو الوصي، الذي يقرر الانضمام إلى مجموعة عائلية واستخدام المحادثة. إذا كنت تعتقد أن قاصراً أرسل إلينا بيانات دون إذن فراسلنا وسنحذفها."
+    "p": "GHOST غير موجه لمن هم دون 13 عاماً. إذا استخدمه طفل فيجب أن يكون بإذن ومرافقة أحد الوالدين أو الوصي، الذي يقرر الانضمام إلى مجموعة عائلية أو مجموعة أصدقاء واستخدام المحادثة. إذا كنت تعتقد أن قاصراً أرسل إلينا بيانات دون إذن فراسلنا وسنحذفها."
    },
    {
     "t": "الأمان",
-    "p": "تنتقل كل البيانات مشفرة (HTTPS). ولا يمكن قراءة بيانات وضع العائلة إلا بمفتاح سري محفوظ على هاتف كل عضو. لا يوجد نظام كامل: إذا حدثت مشكلة تخصك فسنخبرك في التطبيق."
+    "p": "تنتقل كل البيانات مشفرة (HTTPS). ولا يمكن قراءة بيانات وضع العائلة ووضع الأصدقاء إلا بمفتاح سري محفوظ على هاتف كل عضو. لا يوجد نظام كامل: إذا حدثت مشكلة تخصك فسنخبرك في التطبيق."
    },
    {
     "t": "التغييرات",
