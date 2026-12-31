@@ -3449,6 +3449,135 @@ function updateCityUI(){
 
 function ctyFocus(h){ctyHours+=h;ctyCalcLevel();updateCityUI();toast(ct('toastF')(h),'var(--g)')}
 function ctyRelapse(){ctyHours=Math.max(0,ctyHours-3);ctyCalcLevel();updateCityUI();toast(ct('toastR'),'var(--r)')}
+
+// ===== NATIVE BRIDGE INTEGRATION =====
+// Connects WebView data to real Android native modules
+const IS_NATIVE=!!window.ReactNativeWebView;
+let nativeData={screenTime:null,unlocks:null,todayUsage:null,installedApps:null,deviceInfo:null,monitorRunning:false};
+
+async function initNativeBridge(){
+  if(!IS_NATIVE||!window.GhostNative)return;
+  try{
+    // Check and request usage permission
+    const hasPerm=await window.GhostNative.hasUsagePermission();
+    if(!hasPerm){
+      window.GhostNative.requestUsagePermission();
+      return;
+    }
+    // Start monitor service
+    await window.GhostNative.startMonitor();
+    nativeData.monitorRunning=true;
+    // Fetch real data
+    await refreshNativeData();
+    // Auto-refresh every 60 seconds
+    setInterval(refreshNativeData,60000);
+  }catch(e){console.log('Native bridge init error:',e)}
+}
+
+async function refreshNativeData(){
+  if(!IS_NATIVE||!window.GhostNative)return;
+  try{
+    const[st,ul,usage,apps,dev]=await Promise.all([
+      window.GhostNative.getScreenTime(),
+      window.GhostNative.getUnlockCount(),
+      window.GhostNative.getTodayUsage(),
+      window.GhostNative.getInstalledApps(),
+      window.GhostNative.getDeviceInfo()
+    ]);
+    nativeData.screenTime=st;
+    nativeData.unlocks=ul;
+    nativeData.todayUsage=usage;
+    nativeData.installedApps=apps;
+    nativeData.deviceInfo=dev;
+    // Update UI with real data
+    applyNativeData();
+    // Sync to Supabase
+    if(SUPABASE_URL)syncToSupabase();
+  }catch(e){console.log('Native data refresh error:',e)}
+}
+
+function applyNativeData(){
+  // Update screen time display
+  if(nativeData.screenTime){
+    const stEl=document.querySelector('.scr-time');
+    if(stEl)stEl.textContent=nativeData.screenTime.formatted||nativeData.screenTime.totalMin+'m';
+  }
+  // Update unlock count
+  if(nativeData.unlocks!=null){
+    const ulEl=document.getElementById('unlockCount');
+    if(ulEl)ulEl.textContent=nativeData.unlocks;
+  }
+  // Update app usage with real data
+  if(nativeData.todayUsage&&nativeData.todayUsage.length>0){
+    nativeData.todayUsage.forEach(app=>{
+      APPS.forEach((a,i)=>{
+        if(a.n&&app.name&&(a.n.toLowerCase().includes(app.name.toLowerCase())||app.name.toLowerCase().includes(a.n.toLowerCase()))){
+          const pctEl=document.getElementById('appPct_'+i);
+          if(pctEl)pctEl.textContent=app.timeMin+'m';
+        }
+      });
+    });
+  }
+}
+
+// ===== SUPABASE INTEGRATION =====
+const SUPABASE_URL='https://whkwmdrkhojygpocxanb.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indoa3dtZHJraG9qeWdwb2N4YW5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MjM0NjEsImV4cCI6MjExNDI5OTQ2MX0.N2sRwG_lq3AxPLreXLsJEvRjh2V8q7wU5Y2i6Ez_RJk';
+let supaUser=null;
+
+async function sbFetch(path,opts={}){
+  const url=SUPABASE_URL+'/rest/v1/'+path;
+  const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':opts.prefer||'return=minimal',...(opts.headers||{})};
+  try{
+    const r=await fetch(url,{method:opts.method||'GET',headers,body:opts.body?JSON.stringify(opts.body):undefined});
+    if(!r.ok)return null;
+    const ct=r.headers.get('content-type');
+    if(ct&&ct.includes('json'))return await r.json();
+    return true;
+  }catch(e){return null}
+}
+
+async function initSupabase(){
+  // Get or create anonymous user based on device ID
+  let deviceId=localStorage.getItem('ghost_device_id');
+  if(!deviceId){
+    deviceId='ghost_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);
+    localStorage.setItem('ghost_device_id',deviceId);
+  }
+  // Check if user exists
+  const existing=await sbFetch('users?device_id=eq.'+deviceId+'&select=*',{prefer:'return=representation'});
+  if(existing&&existing.length>0){
+    supaUser=existing[0];
+  }else{
+    // Create new user
+    const lang=L||'es';
+    const newUser=await sbFetch('users',{method:'POST',prefer:'return=representation',body:{device_id:deviceId,language:lang,ghost_name:localStorage.getItem('ghost_name')||'Ghost',created_at:new Date().toISOString()}});
+    if(newUser&&newUser.length>0)supaUser=newUser[0];
+  }
+}
+
+async function syncToSupabase(){
+  if(!supaUser||!nativeData.screenTime)return;
+  const today=new Date().toISOString().split('T')[0];
+  // Log usage
+  await sbFetch('usage_logs',{method:'POST',body:{
+    user_id:supaUser.id,
+    date:today,
+    screen_time_min:nativeData.screenTime.totalMin||0,
+    unlock_count:nativeData.unlocks||0,
+    ghost_count:parseInt(document.getElementById('gc')?.textContent)||0,
+    top_apps:nativeData.todayUsage?nativeData.todayUsage.slice(0,5).map(a=>({name:a.name,min:a.timeMin,cat:a.category})):[]
+  }});
+}
+
+// Init on load
+if(IS_NATIVE){
+  setTimeout(initNativeBridge,2000);
+  setTimeout(initSupabase,3000);
+}else{
+  // Web mode — init Supabase only
+  setTimeout(initSupabase,2000);
+}
 </script>
 </body>
 </html>
