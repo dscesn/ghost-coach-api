@@ -2605,8 +2605,18 @@ function bNewFeatures(){
   };
   Object.keys(ft).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=ft[k][L]||ft[k].en});
   // Daily message
-  const msgs={es:'"Hoy usaste el celu 3h 12m (27 min menos que ayer 📉). Ghosteaste 8 veces y tu racha sigue en 7 días. Tu punto débil fue IG entre las 14-16h. ¡Buenas noches! 🌙"',en:'"Today you used your phone 3h 12m (27 min less than yesterday 📉). You ghosted 8 times and your streak is at 7 days. Weak spot: IG between 2-4 PM. Good night! 🌙"',fr:'"Aujourd\'hui tu as utilisé ton tel 3h 12m (27 min de moins qu\'hier 📉). Tu as ghosté 8 fois et ta série est à 7 jours. Point faible: IG entre 14-16h. Bonne nuit! 🌙"',pt:'"Hoje você usou o celular 3h 12m (27 min a menos que ontem 📉). Ghosteou 8 vezes e sua sequência está em 7 dias. Ponto fraco: IG entre 14-16h. Boa noite! 🌙"',ar:'"اليوم استخدمت هاتفك 3 ساعات 12 دقيقة (27 دقيقة أقل من أمس 📉). عملت ghosting 8 مرات وسلسلتك في 7 أيام. نقطة ضعف: IG بين 14-16. تصبح على خير! 🌙"'};
-  document.getElementById('dailyMsg').textContent=msgs[L]||msgs.en;
+  // Daily message with real data
+  const stMin=nativeData.screenTime?nativeData.screenTime.totalMin:0;
+  const stFmt=nativeData.screenTime?(nativeData.screenTime.formatted||stMin+'m'):'---';
+  const topAppName=nativeData.todayUsage&&nativeData.todayUsage[0]?nativeData.todayUsage[0].name:'---';
+  const dailyMsgs={
+    es:'"Hoy: '+stFmt+' de pantalla. Ghosteaste '+gc+' veces. Tu app más usada: '+topAppName+'. ¡Buenas noches! 🌙"',
+    en:'"Today: '+stFmt+' screen time. You ghosted '+gc+' times. Most used app: '+topAppName+'. Good night! 🌙"',
+    fr:'"Aujourd\'hui: '+stFmt+' d\'écran. Tu as ghosté '+gc+' fois. App la plus utilisée: '+topAppName+'. Bonne nuit! 🌙"',
+    pt:'"Hoje: '+stFmt+' de tela. Ghosteou '+gc+' vezes. App mais usado: '+topAppName+'. Boa noite! 🌙"',
+    ar:'"اليوم: '+stFmt+' شاشة. حظرت '+gc+' مرات. التطبيق الأكثر استخداماً: '+topAppName+'. تصبح على خير! 🌙"'
+  };
+  document.getElementById('dailyMsg').textContent=dailyMsgs[L]||dailyMsgs.en;
   // Impact fact
   nextImpactFact();
 }
