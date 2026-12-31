@@ -3106,14 +3106,15 @@ function enter(){
   startOnboard();
 }
 // Inject animated ghost SVGs
-document.getElementById('spGhost').innerHTML=ghostSVG(76,'calm');
-document.getElementById('hdGhost').innerHTML=ghostSVG(26,'happy');
-document.getElementById('heroGhost').innerHTML=ghostSVG(64,'happy');
-document.getElementById('frGhost').innerHTML=ghostSVG(56,'worried');
-document.getElementById('intvGhost').innerHTML=ghostSVG(90,'angry','#ff3860');
-document.getElementById('proGhost').innerHTML=ghostSVG(48,'pro');
-document.getElementById('wdgGhost').innerHTML=ghostSVG(48,'happy');
-document.getElementById('msgGhost').innerHTML=ghostSVG(36,'happy');
+const _g=id=>{const e=document.getElementById(id);return e};
+if(_g('spGhost'))_g('spGhost').innerHTML=ghostSVG(76,'calm');
+if(_g('hdGhost'))_g('hdGhost').innerHTML=ghostSVG(26,'happy');
+if(_g('heroGhost'))_g('heroGhost').innerHTML=ghostSVG(64,'happy');
+if(_g('frGhost'))_g('frGhost').innerHTML=ghostSVG(56,'worried');
+if(_g('intvGhost'))_g('intvGhost').innerHTML=ghostSVG(90,'angry','#ff3860');
+if(_g('proGhost'))_g('proGhost').innerHTML=ghostSVG(48,'pro');
+if(_g('wdgGhost'))_g('wdgGhost').innerHTML=ghostSVG(48,'happy');
+if(_g('msgGhost'))_g('msgGhost').innerHTML=ghostSVG(36,'happy');
 SL(detectedLang);
 setTimeout(()=>{const b=document.querySelector('#bnI [data-n]');if(b)document.getElementById('bnP').style.width=b.offsetWidth+'px'},100);
 
@@ -3149,7 +3150,7 @@ function initCity(){
   ctyCtx.setTransform(ctyDpr,0,0,ctyDpr,0,0);
   ctyStars=[];for(let i=0;i<60;i++)ctyStars.push({x:Math.random()*w,y:Math.random()*h*0.5,s:Math.random()*1.5+0.5,a:Math.random()*0.5+0.2});
   updateCityUI();
-  }catch(e){console.error('City init error:',e);alert('City error:'+e.message)}
+  }catch(e){console.error('City init error:',e)}
 }
 function startCityRender(){if(ctyRaf)cancelAnimationFrame(ctyRaf);renderCity()}
 let lastCityFrame=0;
