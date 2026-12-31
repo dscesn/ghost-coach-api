@@ -659,16 +659,15 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- Modo Grayscale -->
 <div class="sec" id="grayscaleT" style="color:#94a3b8">Modo Grayscale</div>
-<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(148,163,184,.1)">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div><div style="font-size:8px;color:var(--tx2)" id="grayDesc">Quita el color para hacer las apps menos atractivas</div></div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#94a3b8':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(148,163,184,.1);opacity:.5">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div><div style="font-size:8px;color:var(--tx2)" id="grayDesc">Próximamente</div></div>
+<div style="font-size:8px;color:var(--tx3)">🔒</div>
 </div>
 
-<!-- Alerta de postura -->
 <div class="sec" id="postureT" style="color:#94a3b8">Alerta de postura</div>
-<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(6,182,212,.1)">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="postureTitle">Detector de posición</div><div style="font-size:8px;color:var(--tx2)" id="postureDesc">Te avisa si estás acostado scrolleando por mucho tiempo</div></div>
-<div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#06b6d4':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(6,182,212,.1);opacity:.5">
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="postureTitle">Detector de posición</div><div style="font-size:8px;color:var(--tx2)" id="postureDesc">Próximamente</div></div>
+<div style="font-size:8px;color:var(--tx3)">🔒</div>
 </div>
 
 <!-- ═══ BLOQUE 4: BIENESTAR ═══ -->
@@ -739,7 +738,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- Detección carga nocturna -->
 <div class="sec" id="nightChargeT" style="color:#94a3b8">Carga nocturna</div>
 <div class="c" style="display:flex;align-items:center;justify-content:space-between;border-color:rgba(255,184,48,.1)">
-<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="nightChargeTitle">Alerta de carga nocturna</div><div style="font-size:8px;color:var(--tx2)" id="nightChargeDesc">Te avisa si cargás el celu en la mesa de luz (tentación nocturna)</div></div>
+<div><div style="font-size:10px;font-weight:800;color:var(--tx)" id="nightChargeTitle">Alerta de carga nocturna</div><div style="font-size:8px;color:var(--tx2)" id="nightChargeDesc">Próximamente</div></div>
 <div style="width:36px;height:20px;border-radius:10px;background:var(--sf2);cursor:pointer;position:relative" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'var(--a)':'var(--sf2)';this.children[0].style.left=this.dataset.on==='1'?'18px':'2px'" data-on="0"><div style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s"></div></div>
 </div>
 
@@ -1759,6 +1758,7 @@ function obFinish(){
   document.getElementById('ob').classList.remove('on');
   document.getElementById('app').classList.add('on');
   document.getElementById('ghName').textContent=ghostName;
+  U(); // generates nav bar, translates UI, builds all sections
   setTimeout(()=>{go(0);spParts()},300);
   if(typeof confetti==='function')confetti({particleCount:60,spread:70,origin:{y:.5},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
   // Save onboarding completed
@@ -3133,7 +3133,7 @@ const CTY_T={
 function ct(k){return (CTY_T[L]||CTY_T.en)[k]}
 
 const CTY_EVOS=['👶','👦','🛡️','⚔️','🧙','🌟','👼','🔱','♾️','🌌','🌈'];
-let ctyCanvas,ctyCtx,ctyStars=[],ctyBuildings=[];
+let ctyCanvas,ctyCtx,ctyStars=[],ctyBuildings=[],ctyDpr=1;
 
 function initCity(){
   try{
@@ -3146,12 +3146,12 @@ function initCity(){
   if(pg){pg.style.height=h+'px';pg.style.padding='0';pg.style.overflow='hidden'}
   // Reset canvas completely
   ctyCanvas.width=0;ctyCanvas.height=0;
-  const dpr=Math.min(window.devicePixelRatio||1,2); // cap at 2x to avoid memory issues
-  ctyCanvas.width=w*dpr;ctyCanvas.height=h*dpr;
+  ctyDpr=Math.min(window.devicePixelRatio||1,2);
+  ctyCanvas.width=w*ctyDpr;ctyCanvas.height=h*ctyDpr;
   ctyCanvas.style.cssText='display:block;width:'+w+'px;height:'+h+'px;position:absolute;top:0;left:0';
   ctyCtx=ctyCanvas.getContext('2d');
   if(!ctyCtx)return;
-  ctyCtx.setTransform(dpr,0,0,dpr,0,0); // reset and set scale (avoids double-scaling)
+  ctyCtx.setTransform(ctyDpr,0,0,ctyDpr,0,0);
   ctyStars=[];for(let i=0;i<50+ctyLv*5;i++)ctyStars.push({x:Math.random()*ctyCanvas.width,y:Math.random()*ctyCanvas.height*0.5,s:Math.random()*1.5+0.3,a:Math.random()*0.3+0.1});
   updateCityUI();
   }catch(e){console.error('City init error:',e)}
@@ -3166,8 +3166,7 @@ function renderCity(){
   if(now-lastCityFrame<interval)return;lastCityFrame=now;
   if(!ctyCtx)return;
   const cv=ctyCanvas,cx=ctyCtx;
-  const dpr=window.devicePixelRatio||1;
-  const w=cv.width/dpr,h=cv.height/dpr;
+  const w=cv.width/ctyDpr,h=cv.height/ctyDpr;
   const lv=ctyLv,p=lv/CTY_MAX;
   const gY=h*0.55;
 
