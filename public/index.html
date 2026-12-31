@@ -1021,7 +1021,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <div style="font-size:22px">🌍</div>
 <div style="flex:1">
-<div style="font-size:13px;font-weight:800;color:var(--a)" id="gcTitle">SEMANA SIN TIKTOK</div>
+<div style="font-size:13px;font-weight:800;color:var(--a)" id="gcTitle">SEMANA SIN TU APP #1</div>
 <div style="font-size:11px;color:var(--tx2)" id="gcDesc">---</div>
 </div>
 <div style="font-size:11px;font-weight:800;color:var(--a);padding:4px 8px;border-radius:6px;border:1px solid rgba(255,184,48,.2);background:rgba(255,184,48,.08)">4d 12h</div>
@@ -1938,12 +1938,12 @@ en:{n:['Beginner','Apprentice','Practitioner','Master','Enlightened'],d:["25 min
 fr:{n:['Débutant','Apprenti','Pratiquant','Maître','Illuminé'],d:["25 min de Focus", "1 heure", "3 heures", "10 heures", "30 heures"]},
 pt:{n:['Iniciante','Aprendiz','Praticante','Mestre','Iluminado'],d:["25 min de Foco", "1 hora", "3 horas", "10 horas", "30 horas"]},
 ar:{n:['مبتدئ','متعلم','ممارس','أستاذ','مستنير'],d:["25 دقيقة تركيز", "ساعة", "3 ساعات", "10 ساعات", "30 ساعة"]}},
-{id:'tiktok',icons:['💀','☠️','🗡️','⚔️','🩸'],
-es:{n:['Sobreviviente','Cazador','Asesino','Exterminador','Leyenda'],d:['24h sin TikTok','3 días','7 días','30 días','90 días']},
-en:{n:['Survivor','Hunter','Slayer','Exterminator','Legend'],d:['24h no TikTok','3 days','7 days','30 days','90 days']},
-fr:{n:['Survivant','Chasseur','Tueur','Exterminateur','Légende'],d:['24h sans TikTok','3 jours','7 jours','30 jours','90 jours']},
-pt:{n:['Sobrevivente','Caçador','Assassino','Exterminador','Lenda'],d:['24h sem TikTok','3 dias','7 dias','30 dias','90 dias']},
-ar:{n:['ناجٍ','صياد','قاتل','مُبيد','أسطورة'],d:['24 ساعة بلا تيك توك','3 أيام','7 أيام','30 يوم','90 يوم']}},
+{id:'survivor',icons:['💀','☠️','🗡️','⚔️','🩸'],
+es:{n:['Sobreviviente','Cazador','Asesino','Exterminador','Leyenda'],d:['','3 días','7 días','30 días','90 días']},
+en:{n:['Survivor','Hunter','Slayer','Exterminator','Legend'],d:['','3 days','7 days','30 days','90 days']},
+fr:{n:['Survivant','Chasseur','Tueur','Exterminateur','Légende'],d:['','3 jours','7 jours','30 jours','90 jours']},
+pt:{n:['Sobrevivente','Caçador','Assassino','Exterminador','Lenda'],d:['','3 dias','7 dias','30 dias','90 dias']},
+ar:{n:['ناجٍ','صياد','قاتل','مُبيد','أسطورة'],d:['','3 أيام','7 أيام','30 يوم','90 يوم']}},
 {id:'feed',icons:['📖','📚','🎓','🧬','🧠'],
 es:{n:['Curioso','Estudiante','Lector','Erudito','Sabio'],d:['Leé el feed 1 vez','7 veces','30 veces','60 veces','100 veces']},
 en:{n:['Curious','Student','Reader','Scholar','Sage'],d:['Read feed once','7 times','30 times','60 times','100 times']},
@@ -1988,7 +1988,7 @@ pt:{n:['Espírito','Guardião','Lendário','Celestial','Transcendente'],d:['Nív
 ar:{n:['روح','حارس','أسطوري','سماوي','متسامٍ'],d:['المستوى 2','المستوى 4','المستوى 6','المستوى 8','المستوى 10']}}
 ];
 // Progress per badge (0-4 = level reached, -1 = not yet)
-const badgeProgress={ghost:-1,streak:-1,night:-1,zen:-1,tiktok:-1,feed:-1,triple:-1,mission:-1,airplane:-1,zombie:-1,saver:-1,level:-1}; // filled by calcBadges()
+const badgeProgress={ghost:-1,streak:-1,night:-1,zen:-1,survivor:-1,feed:-1,triple:-1,mission:-1,airplane:-1,zombie:-1,saver:-1,level:-1}; // filled by calcBadges()
 function bBadges(){
   const el=document.getElementById('bdgList');if(!el)return;el.innerHTML='';
   const bdgTEl=document.getElementById('bdgT');if(bdgTEl)bdgTEl.textContent=t('achievLabel');
@@ -1997,7 +1997,7 @@ function bBadges(){
   BADGE_EVOS.forEach(b=>{
     const prog=badgeProgress[b.id];const lv=Math.max(prog,0);const unlocked=prog>=0;
     const lang=b[L]||b.en;const icon=b.icons[unlocked?lv:0];
-    const name=lang.n[unlocked?lv:0];const desc=lang.d[unlocked?lv:0];
+    const name=lang.n[unlocked?lv:0];const desc=b.id==='survivor'&&(lv===0||!svOn())?svDesc():lang.d[unlocked?lv:0];
     const nextLv=unlocked&&lv<4?lv+1:null;
     const pBar=nextLv!==null?`<div style="height:3px;background:var(--sf2);border-radius:2px;margin-top:3px;overflow:hidden"><div style="height:100%;width:${(lv+1)*20}%;background:var(--g);border-radius:2px"></div></div>`:'';
     const lvLabel=unlocked?`<div style="font-size:9px;color:var(--v);font-weight:800;margin-top:1px">Lv ${lv+1}/5</div>`:'';
@@ -2009,15 +2009,16 @@ function showBadgeDetail(id){
   const prog=badgeProgress[id];const lang=b[L]||b.en;
   let html='<div style="padding:16px;text-align:center">';
   html+=`<div style="font-size:14px;font-weight:900;color:var(--g);margin-bottom:12px">${lang.n[Math.max(prog,0)]}</div>`;
+  if(id==='survivor')html+=svInfo();
   for(let i=0;i<5;i++){
     const done=i<=prog;const current=i===prog;
-    html+=`<div style="display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;margin:3px 0;${current?'background:var(--gb);border:1px solid rgba(0,232,180,.2)':done?'opacity:.7':'opacity:.3'}"><div style="font-size:18px">${b.icons[i]}</div><div style="flex:1;text-align:left"><div style="font-size:11.5px;font-weight:700;${done?'color:var(--g)':''}">${lang.n[i]}</div><div style="font-size:10px;color:var(--tx2)">${lang.d[i]}</div></div><div style="font-size:12.5px">${done?'✅':current?'🔄':'🔒'}</div></div>`;
+    html+=`<div style="display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;margin:3px 0;${current?'background:var(--gb);border:1px solid rgba(0,232,180,.2)':done?'opacity:.7':'opacity:.3'}"><div style="font-size:18px">${b.icons[i]}</div><div style="flex:1;text-align:left"><div style="font-size:11.5px;font-weight:700;${done?'color:var(--g)':''}">${lang.n[i]}</div><div style="font-size:11px;color:var(--tx2)">${id==='survivor'&&i===0?(svOn()?svDesc():'24 h'):lang.d[i]}</div></div><div style="font-size:12.5px">${done?'✅':current?'🔄':'🔒'}</div></div>`;
   }
   html+='</div>';
   const overlay=document.createElement('div');
   overlay.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px';
-  overlay.onclick=()=>overlay.remove();
-  overlay.innerHTML=`<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:16px;max-width:300px;width:100%" onclick="event.stopPropagation()">${html}<button style="width:calc(100% - 32px);margin:0 16px 16px;padding:8px;border-radius:8px;border:none;background:var(--sf);color:var(--tx2);font-size:11.5px;font-weight:700;cursor:pointer" onclick="this.closest('div[style*=fixed]').remove()">OK</button></div>`;
+  overlay.className='bdgo';overlay.onclick=()=>overlay.remove();
+  overlay.innerHTML=`<div style="max-height:86vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--bd);border-radius:16px;max-width:300px;width:100%" onclick="event.stopPropagation()">${html}<button style="width:calc(100% - 32px);margin:0 16px 16px;padding:8px;border-radius:8px;border:none;background:var(--sf);color:var(--tx2);font-size:11.5px;font-weight:700;cursor:pointer" onclick="this.closest('div[style*=fixed]').remove()">OK</button></div>`;
   document.body.appendChild(overlay);
 }
 function showWrapped(){if(!need(1))return;document.getElementById('wrap').classList.add('on');
@@ -2219,7 +2220,7 @@ function bNewFeatures(){
     ch3Title:{es:'SOCIAL',en:'SOCIAL',fr:'SOCIAL',pt:'SOCIAL',ar:'اجتماعي'},
     ch4Title:{es:'EXTRAS',en:'EXTRAS',fr:'EXTRAS',pt:'EXTRAS',ar:'إضافات'},
     globalChalT:{es:'Desafíos Globales',en:'Global Challenges',fr:'Défis Mondiaux',pt:'Desafios Globais',ar:'تحديات عالمية'},
-    gcTitle:{es:'SEMANA SIN TIKTOK',en:'WEEK WITHOUT TIKTOK',fr:'SEMAINE SANS TIKTOK',pt:'SEMANA SEM TIKTOK',ar:'أسبوع بدون تيك توك'},
+    gcTitle:{es:'SEMANA SIN TU APP #1',en:'WEEK WITHOUT YOUR #1 APP',fr:'SEMAINE SANS TON APP N°1',pt:'SEMANA SEM SEU APP Nº 1',ar:'أسبوع بدون تطبيقك الأول'},
 
     gcProg:{es:'Tu progreso: 65%',en:'Your progress: 65%',fr:'Ton progrès: 65%',pt:'Seu progresso: 65%',ar:'تقدمك: 65%'},
     gcJoin:{es:'UNIRME AL DESAFÍO',en:'JOIN CHALLENGE',fr:'REJOINDRE LE DÉFI',pt:'ENTRAR NO DESAFIO',ar:'انضم للتحدي'},
@@ -2629,7 +2630,7 @@ var dayHist={};try{dayHist=JSON.parse(localStorage.getItem('ghost_days')||'{}')}
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function saveDays(){try{localStorage.setItem('ghost_days',JSON.stringify(dayHist))}catch(e){}}
 function ghostStartDay(){let s=localStorage.getItem('ghost_start');if(!s){s=dayKey();try{localStorage.setItem('ghost_start',s)}catch(e){}}return s}
-function todayApps(){return (nativeData.todayUsage||[]).filter(a=>a.category!=='chat').slice(0,8).map(a=>({n:a.name,m:a.timeMin|0}))}
+function todayApps(){return (nativeData.todayUsage||[]).filter(a=>a.category!=='chat').slice(0,20).map(a=>({n:a.name,m:a.timeMin|0,p:a.package}))}
 function mergeHistory(arr){
   if(!Array.isArray(arr))return;const today=dayKey();
   arr.forEach(d=>{if(!d||!d.date)return;const p=dayHist[d.date];
@@ -3521,7 +3522,7 @@ function twoTap(b,fn){if(b.dataset.c==='1'){fn();return}const o=b.textContent;b.
 
 // ---------- Weekly report (own or, for the family admin, any member) ----------
 function myDays(n){
-  const out=[],gl=ghostLog();for(let i=n-1;i>=0;i--){const k=addDays(dayKey(),-i),d=(dayHist||{})[k];if(d)out.push({date:k,dopaMin:d.dopaMin|0,screenMin:d.screenMin|0,unlocks:d.unlocks|0,ghosts:gl[k]||0,limitMin:dayLim(k),apps:d.apps||[],hours:d.hours||null})}
+  const out=[],gl=ghostLog();for(let i=n-1;i>=0;i--){const k=addDays(dayKey(),-i),d=(dayHist||{})[k];if(d)out.push({date:k,dopaMin:d.dopaMin|0,screenMin:d.screenMin|0,unlocks:d.unlocks|0,ghosts:gl[k]||0,limitMin:dayLim(k),apps:(d.apps||[]).slice(0,8).map(a=>({n:a.n,m:a.m})),hours:d.hours||null})}
   return out;
 }
 function reportData(days){
@@ -3665,7 +3666,7 @@ function coachData(){
   const hs=[today,...prev].map(k=>H[k]&&H[k].hours).filter(Boolean);if(hs.length){const t2=Array(24).fill(0);hs.forEach(h=>h.forEach((v,i)=>{t2[i]+=v}));const m=Math.max(...t2);if(m>0)o.peakHourOfDay=`${t2.indexOf(m)}-${t2.indexOf(m)+1}h`}
   o.streak={current:s.cur,best:s.best,unit:'days in a row finished under the limit'};
   o.ghostCity={level:`${ctyLv} of ${CTY_MAX}`,name:ct('levels')[ctyLv],hoursEarned:ctyHours,hoursForNextLevel:ctyLv<CTY_MAX?CTY_HOURS[ctyLv+1]:undefined};
-  o.totalGhostedEver=gc;o.xp=xp;o.level=`${levelOf(xp)} of 10`;o.ghostStage=`${stageNow()+1} of 5 (${(EVOS[L]||EVOS.en)[stageNow()]})`;o.todaysMissions=todayQ().map((q,i)=>`${qText(q)[0]}: ${qD['q'+(i+1)]?'done':'pending'}`);
+  o.totalGhostedEver=gc;o.xp=xp;o.level=`${levelOf(xp)} of 10`;{const v=svOn();if(v){const r=svRun(v);o.survivorChallenge={app:v.n,daysWithoutIt:r.cur,best:Math.max(r.best,v.best||0)}}}o.ghostStage=`${stageNow()+1} of 5 (${(EVOS[L]||EVOS.en)[stageNow()]})`;o.todaysMissions=todayQ().map((q,i)=>`${qText(q)[0]}: ${qD['q'+(i+1)]?'done':'pending'}`);
   if(document.getElementById('hSleep')&&/\d/.test(document.getElementById('hSleep').textContent))o.longestTimeScreenOffLastNight=document.getElementById('hSleep').textContent;
   if(gState&&gState.steps>=0)o.stepsToday=Math.round(gState.steps);
   o.protectionsOn=[gcfg.pause.on&&'smart pause',gcfg.intervention.on&&`long-session alert at ${gcfg.intervention.minutes} min`,gcfg.night.on&&`night mode ${gcfg.night.start}-${gcfg.night.end}`,gcfg.schedules.some(x=>x.on)&&'schedule block',(gcfg.nuclear||[]).filter(n=>n.until>Date.now()).map(n=>'nuclear on '+n.name).join(', ')].filter(Boolean);
@@ -4034,6 +4035,48 @@ async function frInvite(){
   try{await navigator.clipboard.writeText(t);showToast(x3('famCopied'))}catch(e){showToast(frData.code)}
 }
 
+// ---------- Survivor: days without the app that hooks THIS user most (last 7 finished days) ----------
+var X7={
+es:{no:a=>`1 día sin ${a}`,learn:n=>`Conociendo tus apps: ${n} de 7 días`,none:'Ninguna app te engancha',app:(a,m)=>`Tu desafío es <b>${a}</b>: la app que más usaste en 7 días, ${m} por día.`,run:(c,b)=>`Llevás <b>${c} ${c===1?'día':'días'}</b> sin usarla. Tu mejor marca: ${b}.`,today:u=>u?'Hoy ya la usaste.':'Hoy no la usaste. El día suma cuando termina.',learnD:'GHOST mira 7 días completos y elige sola la app que más te engancha.',noneD:'En los últimos 7 días no usaste ninguna app más de 10 minutos por día. Si eso cambia, el desafío aparece solo.',min:'Abrirla menos de un minuto no corta la racha.',ch:'¿Preferís otra? La cuenta empieza de cero.',new:a=>`Tu nuevo desafío: días sin ${a}`},
+en:{no:a=>`1 day without ${a}`,learn:n=>`Learning your apps: ${n} of 7 days`,none:'No app hooks you',app:(a,m)=>`Your challenge is <b>${a}</b>: the app you used most in 7 days, ${m} a day.`,run:(c,b)=>`You have gone <b>${c} ${c===1?'day':'days'}</b> without it. Your best: ${b}.`,today:u=>u?'You already used it today.':'You have not used it today. The day counts once it ends.',learnD:'GHOST looks at 7 full days and picks the app that hooks you most.',noneD:'In the last 7 days you used no app for more than 10 minutes a day. If that changes, the challenge appears by itself.',min:'Opening it for less than a minute does not break the streak.',ch:'Prefer another one? The count starts from zero.',new:a=>`Your new challenge: days without ${a}`},
+fr:{no:a=>`1 jour sans ${a}`,learn:n=>`On apprend tes apps : ${n} jours sur 7`,none:'Aucune app ne t\'accroche',app:(a,m)=>`Ton défi : <b>${a}</b>, l'app la plus utilisée en 7 jours, ${m} par jour.`,run:(c,b)=>`Tu as passé <b>${c} ${c>1?'jours':'jour'}</b> sans l'utiliser. Ton record : ${b}.`,today:u=>u?'Tu l\'as déjà utilisée aujourd\'hui.':'Tu ne l\'as pas utilisée aujourd\'hui. La journée compte une fois terminée.',learnD:'GHOST regarde 7 jours complets et choisit l\'app qui t\'accroche le plus.',noneD:'Ces 7 derniers jours, aucune app n\'a dépassé 10 minutes par jour. Si cela change, le défi apparaîtra tout seul.',min:'L\'ouvrir moins d\'une minute ne casse pas la série.',ch:'Tu en préfères une autre ? Le compte repart de zéro.',new:a=>`Ton nouveau défi : des jours sans ${a}`},
+pt:{no:a=>`1 dia sem ${a}`,learn:n=>`Conhecendo seus apps: ${n} de 7 dias`,none:'Nenhum app te prende',app:(a,m)=>`Seu desafio é <b>${a}</b>: o app que você mais usou em 7 dias, ${m} por dia.`,run:(c,b)=>`Você está há <b>${c} ${c===1?'dia':'dias'}</b> sem usar. Seu recorde: ${b}.`,today:u=>u?'Hoje você já usou.':'Hoje você não usou. O dia conta quando termina.',learnD:'O GHOST olha 7 dias completos e escolhe o app que mais prende você.',noneD:'Nos últimos 7 dias você não usou nenhum app mais de 10 minutos por dia. Se isso mudar, o desafio aparece sozinho.',min:'Abrir por menos de um minuto não quebra a sequência.',ch:'Prefere outro? A contagem começa do zero.',new:a=>`Seu novo desafio: dias sem ${a}`},
+ar:{no:a=>`يوم بلا ${a}`,learn:n=>`نتعرف على تطبيقاتك: ${n} من 7 أيام`,none:'لا تطبيق يشدّك',app:(a,m)=>`تحديك هو <b>${a}</b>: أكثر تطبيق استخدمته خلال 7 أيام، ${m} يومياً.`,run:(c,b)=>`أمضيت <b>${c}</b> أيام دون استخدامه. أفضل رقم: ${b}.`,today:u=>u?'استخدمته اليوم.':'لم تستخدمه اليوم. يُحسب اليوم عند انتهائه.',learnD:'ينظر GHOST إلى 7 أيام كاملة ويختار التطبيق الذي يشدّك أكثر.',noneD:'خلال آخر 7 أيام لم تستخدم أي تطبيق أكثر من 10 دقائق يومياً. إذا تغيّر ذلك فسيظهر التحدي تلقائياً.',min:'فتحه لأقل من دقيقة لا يقطع السلسلة.',ch:'تفضّل غيره؟ يبدأ العدّ من الصفر.',new:a=>`تحديك الجديد: أيام بلا ${a}`}};
+function x7(k){return (X7[L]||X7.en)[k]}
+function svGet(){return lsGet('ghost_sv',null)}
+// Last 7 finished days with data. An app qualifies with 3+ days of use and 10+ minutes a day on average
+function svWeek(){
+  const t=dayKey(),d=[];for(let i=1;i<=10&&d.length<7;i++){const h=dayHist[addDays(t,-i)];if(h&&h.screenMin>0)d.push(h)}
+  const A={};d.forEach(h=>(h.apps||[]).forEach(a=>{const o=A[a.n]=A[a.n]||{n:a.n,m:0,d:0};o.m+=a.m|0;if(a.m>0)o.d++;if(a.p)o.p=a.p}));
+  const all=Object.values(A).filter(a=>!(a.p&&(gcfg.apps||{})[a.p]==='none')).sort((x,y)=>y.m-x.m);
+  return {days:d.length,all,top:d.length<7?[]:all.filter(a=>a.d>=3&&a.m>=70)};
+}
+function svIs(s,a){return a.m>0&&(s.p&&a.p?a.p===s.p:a.n===s.n)}
+function svRun(s){
+  let cur=0,best=0;const t=dayKey();
+  for(let k=s.since,i=0;k<t&&i<1500;k=addDays(k,1),i++){const h=dayHist[k];if(!h||!(h.screenMin>0))continue; // no data: neither adds nor breaks
+    cur=(h.apps||[]).some(a=>svIs(s,a))?0:cur+1;best=Math.max(best,cur)}
+  const used=((dayHist[t]||{}).apps||[]).some(a=>svIs(s,a));return {cur:used?0:cur,best,used};
+}
+function svPick(a){const o=svGet(),b=o?Math.max(o.best||0,svRun(o).best):0;lsSet('ghost_sv',{n:a.n,p:a.p||'',since:dayKey(),avg:Math.round(a.m/7),best:b})}
+// Chooses the app by itself and keeps it while the streak is alive; returns the best run ever
+function svUpdate(){
+  const w=svWeek();let s=svGet();
+  if(!s||(s.p&&(gcfg.apps||{})[s.p]==='none')){if(w.top.length&&(!s||w.top[0].n!==s.n)){svPick(w.top[0]);if(s)showToast(x7('new')(w.top[0].n))}else if(s&&!s.off){s.off=1;s.best=Math.max(s.best||0,svRun(s).best);lsSet('ghost_sv',s)}}
+  else{if(s.off){delete s.off;s.since=dayKey();lsSet('ghost_sv',s)}
+    const t=w.top[0],me=w.all.find(a=>a.n===s.n);
+    if(t&&t.n!==s.n&&svRun(s).cur===0&&addDays(s.since,7)<=dayKey()&&t.m>=1.5*(me?me.m:0)){svPick(t);showToast(x7('new')(t.n))}}
+  s=svGet();return s?Math.max(s.best||0,s.off?0:svRun(s).best):0;
+}
+function svOn(){const s=svGet();return s&&!s.off?s:null}
+function svDesc(){if(!READY)return '';const s=svOn();if(s)return escH(x7('no')(s.n));const w=svWeek();return w.days<7?x7('learn')(w.days):x7('none')}
+function svInfo(){
+  const s=svOn(),w=svWeek(),bx=h=>`<div style="font-size:13px;line-height:1.6;color:var(--tx2);background:var(--sf);border-radius:12px;padding:11px;margin-bottom:10px;text-align:start">${h}</div>`;
+  if(!s)return bx(w.days<7?`${x7('learnD')}<br><b>${x7('learn')(w.days)}</b>`:x7('noneD'));
+  const r=svRun(s),o=w.top.filter(a=>a.n!==s.n).slice(0,3);window._svO=o;
+  return bx([x7('app')(escH(s.n),fmtHM(s.avg)),x7('run')(r.cur,Math.max(r.best,s.best||0)),x7('today')(r.used),x7('min')].join('<br>'))+(o.length?`<div style="font-size:12px;color:var(--tx2);margin:2px 0 7px">${x7('ch')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px">${o.map((a,i)=>`<button class="shb" style="width:auto;padding:9px 13px;font-size:12.5px" onclick="twoTap(this,()=>{svPick(_svO[${i}]);calcBadges(true);this.closest('.bdgo').remove();showBadgeDetail('survivor')})">${escH(a.n)}</button>`).join('')}</div>`:'');
+}
+
 var X4={
 es:{gm:['Vas bien, seguí así 💚','Mañana arrancás de cero. Tu Ghost sigue con vos 💚'],over:m=>`Hoy te pasaste ${m} de tu límite`,left:m=>`Hoy te quedan ${m} de tu límite`,cty:h=>`Se llega con ${h} h ganadas bajo tu límite`,score:'Hasta 60 puntos por tu tiempo de hoy contra tu límite, 20 por ghosteos de hoy y 20 por tu racha.',share:'📤 Compartir',scoreTxt:n=>`Mi Ghost Score de hoy: ${n}/100 👻 #GHOST`,avg:x=>`promedio ${x}`,few:'Faltan días de datos',safeD:x=>`tu franja más tranquila: ${x}`,
  
@@ -4216,15 +4259,13 @@ function calcBadges(quiet){
   if(!READY)return;
   const H=dayHist,today=dayKey(),start=ghostStartDay(),fin=Object.keys(H).filter(k=>k>=start&&k<today&&H[k].screenMin>0).sort();
   const lvl=(v,th)=>{let r=-1;th.forEach((t,i)=>{if(v>=t)r=i});return r};
-  let nights=0,tk=0,tkBest=0,prev='',air=0,saved=0;
+  let nights=0,air=0,saved=0;
   fin.forEach(k=>{const d=H[k],p=H[addDays(k,-1)];
     if(Array.isArray(d.hours)&&p&&Array.isArray(p.hours)&&!(p.hours[23]>0)&&!d.hours.slice(0,6).some(v=>v>0))nights++;
-    const known=d.dopaMin===0||(d.apps&&d.apps.length),no=known&&!(d.apps||[]).some(a=>/tik\s?tok/i.test(a.n));
-    tk=no?((prev&&addDays(prev,1)===k)?tk+1:1):0;tkBest=Math.max(tkBest,tk);prev=k;
     if(Array.isArray(d.hours)){let r=0;for(let i=8;i<23;i++){r=d.hours[i]>=1?0:r+1;air=Math.max(air,r)}}
     saved+=Math.max(0,dayLim(k)-d.dopaMin)});
   const ts=lsGet('ghost_ts',[]).sort((a,b)=>a-b);let win=0;ts.forEach((t,i)=>{let n=0;for(let j=i;j<ts.length&&ts[j]-t<=3600000;j++)n++;win=Math.max(win,n)});
-  const v={ghost:lvl(gc,[1,10,50,200,500]),streak:lvl(computeStreak().best,[7,14,30,60,90]),night:lvl(nights,[1,7,14,30,60]),zen:lvl(lsGet('ghost_focus_min',0),[25,60,180,600,1800]),tiktok:lvl(tkBest,[1,3,7,30,90]),
+  const v={ghost:lvl(gc,[1,10,50,200,500]),streak:lvl(computeStreak().best,[7,14,30,60,90]),night:lvl(nights,[1,7,14,30,60]),zen:lvl(lsGet('ghost_focus_min',0),[25,60,180,600,1800]),survivor:lvl(svUpdate(),[1,3,7,30,90]),
     feed:lvl(lsGet('ghost_feed_days',[]).length,[1,7,30,60,100]),triple:lvl(win,[3,4,5,7,10]),mission:lvl(lsGet('ghost_mission_days',[]).length,[1,7,14,30,60]),airplane:lvl(air,[3,6,9,12,15]),
     zombie:lvl(lsGet('ghost_exits',0),[5,15,30,50,100]),saver:lvl(saved/60,[5,20,50,100,300]),level:lvl(levelOf(xp),[2,4,6,8,10])};
   const old=lsGet('ghost_badges2',null),now={};let up=null;
