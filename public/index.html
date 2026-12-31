@@ -408,9 +408,9 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="block-sep"></div>
 <div class="block-title" id="sec1Title">TU PROGRESO</div>
 
-<div class="c" style="display:flex;align-items:center;justify-content:space-between"><div><div class="lb" style="color:var(--a)" id="stLb">RACHA</div><div style="font-size:13px;font-weight:900;color:var(--a)">7 <span style="font-size:9px;color:var(--tx2);font-weight:400" id="stD">días</span></div></div><div class="stw" id="stW"></div></div>
-<div class="r2"><div class="c"><div class="lb" style="color:var(--a)" id="t_scr">Pantalla</div><div class="vl" style="color:var(--a)">3h 47m</div><div class="sm" style="color:var(--g)" id="t_scrd">↓ 23m vs ayer</div></div><div class="c"><div class="lb" style="color:var(--g)" id="t_gh">Ghosteadas</div><div class="vl" style="color:var(--g)" id="gV">0</div><div class="sm" id="z2d">veces que resististe</div></div></div>
-<div class="r2"><div class="c"><div class="lb" style="color:var(--g)" id="t_rec">Recuperaste</div><div class="vl" style="color:var(--g)">1h 20m</div><div class="sm" id="t_recd">de vida real</div></div><div class="c"><div class="lb" style="color:var(--a)">Scroll</div><div class="vl" style="color:var(--a)">847m</div><div class="sm" id="t_blk">≈ 8 cuadras</div></div></div>
+<div class="c" style="display:flex;align-items:center;justify-content:space-between"><div><div class="lb" style="color:var(--a)" id="stLb">RACHA</div><div style="font-size:13px;font-weight:900;color:var(--a)" id="rdStreak">0 <span style="font-size:9px;color:var(--tx2);font-weight:400" id="stD">días</span></div></div><div class="stw" id="stW"></div></div>
+<div class="r2"><div class="c"><div class="lb" style="color:var(--a)" id="t_scr">Pantalla</div><div class="vl" style="color:var(--a)" id="rdScreen">---</div><div class="sm" style="color:var(--g)" id="t_scrd">---</div></div><div class="c"><div class="lb" style="color:var(--g)" id="t_gh">Ghosteadas</div><div class="vl" style="color:var(--g)" id="gV">0</div><div class="sm" id="z2d">veces que resististe</div></div></div>
+<div class="r2"><div class="c"><div class="lb" style="color:var(--g)" id="t_rec">Recuperaste</div><div class="vl" style="color:var(--g)" id="rdRecov">---</div><div class="sm" id="t_recd">de vida real</div></div><div class="c"><div class="lb" style="color:var(--a)">Scroll</div><div class="vl" style="color:var(--a)" id="rdScroll">---</div><div class="sm" id="t_blk">---</div></div></div>
 
 <!-- Gráfico semanal -->
 <div class="c" style="padding:12px">
@@ -424,12 +424,12 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <div class="c" id="dopaMeter" style="position:relative;overflow:hidden">
 <div style="font-size:8px;font-weight:800;letter-spacing:1.5px;color:#94a3b8;margin-bottom:8px" id="t_dopa">NIVEL DE DOPAMINA EN TU CEREBRO</div>
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--r);min-width:60px" id="t_cheap">💉 Barata</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmBadF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--r),#ff6060);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--r);min-width:28px;text-align:right">72%</span></div>
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--g);min-width:60px" id="t_real">💚 Real</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmGoodF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g),#00b4ff);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--g);min-width:28px;text-align:right">28%</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--r);min-width:60px" id="t_cheap">💉 Barata</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmBadF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--r),#ff6060);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--r);min-width:28px;text-align:right" id="rdCheapPct">--%</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;font-weight:700;color:var(--g);min-width:60px" id="t_real">💚 Real</span><div style="flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div id="dmGoodF" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g),#00b4ff);width:0;transition:width 1.5s cubic-bezier(.25,.46,.45,.94)"></div></div><span style="font-size:9px;font-weight:800;color:var(--g);min-width:28px;text-align:right" id="rdRealPct">--%</span></div>
 <div style="font-size:9px;color:var(--tx2);line-height:1.5;padding:8px;border-radius:8px;background:var(--rb);display:flex;align-items:center;gap:6px"><span style="font-size:14px">⚠</span> <span id="t_warn">Tu cerebro recibe más inyecciones de dopamina barata que real. Ghosteá más para invertir la balanza.</span></div>
 </div>
 
-<div class="c cr"><div class="lb" style="color:#94a3b8" id="t_calc">Calculadora de vida</div><div style="font-size:16px;font-weight:900" id="t_calcd">46 días al año</div><div class="sm" id="t_calcs">le regalás a apps que explotan tu dopamina barata.</div></div>
+<div class="c cr"><div class="lb" style="color:#94a3b8" id="t_calc">Calculadora de vida</div><div style="font-size:16px;font-weight:900" id="t_calcd">--- días</div><div class="sm" id="t_calcs">le regalás a apps que explotan tu dopamina barata.</div></div>
 
 <div class="c cg" style="text-align:center">
 <div style="position:relative;width:80px;height:80px;margin:0 auto">
@@ -448,18 +448,18 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <div class="c" style="border-color:rgba(255,56,96,.1)">
 <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stScrolls">SCROLLS HOY</div><div style="font-size:22px;font-weight:900;color:var(--r)">1,247</div></div>
-<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stDist">DISTANCIA</div><div style="font-size:22px;font-weight:900;color:var(--a)">847m</div></div>
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stScrolls">SCROLLS HOY</div><div style="font-size:22px;font-weight:900;color:var(--r)" id="rdScrollCount">---</div></div>
+<div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stDist">DISTANCIA</div><div style="font-size:22px;font-weight:900;color:var(--a)" id="rdScrollDist">---</div></div>
 <div style="text-align:center;flex:1"><div style="font-size:7px;color:var(--tx3);font-weight:800" id="stSpeed">VELOCIDAD</div><div style="font-size:22px;font-weight:900;color:var(--g)">Normal</div></div>
 </div>
-<div style="font-size:8px;color:var(--tx2);text-align:center;padding:6px;border-radius:6px;background:var(--sf)" id="stMsg">📊 847 metros = 8 cuadras caminadas con tu dedo. Vos no fuiste a ningún lado.</div>
+<div style="font-size:8px;color:var(--tx2);text-align:center;padding:6px;border-radius:6px;background:var(--sf)" id="stMsg">📊 Usá el celular para que GHOST registre tus datos reales</div>
 </div>
 
 <!-- Money calculator -->
 <div class="c" style="border-color:rgba(255,184,48,.1)">
 <div class="lb" style="color:#94a3b8" id="t_money">CALCULADORA DE DINERO</div>
-<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="font-size:24px;font-weight:900;color:var(--a)">$847</span><span style="font-size:9px;color:var(--tx2)" id="t_moneyD">en datos y tiempo perdido este mes</span></div>
-<div style="font-size:8px;color:var(--tx2);margin-top:4px;line-height:1.5" id="t_moneyS">3h 47m/día × $5/hora de tu tiempo = plata que regalás a apps que te explotan.</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="font-size:24px;font-weight:900;color:var(--a)" id="rdMoney">$---</span><span style="font-size:9px;color:var(--tx2)" id="t_moneyD">en datos y tiempo perdido este mes</span></div>
+<div style="font-size:8px;color:var(--tx2);margin-top:4px;line-height:1.5" id="t_moneyS">---</div>
 </div>
 
 <!-- Ghost Wrapped card -->
@@ -471,23 +471,23 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
 <div style="padding:8px;border-radius:8px;background:rgba(255,56,96,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--r);box-shadow:0 0 5px var(--r)"></div><div style="font-size:7px;color:var(--tx3)" id="hmPeakLabel">Tu hora pico</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--r)" id="hmPeakTime">22-24h</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmPeakApp">TikTok + IG</div>
+<div style="font-size:13px;font-weight:900;color:var(--r)" id="hmPeakTime">---</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmPeakApp">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(255,184,48,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 5px var(--a)"></div><div style="font-size:7px;color:var(--tx3)" id="hmWeakLabel">Tu día más débil</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--a)" id="hmWeakDay">Domingo</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmWeakTime">4h 52m prom.</div>
+<div style="font-size:13px;font-weight:900;color:var(--a)" id="hmWeakDay">---</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmWeakTime">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(0,232,180,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 5px var(--g)"></div><div style="font-size:7px;color:var(--tx3)" id="hmSafeLabel">Tu zona segura</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--g)" id="hmSafeTime">6-10h</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmSafeDesc">Casi no tocás el celu</div>
+<div style="font-size:13px;font-weight:900;color:var(--g)" id="hmSafeTime">---</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmSafeDesc">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(168,85,247,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--v);box-shadow:0 0 5px var(--v)"></div><div style="font-size:7px;color:var(--tx3)" id="hmTopLabel">Donde más gastás</div></div>
-<div style="font-size:13px;font-weight:900;color:var(--v)" id="hmTopApp">TikTok</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmTopTime">1h 20m/día</div>
+<div style="font-size:13px;font-weight:900;color:var(--v)" id="hmTopApp">---</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="hmTopTime">---</div>
 </div>
 </div>
 <div style="margin-top:8px;padding:6px;border-radius:6px;background:rgba(255,56,96,.06)">
@@ -772,12 +772,12 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="c" style="padding:10px">
 <div style="display:flex;gap:6px">
 <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:rgba(0,232,180,.06)">
-<div style="font-size:13px;font-weight:900;color:var(--g)" id="callTime">1h 20m</div>
+<div style="font-size:13px;font-weight:900;color:var(--g)" id="callTime">---</div>
 <div style="font-size:7px;color:var(--tx3)" id="callLabel">Llamadas + WhatsApp + TG</div>
 </div>
 <div style="font-size:14px;display:flex;align-items:center;color:var(--tx3)">vs</div>
 <div style="flex:1;text-align:center;padding:8px;border-radius:8px;background:rgba(255,56,96,.06)">
-<div style="font-size:13px;font-weight:900;color:var(--r)" id="scrollTime">3h 02m</div>
+<div style="font-size:13px;font-weight:900;color:var(--r)" id="scrollTime">---</div>
 <div style="font-size:7px;color:var(--tx3)" id="scrollLabel">Scroll sin sentido</div>
 </div>
 </div>
@@ -798,12 +798,12 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="padding:8px;border-radius:8px;background:rgba(255,56,96,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--r);box-shadow:0 0 5px var(--r)"></div><div style="font-size:7px;color:var(--tx3)" id="appTopLabel">Más tiempo</div></div>
 <div style="font-size:13px;font-weight:900;color:var(--r)" id="appTopName">TikTok</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appTopTime">1h 23m hoy</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appTopTime">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(255,184,48,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 5px var(--a)"></div><div style="font-size:7px;color:var(--tx3)" id="appMostOpenLabel">Más adictiva</div></div>
 <div style="font-size:13px;font-weight:900;color:var(--a)" id="appMostOpenName">Instagram</div>
-<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appMostOpenCount">27 veces hoy</div>
+<div style="font-size:7px;color:var(--tx2);margin-top:2px" id="appMostOpenCount">---</div>
 </div>
 <div style="padding:8px;border-radius:8px;background:rgba(0,232,180,.06)">
 <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><div style="width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 5px var(--g)"></div><div style="font-size:7px;color:var(--tx3)" id="appBestLabel">Tu mejor logro</div></div>
@@ -832,17 +832,17 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
 <span style="font-size:14px">🎵</span>
 <div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">TikTok</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:85%;height:100%;border-radius:2px;background:var(--r)"></div></div></div>
-<div style="font-size:8px;font-weight:800;color:var(--r)" id="limTT">51/60m</div>
+<div style="font-size:8px;font-weight:800;color:var(--r)" id="limTT">0/60m</div>
 </div>
 <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
 <span style="font-size:14px">📸</span>
 <div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">Instagram</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:65%;height:100%;border-radius:2px;background:var(--a)"></div></div></div>
-<div style="font-size:8px;font-weight:800;color:var(--a)" id="limIG">39/60m</div>
+<div style="font-size:8px;font-weight:800;color:var(--a)" id="limIG">0/60m</div>
 </div>
 <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sf)">
 <span style="font-size:14px">📺</span>
 <div style="flex:1"><div style="font-size:9px;font-weight:700;color:var(--tx)">YouTube</div><div style="height:3px;border-radius:2px;background:var(--sf2);margin-top:3px;overflow:hidden"><div style="width:35%;height:100%;border-radius:2px;background:var(--g)"></div></div></div>
-<div style="font-size:8px;font-weight:800;color:var(--g)" id="limYT">21/60m</div>
+<div style="font-size:8px;font-weight:800;color:var(--g)" id="limYT">0/60m</div>
 </div>
 </div>
 <div style="font-size:7px;color:var(--tx3);text-align:center;margin-top:6px" id="limNote">Cuando llegás al límite, GHOST te hace esperar antes de seguir</div>
@@ -997,7 +997,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div class="sec" id="cmT" style="color:#94a3b8">Comunidad Ghost</div>
 <div style="position:relative">
 <div class="c" style="text-align:center;padding:16px;filter:blur(2px);opacity:.4;pointer-events:none">
-<div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">12,847</div>
+<div style="font-size:28px;font-weight:900;color:var(--g)" id="cmFree">0</div>
 <div style="font-size:10px;color:var(--tx2);margin-top:2px" id="cmFreeL">personas alcanzaron LIBRE</div>
 <div style="display:flex;gap:6px;margin-top:10px">
 <div style="flex:1;padding:8px;border-radius:8px;background:var(--sf)"><div style="font-size:14px;font-weight:900;color:var(--tx)" id="cmW">234</div><div style="font-size:7px;color:var(--tx2)" id="cmWL">esta semana</div></div>
@@ -1424,7 +1424,7 @@ h4:{es:'Tu camino',en:'Your path',fr:'Ton chemin',pt:'Seu caminho',ar:'مسار�
 xpLv:{es:'Nivel 2 — Aprendiz',en:'Level 2 — Apprentice',fr:'Niveau 2 — Apprenti',pt:'Nível 2 — Aprendiz',ar:'المستوى 2 — مبتدئ'},
 fBk:{es:'Ghostear',en:'Ghost it',fr:'Ghoster',pt:'Ghostear',ar:'حظر'},
 t_scr:{es:'Pantalla',en:'Screen',fr:'Écran',pt:'Tela',ar:'الشاشة'},
-t_scrd:{es:'↓ 23m vs ayer',en:'↓ 23m vs yesterday',fr:'↓ 23m vs hier',pt:'↓ 23m vs ontem',ar:'↓ 23د مقارنة بالأمس'},
+t_scrd:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
 t_gh:{es:'Ghosteadas',en:'Ghosted',fr:'Ghostées',pt:'Ghosteados',ar:'محظورة'},
 z2d:{es:'veces que resististe',en:'times you resisted',fr:'fois que tu as résisté',pt:'vezes que resistiu',ar:'مرات قاومت'},
 t_rec:{es:'Recuperaste',en:'Recovered',fr:'Récupéré',pt:'Recuperou',ar:'استعدت'},
@@ -1432,7 +1432,7 @@ t_recd:{es:'de vida real',en:'of real life',fr:'de vraie vie',pt:'de vida real',
 t_blk:{es:'≈ 8 cuadras',en:'≈ 8 blocks',fr:'≈ 8 pâtés',pt:'≈ 8 quarteirões',ar:'≈ 8 مربعات'},
 t_goal:{es:'Meta de hoy',en:'Today\'s goal',fr:'Objectif du jour',pt:'Meta de hoje',ar:'هدف اليوم'},
 t_calc:{es:'Calculadora de vida',en:'Life calculator',fr:'Calculateur de vie',pt:'Calculadora de vida',ar:'حاسبة الحياة'},
-t_calcd:{es:'46 días al año',en:'46 days per year',fr:'46 jours par an',pt:'46 dias por ano',ar:'46 يوم في السنة'},
+t_calcd:{es:'--- días al año',en:'--- days per year',fr:'--- jours par an',pt:'--- dias por ano',ar:'--- يوم في السنة'},
 t_calcs:{es:'le regalás a apps que explotan tu dopamina barata.',en:'you give to apps exploiting your cheap dopamine.',fr:'que tu donnes aux apps qui exploitent ta dopamine.',pt:'que você dá para apps que exploram sua dopamina.',ar:'تقدمها لتطبيقات تستغل الدوبامين الرخيص.'},
 t_dopa:{es:'NIVEL DE DOPAMINA EN TU CEREBRO',en:'DOPAMINE LEVEL IN YOUR BRAIN',fr:'NIVEAU DE DOPAMINE DANS TON CERVEAU',pt:'NÍVEL DE DOPAMINA NO SEU CÉREBRO',ar:'مستوى الدوبامين في دماغك'},
 t_cheap:{es:'💉 Barata',en:'💉 Cheap',fr:'💉 Bon marché',pt:'💉 Barata',ar:'💉 رخيص'},
@@ -1460,7 +1460,7 @@ proSec:{es:'DESBLOQUEAR CON PRO',en:'UNLOCK WITH PRO',fr:'DÉBLOQUER AVEC PRO',p
 t_wrp:{es:'Tu resumen semanal está listo',en:'Your weekly summary is ready',fr:'Ton résumé hebdo est prêt',pt:'Seu resumo semanal está pronto',ar:'ملخصك الأسبوعي جاهز'},
 t_money:{es:'CALCULADORA DE DINERO',en:'MONEY CALCULATOR',fr:'CALCULATEUR D\'ARGENT',pt:'CALCULADORA DE DINHEIRO',ar:'حاسبة المال'},
 t_moneyD:{es:'en datos y tiempo perdido este mes',en:'in data and time lost this month',fr:'en données et temps perdu ce mois',pt:'em dados e tempo perdido este mês',ar:'في البيانات والوقت الضائع هذا الشهر'},
-t_moneyS:{es:'3h 47m/día × $5/hora de tu tiempo = plata que regalás a apps que te explotan.',en:'3h 47m/day × $5/hour of your time = money you give to apps exploiting you.',fr:'3h 47m/jour × 5$/heure de ton temps = argent que tu donnes aux apps.',pt:'3h 47m/dia × R$25/hora do seu tempo = dinheiro que você dá para apps.',ar:'3 ساعات 47 د/يوم × 5$/ساعة = أموال تقدمها للتطبيقات.'},
+t_moneyS:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
 t_gmsg:{es:'Llevás 2h sin abrir Instagram',en:'2h without opening Instagram',fr:'2h sans ouvrir Instagram',pt:'2h sem abrir Instagram',ar:'ساعتان بدون فتح إنستغرام'},
 t_gmsgs:{es:'Tu cerebro te lo agradece 💚',en:'Your brain thanks you 💚',fr:'Ton cerveau te remercie 💚',pt:'Seu cérebro agradece 💚',ar:'دماغك يشكرك 💚'},
 t_night:{es:'MODO NOCHE',en:'NIGHT MODE',fr:'MODE NUIT',pt:'MODO NOTURNO',ar:'الوضع الليلي'},
@@ -1911,7 +1911,7 @@ function go(i){
   document.querySelectorAll('.pg').forEach((p,j)=>p.classList.toggle('on',j===i));
   const bs=document.querySelectorAll('#bnI [data-n]');bs.forEach((b,j)=>b.classList.toggle('on',j===i));
   const p=document.getElementById('bnP');if(bs[i])p.style.left=bs[i].offsetLeft+'px',p.style.width=bs[i].offsetWidth+'px';
-  if(!i){spParts();bGoal();bWeekChart();setTimeout(()=>{const bf=document.getElementById('dmBadF');const gf=document.getElementById('dmGoodF');if(bf)bf.style.width='72%';if(gf)gf.style.width='28%';document.getElementById('goalRing').style.strokeDashoffset=175.9*(1-Math.min(gc/dailyGoal,1))},300)}
+  if(!i){spParts();bGoal();bWeekChart();setTimeout(()=>{const bf=document.getElementById('dmBadF');const gf=document.getElementById('dmGoodF');if(bf)bf.style.width='0%';if(gf)gf.style.width='0%';document.getElementById('goalRing').style.strokeDashoffset=175.9*(1-Math.min(gc/dailyGoal,1))},300)}
   if(i===1)setTimeout(animG,200);if(i===2){initCity();startCityRender()}else{if(ctyRaf){cancelAnimationFrame(ctyRaf);ctyRaf=null}}if(i===3)bFeed();if(i===4)setTimeout(()=>document.getElementById('xpF').style.width=(xp/500*100)+'%',200);
 }
 
@@ -2455,11 +2455,11 @@ function bNewFeatures(){
     hmSafeLabel:{es:'Tu zona segura',en:'Your safe zone',fr:'Ta zone sûre',pt:'Sua zona segura',ar:'منطقتك الآمنة'},
     hmSafeDesc:{es:'Casi no tocás el celu',en:'You barely touch your phone',fr:'Tu touches à peine ton tel',pt:'Quase não toca no celular',ar:'بالكاد تلمس هاتفك'},
     hmTopLabel:{es:'Donde más gastás',en:'Where you spend most',fr:'Où tu passes le plus',pt:'Onde mais gasta',ar:'أين تقضي أكثر'},
-    hmWarn:{es:'⚠️ Domingos de noche + TikTok = tu combo más peligroso de dopamina barata',en:'⚠️ Sunday nights + TikTok = your most dangerous cheap dopamine combo',fr:'⚠️ Dimanches soir + TikTok = ton combo le plus dangereux de dopamine bon marché',pt:'⚠️ Domingos à noite + TikTok = seu combo mais perigoso de dopamina barata',ar:'⚠️ ليالي الأحد + TikTok = أخطر مزيج دوبامين رخيص'},
-    hmWeakDay:{es:'Domingo',en:'Sunday',fr:'Dimanche',pt:'Domingo',ar:'الأحد'},
-    hmWeakTime:{es:'4h 52m promedio',en:'4h 52m average',fr:'4h 52m en moyenne',pt:'4h 52m em média',ar:'4 ساعات 52 دقيقة متوسط'},
+    hmWarn:{es:'⚠️ Usá el celular para que GHOST registre tus patrones',en:'⚠️ Use your phone so GHOST can track your patterns',fr:'⚠️ Utilise ton tel pour que GHOST enregistre tes habitudes',pt:'⚠️ Use o celular para que GHOST registre seus padrões',ar:'⚠️ استخدم هاتفك ليسجل GHOST أنماطك'},
+    hmWeakDay:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
+    hmWeakTime:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
     hmTopApp:{es:'TikTok',en:'TikTok',fr:'TikTok',pt:'TikTok',ar:'TikTok'},
-    hmTopTime:{es:'1h 20m/día',en:'1h 20m/day',fr:'1h 20m/jour',pt:'1h 20m/dia',ar:'1 ساعة 20 دقيقة/يوم'},
+    hmTopTime:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
     wearT:{es:'Wearable',en:'Wearable',fr:'Montre connectée',pt:'Wearable',ar:'الساعة الذكية'},
     wearDesc:{es:'Tu Ghost en tu muñeca. Vibra cuando entrás en modo zombie.',en:'Your Ghost on your wrist. Vibrates when you enter zombie mode.',fr:'Ton Ghost à ton poignet. Vibre quand tu entres en mode zombie.',pt:'Seu Ghost no pulso. Vibra quando você entra em modo zumbi.',ar:'Ghost على معصمك. يهتز عند دخولك وضع الزومبي.'},
     wearCompat:{es:'Compatible con Wear OS y Apple Watch',en:'Compatible with Wear OS and Apple Watch',fr:'Compatible Wear OS et Apple Watch',pt:'Compatível com Wear OS e Apple Watch',ar:'متوافق مع Wear OS و Apple Watch'},
