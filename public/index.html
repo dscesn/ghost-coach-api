@@ -3153,7 +3153,7 @@ function initCity(){
   }catch(e){console.error('City init error:',e)}
 }
 function startCityRender(){if(ctyRaf)cancelAnimationFrame(ctyRaf);renderCity()}
-let lastCityFrame=0;
+var lastCityFrame=0;
 function renderCity(){
   ctyRaf=requestAnimationFrame(renderCity);
   const now=performance.now();if(now-lastCityFrame<1000/PERF.fps)return;lastCityFrame=now;
