@@ -418,6 +418,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 </div>
 </div>
 
+<div class="c" id="graySug" style="display:none;border-color:rgba(203,213,225,.28);background:linear-gradient(135deg,rgba(203,213,225,.1),rgba(100,116,139,.05));padding:14px"></div>
 <!-- Meta diaria - anillo de progreso (card premium) -->
 <div class="c" style="display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(135deg,var(--gb),rgba(0,180,255,.04));border-color:rgba(0,232,180,.12);position:relative;overflow:hidden"><div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(0,232,180,.08),transparent 70%)"></div>
 <div style="position:relative;width:64px;height:64px;flex-shrink:0">
@@ -709,10 +710,13 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <!-- Escala de grises -->
 <div class="sec" id="grayscaleT" style="color:#94a3b8">Modo Grayscale</div>
 <div class="c" style="border-color:rgba(148,163,184,.1)">
-<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-size:13px;font-weight:800;color:var(--tx)" id="grayTitle">Pantalla en blanco y negro</div>
-<div style="font-size:12px;color:var(--tx2);line-height:1.5;margin-top:3px" id="gpGrayDesc"></div></div><div class="gtg" id="tg_gray" role="switch" style="display:none;flex:none" onclick="grayTap()"><div></div></div></div>
-<button class="gbtn" style="margin-top:9px" onclick="gOpenGray()" id="gpGrayBtn"></button>
-<button onclick="gOpenGray()" id="gpGrayAlt" style="display:none;margin-top:8px;padding:6px 0;border:none;background:none;color:var(--tx2);font-size:12px;text-decoration:underline;font-family:inherit;cursor:pointer"></button>
+<div id="gyBox" style="display:none">
+<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-size:13.5px;font-weight:800;color:var(--tx)" id="gyAT"></div><div style="font-size:12px;color:var(--tx2);line-height:1.5;margin-top:3px" id="gyAD"></div></div><div class="gtg" id="tg_gauto" role="switch" style="flex:none" onclick="grayAuto()"><div></div></div></div>
+<div id="gyFrom" style="display:none;gap:5px;margin-top:9px"></div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)"><div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--tx)" id="gyMT"></div><div style="font-size:12px;color:var(--tx2);line-height:1.5;margin-top:2px" id="gyMD"></div></div><div class="gtg" id="tg_gray" role="switch" style="flex:none" onclick="grayTap()"><div></div></div></div>
+<button onclick="gOpenGray()" id="gpGrayAlt" style="display:none;margin-top:8px;padding:6px 0;border:none;background:none;color:var(--tx2);font-size:12px;text-decoration:underline;font-family:inherit;cursor:pointer"></button></div>
+<div id="gyOld"><div style="font-size:12.5px;color:var(--tx2);line-height:1.5" id="gpGrayDesc"></div><button class="gbtn" style="margin-top:9px" onclick="gOpenGray()" id="gpGrayBtn"></button></div>
+<div style="font-size:11.5px;color:var(--tx2);line-height:1.5;margin-top:10px" id="gySt"></div>
 </div>
 
 <!-- Postura -->
@@ -2207,7 +2211,7 @@ function bNewFeatures(){
     schedTitle:{es:'Horarios de bloqueo',en:'Block schedules',fr:'Horaires de blocage',pt:'Horários de bloqueio',ar:'جداول الحظر'},
     schedWork:{es:'Trabajo/Estudio',en:'Work/Study',fr:'Travail/Études',pt:'Trabalho/Estudo',ar:'عمل/دراسة'},
     schedSleep:{es:'Dormir',en:'Sleep',fr:'Dormir',pt:'Dormir',ar:'نوم'},
-    grayscaleT:{es:'Modo Grayscale',en:'Grayscale Mode',fr:'Mode Niveaux de gris',pt:'Modo Escala de cinza',ar:'وضع الرمادي'},
+    grayscaleT:{es:'Modo Aburrido',en:'Boring Mode',fr:'Mode Ennuyeux',pt:'Modo Sem Graça',ar:'وضع الملل'},
     grayTitle:{es:'Pantalla en blanco y negro',en:'Black and white screen',fr:'Écran en noir et blanc',pt:'Tela em preto e branco',ar:'شاشة أبيض وأسود'},
     grayDesc:{es:'Quita el color para hacer las apps menos atractivas',en:'Removes color to make apps less attractive',fr:'Retire la couleur pour rendre les apps moins attrayantes',pt:'Remove a cor para tornar os apps menos atraentes',ar:'يزيل اللون لجعل التطبيقات أقل جاذبية'},
     postureT:{es:'Alerta de postura',en:'Posture Alert',fr:'Alerte de posture',pt:'Alerta de postura',ar:'تنبيه الوضعية'},
@@ -3137,7 +3141,7 @@ var TP={
 function tp(k){return (TP[L]||TP.en)[k]}
 
 function syncCfg(){
-  gcfg.lang=L;gcfg.limitMin=ctyLimit();gcfg.webGhostsToday=webGhostsToday();
+  gcfg.lang=L;grayCfg().name=xg('n');gcfg.limitMin=ctyLimit();gcfg.webGhostsToday=webGhostsToday();
   gcfg.schedules.forEach(s=>{s.name=tp(s.id)||s.id});
   try{localStorage.setItem('ghost_cfg',JSON.stringify(gcfg))}catch(e){}
   const h=gcfg.haptics||{phone:true,watch:true},l=proLevel();
@@ -3573,7 +3577,7 @@ async function famSync(force){
 async function famLoad(){
   if(!famTok()){famData=null;return}
   const r=await famRpc('gf_view',{p_token:famTok()});
-  if(r.ok)famData=r;else if(r.error==='token'){localStorage.removeItem('ghost_fam_token');famData=null}else if(!famData)famData=r;
+  if(r.ok)famData=r;else if(r.error==='token'){localStorage.removeItem('ghost_fam_token');localStorage.removeItem('ghost_kid');famData=null}else if(!famData)famData=r;
 }
 function famCard(){
   const $=id=>document.getElementById(id);if(!$('famCardD')||!X3)return;
@@ -3608,9 +3612,10 @@ function famRender(){
     const ago=m.lastSync?`${x3('famLast')} ${x3('famAgo')(Math.max(0,Math.round((Date.now()-new Date(m.lastSync))/60000)))}`:x3('famNever');
     const bars=[6,5,4,3,2,1,0].map(i=>{const x=days.find(y=>y.date===addDays(today,-i));return `<div style="flex:1;height:22px;display:flex;align-items:flex-end;background:var(--sf);border-radius:3px;overflow:hidden"><div style="width:100%;height:${x?Math.max(8,Math.min(100,Math.round(x.dopaMin/(x.limitMin*1.5)*100))):0}%;background:${x&&x.dopaMin>x.limitMin?'var(--r)':'var(--g)'}"></div></div>`}).join('');
     h+=`<div class="fam-member" style="display:block"><div style="display:flex;align-items:center;gap:10px"><div class="fam-avatar" style="background:var(--gb)">${ghostSVG(26,'happy',m.me?'var(--g)':'#7cc4ff')}</div><div class="fam-info"><div class="fam-name" style="font-size:13px">${escH(m.name)}${m.me?` <span style="color:var(--tx2);font-weight:600">(${x3('me')})</span>`:''}${m.role==='admin'?`<span style="font-size:11px;color:var(--v);margin-left:6px">${x3('famAdmin')}</span>`:''}</div><div class="fam-stat" style="font-size:11.5px">${m.me?'':ago}</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:900;color:${col}">${d?fmtHM(d.dopaMin):'—'}</div><div style="font-size:11px;color:var(--tx2)">${d?`${x3('of')} ${fmtHM(lim)}`:x3('famNoDay')}</div></div></div>
-    <div class="fam-bar" style="margin-top:8px"><div class="fam-bar-f" style="width:${pct}%;background:${col}"></div></div><div style="display:flex;gap:3px;margin-top:8px">${bars}</div>
+    <div class="fam-bar" style="margin-top:8px"><div class="fam-bar-f" style="width:${pct}%;background:${col}"></div></div><div style="display:flex;gap:3px;margin-top:8px">${bars}</div>${adm&&!m.me&&m.lastSync&&Date.now()-new Date(m.lastSync)>2*86400000?`<div style="font-size:12.5px;line-height:1.5;color:var(--a);margin-top:8px">${x8('st')(Math.floor((Date.now()-new Date(m.lastSync))/86400000))}</div>`:''}
     ${adm||m.me?`<div style="display:flex;gap:8px;margin-top:8px"><button class="shb" style="padding:7px;font-size:12.5px" onclick="openReport('${m.me?'':m.id}')">${x3('famRep')}</button>${adm&&!m.me?`<button class="shb" style="padding:7px;font-size:12.5px" onclick="twoTap(this,()=>famRemove('${m.id}'))">${x3('famRem')}</button>`:''}</div>`:''}</div>`;
   });
+  if(!adm)h+=kidCard();
   h+=`<div style="font-size:11.5px;color:var(--tx2);text-align:center;margin:8px 0">${x3('famRefresh')}${adm?'':' '+x3('famOnly')}</div><button class="shb" style="background:transparent;color:var(--tx2)" onclick="twoTap(this,famLeave)">${adm?x3('famLeaveA'):x3('famLeave')}</button>`;
   el.innerHTML=h;
 }
@@ -4104,31 +4109,48 @@ function svInfo(){
   return bx([x7('app')(escH(s.n),fmtHM(s.avg)),x7('run')(r.cur,Math.max(r.best,s.best||0)),x7('today')(r.used),x7('min')].join('<br>'))+(o.length?`<div style="font-size:12px;color:var(--tx2);margin:2px 0 7px">${x7('ch')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px">${o.map((a,i)=>`<button class="shb" style="width:auto;padding:9px 13px;font-size:12.5px" onclick="twoTap(this,()=>{svPick(_svO[${i}]);calcBadges(true);this.closest('.bdgo').remove();showBadgeDetail('survivor')})">${escH(a.n)}</button>`).join('')}</div>`:'');
 }
 
-// ---------- Black and white screen with one tap ----------
+// ---------- Boring mode: no colour inside dopamine apps (or on the whole phone) ----------
 var XG={
-es:{d:'Un toque y todo el celular queda en blanco y negro. No silencia llamadas ni mensajes.',n:'GHOST · Blanco y negro',old:'Con Android 15 o más nuevo y la última versión de GHOST se activa con un toque. En este celular se hace desde el ajuste: Accesibilidad › Corrección de color › Escala de grises.',pT:'Un permiso, una sola vez',pB:'Android solo deja cambiar el color de la pantalla a las apps con acceso a <b>No molestar</b>. GHOST lo usa nada más que para el blanco y negro: no silencia llamadas ni mensajes.<br><br>En la pantalla que se abre, buscá GHOST y activalo. Al volver, tu celular ya queda en blanco y negro.',pY:'Dar el permiso',pN:'Ahora no',on:'Celular en blanco y negro',off:'Volvieron los colores',f:'¿No cambió el color? Abrir el ajuste de Android',e:'No se pudo cambiar el color. Probá desde el ajuste de Android.'},
-en:{d:'One tap and your whole phone turns black and white. Calls and messages are not silenced.',n:'GHOST · Black and white',old:'With Android 15 or later and the latest GHOST version it turns on with one tap. On this phone, use the setting: Accessibility › Color correction › Grayscale.',pT:'One permission, just once',pB:'Android only lets apps with <b>Do Not Disturb</b> access change the screen colour. GHOST uses it only for black and white: it does not silence calls or messages.<br><br>On the next screen, find GHOST and turn it on. When you come back, your phone will already be black and white.',pY:'Give permission',pN:'Not now',on:'Phone in black and white',off:'Colours are back',f:'Colour did not change? Open the Android setting',e:'Could not change the colour. Try the Android setting.'},
-fr:{d:'Un geste et tout ton téléphone passe en noir et blanc. Les appels et messages ne sont pas coupés.',n:'GHOST · Noir et blanc',old:'Avec Android 15 ou plus récent et la dernière version de GHOST, un geste suffit. Sur ce téléphone, passe par le réglage : Accessibilité › Correction des couleurs › Niveaux de gris.',pT:'Une autorisation, une seule fois',pB:'Android ne laisse changer la couleur de l\'écran qu\'aux apps ayant accès à <b>Ne pas déranger</b>. GHOST l\'utilise seulement pour le noir et blanc : il ne coupe ni appels ni messages.<br><br>Sur l\'écran qui s\'ouvre, cherche GHOST et active-le. À ton retour, le téléphone sera déjà en noir et blanc.',pY:'Donner l\'autorisation',pN:'Pas maintenant',on:'Téléphone en noir et blanc',off:'Les couleurs sont revenues',f:'La couleur n\'a pas changé ? Ouvrir le réglage Android',e:'Impossible de changer la couleur. Essaie depuis le réglage Android.'},
-pt:{d:'Um toque e o celular inteiro fica em preto e branco. Não silencia ligações nem mensagens.',n:'GHOST · Preto e branco',old:'Com Android 15 ou mais novo e a última versão do GHOST, liga com um toque. Neste celular, use o ajuste: Acessibilidade › Correção de cor › Escala de cinza.',pT:'Uma permissão, uma única vez',pB:'O Android só deixa mudar a cor da tela aos apps com acesso ao <b>Não perturbe</b>. O GHOST usa isso apenas para o preto e branco: não silencia ligações nem mensagens.<br><br>Na tela que abrir, procure GHOST e ative. Ao voltar, o celular já fica em preto e branco.',pY:'Dar permissão',pN:'Agora não',on:'Celular em preto e branco',off:'As cores voltaram',f:'A cor não mudou? Abrir o ajuste do Android',e:'Não foi possível mudar a cor. Tente pelo ajuste do Android.'},
-ar:{d:'لمسة واحدة ويصبح الهاتف كله بالأبيض والأسود. لا يكتم المكالمات ولا الرسائل.',n:'GHOST · أبيض وأسود',old:'مع أندرويد 15 أو أحدث وآخر إصدار من GHOST يعمل بلمسة واحدة. على هذا الهاتف استخدم الإعداد: إمكانية الوصول › تصحيح الألوان › تدرج رمادي.',pT:'إذن واحد ولمرة واحدة',pB:'لا يسمح أندرويد بتغيير لون الشاشة إلا للتطبيقات التي لديها إذن <b>عدم الإزعاج</b>. يستخدمه GHOST للأبيض والأسود فقط: لا يكتم المكالمات ولا الرسائل.<br><br>في الشاشة التالية ابحث عن GHOST وفعّله. عند عودتك سيكون هاتفك بالأبيض والأسود.',pY:'منح الإذن',pN:'ليس الآن',on:'الهاتف بالأبيض والأسود',off:'عادت الألوان',f:'لم يتغير اللون؟ افتح إعداد أندرويد',e:'تعذر تغيير اللون. جرّب من إعداد أندرويد.'}};
+es:{n:'GHOST · Modo Aburrido',aT:'Tus apps, sin color',aD:'Al entrar a TikTok, Instagram o cualquiera de tus apps de dopamina, la pantalla pasa a blanco y negro. Al salir, vuelve el color.',al:'Siempre',li:'Si me paso del límite',mT:'Todo el celular, ahora',mD:'Queda en blanco y negro hasta que lo apagues.',st:'En estudios con jóvenes y universitarios, usar el celular en grises bajó el uso entre 20 y 50 minutos por día.',nv:'Para que se active solo en tus apps, instalá la última versión de GHOST.',old:'Con Android 15 o más nuevo se activa solo. En este celular se hace desde el ajuste: Accesibilidad › Corrección de color › Escala de grises.',pT:'Un permiso, una sola vez',pB:'Android solo deja cambiar el color de la pantalla a las apps con acceso a <b>No molestar</b>. GHOST lo usa nada más que para el color: no silencia llamadas ni mensajes.<br><br>En la pantalla que se abre, buscá GHOST y activalo. Al volver, el Modo Aburrido ya queda activado.',pY:'Dar el permiso',pN:'Ahora no',on:'Celular en blanco y negro',off:'Volvieron los colores',aOn:'Modo Aburrido activado 🥱',f:'¿No cambió el color? Abrir el ajuste de Android',e:'No se pudo cambiar el color. Probá desde el ajuste de Android.',sY:'Ayer te pasaste de tu límite',sT:'Hoy ya te pasaste de tu límite',sB:'Probá el <b>Modo Aburrido</b>: tus apps de dopamina se ponen en blanco y negro mientras las usás, y así enganchan menos.',sG:'Activar',sN:'Ahora no'},
+en:{n:'GHOST · Boring mode',aT:'Your apps, without colour',aD:'When you open TikTok, Instagram or any of your dopamine apps, the screen turns black and white. When you leave, colour comes back.',al:'Always',li:'If I go over my limit',mT:'The whole phone, now',mD:'It stays black and white until you turn it off.',st:'In studies with young people and students, using the phone in grayscale cut use by 20 to 50 minutes a day.',nv:'For it to turn on by itself in your apps, install the latest GHOST version.',old:'With Android 15 or later it turns on by itself. On this phone, use the setting: Accessibility › Color correction › Grayscale.',pT:'One permission, just once',pB:'Android only lets apps with <b>Do Not Disturb</b> access change the screen colour. GHOST uses it only for colour: it does not silence calls or messages.<br><br>On the next screen, find GHOST and turn it on. When you come back, Boring mode will already be on.',pY:'Give permission',pN:'Not now',on:'Phone in black and white',off:'Colours are back',aOn:'Boring mode is on 🥱',f:'Colour did not change? Open the Android setting',e:'Could not change the colour. Try the Android setting.',sY:'You went over your limit yesterday',sT:'You are already over your limit today',sB:'Try <b>Boring mode</b>: your dopamine apps turn black and white while you use them, so they hook you less.',sG:'Turn on',sN:'Not now'},
+fr:{n:'GHOST · Mode Ennuyeux',aT:'Tes apps, sans couleur',aD:'Quand tu ouvres TikTok, Instagram ou une de tes apps de dopamine, l\'écran passe en noir et blanc. En sortant, la couleur revient.',al:'Toujours',li:'Si je dépasse ma limite',mT:'Tout le téléphone, maintenant',mD:'Il reste en noir et blanc jusqu\'à ce que tu l\'éteignes.',st:'Dans des études avec des jeunes et des étudiants, le téléphone en gris a réduit l\'usage de 20 à 50 minutes par jour.',nv:'Pour qu\'il s\'active tout seul dans tes apps, installe la dernière version de GHOST.',old:'Avec Android 15 ou plus récent, il s\'active tout seul. Sur ce téléphone, passe par le réglage : Accessibilité › Correction des couleurs › Niveaux de gris.',pT:'Une autorisation, une seule fois',pB:'Android ne laisse changer la couleur de l\'écran qu\'aux apps ayant accès à <b>Ne pas déranger</b>. GHOST l\'utilise seulement pour la couleur : il ne coupe ni appels ni messages.<br><br>Sur l\'écran qui s\'ouvre, cherche GHOST et active-le. À ton retour, le Mode Ennuyeux sera déjà activé.',pY:'Donner l\'autorisation',pN:'Pas maintenant',on:'Téléphone en noir et blanc',off:'Les couleurs sont revenues',aOn:'Mode Ennuyeux activé 🥱',f:'La couleur n\'a pas changé ? Ouvrir le réglage Android',e:'Impossible de changer la couleur. Essaie depuis le réglage Android.',sY:'Hier, tu as dépassé ta limite',sT:'Tu as déjà dépassé ta limite aujourd\'hui',sB:'Essaie le <b>Mode Ennuyeux</b> : tes apps de dopamine passent en noir et blanc pendant que tu les utilises, et elles t\'accrochent moins.',sG:'Activer',sN:'Pas maintenant'},
+pt:{n:'GHOST · Modo Sem Graça',aT:'Seus apps, sem cor',aD:'Ao entrar no TikTok, Instagram ou em qualquer app de dopamina, a tela fica em preto e branco. Ao sair, a cor volta.',al:'Sempre',li:'Se eu passar do limite',mT:'O celular inteiro, agora',mD:'Fica em preto e branco até você desligar.',st:'Em estudos com jovens e universitários, usar o celular em cinza reduziu o uso de 20 a 50 minutos por dia.',nv:'Para ligar sozinho nos seus apps, instale a última versão do GHOST.',old:'Com Android 15 ou mais novo, liga sozinho. Neste celular, use o ajuste: Acessibilidade › Correção de cor › Escala de cinza.',pT:'Uma permissão, uma única vez',pB:'O Android só deixa mudar a cor da tela aos apps com acesso ao <b>Não perturbe</b>. O GHOST usa isso apenas para a cor: não silencia ligações nem mensagens.<br><br>Na tela que abrir, procure GHOST e ative. Ao voltar, o Modo Sem Graça já fica ligado.',pY:'Dar permissão',pN:'Agora não',on:'Celular em preto e branco',off:'As cores voltaram',aOn:'Modo Sem Graça ligado 🥱',f:'A cor não mudou? Abrir o ajuste do Android',e:'Não foi possível mudar a cor. Tente pelo ajuste do Android.',sY:'Ontem você passou do seu limite',sT:'Hoje você já passou do seu limite',sB:'Experimente o <b>Modo Sem Graça</b>: seus apps de dopamina ficam em preto e branco enquanto você usa, e assim prendem menos.',sG:'Ligar',sN:'Agora não'},
+ar:{n:'GHOST · وضع الملل',aT:'تطبيقاتك بلا ألوان',aD:'عند فتح تيك توك أو إنستغرام أو أي من تطبيقات الدوبامين تصبح الشاشة بالأبيض والأسود. وعند الخروج يعود اللون.',al:'دائماً',li:'إذا تجاوزت حدي',mT:'الهاتف كله الآن',mD:'يبقى بالأبيض والأسود حتى توقفه.',st:'في دراسات على شباب وطلاب، قلّل الهاتف الرمادي الاستخدام بين 20 و50 دقيقة يومياً.',nv:'ليعمل تلقائياً في تطبيقاتك ثبّت آخر إصدار من GHOST.',old:'مع أندرويد 15 أو أحدث يعمل تلقائياً. على هذا الهاتف استخدم الإعداد: إمكانية الوصول › تصحيح الألوان › تدرج رمادي.',pT:'إذن واحد ولمرة واحدة',pB:'لا يسمح أندرويد بتغيير لون الشاشة إلا للتطبيقات التي لديها إذن <b>عدم الإزعاج</b>. يستخدمه GHOST للون فقط: لا يكتم المكالمات ولا الرسائل.<br><br>في الشاشة التالية ابحث عن GHOST وفعّله. عند عودتك سيكون وضع الملل مفعّلاً.',pY:'منح الإذن',pN:'ليس الآن',on:'الهاتف بالأبيض والأسود',off:'عادت الألوان',aOn:'تم تفعيل وضع الملل 🥱',f:'لم يتغير اللون؟ افتح إعداد أندرويد',e:'تعذر تغيير اللون. جرّب من إعداد أندرويد.',sY:'تجاوزت حدك أمس',sT:'تجاوزت حدك اليوم',sB:'جرّب <b>وضع الملل</b>: تصبح تطبيقات الدوبامين بالأبيض والأسود أثناء استخدامها، فتشدّك أقل.',sG:'تفعيل',sN:'ليس الآن'}};
 function xg(k){return (XG[L]||XG.en)[k]}
-var grayS=null,grayWant=false;
+// grayS: null (old app or web) | unsupported | permission | on | off · grayA: this version can do it by itself
+var grayS=null,grayA=false,grayWant='';
+function grayCfg(){if(!gcfg.gray)gcfg.gray={auto:false,from:'always'};return gcfg.gray}
 function bGray(){
-  const $=i=>document.getElementById(i);if(!$('tg_gray'))return;const ok=grayS&&grayS!=='unsupported',on=grayS==='on';
-  $('gpGrayDesc').textContent=ok?xg('d'):xg('old');$('tg_gray').style.display=ok?'':'none';$('tg_gray').classList.toggle('on',on);$('tg_gray').setAttribute('aria-checked',on);
-  $('gpGrayBtn').style.display=ok?'none':'';$('gpGrayBtn').textContent=tp('grayB');$('gpGrayAlt').style.display=on?'':'none';$('gpGrayAlt').textContent=xg('f');
+  const $=i=>document.getElementById(i);if(!$('gyBox'))return;const ok=!!grayS&&grayS!=='unsupported',g=grayCfg(),au=ok&&grayA&&g.auto&&grayS!=='permission',on=grayS==='on',sw=(i,v)=>{$(i).classList.toggle('on',v);$(i).setAttribute('aria-checked',v)};
+  $('gyBox').style.display=ok?'':'none';$('gyOld').style.display=ok?'none':'';$('gpGrayDesc').textContent=xg('old');$('gpGrayBtn').textContent=tp('grayB');$('gySt').textContent=xg('st');
+  $('gyAT').textContent=xg('aT');$('gyAD').textContent=grayA?xg('aD'):xg('nv');$('tg_gauto').style.display=grayA?'':'none';sw('tg_gauto',au);
+  $('gyFrom').style.display=au?'flex':'none';$('gyFrom').innerHTML=[['always','al'],['limit','li']].map(([v,k])=>`<button class="gchip${g.from===v?' on':''}" onclick="grayFrom('${v}')">${xg(k)}</button>`).join('');
+  $('gyMT').textContent=xg('mT');$('gyMD').textContent=xg('mD');sw('tg_gray',on);$('gpGrayAlt').style.display=on?'':'none';$('gpGrayAlt').textContent=xg('f');bGraySug();
+}
+function grayFrom(v){grayCfg().from=v;syncCfg();bGray();playSound('click')}
+// Offered when it makes sense: right after going over the limit
+function bGraySug(){
+  const el=document.getElementById('graySug');if(!el||!READY)return;const y=finishedDay(addDays(dayKey(),-1)),t=dayHist[dayKey()],oT=!!t&&t.dopaMin>ctyLimit(),oY=!!y&&y.dopaMin>dayLim(addDays(dayKey(),-1));
+  const show=grayA&&!!grayS&&grayS!=='unsupported'&&grayS!=='on'&&!(grayCfg().auto&&grayS!=='permission')&&(oT||oY)&&Date.now()-lsGet('ghost_gray_no',0)>5*86400000;
+  el.style.display=show?'':'none';if(!show)return;
+  el.innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:30px;line-height:1;filter:grayscale(1)">🥱</div><div style="flex:1"><div style="font-size:14.5px;font-weight:800">${xg(oT?'sT':'sY')}</div><div style="font-size:13px;line-height:1.55;color:var(--tx2);margin-top:3px">${xg('sB')}</div></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="shb shb-g" style="flex:1" onclick="grayAuto(true)">${xg('sG')}</button><button class="shb" style="flex:1;background:transparent;color:var(--tx2)" onclick="lsSet('ghost_gray_no',Date.now());bGraySug()">${xg('sN')}</button></div>`;
+}
+async function grayAsk(w){
+  if(!await askBox(xg('pT'),xg('pB'),xg('pY'),xg('pN')))return;grayWant=w;if(!await ctl('askGrayPermission')){grayWant='';showToast(xg('e'))}
+}
+async function grayAuto(force){
+  playSound('click');if(grayS==='permission')return grayAsk('auto');
+  const g=grayCfg();g.auto=force===true||!g.auto;syncCfg();bGray();if(!g.auto)return;
+  showToast(xg('aOn'));if(!localStorage.getItem('ghost_boring_xp')){localStorage.setItem('ghost_boring_xp','1');addXP(50)} // once in a lifetime
 }
 async function graySet(on){
   const r=await ctl('setGray',on,xg('n'));if(r==='on'||r==='off'){grayS=r;showToast(xg(r))}else if(r==='permission')grayS=r;else showToast(xg('e'));bGray();
 }
-async function grayTap(){
-  playSound('click');if(grayS!=='permission'){await graySet(grayS!=='on');return}
-  if(!await askBox(xg('pT'),xg('pB'),xg('pY'),xg('pN')))return;grayWant=true;if(!await ctl('askGrayPermission')){grayWant=false;showToast(xg('e'))}
-}
+async function grayTap(){playSound('click');if(grayS==='permission')return grayAsk('all');await graySet(grayS!=='on')}
 // Also runs when the user comes back from Android's permission screen
 async function grayRefresh(){
-  if(!IS_NATIVE)return bGray();const r=await ctl('getGray');grayS=typeof r==='string'?r:null;bGray();
-  if(grayWant&&grayS!=='permission'){grayWant=false;if(grayS==='off')await graySet(true)}
+  if(!IS_NATIVE)return bGray();const r=await ctl('getGray');grayS=typeof r==='string'?r:null;grayA=!!grayS&&await ctl('grayAutoReady')===true;bGray();
+  if(grayWant&&grayS!=='permission'){const w=grayWant;grayWant='';if(w==='auto')await grayAuto(true);else if(grayS==='off')await graySet(true)}
 }
 
 // ---------- When the pause starts to appear ----------
@@ -4147,6 +4169,55 @@ function bPauseFrom(){
 }
 // Same rule inside the app: minutes only when they mean something
 function pauseTxt(a){const d=dayHist[dayKey()],l=ctyLimit(),o=[];if(d&&d.dopaMin>l)o.push(xp6('over')(fmtHM(l)));if((a._min|0)>=10)o.push(xp6('min')(fmtHM(a._min)));return o.join(' ')||xp6('calm')}
+
+// ---------- Adult PIN on a child's phone: stricter is always free, looser needs the PIN ----------
+var X8={
+es:{t:'PIN de adulto',d:'¿Este celular es de un chico? Poné un PIN que solo sepas vos. Sin el PIN no va a poder borrar los datos, salir del grupo, subir el límite, sacar apps ni apagar protecciones. Ponerse reglas más estrictas siempre puede.',b:'Poner PIN',on:'Protegido con PIN de adulto',rm:'Quitar PIN',q:'Pedile el PIN a un adulto',qd:'Esta opción está protegida en este celular.',n1:'Elegí un PIN de 4 números',n1d:'Que no sea fácil de adivinar, como 1234 o un año de nacimiento.',n2:'Repetilo para confirmar',go:'Seguir',no:'Cancelar',bad:'PIN incorrecto',diff:'No coinciden. Probá de nuevo.',weak:'Ese es muy fácil. Elegí otro.',wait:m=>`Demasiados intentos. Esperá ${m} min.`,set:'PIN guardado',off:'PIN quitado',fg:'¿Te olvidaste el PIN? Desde tu celular, quitá a este integrante del grupo: el PIN se borra solo.',un:'Android no permite impedir que desinstalen la app. Si pasa, vas a ver que dejan de llegar datos.',st:d=>`⚠️ Sin datos hace ${d} días. Puede que no haya abierto GHOST, que la haya desinstalado o que le haya quitado el permiso.`},
+en:{t:'Adult PIN',d:'Is this a child\'s phone? Set a PIN only you know. Without it, they cannot delete the data, leave the group, raise the limit, take out apps or turn off protections. They can always choose stricter rules.',b:'Set PIN',on:'Protected with an adult PIN',rm:'Remove PIN',q:'Ask an adult for the PIN',qd:'This option is protected on this phone.',n1:'Choose a 4-digit PIN',n1d:'Not easy to guess, like 1234 or a birth year.',n2:'Repeat it to confirm',go:'Continue',no:'Cancel',bad:'Wrong PIN',diff:'They do not match. Try again.',weak:'That one is too easy. Choose another.',wait:m=>`Too many tries. Wait ${m} min.`,set:'PIN saved',off:'PIN removed',fg:'Forgot the PIN? From your phone, remove this member from the group: the PIN is deleted by itself.',un:'Android does not allow blocking the app from being uninstalled. If it happens, you will see that data stops arriving.',st:d=>`⚠️ No data for ${d} days. They may not have opened GHOST, or may have uninstalled it or removed the permission.`},
+fr:{t:'PIN adulte',d:'C\'est le téléphone d\'un enfant ? Mets un PIN que toi seul connais. Sans lui, il ne pourra pas supprimer les données, quitter le groupe, augmenter la limite, retirer des apps ni désactiver les protections. Il peut toujours choisir des règles plus strictes.',b:'Mettre un PIN',on:'Protégé par un PIN adulte',rm:'Retirer le PIN',q:'Demande le PIN à un adulte',qd:'Cette option est protégée sur ce téléphone.',n1:'Choisis un PIN à 4 chiffres',n1d:'Pas facile à deviner, comme 1234 ou une année de naissance.',n2:'Répète-le pour confirmer',go:'Continuer',no:'Annuler',bad:'PIN incorrect',diff:'Ils ne correspondent pas. Réessaie.',weak:'Celui-ci est trop facile. Choisis-en un autre.',wait:m=>`Trop d'essais. Attends ${m} min.`,set:'PIN enregistré',off:'PIN retiré',fg:'PIN oublié ? Depuis ton téléphone, retire ce membre du groupe : le PIN se supprime tout seul.',un:'Android ne permet pas d\'empêcher la désinstallation de l\'app. Si cela arrive, tu verras que les données n\'arrivent plus.',st:d=>`⚠️ Pas de données depuis ${d} jours. Il n'a peut-être pas ouvert GHOST, l'a désinstallé ou a retiré l'autorisation.`},
+pt:{t:'PIN de adulto',d:'Este celular é de uma criança? Coloque um PIN que só você saiba. Sem ele, não dá para apagar os dados, sair do grupo, aumentar o limite, tirar apps nem desligar proteções. Regras mais rígidas sempre pode escolher.',b:'Colocar PIN',on:'Protegido com PIN de adulto',rm:'Remover PIN',q:'Peça o PIN a um adulto',qd:'Esta opção está protegida neste celular.',n1:'Escolha um PIN de 4 números',n1d:'Que não seja fácil de adivinhar, como 1234 ou um ano de nascimento.',n2:'Repita para confirmar',go:'Continuar',no:'Cancelar',bad:'PIN incorreto',diff:'Não coincidem. Tente de novo.',weak:'Esse é muito fácil. Escolha outro.',wait:m=>`Muitas tentativas. Espere ${m} min.`,set:'PIN salvo',off:'PIN removido',fg:'Esqueceu o PIN? Do seu celular, remova este integrante do grupo: o PIN se apaga sozinho.',un:'O Android não permite impedir que desinstalem o app. Se acontecer, você vai ver que os dados param de chegar.',st:d=>`⚠️ Sem dados há ${d} dias. Pode não ter aberto o GHOST, ter desinstalado ou tirado a permissão.`},
+ar:{t:'رمز البالغ',d:'هل هذا هاتف طفل؟ ضع رمزاً لا يعرفه غيرك. بدونه لا يمكنه حذف البيانات أو مغادرة المجموعة أو رفع الحد أو إزالة تطبيقات أو إيقاف الحماية. ويمكنه دائماً اختيار قواعد أشد.',b:'وضع رمز',on:'محمي برمز البالغ',rm:'إزالة الرمز',q:'اطلب الرمز من شخص بالغ',qd:'هذا الخيار محمي على هذا الهاتف.',n1:'اختر رمزاً من 4 أرقام',n1d:'لا يسهل تخمينه مثل 1234 أو سنة ميلاد.',n2:'أعد كتابته للتأكيد',go:'متابعة',no:'إلغاء',bad:'رمز غير صحيح',diff:'غير متطابقين. حاول مجدداً.',weak:'هذا سهل جداً. اختر غيره.',wait:m=>`محاولات كثيرة. انتظر ${m} دقيقة.`,set:'تم حفظ الرمز',off:'تمت إزالة الرمز',fg:'نسيت الرمز؟ من هاتفك أزل هذا العضو من المجموعة فيُحذف الرمز تلقائياً.',un:'لا يسمح أندرويد بمنع إلغاء تثبيت التطبيق. إذا حدث ذلك ستلاحظ توقف وصول البيانات.',st:d=>`⚠️ لا بيانات منذ ${d} أيام. ربما لم يفتح GHOST أو ألغى تثبيته أو أزال الإذن.`}};
+function x8(k){return (X8[L]||X8.en)[k]}
+var kidOpenUntil=0;
+function kidLocked(){return !!localStorage.getItem('ghost_kid')}
+async function pinHash(p,salt){
+  const t=salt+':'+p;if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h;
+}
+function askPin(title,desc,err){return new Promise(ok=>{
+  const o=document.createElement('div');o.className='askb';o.style.cssText='position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:18px';
+  o.innerHTML=`<div role="dialog" aria-modal="true" style="background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:20px;max-width:340px;width:100%;text-align:center"><div style="font-size:18px;font-weight:900">🔒 ${title}</div><div style="font-size:13.5px;line-height:1.55;color:var(--tx2);margin:8px 0 14px">${desc}</div><input class="shi pin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" style="text-align:center;font-size:28px;letter-spacing:14px;-webkit-text-security:disc;margin:0"><div role="alert" style="min-height:19px;font-size:13px;color:var(--r);margin:8px 0">${err||''}</div><button class="shb shb-g ay">${x8('go')}</button><button class="shb an" style="background:transparent;color:var(--tx2);margin-top:6px">${x8('no')}</button></div>`;
+  const i=o.querySelector('.pin'),end=v=>{o.remove();ok(v)};i.oninput=()=>{i.value=i.value.replace(/\D/g,'');if(i.value.length===4)setTimeout(()=>{if(o.isConnected)end(i.value)},120)};
+  o.querySelector('.ay').onclick=()=>{if(i.value.length===4)end(i.value)};o.querySelector('.an').onclick=()=>end(null);document.body.appendChild(o);i.focus()})}
+// true if it may go on: no PIN on this phone, or the right one (good for 3 minutes)
+async function kidPass(){
+  if(!kidLocked()||Date.now()<kidOpenUntil)return true;let err='';
+  for(;;){
+    const k=lsGet('ghost_kid',{}),w=(k.until||0)-Date.now();if(w>0){showToast(x8('wait')(Math.ceil(w/60000)));return false}
+    const p=await askPin(x8('q'),x8('qd'),err);if(p==null)return false;
+    if(await pinHash(p,k.s)===k.h){k.bad=0;k.until=0;lsSet('ghost_kid',k);kidOpenUntil=Date.now()+180000;return true}
+    k.bad=(k.bad||0)+1;if(k.bad>=5){k.until=Date.now()+Math.min(60,5*Math.pow(2,Math.floor(k.bad/5)-1))*60000;lsSet('ghost_kid',k);if(k.bad%5)k.until=0;if(k.until)continue}lsSet('ghost_kid',k);err=x8('bad');
+  }
+}
+async function kidSet(){
+  let err='';for(;;){
+    const a=await askPin(x8('n1'),x8('n1d'),err);if(a==null)return;if(/^(\d)\1{3}$/.test(a)||'01234567890 09876543210'.includes(a)){err=x8('weak');continue}
+    const b=await askPin(x8('n2'),x8('n1d'));if(b==null)return;if(a!==b){err=x8('diff');continue}
+    const s=Math.random().toString(36).slice(2)+Date.now();lsSet('ghost_kid',{s,h:await pinHash(a,s),bad:0});kidOpenUntil=0;famRender();showToast(x8('set'));return}
+}
+async function kidOff(){if(await kidPass()){localStorage.removeItem('ghost_kid');kidOpenUntil=0;famRender();showToast(x8('off'))}}
+function kidCard(){
+  const on=kidLocked();return `<div style="border:1px solid ${on?'rgba(0,232,180,.25)':'rgba(59,130,246,.28)'};background:${on?'var(--gb)':'rgba(59,130,246,.06)'};border-radius:14px;padding:13px;margin:12px 0"><div style="font-size:14px;font-weight:800">${on?'🔒 '+x8('on'):x8('t')}</div><div style="font-size:12.5px;line-height:1.55;color:var(--tx2);margin:5px 0 10px">${on?x8('fg'):x8('d')+'<br><br>'+x8('un')}</div><button class="shb${on?'':' shb-g'}" style="padding:10px" onclick="${on?'kidOff()':'kidSet()'}">${x8(on?'rm':'b')}</button></div>`;
+}
+// What needs the PIN. Each rule says whether this tap makes things looser
+var KID_RULES={wipeAll:()=>true,famLeave:()=>true,gSetTime:()=>true,setPlan:()=>true,frCreate:()=>true,frJoin:()=>true,togAi:()=>!aiOk(),
+  gToggle:k=>{const e=document.getElementById('tg_'+k);return !e||e.classList.contains('on')},gSetLimit:m=>m>ctyLimit(),gSetIntv:m=>m>gcfg.intervention.minutes,setPauseFrom:m=>m>pauseFrom(),
+  apSet:(i,sel)=>sel.value==='none'||apCat(apList[i])!=='none',grayAuto:f=>f!==true&&grayCfg().auto&&grayS!=='permission',grayTap:()=>grayS==='on',grayFrom:v=>v==='limit'};
+function kidGuard(){
+  Object.entries(KID_RULES).forEach(([n,looser])=>{const f=window[n];window[n]=async function(...a){
+    if(kidLocked()&&looser(...a)&&!await kidPass()){if(n==='apSet')apRender();renderProtect();return}return f.apply(this,a)}});
+  const ai=window.askAi;window.askAi=async function(){if(!kidLocked())return ai()}; // a child does not give that permission
+}
 
 var X4={
 es:{gm:['Vas bien, seguí así 💚','Mañana arrancás de cero. Tu Ghost sigue con vos 💚'],over:m=>`Hoy te pasaste ${m} de tu límite`,left:m=>`Hoy te quedan ${m} de tu límite`,cty:h=>`Se llega con ${h} h ganadas bajo tu límite`,score:'Hasta 60 puntos por tu tiempo de hoy contra tu límite, 20 por ghosteos de hoy y 20 por tu racha.',share:'📤 Compartir',scoreTxt:n=>`Mi Ghost Score de hoy: ${n}/100 👻 #GHOST`,avg:x=>`promedio ${x}`,few:'Faltan días de datos',safeD:x=>`tu franja más tranquila: ${x}`,
@@ -4382,6 +4453,7 @@ function shareWrap(){
   c.fillStyle='#00e8b4';c.font='900 36px Inter,sans-serif';c.fillText('G H O S T',540,1010);
   shareImage(cv,'ghost-wrapped.jpg','GHOST Wrapped 👻 #GHOST');
 }
+kidGuard();
 READY=true; // everything is loaded: only now the cards may be drawn
 if(document.getElementById('app').classList.contains('on')||localStorage.getItem('ghost_ob_done'))U();else renderReal();
 </script>
