@@ -2041,7 +2041,7 @@ function showWrapped(){if(!need(1))return;document.getElementById('wrap').classL
   document.getElementById('wkMoney').textContent=wkDays.length?fmtHM(wkDopa):'---';
   document.getElementById('wkXP').textContent='+'+wkXP+' XP';
   // best real day this week = fewest minutes on cheap-dopamine apps
-  const bestK=wkKeys.filter(k=>dayHist[k]).sort((a,b)=>dayHist[a].dopaMin-dayHist[b].dopaMin)[0];
+  const bestK=wkKeys.filter(k=>k<tdk&&dayHist[k]&&dayHist[k].screenMin>0).sort((a,b)=>dayHist[a].dopaMin-dayHist[b].dopaMin)[0];
   const dn=(T.wkDays&&(T.wkDays[L]||T.wkDays.en))||[];
   const isoWeek=(d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/86400000+1)/7)})(wd);
   const wasGoodWeek=wkDays.length>0&&wkKeys.filter(k=>k<tdk&&dayHist[k]).every(k=>dayHist[k].dopaMin<=lim);
@@ -2054,13 +2054,13 @@ function showWrapped(){if(!need(1))return;document.getElementById('wrap').classL
     wg.style.filter='drop-shadow(0 0 20px rgba(255,56,96,.4))';
   }
   document.getElementById('wkTitle').textContent=({es:'Semana ',en:'Week ',fr:'Semaine ',pt:'Semana ',ar:'الأسبوع '}[L]||'Week ')+isoWeek;
-  document.getElementById('wk1').textContent=es?'veces que ghosteaste':'times you ghosted';
-  document.getElementById('wk2').textContent=es?'desbloqueos del celular':'phone unlocks';
-  document.getElementById('wk3').textContent=es?'por debajo de tu límite diario':'under your daily limit';
-  document.getElementById('wk4').textContent=es?'en apps de dopamina barata':'on cheap-dopamine apps';
-  document.getElementById('wk5').textContent=es?'ganados esta semana':'earned this week';
-  document.getElementById('wk6').textContent=bestK?((es?'🏆 Tu mejor día: ':'🏆 Your best day: ')+new Date(bestK+'T12:00:00').toLocaleDateString(L,{weekday:'long'})+' — '+fmtHM(dayHist[bestK].dopaMin)+(es?' en apps de dopamina':' on dopamine apps')):(es?'🏆 Abrí GHOST en tu Android para registrar tu semana':'🏆 Open GHOST on your Android to record your week');
-  document.getElementById('wkShare').textContent=es?'Compartir':'Share';
+  document.getElementById('wk1').textContent=xw(0);
+  document.getElementById('wk2').textContent=xw(1);
+  document.getElementById('wk3').textContent=xw(2);
+  document.getElementById('wk4').textContent=xw(3);
+  document.getElementById('wk5').textContent=xw(4);
+  document.getElementById('wk6').textContent=bestK?(xw(5)+new Date(bestK+'T12:00:00').toLocaleDateString(L,{weekday:'long'})+' — '+fmtHM(dayHist[bestK].dopaMin)+xw(6)):wkDays.length?'':xw(8);
+  document.getElementById('wkShare').textContent=xw(7);
   playSound('quest');
 }
 function closeWrap(){document.getElementById('wrap').classList.remove('on')}
@@ -3141,7 +3141,7 @@ var TP={
 function tp(k){return (TP[L]||TP.en)[k]}
 
 function syncCfg(){
-  gcfg.lang=L;grayCfg().name=xg('n');gcfg.limitMin=ctyLimit();gcfg.webGhostsToday=webGhostsToday();
+  gcfg.lang=L;grayCfg().name=xg('n');gcfg.limitMin=ctyLimit();gcfg.webGhostsToday=webGhostsToday();gcfg.webGhostsDay=dayKey();
   gcfg.schedules.forEach(s=>{s.name=tp(s.id)||s.id});
   try{localStorage.setItem('ghost_cfg',JSON.stringify(gcfg))}catch(e){}
   const h=gcfg.haptics||{phone:true,watch:true},l=proLevel();
@@ -3248,8 +3248,8 @@ async function updateHealth(){
 
 // Ghosts made from the native alerts count like the ones made in the app
 function registerGhost(name,fromNative,ts){
-  {const l=lsGet('ghost_ts',[]);l.push(ts||Date.now());lsSet('ghost_ts',l.slice(-80));if(name){const m=lsGet('ghost_app_day',{}),k=dayKey(ts?new Date(ts):undefined);const d={[k]:m[k]||{}};d[k][name]=(d[k][name]||0)+1;lsSet('ghost_app_day',d)}}
-  gc++;const k=dayKey();
+  {const l=lsGet('ghost_ts',[]);l.push(ts||Date.now());lsSet('ghost_ts',l.slice(-80));if(name){const m=lsGet('ghost_app_day',{}),k=dayKey(ts?new Date(ts):undefined);const n0=dayKey(),d={[n0]:m[n0]||{},[k]:m[k]||{}};d[k][name]=(d[k][name]||0)+1;lsSet('ghost_app_day',d)}}
+  gc++;const k=dayKey(ts?new Date(ts):undefined);
   try{
     localStorage.setItem('ghost_gc',String(gc));
     const gl=gLog('ghost_log');gl[k]=(gl[k]||0)+1;localStorage.setItem('ghost_log',JSON.stringify(gl));
@@ -4244,6 +4244,14 @@ function nukeEnd(gone){
   $('nukeCancel').textContent=x9('c');$('nukeBtn').style.display=$('nukeCancel').style.display='';
 }
 
+// ---------- Weekly summary texts ----------
+var XW={es:['veces que ghosteaste','desbloqueos del celular','por debajo de tu límite diario','en apps de dopamina barata','ganados esta semana','🏆 Tu mejor día: ',' en apps de dopamina','Compartir','🏆 Abrí GHOST en tu Android para registrar tu semana'],
+en:['times you ghosted','phone unlocks','under your daily limit','on cheap-dopamine apps','earned this week','🏆 Your best day: ',' on dopamine apps','Share','🏆 Open GHOST on your Android to record your week'],
+fr:['fois où tu as ghosté','déverrouillages du téléphone','sous ta limite quotidienne','sur des apps de dopamine','gagnés cette semaine','🏆 Ton meilleur jour : ',' sur des apps de dopamine','Partager','🏆 Ouvre GHOST sur ton Android pour enregistrer ta semaine'],
+pt:['vezes que você ghosteou','desbloqueios do celular','abaixo do seu limite diário','em apps de dopamina barata','ganhos esta semana','🏆 Seu melhor dia: ',' em apps de dopamina','Compartilhar','🏆 Abra o GHOST no seu Android para registrar sua semana'],
+ar:['مرات تجاهلت فيها التطبيقات','مرات فتح الهاتف','أقل من حدك اليومي','في تطبيقات الدوبامين','كسبتها هذا الأسبوع','🏆 أفضل يوم لك: ',' في تطبيقات الدوبامين','مشاركة','🏆 افتح GHOST على أندرويد لتسجيل أسبوعك']};
+function xw(i){return (XW[L]||XW.en)[i]}
+
 var X4={
 es:{gm:['Vas bien, seguí así 💚','Mañana arrancás de cero. Tu Ghost sigue con vos 💚'],over:m=>`Hoy te pasaste ${m} de tu límite`,left:m=>`Hoy te quedan ${m} de tu límite`,cty:h=>`Se llega con ${h} h ganadas bajo tu límite`,score:'Hasta 60 puntos por tu tiempo de hoy contra tu límite, 20 por ghosteos de hoy y 20 por tu racha.',share:'📤 Compartir',scoreTxt:n=>`Mi Ghost Score de hoy: ${n}/100 👻 #GHOST`,avg:x=>`promedio ${x}`,few:'Faltan días de datos',safeD:x=>`tu franja más tranquila: ${x}`,
  
@@ -4452,7 +4460,7 @@ function bPath(){
 
 // Feed: exercises plus published facts with their source (rotates every day)
 function feedBase(){
-  const b=(FEED[L]||FEED.en),n=Math.floor(Date.now()/86400000)*5,F=i=>{const f=IMPACT_FACTS[(n+i)%IMPACT_FACTS.length];return {type:'fact',color:i%2?'var(--a)':'var(--r)',num:f.num[L]||f.num.en,numLabel:'',title:f.text[L]||f.text.en,text:f.src}};
+  const b=(FEED[L]||FEED.en),n=Math.round(new Date(dayKey()+'T12:00:00Z')/86400000-.5)*5,F=i=>{const f=IMPACT_FACTS[(n+i)%IMPACT_FACTS.length];return {type:'fact',color:i%2?'var(--a)':'var(--r)',num:f.num[L]||f.num.en,numLabel:'',title:f.text[L]||f.text.en,text:f.src}};
   const r=x4('ref'),q={type:'quote',color:'var(--v)',title:r[0],text:r[1]},[c1,tufte,live,breath,look,bath,end]=b;
   return [c1,F(0),tufte,live,F(1),breath,F(2),q,F(3),look,F(4),bath,end];
 }
