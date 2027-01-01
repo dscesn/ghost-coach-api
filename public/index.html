@@ -1122,7 +1122,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 
 <!-- Nuclear Mode overlay -->
 <style>
-.nuke{position:fixed;inset:0;z-index:215;opacity:0;pointer-events:none;transition:opacity .3s}.nuke.on{opacity:1;pointer-events:auto}
+.nuke{position:fixed;inset:0;z-index:215;background:#12030a;opacity:0;pointer-events:none;transition:opacity .3s}.nuke.on{opacity:1;pointer-events:auto}
 .nuke-bg{position:absolute;inset:0;background:rgba(40,0,0,.9)}
 .nuke-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
 .nuke-icon{width:72px;margin:0 auto;animation:gAlert 1.5s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,56,96,.5))}
@@ -2306,9 +2306,9 @@ function showNuke(i){if(!need(1))return;
   document.getElementById('nukeSteps').style.display='';
   document.getElementById('nukeTitle').style.color='';
   document.getElementById('nukeTitle').textContent=t('nukeTitle');
-  document.getElementById('nukeSub').textContent=({es:a=>`${a} queda bloqueada 30 días. Después te abrimos el desinstalador de Android.`,en:a=>`${a} gets blocked for 30 days. Then we open Android's uninstaller.`,fr:a=>`${a} est bloquée 30 jours. Puis on ouvre le désinstalleur.`,pt:a=>`${a} fica bloqueado por 30 dias. Depois abrimos o desinstalador.`,ar:a=>`يُحظر ${a} لمدة 30 يوماً ثم نفتح أداة إلغاء التثبيت.`}[L]||(a=>a))(nukeTarget.name);
+  document.getElementById('nukeSub').textContent=({es:a=>`Android te pregunta si querés desinstalar ${a}. Además queda bloqueada 30 días.`,en:a=>`Android asks you to uninstall ${a}. It is also blocked for 30 days.`,fr:a=>`Android te demande de désinstaller ${a}. Elle est aussi bloquée 30 jours.`,pt:a=>`O Android pergunta se quer desinstalar ${a}. Também fica bloqueado por 30 dias.`,ar:a=>`يُحظر ${a} لمدة 30 يوماً ثم نفتح أداة إلغاء التثبيت.`}[L]||(a=>a))(nukeTarget.name);
   document.getElementById('nukeApp').textContent='📱 '+nukeTarget.name;
-  document.getElementById('nukeBtn').textContent=t('nukeBtn');
+  document.getElementById('nukeBtn').onclick=confirmNuke;document.getElementById('nukeBtn').textContent=t('nukeBtn');
   document.getElementById('nukeBtn').style.display='';
   document.getElementById('nukeCancel').style.display='';
   document.getElementById('nukeCancel').textContent=t('nukeCancel');
@@ -2317,8 +2317,8 @@ function showNuke(i){if(!need(1))return;
   tp('nukeSteps')(nukeTarget.name).map((t2,i)=>({n:String(i+1),t:t2})).forEach(s=>{el.insertAdjacentHTML('beforeend',`<div class="nuke-step"><div class="nuke-step-n">${s.n}</div><div class="nuke-step-t">${s.t}</div></div>`)});
   playSound('click');
 }
-function confirmNuke(){
-  playSound('quest');applyNuke();
+async function confirmNuke(){
+  playSound('quest');applyNuke();nukeAsk();const gone=await nukeUninstall();
   document.getElementById('nukeBtn').style.display='none';
   document.getElementById('nukeCancel').style.display='none';
   document.getElementById('nukeSub').textContent={es:'Ghost está ejecutando el protocolo...',en:'Ghost is executing the protocol...',fr:'Ghost exécute le protocole...',pt:'Ghost está executando o protocolo...',ar:'Ghost ينفذ البروتوكول...'}[L]||'Ghost is executing the protocol...';
@@ -2342,7 +2342,7 @@ function confirmNuke(){
         document.getElementById('nukeGhost').style.animation='gCeleb 2s ease-in-out infinite';
         if(typeof confetti==='function')confetti({particleCount:80,spread:70,origin:{y:.4},colors:['#00e8b4','#a855f7','#3b82f6','#ffb830']});
         if(svWeek().all.some(a=>a.m>=10&&(a.p?a.p===nukeTarget.pkg:a.n===nukeTarget.name)))addXP(50); // only for an app really in use
-        const el=document.getElementById('nukeCount');el.style.display='';el.style.color='var(--g)';el.textContent=tp('nukeDays');setTimeout(()=>closeNuke(),4000);
+        const el=document.getElementById('nukeCount');el.style.display='';el.style.color='var(--g)';el.textContent=tp('nukeDays');nukeEnd(gone);if(IS_NATIVE&&gState&&!gState.overlay)gAskOnce('overlay');
       },600);
       return;
     }
@@ -3306,8 +3306,7 @@ function applyNuke(){
   gcfg.nuclear=(gcfg.nuclear||[]).filter(n=>n.pkg!==nukeTarget.pkg&&n.until>Date.now());
   gcfg.nuclear.push({pkg:nukeTarget.pkg,name:nukeTarget.name,until});
   syncCfg();
-  if(IS_NATIVE){if(gState&&!gState.overlay)gAskOnce('overlay');setTimeout(()=>ctl('uninstallApp',nukeTarget.pkg),1800)}
-  else showToast(tp('nukeWeb'));
+  if(!IS_NATIVE)showToast(tp('nukeWeb'));
 }
 
 // Focus timer survives closing the app
@@ -4217,6 +4216,32 @@ function kidGuard(){
   Object.entries(KID_RULES).forEach(([n,looser])=>{const f=window[n];window[n]=async function(...a){
     if(kidLocked()&&looser(...a)&&!await kidPass()){if(n==='apSet')apRender();renderProtect();return}return f.apply(this,a)}});
   const ai=window.askAi;window.askAi=async function(){if(!kidLocked())return ai()}; // a child does not give that permission
+}
+
+// ---------- Nuclear: Android's uninstall question comes first, and the ending tells what really happened ----------
+var X9={
+es:{t:'Confirmá en Android',s:a=>`Tocá <b>Aceptar</b> para desinstalar ${a}. Android siempre pide esta confirmación.`,ok:a=>`${a} desinstalada. Si la volvés a instalar, sigue bloqueada 30 días.`,no:a=>`${a} sigue instalada, pero queda bloqueada 30 días igual.`,b:'Desinstalar ahora',c:'Dejarla bloqueada'},
+en:{t:'Confirm in Android',s:a=>`Tap <b>OK</b> to uninstall ${a}. Android always asks for this confirmation.`,ok:a=>`${a} was uninstalled. If you install it again, it stays blocked for 30 days.`,no:a=>`${a} is still installed, but it stays blocked for 30 days anyway.`,b:'Uninstall now',c:'Leave it blocked'},
+fr:{t:'Confirme dans Android',s:a=>`Touche <b>OK</b> pour désinstaller ${a}. Android demande toujours cette confirmation.`,ok:a=>`${a} est désinstallée. Si tu la réinstalles, elle reste bloquée 30 jours.`,no:a=>`${a} est toujours installée, mais reste bloquée 30 jours quand même.`,b:'Désinstaller maintenant',c:'La laisser bloquée'},
+pt:{t:'Confirme no Android',s:a=>`Toque em <b>OK</b> para desinstalar ${a}. O Android sempre pede esta confirmação.`,ok:a=>`${a} foi desinstalado. Se instalar de novo, continua bloqueado por 30 dias.`,no:a=>`${a} continua instalado, mas fica bloqueado por 30 dias mesmo assim.`,b:'Desinstalar agora',c:'Deixar bloqueado'},
+ar:{t:'أكّد في أندرويد',s:a=>`اضغط <b>موافق</b> لإلغاء تثبيت ${a}. يطلب أندرويد هذا التأكيد دائماً.`,ok:a=>`أُلغي تثبيت ${a}. إذا ثبّته من جديد يبقى محظوراً 30 يوماً.`,no:a=>`${a} ما زال مثبتاً لكنه يبقى محظوراً 30 يوماً.`,b:'إلغاء التثبيت الآن',c:'اتركه محظوراً'}};
+function x9(k){return (X9[L]||X9.en)[k]}
+// true: gone · false: still there · null: could not tell
+async function nukeUninstall(){
+  const g=nukeTarget;if(!IS_NATIVE)return null;
+  let back;const wait=new Promise(r=>{back=r});window.addEventListener('ghostResume',back,{once:true});
+  const opened=await ctl('uninstallApp',g.pkg);
+  if(opened===true)await Promise.race([wait,new Promise(r=>setTimeout(r,90000))]);
+  window.removeEventListener('ghostResume',back);if(opened===false)return true;if(opened!==true)return null;
+  for(let i=0;i<4;i++){await new Promise(r=>setTimeout(r,700));const l=await ctl('listApps');if(!Array.isArray(l))return null;if(!l.some(a=>a.pkg===g.pkg))return true} // it may take a moment
+  return false;
+}
+function nukeAsk(){const $=i=>document.getElementById(i);$('nukeBtn').style.display=$('nukeCancel').style.display='none';$('nukeTitle').textContent=x9('t');$('nukeTitle').style.color='var(--a)';$('nukeSub').innerHTML=x9('s')(escH(nukeTarget.name))}
+function nukeEnd(gone){
+  const $=i=>document.getElementById(i);if(gone!=null)$('nukeSub').textContent=x9(gone?'ok':'no')(nukeTarget.name);
+  if(gone!==false){setTimeout(closeNuke,5000);return}
+  $('nukeBtn').textContent=x9('b');$('nukeBtn').onclick=async()=>{nukeAsk();const r=await nukeUninstall();$('nukeTitle').textContent=t('nukePact');$('nukeTitle').style.color='var(--g)';nukeEnd(r)};
+  $('nukeCancel').textContent=x9('c');$('nukeBtn').style.display=$('nukeCancel').style.display='';
 }
 
 var X4={
