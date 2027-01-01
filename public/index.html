@@ -524,6 +524,7 @@ button{font-family:inherit}::-webkit-scrollbar{display:none}
 <div style="font-size:10px;color:var(--tx2);margin-top:2px" id="hmTopTime">---</div>
 </div>
 </div>
+<div style="font-size:11.5px;color:var(--tx2);margin-top:8px;line-height:1.45" id="hmNote"></div>
 <div style="margin-top:8px;padding:6px;border-radius:6px;background:rgba(255,56,96,.06)">
 <div style="font-size:10px;color:var(--tx3);font-weight:700" id="hmWarn">⚠️ Usá el celular para que GHOST detecte tus patrones</div>
 </div>
@@ -1645,7 +1646,7 @@ const NAV_GHOSTS={
   // CITY: ghost con edificios
   city:`<svg viewBox="0 0 32 38" width="24" height="28"><path fill="var(--g)" d="M16 4C9 4 4 10 4 17L4 31C4 33 6 33 7 31C8 29 10 29 11 31C12 33 14 33 15 31C16 29 17 29 17 31C17 29 18 29 19 31C20 33 22 33 23 31C24 29 26 29 27 31C28 33 28 33 28 31L28 17C28 10 23 4 16 4Z"/><ellipse fill="var(--gEye)" cx="11" cy="14" rx="3.5" ry="4"/><ellipse fill="var(--gEye)" cx="21" cy="14" rx="3.5" ry="4"/><circle fill="#fff" cx="12.5" cy="13" r="1.5" opacity=".9"/><circle fill="#fff" cx="22.5" cy="13" r="1.5" opacity=".9"/><path fill="var(--gEye)" d="M12 20Q16 24 20 20Q16 22 12 20Z"/><rect fill="var(--v)" x="5" y="24" width="6" height="10" rx="1" opacity=".7"/><rect fill="#3b82f6" x="13" y="21" width="6" height="13" rx="1" opacity=".7"/><rect fill="var(--a)" x="21" y="23" width="6" height="11" rx="1" opacity=".7"/><rect fill="#fff" x="7" y="26" width="2" height="2" rx=".3" opacity=".4"/><rect fill="#fff" x="15" y="23" width="2" height="2" rx=".3" opacity=".4"/><rect fill="#fff" x="15" y="27" width="2" height="2" rx=".3" opacity=".4"/><rect fill="#fff" x="23" y="25" width="2" height="2" rx=".3" opacity=".4"/></svg>`
 };
-const TABS=[{i:NAV_GHOSTS.today,es:'Hoy',en:'Today',fr:"Aujourd'hui",pt:'Hoje',ar:'اليوم'},{i:NAV_GHOSTS.apps,es:'Apps',en:'Apps',fr:'Apps',pt:'Apps',ar:'التطبيقات'},{i:NAV_GHOSTS.city,es:'City',en:'City',fr:'Cité',pt:'Cidade',ar:'مدينة'},{i:NAV_GHOSTS.feed,es:'Feed',en:'Feed',fr:'Feed',pt:'Feed',ar:'خلاصة'},{i:NAV_GHOSTS.challenge,es:'Desafío',en:'Challenge',fr:'Défi',pt:'Desafio',ar:'تحدي'}];
+const TABS=[{i:NAV_GHOSTS.today,es:'Inicio',en:'Home',fr:'Accueil',pt:'Início',ar:'الرئيسية'},{i:NAV_GHOSTS.apps,es:'Apps',en:'Apps',fr:'Apps',pt:'Apps',ar:'التطبيقات'},{i:NAV_GHOSTS.city,es:'City',en:'City',fr:'Cité',pt:'Cidade',ar:'مدينة'},{i:NAV_GHOSTS.feed,es:'Feed',en:'Feed',fr:'Feed',pt:'Feed',ar:'خلاصة'},{i:NAV_GHOSTS.challenge,es:'Desafío',en:'Challenge',fr:'Défi',pt:'Desafio',ar:'تحدي'}];
 
 // Onboarding
 const OB_APPS=['🎵 TikTok','📸 Instagram','📺 YouTube','🐦 X/Twitter','💛 Snapchat','🎮 Juegos','🎰 Casinos','💬 Reddit','🛍 Temu/Shein'];
@@ -2150,7 +2151,7 @@ function bNewFeatures(){
     hmSafeLabel:{es:'Tu zona segura',en:'Your safe zone',fr:'Ta zone sûre',pt:'Sua zona segura',ar:'منطقتك الآمنة'},
     hmTopLabel:{es:'Donde más gastás',en:'Where you spend most',fr:'Où tu passes le plus',pt:'Onde mais gasta',ar:'أين تقضي أكثر'},
     hmWarn:{es:'⚠️ Usá el celular para que GHOST registre tus patrones',en:'⚠️ Use your phone so GHOST can track your patterns',fr:'⚠️ Utilise ton tel pour que GHOST enregistre tes habitudes',pt:'⚠️ Use o celular para que GHOST registre seus padrões',ar:'⚠️ استخدم هاتفك ليسجل GHOST أنماطك'},
-    hmTopApp:{es:'TikTok',en:'TikTok',fr:'TikTok',pt:'TikTok',ar:'TikTok'},
+    hmTopApp:{es:'…',en:'…',fr:'…',pt:'…',ar:'…'},
     hmTopTime:{es:'---',en:'---',fr:'---',pt:'---',ar:'---'},
     dailyPushT:{es:'Resumen diario',en:'Daily summary',fr:'Résumé quotidien',pt:'Resumo diário',ar:'ملخص يومي'},
     dailyTitle:{es:'Resumen del día',en:'Daily summary',fr:'Résumé du jour',pt:'Resumo do dia',ar:'ملخص اليوم'},
@@ -2858,25 +2859,6 @@ function applyNativeData(){
     const tw=el('t_warn');if(tw){tw.textContent=cheapPct>=50?x3('warnBad'):x3('warnOk');const ic=tw.previousElementSibling;if(ic)ic.textContent=cheapPct>=50?'⚠':'👻'}
     drawDopa();
 
-    // === USAGE SUMMARY (2x2 grid) ===
-    // Peak hour
-    const peakTime=el('hmPeakTime');
-    if(peakTime){
-      if(td&&td.hours){let mh=0;td.hours.forEach((v,hh)=>{if(v>td.hours[mh])mh=hh});peakTime.textContent=td.hours[mh]>0?mh+'-'+(mh+1)+'h':'---'}
-      else peakTime.textContent='---';
-    }
-    // Most used app
-    const topApp=el('hmTopApp');
-    const topTime=el('hmTopTime');
-    if(usage[0]){
-      if(topApp)topApp.textContent=usage[0].name;
-      if(topTime)topTime.textContent=usage[0].timeMin+'m '+x4('today');
-    }
-    // Peak app combo
-    const peakApp=el('hmPeakApp');
-    if(peakApp&&usage.length>=2)peakApp.textContent=usage[0].name+' + '+usage[1].name;
-    else if(peakApp&&usage[0])peakApp.textContent=usage[0].name;
-
     // Warning message
     const hmWarnEl=el('hmWarn');
     if(hmWarnEl&&usage[0]){
@@ -3332,7 +3314,7 @@ es:{days:'días de racha',day:'día de racha',best:n=>`Tu mejor racha: ${n} ${n=
  famConsent:'Qué se comparte: tus minutos por día, pantalla total, desbloqueos y ghosteos. Quien administra el grupo ve además qué apps usás y en qué horarios. Nunca se comparten mensajes, contraseñas ni contenido. Podés salir cuando quieras y se borran tus datos del grupo.',
  famCodeT:'Código para invitar',famCodeN:'Vence a las 48 h',famNew:'Generar código nuevo',famInv:'📤 Enviar invitación',famTxt:(c,g)=>`Sumate a "${g}" en GHOST 👻\n1. Abrí GHOST > Desafío > Modo Familia\n2. Poné este código: ${c}\n(vence en 48 horas)`,famOnly:'Solo quien administra puede invitar.',famAdmin:'ADMIN',famNoDay:'Sin datos de hoy',famLast:'actualizado',famAgo:m=>m<2?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`,famNever:'todavía no abrió GHOST en su celular',famLeave:'Salir del grupo',famLeaveA:'Cerrar el grupo para todos',famSure:'Tocá otra vez para confirmar',famRem:'Quitar',famRep:'Ver semana',famJoined:'Te uniste al grupo',famMade:'Grupo creado. Invitá con el código.',famCopied:'Código copiado',famLoading:'Cargando…',famRefresh:'Los datos de cada persona se actualizan cuando abre GHOST en su celular.',
  eCode:'Ese código no existe o ya venció',eFull:'El grupo ya tiene 6 personas',eServer:'No se pudo conectar con el Modo Familia. Probá de nuevo en un rato.',eName:'Escribí tu nombre',eToken:'Ya no formás parte del grupo',
- opens:n=>`Abierta ${n} ${n===1?'vez':'veces'} hoy`,nuke:'☢️ Modo Nuclear: bloquear 30 días',other:'Otras apps que detectamos',limOf:'de tu límite',limNote:l=>`Tu límite diario para todas estas apps juntas es ${l}. Lo cambiás en Hoy › Tu límite diario.`,
+ opens:n=>`Abierta ${n} ${n===1?'vez':'veces'} hoy`,nuke:'☢️ Modo Nuclear: bloquear 30 días',other:'Otras apps que detectamos',limOf:'de tu límite',limNote:l=>`Tu límite diario para todas estas apps juntas es ${l}. Lo cambiás en Inicio › Tu límite diario.`,
  calc:(a,n,h)=>`Pasás ${a} por día en apps de dopamina (promedio real de ${n} ${n===1?'día':'días'}). Por 365 días son ${h} horas al año.`,calcToday:(a,h)=>`Calculado solo con hoy (${a} hasta ahora). Mañana ya usa tu promedio. A este ritmo son ${h} horas al año.`,calcNo:'Tu promedio diario en apps de dopamina × 365 días.',calcU:'días enteros por año',
  warnBad:'La mayor parte de tu tiempo de pantalla de hoy fue en apps de dopamina barata.',warnOk:'Hoy la mayor parte de tu pantalla no fue en apps de dopamina barata. 💚',
  chips:['¿Cómo voy hoy?','¿Cómo vengo esta semana?','¿Qué app me roba más tiempo?','Armame un plan para mañana','¿Qué hago en vez de scrollear?'],
@@ -3347,7 +3329,7 @@ en:{days:'day streak',day:'day streak',best:n=>`Best streak: ${n} ${n===1?'day':
  famConsent:'What is shared: your minutes per day, total screen time, unlocks and ghosts. The group admin also sees which apps you use and at what hours. Messages, passwords and content are never shared. You can leave anytime and your data is deleted from the group.',
  famCodeT:'Invite code',famCodeN:'Expires after 48 h',famNew:'New code',famInv:'📤 Send invite',famTxt:(c,g)=>`Join "${g}" on GHOST 👻\n1. Open GHOST > Challenge > Family mode\n2. Enter this code: ${c}\n(expires in 48 hours)`,famOnly:'Only the admin can invite.',famAdmin:'ADMIN',famNoDay:'No data today',famLast:'updated',famAgo:m=>m<2?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`,famNever:'has not opened GHOST on their phone yet',famLeave:'Leave group',famLeaveA:'Close the group for everyone',famSure:'Tap again to confirm',famRem:'Remove',famRep:'See week',famJoined:'You joined the group',famMade:'Group created. Invite with the code.',famCopied:'Code copied',famLoading:'Loading…',famRefresh:"Each person's data updates when they open GHOST on their phone.",
  eCode:'That code does not exist or has expired',eFull:'The group already has 6 people',eServer:'Could not reach Family mode. Try again in a while.',eName:'Enter your name',eToken:'You are no longer in the group',
- opens:n=>`Opened ${n} ${n===1?'time':'times'} today`,nuke:'☢️ Nuclear mode: block for 30 days',other:'Other apps we detected',limOf:'of your limit',limNote:l=>`Your daily limit for all these apps together is ${l}. Change it in Today › Your daily limit.`,
+ opens:n=>`Opened ${n} ${n===1?'time':'times'} today`,nuke:'☢️ Nuclear mode: block for 30 days',other:'Other apps we detected',limOf:'of your limit',limNote:l=>`Your daily limit for all these apps together is ${l}. Change it in Home › Your daily limit.`,
  calc:(a,n,h)=>`You spend ${a} a day on dopamine apps (real average of ${n} ${n===1?'day':'days'}). Over 365 days that is ${h} hours a year.`,calcToday:(a,h)=>`Based only on today (${a} so far). From tomorrow it uses your average. At this pace: ${h} hours a year.`,calcNo:'Your daily average on dopamine apps × 365 days.',calcU:'full days per year',
  warnBad:"Most of today's screen time was on cheap-dopamine apps.",warnOk:"Most of today's screen time was not on cheap-dopamine apps. 💚",
  chips:['How am I doing today?','How is my week going?','Which app steals most of my time?','Make me a plan for tomorrow','What can I do instead of scrolling?'],
@@ -3362,7 +3344,7 @@ fr:{days:'jours de série',day:'jour de série',best:n=>`Meilleure série : ${n}
  famConsent:"Ce qui est partagé : tes minutes par jour, écran total, déverrouillages et ghosts. L'admin voit aussi quelles apps et à quelles heures. Jamais de messages, mots de passe ni contenu. Tu peux partir quand tu veux et tes données du groupe sont supprimées.",
  famCodeT:'Code pour inviter',famCodeN:'Expire après 48 h',famNew:'Nouveau code',famInv:"📤 Envoyer l'invitation",famTxt:(c,g)=>`Rejoins "${g}" sur GHOST 👻\n1. Ouvre GHOST > Défi > Mode Famille\n2. Entre ce code : ${c}\n(expire dans 48 h)`,famOnly:"Seul l'admin peut inviter.",famAdmin:'ADMIN',famNoDay:"Pas de données aujourd'hui",famLast:'mis à jour',famAgo:m=>m<2?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`,famNever:"n'a pas encore ouvert GHOST",famLeave:'Quitter le groupe',famLeaveA:'Fermer le groupe pour tous',famSure:'Touche encore pour confirmer',famRem:'Retirer',famRep:'Voir la semaine',famJoined:'Tu as rejoint le groupe',famMade:'Groupe créé. Invite avec le code.',famCopied:'Code copié',famLoading:'Chargement…',famRefresh:'Les données se mettent à jour quand chacun ouvre GHOST.',
  eCode:"Ce code n'existe pas ou a expiré",eFull:'Le groupe a déjà 6 personnes',eServer:'Mode Famille injoignable. Réessaie plus tard.',eName:'Écris ton prénom',eToken:'Tu ne fais plus partie du groupe',
- opens:n=>`Ouverte ${n} fois aujourd'hui`,nuke:'☢️ Mode Nucléaire : bloquer 30 jours',other:'Autres apps détectées',limOf:'de ta limite',limNote:l=>`Ta limite quotidienne pour toutes ces apps est ${l}. Change-la dans Aujourd'hui.`,
+ opens:n=>`Ouverte ${n} fois aujourd'hui`,nuke:'☢️ Mode Nucléaire : bloquer 30 jours',other:'Autres apps détectées',limOf:'de ta limite',limNote:l=>`Ta limite quotidienne pour toutes ces apps est ${l}. Change-la dans Accueil.`,
  calc:(a,n,h)=>`Tu passes ${a} par jour sur les apps de dopamine (moyenne réelle de ${n} j). Sur 365 jours : ${h} heures par an.`,calcToday:(a,h)=>`Calculé seulement avec aujourd'hui (${a}). Demain, ta moyenne. À ce rythme : ${h} heures par an.`,calcNo:'Ta moyenne quotidienne × 365 jours.',calcU:'jours entiers par an',
  warnBad:"La plupart de ton écran aujourd'hui était sur des apps de dopamine.",warnOk:"La plupart de ton écran aujourd'hui n'était pas sur des apps de dopamine. 💚",
  chips:["Comment je m'en sors aujourd'hui ?",'Comment va ma semaine ?','Quelle app me vole le plus de temps ?','Fais-moi un plan pour demain','Que faire au lieu de scroller ?'],
@@ -3377,7 +3359,7 @@ pt:{days:'dias de sequência',day:'dia de sequência',best:n=>`Melhor sequência
  famConsent:'O que é compartilhado: seus minutos por dia, tela total, desbloqueios e ghosts. Quem administra vê também quais apps e em que horários. Nunca mensagens, senhas nem conteúdo. Você pode sair quando quiser e seus dados do grupo são apagados.',
  famCodeT:'Código para convidar',famCodeN:'Vence em 48 h',famNew:'Gerar código novo',famInv:'📤 Enviar convite',famTxt:(c,g)=>`Entre em "${g}" no GHOST 👻\n1. Abra GHOST > Desafio > Modo Família\n2. Digite este código: ${c}\n(vence em 48 horas)`,famOnly:'Só quem administra pode convidar.',famAdmin:'ADMIN',famNoDay:'Sem dados de hoje',famLast:'atualizado',famAgo:m=>m<2?'agora':m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} dias`,famNever:'ainda não abriu o GHOST no celular',famLeave:'Sair do grupo',famLeaveA:'Fechar o grupo para todos',famSure:'Toque de novo para confirmar',famRem:'Remover',famRep:'Ver semana',famJoined:'Você entrou no grupo',famMade:'Grupo criado. Convide com o código.',famCopied:'Código copiado',famLoading:'Carregando…',famRefresh:'Os dados de cada pessoa atualizam quando ela abre o GHOST.',
  eCode:'Esse código não existe ou venceu',eFull:'O grupo já tem 6 pessoas',eServer:'Não foi possível conectar ao Modo Família. Tente mais tarde.',eName:'Escreva seu nome',eToken:'Você não faz mais parte do grupo',
- opens:n=>`Aberto ${n} ${n===1?'vez':'vezes'} hoje`,nuke:'☢️ Modo Nuclear: bloquear 30 dias',other:'Outros apps detectados',limOf:'do seu limite',limNote:l=>`Seu limite diário para todos esses apps juntos é ${l}. Mude em Hoje › Seu limite diário.`,
+ opens:n=>`Aberto ${n} ${n===1?'vez':'vezes'} hoje`,nuke:'☢️ Modo Nuclear: bloquear 30 dias',other:'Outros apps detectados',limOf:'do seu limite',limNote:l=>`Seu limite diário para todos esses apps juntos é ${l}. Mude em Início › Seu limite diário.`,
  calc:(a,n,h)=>`Você passa ${a} por dia em apps de dopamina (média real de ${n} ${n===1?'dia':'dias'}). Em 365 dias são ${h} horas por ano.`,calcToday:(a,h)=>`Calculado só com hoje (${a} até agora). Amanhã usa sua média. Nesse ritmo: ${h} horas por ano.`,calcNo:'Sua média diária em apps de dopamina × 365 dias.',calcU:'dias inteiros por ano',
  warnBad:'A maior parte da sua tela hoje foi em apps de dopamina barata.',warnOk:'A maior parte da sua tela hoje não foi em apps de dopamina barata. 💚',
  chips:['Como estou hoje?','Como está minha semana?','Qual app rouba mais meu tempo?','Monta um plano para amanhã','O que fazer em vez de rolar a tela?'],
@@ -4252,6 +4234,13 @@ pt:['vezes que você ghosteou','desbloqueios do celular','abaixo do seu limite d
 ar:['مرات تجاهلت فيها التطبيقات','مرات فتح الهاتف','أقل من حدك اليومي','في تطبيقات الدوبامين','كسبتها هذا الأسبوع','🏆 أفضل يوم لك: ',' في تطبيقات الدوبامين','مشاركة','🏆 افتح GHOST على أندرويد لتسجيل أسبوعك']};
 function xw(i){return (XW[L]||XW.en)[i]}
 
+// ---------- Patterns card: everything from the last 4 weeks, never from a single day ----------
+var XH={es:n=>n?`Promedio de tus últimos ${n} días terminados (usa hasta 4 semanas, así se nota si mejorás). El día de hoy se suma a medianoche.`:'Aparece cuando GHOST tenga 3 días terminados. El día más débil necesita una semana completa.',
+en:n=>n?`Average of your last ${n} finished days (it uses up to 4 weeks, so your progress shows). Today is added at midnight.`:'It appears once GHOST has 3 finished days. The weakest day needs a full week.',
+fr:n=>n?`Moyenne de tes ${n} derniers jours terminés (jusqu'à 4 semaines, pour voir tes progrès). Aujourd'hui s'ajoute à minuit.`:'Apparaît quand GHOST a 3 jours terminés. Le jour le plus faible demande une semaine complète.',
+pt:n=>n?`Média dos seus últimos ${n} dias terminados (usa até 4 semanas, para mostrar se você melhora). O dia de hoje entra à meia-noite.`:'Aparece quando o GHOST tiver 3 dias terminados. O dia mais fraco precisa de uma semana completa.',
+ar:n=>n?`متوسط آخر ${n} أيام مكتملة (حتى 4 أسابيع، ليظهر تحسّنك). يُضاف اليوم عند منتصف الليل.`:'يظهر عندما يكون لدى GHOST ثلاثة أيام مكتملة. اليوم الأضعف يحتاج أسبوعاً كاملاً.'};
+
 var X4={
 es:{gm:['Vas bien, seguí así 💚','Mañana arrancás de cero. Tu Ghost sigue con vos 💚'],over:m=>`Hoy te pasaste ${m} de tu límite`,left:m=>`Hoy te quedan ${m} de tu límite`,cty:h=>`Se llega con ${h} h ganadas bajo tu límite`,score:'Hasta 60 puntos por tu tiempo de hoy contra tu límite, 20 por ghosteos de hoy y 20 por tu racha.',share:'📤 Compartir',scoreTxt:n=>`Mi Ghost Score de hoy: ${n}/100 👻 #GHOST`,avg:x=>`promedio ${x}`,few:'Faltan días de datos',safeD:x=>`tu franja más tranquila: ${x}`,
  
@@ -4347,16 +4336,21 @@ function shareScore(){
 
 // Weakest weekday and calmest hours, from the real history
 function patterns(){
-  const $=id=>document.getElementById(id),today=dayKey(),ks=Object.keys(dayHist).filter(k=>k<today&&(dayHist[k].screenMin>0||dayHist[k].dopaMin>0));
+  const $=id=>document.getElementById(id),today=dayKey(),from=addDays(today,-28),ks=Object.keys(dayHist).filter(k=>k<today&&k>=from&&(dayHist[k].screenMin>0||dayHist[k].dopaMin>0)),ok=ks.length>=3;
+  const av=a=>a.reduce((x,y)=>x+y,0)/a.length,put=(a,b,v,s)=>{$(a).textContent=v||'…';$(b).textContent=v?s:x4('few')},avgT=m=>x4('avg')(fmtHM(Math.round(m)));
+  $('hmNote').textContent=(XH[L]||XH.en)(ok?ks.length:0);
+  // hours: when the dopamine apps are used most and least
+  const hs=ks.filter(k=>Array.isArray(dayHist[k].hours)),h=ok&&hs.length>=3?Array.from({length:24},(_,i)=>av(hs.map(k=>dayHist[k].hours[i]||0))):null;
+  if(h&&Math.max(...h)>=.5){const p=h.indexOf(Math.max(...h));put('hmPeakTime','hmPeakApp',`${p}-${p+1}h`,avgT(h[p]))}else put('hmPeakTime','hmPeakApp');
+  if(h){let b=8,m=1e9;for(let i=8;i<=20;i++){const v=h[i]+h[i+1]+h[i+2];if(v<m-.01){m=v;b=i}}put('hmSafeTime','hmSafeDesc',`${b}-${b+3}h`,avgT(m))}else put('hmSafeTime','hmSafeDesc');
+  // weakest weekday: only once every weekday had its chance
   const wd={};ks.forEach(k=>{const n=new Date(k+'T12:00:00').getDay();(wd[n]=wd[n]||[]).push(dayHist[k].dopaMin)});
-  const av=a=>a.reduce((x,y)=>x+y,0)/a.length;
-  if(ks.length>=3){const w=Object.entries(wd).map(([n,a])=>[+n,av(a)]).sort((a,b)=>b[1]-a[1])[0],d=new Date(2026,1,1+w[0]).toLocaleDateString(L,{weekday:'long'});
-    $('hmWeakDay').textContent=d[0].toUpperCase()+d.slice(1);$('hmWeakTime').textContent=x4('avg')(fmtHM(Math.round(w[1])))}
-  else{$('hmWeakDay').textContent='…';$('hmWeakTime').textContent=x4('few')}
-  const hs=ks.filter(k=>Array.isArray(dayHist[k].hours));
-  if(hs.length>=2){const h=Array.from({length:24},(_,i)=>av(hs.map(k=>dayHist[k].hours[i]||0)));let b=8,m=1e9;for(let i=8;i<=20;i++){const v=h[i]+h[i+1]+h[i+2];if(v<m-.01){m=v;b=i}}
-    $('hmSafeTime').textContent=`${b}-${b+3}h`;$('hmSafeDesc').textContent=x4('avg')(fmtHM(Math.round(m)))}
-  else{$('hmSafeTime').textContent='…';$('hmSafeDesc').textContent=x4('few')}
+  if(Object.keys(wd).length===7){const w=Object.entries(wd).map(([n,a])=>[+n,av(a)]).sort((a,b)=>b[1]-a[1])[0],d=new Date(2026,1,1+w[0]).toLocaleDateString(L,{weekday:'long'});put('hmWeakDay','hmWeakTime',d[0].toUpperCase()+d.slice(1),avgT(w[1]))}
+  else put('hmWeakDay','hmWeakTime');
+  // most used app, without the ones the user took off the list
+  const T={};ks.forEach(k=>(dayHist[k].apps||[]).forEach(a=>{if((gcfg.apps||{})[a.p]!=='none')T[a.n]=(T[a.n]||0)+(a.m|0)}));
+  const top=Object.entries(T).sort((a,b)=>b[1]-a[1])[0];
+  if(ok&&top&&top[1]>0)put('hmTopApp','hmTopTime',top[0],avgT(top[1]/ks.length));else put('hmTopApp','hmTopTime');
 }
 
 // Known tricks of the apps really used today
